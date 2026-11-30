@@ -6,7 +6,17 @@ Nonzero exit means a failed assertion.
 
 ## E3-FINAL: historical BALANCED candidate
 
-The current suite contains **33 groups**, including strict profile/manifest
+**E3-FIX01:** the current suite has **34 groups**, retaining the original 33.
+It adds controlled JSON-null/missing-field rejection, independently reconstructed
+global budgets, original physical/logical hash preservation and a 29-source
+numeric dependency lock. CompressedBytes is additive format-1 metadata;
+the fifteen compressed buffers and raw hashes are unchanged. The standalone
+[binary auditor](audit/readme.md) has no Engine reference and checks every
+channel word and all sixty input bindings. See the
+[FIX01 report](../../../engine/worldgen/layers/tectonics/e3-fix01.md) for evidence
+and limits. Mantle remains a candidate, not formally frozen or accepted.
+
+The historical E3-FINAL suite contains **33 groups**, including strict profile/manifest
 rejection, complete independent A0 signal/potential/R0 oracles, and all sixty
 logical candidate-reference cases. The fifteen unique full buffers in
 [mantle-candidate-vectors/](mantle-candidate-vectors/) are candidate references,

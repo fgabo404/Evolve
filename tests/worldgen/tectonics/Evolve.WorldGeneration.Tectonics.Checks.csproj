@@ -6,6 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="audit/**/*.cs" />
+    <None Update="mantle-verification-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <None Update="vectors/**/*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="motion-vectors/**/*" CopyToOutputDirectory="PreserveNewest" />

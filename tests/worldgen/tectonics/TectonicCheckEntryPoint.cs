@@ -61,7 +61,8 @@ internal static class TectonicCheckEntryPoint
             ("E3-CAL02 complete alternative oracles and archived controls", MantleSpatialChecks.RealMaps),
             ("E3-FINAL strict candidate identity and immutable output", MantleFinalChecks.Identity),
             ("E3-FINAL complete independent A0 noise, potential and R0 oracles", MantleFinalChecks.FullOracles),
-            ("E3-FINAL complete candidate vectors and historical bindings", MantleCandidateVectors.Verify)
+            ("E3-FINAL complete candidate vectors and historical bindings", MantleCandidateVectors.Verify),
+            ("E3-FIX01 JSON trust boundary, independent budgets and numeric dependency lock", MantleVerificationChecks.Run)
         ];
         int failures = 0;
         foreach (var (name, check) in checks)

@@ -20,6 +20,9 @@ strict internal metadata, complete candidate vectors and independent oracles.
 This is a review submission, not formal Mantle freezing or E3 acceptance.
 R/M/Influence stay frozen and normal publication remains schema 1/features 7;
 E4/E5, new LAB views and Layer 01 closure remain unauthorized.
+The subsequent [E3-FIX01 verification report](e3-fix01.md) documents reader
+hardening, independent global diagnostics and standalone full binary auditing;
+it does not grant formal acceptance or freezing.
 
 The owner authorized E1 architecture only at v0.0.42. See the
 [historical review](e-history-review.md), [integrated design](e-architecture.md),

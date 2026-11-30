@@ -1,0 +1,6 @@
+{
+    "Command":  "dotnet run --project tests/worldgen/Evolve.WorldGeneration.Checks.csproj --configuration Release",
+    "ExitCode":  1,
+    "Reason":  "Optional historical project is absent; no standalone checks executed",
+    "CapturedOutput":  "dotnet : The provided file path does not exist: tests/worldgen/Evolve.WorldGeneration.Checks.csproj.\r\nAt line:2 char:1\r\n+ dotnet run --project tests/worldgen/Evolve.WorldGeneration.Checks.csp ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (The provided fi....Checks.csproj.:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n"
+}

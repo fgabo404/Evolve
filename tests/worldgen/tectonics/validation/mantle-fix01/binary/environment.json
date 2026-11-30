@@ -1,0 +1,11 @@
+{
+  "Runtime": ".NET 10.0.13",
+  "OS": "Microsoft Windows 10.0.26200",
+  "Architecture": "X64",
+  "ManifestSha256": "341DCE59D1077517F6E64BCC91822C302BE3738099EBA2F087457D9C10F95D16",
+  "Files": 15,
+  "LogicalCases": 60,
+  "CheckedFloatWords": 2900000,
+  "Dependencies": 29,
+  "Notes": "Independent executable/reader; no Engine or production builders. Uses the same framework Brotli codec, not a separately implemented decompression algorithm. Developer evidence is not independent Auditor approval."
+}

@@ -15,7 +15,7 @@ internal static class MantleCandidateVectors
     internal const string Encoding="CellId ascending; Potential,FlowX,FlowY,SignedVertical; IEEE754 binary32 little-endian; 16 bytes/cell; no padding/header";
     internal sealed record SeedVector(long Seed,string PrivateSeed,string Broad,string Regional);
     internal sealed record Case(string Size,long Seed,string WorldType,string File,int CellCount,int RawBytes,string RawSha256,string CompressedSha256,
-        string OwnershipSha256,string MotionSha256,string InfluenceSha256,bool Cal01Cal02Overlap);
+        string OwnershipSha256,string MotionSha256,string InfluenceSha256,bool Cal01Cal02Overlap,int? CompressedBytes=null);
     internal sealed record Manifest(int FormatVersion,MantleProfileIdentity Identity,MantleCalibrationParameters Parameters,string Encoding,string Status,SeedVector[] Seeds,Case[] Cases);
     internal static string Hash(byte[] bytes)=>TectonicInfluenceVectors.Hash(bytes);
     internal static byte[] Serialize(MantleConvectionField field)
@@ -51,7 +51,8 @@ internal static class MantleCandidateVectors
                 var againI=TectonicInfluenceFields.Build(againSources,TectonicInfluenceProfile.Resolve(grid));
                 string ih=InfluenceBinding(againI,TectonicBoundaryDistances.Build(againSources),size,seed,type);
                 var replay=MantleHistoricalProfile.Build(grid,Request(size,seed,type),againI);Require(raw.SequenceEqual(Serialize(replay)),"Full Mantle world-type replay differs.");
-                cases.Add(new(size.ToString(),seed,type.ToString(),file,grid.CellCount,raw.Length,rawHash,compressedHash,b,m,ih,seed!=1));
+                cases.Add(new(size.ToString(),seed,type.ToString(),file,grid.CellCount,raw.Length,rawHash,compressedHash,b,m,ih,seed!=1,
+                    checked((int)new FileInfo(Path.Combine(directory,file)).Length)));
             }
             Console.WriteLine($"MANTLE CANDIDATE {size}/{seed}: independent full oracle and history passed; SHA256={rawHash}");
         }
@@ -69,8 +70,7 @@ internal static class MantleCandidateVectors
     internal static void Verify()
     {
         string directory=Path.Combine(AppContext.BaseDirectory,"mantle-candidate-vectors");
-        var manifest=JsonSerializer.Deserialize<Manifest>(File.ReadAllText(Path.Combine(directory,"manifest.json")))!;
-        ValidateManifest(manifest);
+        var manifest=ReadManifest(File.ReadAllText(Path.Combine(directory,"manifest.json")));
         MalformedManifest(manifest);
         var hashes = manifest.Cases.GroupBy(row => row.Size).Select(group => group.Select(row => row.RawSha256).Distinct().Count());
         Require(hashes.All(count => count == 5), "Distinct seeds unexpectedly produced identical complete fields.");
@@ -78,7 +78,10 @@ internal static class MantleCandidateVectors
         {
             var size=Enum.Parse<MapSize>(row.Size);var type=Enum.Parse<WorldType>(row.WorldType);
             Require(row.File==$"{size}-{row.Seed}.mantle-candidate.br","Unexpected candidate reference path.");
-            byte[] compressed=File.ReadAllBytes(Path.Combine(directory,row.File));
+            string path=Path.Combine(directory,row.File);long physicalLength=new FileInfo(path).Length;
+            Require(physicalLength>0 && physicalLength<=row.RawBytes+4096 && (row.CompressedBytes is null || physicalLength==row.CompressedBytes),
+                "Unexpected physical Mantle file length before reading.");
+            byte[] compressed=File.ReadAllBytes(path);
             var(grid,packed)=GenerateComplete(size,row.Seed,type);
             Require(row.CellCount==grid.CellCount&&row.RawBytes==grid.CellCount*16,"Candidate dimensions/length.");
             byte[] expected=Decode(row,compressed);
@@ -96,16 +99,20 @@ internal static class MantleCandidateVectors
 
     private static byte[] Decode(Case row, byte[] compressed)
     {
+        Require(row.CompressedBytes is null || row.CompressedBytes==compressed.Length,"Compressed Mantle length.");
         Require(Hash(compressed)==row.CompressedSha256,"Compressed Mantle checksum.");
         byte[] expected=new byte[row.RawBytes];
-        using(var stream=new MemoryStream(compressed))
-        using(var decoder=new BrotliStream(stream,CompressionMode.Decompress))
-        { decoder.ReadExactly(expected); Require(decoder.ReadByte()==-1,"Trailing candidate decoded bytes."); }
+        // Span decoding exposes physical consumption; BrotliStream may otherwise buffer trailing input.
+        using var decoder=new BrotliDecoder();
+        var status=decoder.Decompress(compressed,expected,out int consumed,out int written);
+        Require(status==System.Buffers.OperationStatus.Done && consumed==compressed.Length && written==expected.Length,
+            "Mantle Brotli stream is truncated, oversized or contains trailing input/output.");
         Require(Hash(expected)==row.RawSha256,"Raw Mantle checksum."); return expected;
     }
 
     private static void MalformedBuffer(Case row, byte[] compressed)
     {
+        _=Decode(row with {CompressedBytes=null},compressed);
         void Reject(Case bad, byte[] data)
         {
             bool rejected=false;
@@ -117,11 +124,68 @@ internal static class MantleCandidateVectors
         Reject(row with {RawBytes=row.RawBytes-4},compressed);
         Reject(row with {RawBytes=row.RawBytes+4},compressed);
         byte[] truncated=compressed[..(compressed.Length/2)];
-        Reject(row with {CompressedSha256=Hash(truncated)},truncated);
+        Reject(row with {CompressedSha256=Hash(truncated),CompressedBytes=truncated.Length},truncated);
+        byte[] appended=[..compressed,0];
+        Reject(row with {CompressedSha256=Hash(appended),CompressedBytes=appended.Length},appended);
+        byte[] joined=[..compressed,..compressed];
+        Reject(row with {CompressedSha256=Hash(joined),CompressedBytes=joined.Length},joined);
+        Reject(row with {CompressedBytes=compressed.Length+1},compressed);
     }
 
-    internal static void ValidateManifest(Manifest manifest)
+    // Check JSON shape before deserializing or dereferencing required references. Missing optional length
+    // metadata remains readable for historical format-1 manifests; an explicitly null length is invalid.
+    internal static Manifest ReadManifest(string json)
     {
+        using var document=JsonDocument.Parse(json);
+        var root=document.RootElement;
+        void Kind(JsonElement value,JsonValueKind expected,string path)
+        { if(value.ValueKind!=expected) throw new JsonException($"Invalid candidate manifest at {path}: expected {expected}, found {value.ValueKind}."); }
+        JsonElement Required(JsonElement parent,string name,JsonValueKind expected,string path)
+        {
+            if(!parent.TryGetProperty(name,out var value)) throw new JsonException($"Missing candidate manifest property {path}.{name}.");
+            Kind(value,expected,$"{path}.{name}");return value;
+        }
+        void Properties(JsonElement parent,string names,JsonValueKind kind,string path)
+        { foreach(string name in names.Split(',')) Required(parent,name,kind,path); }
+        Kind(root,JsonValueKind.Object,"$");
+        var identity=Required(root,"Identity",JsonValueKind.Object,"$");
+        Properties(identity,"Identifier,Model,Operator,Sampling,NumericPolicy",JsonValueKind.String,"$.Identity");
+        Properties(identity,"Revision,SeedDomain",JsonValueKind.Number,"$.Identity");
+        var parameters=Required(root,"Parameters",JsonValueKind.Object,"$");
+        Properties(parameters,"BroadFrequency,RegionalFrequency,TectonicWeight,BroadWeight,RegionalWeight,ReferenceSpeed",JsonValueKind.Number,"$.Parameters");
+        Properties(root,"FormatVersion",JsonValueKind.Number,"$");Properties(root,"Encoding,Status",JsonValueKind.String,"$");
+        var seeds=Required(root,"Seeds",JsonValueKind.Array,"$");int index=0;
+        foreach(var seed in seeds.EnumerateArray())
+        {
+            string path=$"$.Seeds[{index++}]";Kind(seed,JsonValueKind.Object,path);
+            Properties(seed,"Seed",JsonValueKind.Number,path);Properties(seed,"PrivateSeed,Broad,Regional",JsonValueKind.String,path);
+        }
+        var cases=Required(root,"Cases",JsonValueKind.Array,"$");index=0;
+        foreach(var row in cases.EnumerateArray())
+        {
+            string path=$"$.Cases[{index++}]";Kind(row,JsonValueKind.Object,path);
+            Properties(row,"Size,WorldType,File,RawSha256,CompressedSha256,OwnershipSha256,MotionSha256,InfluenceSha256",JsonValueKind.String,path);
+            Properties(row,"Seed,CellCount,RawBytes",JsonValueKind.Number,path);
+            if(!row.TryGetProperty("Cal01Cal02Overlap",out var overlap)||overlap.ValueKind is not(JsonValueKind.True or JsonValueKind.False))
+                throw new JsonException($"Invalid or missing boolean at {path}.Cal01Cal02Overlap.");
+            if(row.TryGetProperty("CompressedBytes",out var length)) Kind(length,JsonValueKind.Number,$"{path}.CompressedBytes");
+        }
+        var manifest=root.Deserialize<Manifest>()??throw new JsonException("Candidate manifest root is null.");
+        ValidateManifest(manifest);return manifest;
+    }
+
+    internal static void ValidateManifest(Manifest? manifest)
+    {
+        if(manifest is null) throw new JsonException("Candidate manifest root is null.");
+        if(manifest.Seeds is null || manifest.Cases is null) throw new JsonException("Candidate manifest Seeds/Cases must be arrays.");
+        if(string.IsNullOrWhiteSpace(manifest.Status)||string.IsNullOrWhiteSpace(manifest.Encoding))
+            throw new JsonException("Candidate manifest Status/Encoding must be nonempty strings.");
+        foreach(var row in manifest.Cases)
+            if(row is null || new[]{row.Size,row.WorldType,row.File,row.RawSha256,row.CompressedSha256,row.OwnershipSha256,row.MotionSha256,row.InfluenceSha256}.Any(string.IsNullOrWhiteSpace))
+                throw new JsonException("Candidate case and its required strings must not be null or empty.");
+        foreach(var seed in manifest.Seeds)
+            if(seed is null || new[]{seed.PrivateSeed,seed.Broad,seed.Regional}.Any(string.IsNullOrWhiteSpace))
+                throw new JsonException("Candidate seed and its required strings must not be null or empty.");
         MantleHistoricalProfile.Validate(manifest.Identity,manifest.Parameters);
         Require(manifest.FormatVersion==1&&manifest.Encoding==Encoding&&manifest.Status.Contains("NOT formally frozen",StringComparison.Ordinal),"Candidate manifest identity/status.");
         var keys=(from size in Enum.GetValues<MapSize>() from seed in TectonicInfluenceFinalChecks.Seeds from type in Enum.GetValues<WorldType>() select $"{size}/{seed}/{type}").ToHashSet();
@@ -138,6 +202,7 @@ internal static class MantleCandidateVectors
             var size = Enum.Parse<MapSize>(row.Size);
             int cells = new Evolve.Engine.WorldGeneration.Layers.Grid.HexGridData(size).CellCount;
             Require(row.Cal01Cal02Overlap==(row.Seed!=1),"Historical overlap differs.");
+            Require(row.CompressedBytes is null || row.CompressedBytes>0,"Compressed length metadata must be positive.");
             Require(row.File==$"{size}-{row.Seed}.mantle-candidate.br" && row.CellCount==cells && row.RawBytes==cells*16,
                 "Candidate path/dimensions/length differ.");
             foreach(string hash in new[]{row.RawSha256,row.CompressedSha256,row.OwnershipSha256,row.MotionSha256,row.InfluenceSha256})
