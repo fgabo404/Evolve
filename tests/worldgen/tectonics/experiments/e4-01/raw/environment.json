@@ -1,0 +1,20 @@
+{
+  "Runtime": ".NET 10.0.13",
+  "OS": "Microsoft Windows 10.0.26200",
+  "OSArchitecture": "X64",
+  "ProcessArchitecture": "X64",
+  "Processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "ProcessorCount": 16,
+  "Frequency": 10000000,
+  "Tiering": "0",
+  "Seeds": [
+    0,
+    -1,
+    -9223372036854775808,
+    9223372036854775807
+  ],
+  "WarmupBatches": 1,
+  "MeasuredBatches": 3,
+  "TimingPolicy": "Normal public layer; no checkpoints or forced GC inside timed operations. Grid outside timers. Stage includes CORE invocation, all four builders, checked encoding and one immutable copy. Reader separately includes complete Gaussian/flux recomputation. Hashes outside timers.",
+  "MemoryPolicy": "One fresh child per size/seed, no pipeline warmup; forced GC at actual private boundaries. Max observed managed live delta is not an exact between-checkpoint managed peak. OS PeakWorkingSet64 includes process startup/JIT/runtime/probes. Source packed buffer is retained through the checkpoint immediately after its inevitable defensive-copy overlap. Observer rows add small harness overhead. Frozen builder scratch is not individually instrumented."
+}

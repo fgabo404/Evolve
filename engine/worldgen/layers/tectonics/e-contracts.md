@@ -1,6 +1,14 @@
-# WG-01-E: Proposed integrated data contract
+# WG-01-E: Integrated data contract
 
-**Status: proposal for independent review and express owner approval.** This
+**E4-01 implementation:** the owner's explicit v0.0.49 authorization approves
+the schema-2/features-31 contract below for one atomic normal Tectonics result.
+The four numerical profiles remain unchanged. Legacy schema-1/features-1 and
+features-7 readers remain supported. The historical proposal text is retained
+for traceability; [E4-01 delivery](e4-01.md) records the implemented boundaries,
+measurements and pending independent review. No E4-02 visualization or E5 is
+authorized by this implementation.
+
+**Historical E1 status (superseded by E4-01 above): proposal for independent review and express owner approval.** This
 document does not replace the active [schema-1 contract](contracts.md), enable
 Influence, freeze new numeric parameters or authorize implementation. See the
 [architecture](e-architecture.md) and [increment gates](e-roadmap.md).

@@ -1,0 +1,16 @@
+{
+    "Authorization":  "WG-01-E4-01; schema-2 codec and atomic executor only; frozen numeric profiles unchanged",
+    "BaselineCommit":  "a7d6378d5cdd7028b84203b17f4ea6eba1016cc2",
+    "Sources":  [
+                    {
+                        "Path":  "engine/worldgen/layers/tectonics/TectonicData.cs",
+                        "BeforeNormalizedSha256":  "8D199019C1E15C469FCEA0AEA466C3DFB09DF19D11DA13C08CDFCC66505F2BE7",
+                        "AfterNormalizedSha256":  "AFC4DF239213A3B4F98FC2146BFAAEDDD5DDECE20C11D5BA795BFF59A4C51410"
+                    },
+                    {
+                        "Path":  "engine/worldgen/layers/tectonics/TectonicPlatesLayer.cs",
+                        "BeforeNormalizedSha256":  "D361B1B159394B903DE1C4B5CDA19966D41176C5D8F97641606814DBC2BDAF4A",
+                        "AfterNormalizedSha256":  "AED5B50964C4271F3349B5BF3E1076634E9D76D6B4C7295EBD7586B0692C867A"
+                    }
+                ]
+}

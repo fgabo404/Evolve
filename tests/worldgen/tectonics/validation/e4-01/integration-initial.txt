@@ -1,0 +1,4 @@
+C:\Users\fgabo\Documents\JUEGO\Evolve\tests\worldgen\tectonics\TectonicIntegrationPerformance.cs(95,16): warning CS8602: Dereference of a possibly null reference. [C:\Users\fgabo\Documents\JUEGO\Evolve\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj]
+E4 COMPATIBILITY: 60/60 full integrated cases; 15 new schema-2 buffers and all 60 original R/M/Influence/Mantle buffers matched.
+E4 MALFORMED: all header/profile words, feature/revision/offset corruption, complete field mismatches, legacy absence and immutable views passed.
+E4 ATOMIC: 19 private boundaries failed/retried/rebuilt without partial publication; historical snapshots and concurrent/reentrant rejection passed.

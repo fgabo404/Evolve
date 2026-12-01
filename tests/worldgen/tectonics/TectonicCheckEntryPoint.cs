@@ -13,6 +13,12 @@ internal static class TectonicCheckEntryPoint
 {
     private static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--export-integrated-vectors") { TectonicIntegrationChecks.Export(args[1]); return 0; }
+        if (args.Length == 2 && args[0] == "--integrated-performance") { TectonicIntegrationPerformance.Run(args[1]); return 0; }
+        if (args.Length == 4 && args[0] == "--integrated-memory-case")
+        { TectonicIntegrationPerformance.MemoryChild(Enum.Parse<MapSize>(args[1]),long.Parse(args[2],System.Globalization.CultureInfo.InvariantCulture),args[3]); return 0; }
+        if (args.SequenceEqual(new[] { "--integration-checks" }))
+        { TectonicIntegrationChecks.Compatibility(); TectonicIntegrationChecks.Malformed(); TectonicIntegrationChecks.Atomic(); return 0; }
         if (args.SequenceEqual(new[] { "--calibration" })) { TectonicCalibrationChecks.Run(); return 0; }
         if (args.Length == 2 && args[0] == "--influence-calibration") { TectonicInfluenceCalibration.Run(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--export-influence-vectors") { TectonicInfluenceVectors.Export(args[1]); return 0; }
@@ -62,8 +68,12 @@ internal static class TectonicCheckEntryPoint
             ("E3-FINAL strict candidate identity and immutable output", MantleFinalChecks.Identity),
             ("E3-FINAL complete independent A0 noise, potential and R0 oracles", MantleFinalChecks.FullOracles),
             ("E3-FINAL complete candidate vectors and historical bindings", MantleCandidateVectors.Verify),
-            ("E3-FIX01 JSON trust boundary, independent budgets and numeric dependency lock", MantleVerificationChecks.Run)
+            ("E3-FIX01 JSON trust boundary, independent budgets and numeric dependency lock", MantleVerificationChecks.Run),
+            ("E4-01 full schema-2 output and all legacy dynamics bindings", TectonicIntegrationChecks.Compatibility),
+            ("E4-01 checked offsets, complete content and immutable typed readers", TectonicIntegrationChecks.Malformed),
+            ("E4-01 every private boundary stays atomic with retry, rebuild and exclusivity", TectonicIntegrationChecks.Atomic)
         ];
+        Console.WriteLine("Historical checks use explicit canonical schema-1 R/M prefix projections; E4-01 groups check actual complete schema-2 production output.");
         int failures = 0;
         foreach (var (name, check) in checks)
         {

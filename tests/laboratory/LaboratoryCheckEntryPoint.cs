@@ -432,7 +432,8 @@ static void TectonicInspection()
         var data = session.Tectonics!;
         var published = (LayerData<uint>)session.Context!.GetLayerData(GenerationStage.Tectonics)!;
         var words = published.ToArray();
-        Require(published[2] == 7 && data.HasMotion && data.HasBoundaries && !data.HasInfluence && !session.CanAdvance, "Wrong visible capabilities.");
+        Require(published[1] == 2 && published[2] == 31 && data.HasMotion && data.HasBoundaries && data.HasInfluence && data.HasMantle && !session.CanAdvance,
+            "Integrated data must preserve the existing Laboratory's stage controls without enabling new views.");
         var mesh = TectonicVisualGeometry.Build(grid, data);
         Require(mesh.Positions.Length == grid.CellCount * 36 && mesh.Counts.Sum() == grid.CellCount * 18 &&
             mesh.Arrows.Length == 14 * 12, "Incomplete visible regions/arrows.");

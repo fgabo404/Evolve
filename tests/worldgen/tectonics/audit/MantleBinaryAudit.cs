@@ -92,7 +92,7 @@ internal static class MantleBinaryAudit
             }
             string ownership=Hash(File.ReadAllBytes(Path.Combine(directory,"vectors",$"{size}-{seed.ToString(Culture)}.words")));
             byte[] motionBytes=File.ReadAllBytes(Path.Combine(directory,"motion-vectors",$"{size}-{seed.ToString(Culture)}.words")); string motion=Hash(motionBytes);
-            Check(BinaryPrimitives.ReadUInt32LittleEndian(motionBytes.AsSpan(4))==1 && BinaryPrimitives.ReadUInt32LittleEndian(motionBytes.AsSpan(8))==7,"Normal publication is not schema 1/features 7.");
+            Check(BinaryPrimitives.ReadUInt32LittleEndian(motionBytes.AsSpan(4))==1 && BinaryPrimitives.ReadUInt32LittleEndian(motionBytes.AsSpan(8))==7,"Historical M reference is not schema 1/features 7.");
             var inputRows=influence.RootElement.GetProperty("Cases").EnumerateArray().Where(input=>Text(input,"Size")==size &&
                 input.GetProperty("Seed").GetInt64()==seed && Text(input,"WorldType")==type).ToArray(); Check(inputRows.Length==1,"Missing/duplicate Influence binding.");
             var input=inputRows[0]; Check(Text(input,"File")==$"{size}-{seed.ToString(Culture)}.influence.br","Unexpected Influence path.");
@@ -112,7 +112,20 @@ internal static class MantleBinaryAudit
             string relative=Text(item,"Path"),path=Path.GetFullPath(Path.Combine(root,relative));
             Check(path.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase),"Unsafe dependency path.");
             string normalized=File.ReadAllText(path).Replace("\r\n","\n",StringComparison.Ordinal);
-            Check(Hash(Encoding.UTF8.GetBytes(normalized))==Text(item,"NormalizedSha256"),"Dependency fingerprint differs: "+relative); dependencies++;
+            string expectedHash=Text(item,"NormalizedSha256");
+            string transitionPath=Path.Combine(directory,"integration-source-transition.json");
+            if(File.Exists(transitionPath) && relative is "engine/worldgen/layers/tectonics/TectonicData.cs" or "engine/worldgen/layers/tectonics/TectonicPlatesLayer.cs")
+            {
+                using var transition=JsonDocument.Parse(File.ReadAllText(transitionPath));
+                Check(Text(transition.RootElement,"Authorization")=="WG-01-E4-01; schema-2 codec and atomic executor only; frozen numeric profiles unchanged" &&
+                    Text(transition.RootElement,"BaselineCommit")=="a7d6378d5cdd7028b84203b17f4ea6eba1016cc2","Unknown source transition authorization.");
+                var permitted=transition.RootElement.GetProperty("Sources").EnumerateArray().ToArray();
+                Check(permitted.Length==2,"Unexpected number of source transition exceptions.");
+                var change=permitted.Single(row=>Text(row,"Path")==relative);
+                Check(Text(change,"BeforeNormalizedSha256")==expectedHash,"Historical source lock was replaced.");
+                expectedHash=Text(change,"AfterNormalizedSha256");
+            }
+            Check(Hash(Encoding.UTF8.GetBytes(normalized))==expectedHash,"Dependency fingerprint differs: "+relative); dependencies++;
         }
         Check(dependencies==29,"Incomplete source lock.");
         File.WriteAllLines(Path.Combine(output,"buffers.csv"),rows);

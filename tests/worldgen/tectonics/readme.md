@@ -4,9 +4,53 @@ The .NET 10 executable references actual production Engine code; no OpenTK,
 native window or duplicate generator. Use dotnet run, not dotnet test.
 Nonzero exit means a failed assertion.
 
-## E3-FINAL: historical BALANCED candidate
+## E4-01: atomic integrated dynamics
 
-**E3-FIX01:** the current suite has **34 groups**, retaining the original 33.
+The current suite has **37 groups**. Normal Tectonics publishes one complete
+schema-2/features-31 buffer; the checked reader supports legacy schema-1
+features 1 and 7 without changing their bytes. New typed Influence/Mantle
+accessors retain only the immutable packed buffer and Grid.
+The [integration report](../../../engine/worldgen/layers/tectonics/e4-01.md)
+records layout, validation, full compatibility, memory and performance evidence.
+
+Historical calibration/vector checks explicitly use MotionOnly/OwnershipOnly
+projections of the real integrated output. GenerateIntegrated and the real
+context's Published result are the production-output checks; no second legacy
+generator exists. The fifteen new [full buffers](integrated-vectors/manifest.json)
+are separate from all original R/M/Influence/Mantle references. All sixty
+size/seed/WorldType cases compare every original section word and complete
+integrated output. Failure injection covers nineteen private boundaries,
+including validation and the immutable copy, plus retries/rebuild/history and
+competing/reentrant operations. No new Laboratory visualization is included.
+
+```powershell
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
+```
+
+After all tests and builds finish, run timings and isolated memory traces in a
+new empty directory. Keep measurements separate from other workloads:
+
+```powershell
+$savedTiering = $env:DOTNET_TieredCompilation
+try {
+    $env:DOTNET_TieredCompilation = '0'
+    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --integrated-performance .\output\e4-01-rerun
+} finally { $env:DOTNET_TieredCompilation = $savedTiering }
+```
+
+The stage/reader timing batches use the normal unobserved public layer. Twelve
+fresh memory child processes collect forced-GC live checkpoints and actual OS
+working-set high-water marks separately. This does not establish an exact
+between-checkpoint managed-heap maximum or a hardware-independent threshold.
+The internal observation hook exposes no buffers and is null in normal use.
+`--integration-checks` runs only the three integration groups; the default run
+retains all thirty-four preceding groups. `--export-integrated-vectors <empty>`
+was explicitly used to author new references after checking all frozen sections;
+normal checks never regenerate goldens.
+
+## Historical E3-FINAL: BALANCED candidate
+
+**E3-FIX01:** that delivery has **34 groups**, retaining the original 33.
 It adds controlled JSON-null/missing-field rejection, independently reconstructed
 global budgets, original physical/logical hash preservation and a 29-source
 numeric dependency lock. CompressedBytes is additive format-1 metadata;

@@ -95,6 +95,13 @@ E3-FINAL/E4/E5 require separate authorization. GATE-01 remains partially open.
 
 ## E4 - Integration and Laboratory
 
+**E4-01 implemented, submitted for review:** the owner expressly authorized
+atomic R/M/Influence/Mantle integration at v0.0.49. Normal output is schema
+2/features 31, with schema-1 read compatibility, typed values, full validation
+and simultaneous-memory/integrated-cost evidence. See [E4-01](e4-01.md).
+This does not implement or accept E4-02 Laboratory views, E5, GATE-01 or Layer 01
+closure. Independent audit and express owner acceptance remain required.
+
 | Item | Requirement |
 | --- | --- |
 | Scope | Enable one complete schema-2 result within existing Tectonics.Execute; add independent Game views of that same result. |
@@ -173,4 +180,6 @@ audit and owner parameter selection. No E3-FINAL/E4/E5, schema-2 publication or
 LAB changes were authorized by CAL01. The subsequent E3-CAL02 and E3-FINAL
 authorizations are documented above. Stop after E3-FINAL publication for
 architectural review, independent audit and owner decision; do not begin E4/E5.
-GATE-01 is not resolved by this delivery.
+The subsequent E4-01 authorization permits only atomic integration and its
+verification; stop after publication for review/audit. E4-02 and E5 remain
+unauthorized. GATE-01 is not resolved by this delivery.

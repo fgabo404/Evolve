@@ -68,7 +68,8 @@ internal static class MantleVerificationChecks
         {
             string text=File.ReadAllText(Path.Combine(root,dependency.GetProperty("Path").GetString()!));
             string Hash(string value)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(value.Replace("\r\n","\n",StringComparison.Ordinal))));
-            string expected=dependency.GetProperty("NormalizedSha256").GetString()!;
+            string expected=TectonicIntegrationChecks.ExpectedSourceHash(root, dependency.GetProperty("Path").GetString()!,
+                dependency.GetProperty("NormalizedSha256").GetString()!);
             Require(Hash(text)==expected,"Numeric dependency changed without explicit compatibility review: "+dependency.GetProperty("Path").GetString());
             Require(Hash(text+" ")!=expected,"Dependency fingerprint mutation control failed.");
         }

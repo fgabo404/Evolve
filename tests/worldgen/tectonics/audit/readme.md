@@ -7,6 +7,13 @@ both SHA-256 values, all four little-endian float channels, sixty logical/input
 bindings and the E3-FINAL source/reference lock. The decoder library is shared
 with .NET; the reader and checks are separately implemented.
 
+E4-01 explicitly authorizes only the TectonicData codec and TectonicPlatesLayer
+executor to transition beyond their historical source fingerprints. The
+separate integration-source-transition.json records both old and new hashes;
+the historical lock and all four numerical profiles/references remain unchanged.
+The auditor checks this narrow authorization when present; the other 27 source
+dependencies must still match exactly. This changes no binary reference check.
+
 From the repository root, with a new empty report directory:
 
 ```powershell
@@ -27,7 +34,7 @@ standalone verification (no production project will be built by this tool):
 
 ```powershell
 New-Item -ItemType Directory -Force .\output | Out-Null
-git archive --format=zip --output=output/Evolve-E3-FIX01-audit.zip HEAD architecture.MD VERSION engine/worldgen definitions/worldgen tests/worldgen/tectonics/audit tests/worldgen/tectonics/mantle-verification-lock.json tests/worldgen/tectonics/mantle-candidate-vectors tests/worldgen/tectonics/vectors tests/worldgen/tectonics/motion-vectors tests/worldgen/tectonics/influence-vectors
+git archive --format=zip --output=output/Evolve-E3-FIX01-audit.zip HEAD architecture.MD VERSION engine/worldgen definitions/worldgen tests/worldgen/tectonics/audit tests/worldgen/tectonics/mantle-verification-lock.json tests/worldgen/tectonics/integration-source-transition.json tests/worldgen/tectonics/mantle-candidate-vectors tests/worldgen/tectonics/vectors tests/worldgen/tectonics/motion-vectors tests/worldgen/tectonics/influence-vectors
 Get-FileHash .\output\Evolve-E3-FIX01-audit.zip -Algorithm SHA256
 Expand-Archive -LiteralPath .\output\Evolve-E3-FIX01-audit.zip -DestinationPath .\output\mantle-audit-source
 dotnet run --project .\output\mantle-audit-source\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release -- .\output\mantle-audit-source\tests\worldgen\tectonics .\output\mantle-audit-transport-report

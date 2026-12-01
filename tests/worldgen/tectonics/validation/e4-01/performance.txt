@@ -1,0 +1,25 @@
+E4 PERF Small/0: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Small/-1: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Small/-9223372036854775808: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Small/9223372036854775807: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Medium/0: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Medium/-1: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Medium/-9223372036854775808: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Medium/9223372036854775807: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Large/0: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Large/-1: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Large/-9223372036854775808: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 PERF Large/9223372036854775807: 1 warmup + 3 normal stage/reader samples; complete hash passed.
+E4 MEMORY Small/0: max observed live delta=2038712 B; OS high-water=37429248 B; 22 checkpoints.
+E4 MEMORY Small/-1: max observed live delta=2036952 B; OS high-water=38125568 B; 22 checkpoints.
+E4 MEMORY Small/-9223372036854775808: max observed live delta=2036600 B; OS high-water=38211584 B; 22 checkpoints.
+E4 MEMORY Small/9223372036854775807: max observed live delta=2040360 B; OS high-water=38133760 B; 22 checkpoints.
+E4 MEMORY Medium/0: max observed live delta=4526632 B; OS high-water=40759296 B; 22 checkpoints.
+E4 MEMORY Medium/-1: max observed live delta=4528840 B; OS high-water=40767488 B; 22 checkpoints.
+E4 MEMORY Medium/-9223372036854775808: max observed live delta=4531912 B; OS high-water=40697856 B; 22 checkpoints.
+E4 MEMORY Medium/9223372036854775807: max observed live delta=4528600 B; OS high-water=40677376 B; 22 checkpoints.
+E4 MEMORY Large/0: max observed live delta=8001672 B; OS high-water=46198784 B; 22 checkpoints.
+E4 MEMORY Large/-1: max observed live delta=7991592 B; OS high-water=46338048 B; 22 checkpoints.
+E4 MEMORY Large/-9223372036854775808: max observed live delta=7993512 B; OS high-water=46317568 B; 22 checkpoints.
+E4 MEMORY Large/9223372036854775807: max observed live delta=7998792 B; OS high-water=46305280 B; 22 checkpoints.
+E4 PERFORMANCE: 96 raw timing rows, 12 isolated process memory traces; no hardware-independent thresholds or exact managed-peak claim.

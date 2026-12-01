@@ -148,7 +148,7 @@ internal static class TectonicMotionChecks
         Require(failed.GetProgress().GetStatus(GenerationStage.Tectonics) == GenerationStageStatus.Failed &&
             failed.GetLayerData(GenerationStage.Tectonics) is null && failed.GetLayerData(GenerationStage.Grid) is not null, "Invalid C codec candidate was partially published.");
         failing.RunNext(failed);
-        Require(Published(failed).SequenceEqual(packed), "C retry changed the reserved motion stream.");
+        Require(MotionOnly(Published(failed)).SequenceEqual(packed), "C retry changed the reserved motion stream.");
         void Reject(int index, uint value)
         {
             var bad = packed.ToArray(); bad[index] = value;

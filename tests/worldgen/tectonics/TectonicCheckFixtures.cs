@@ -34,13 +34,31 @@ internal static class TectonicCheckFixtures
     internal static LayerData<uint> OwnershipOnly(LayerData<uint> complete)
     {
         uint[] words = complete.Take(checked((int)complete[10])).ToArray();
+        words[1] = 1; words[13] = words[14] = 0;
         words[2] = 1; words[11] = 0; words[15] = (uint)words.Length;
-        words[17] = words[19] = words[20] = 0;
+        Array.Clear(words, 17, 15);
         for (int plate = 0; plate < 14; plate++) Array.Clear(words, 32 + plate * 8 + 3, 4);
         return new(GenerationStage.Tectonics, words);
     }
 
+    // Historical calibration suites explicitly read the canonical M projection; current production
+    // assertions must use GenerateIntegrated or inspect the real context's Published result directly.
     internal static (HexGridData Grid, LayerData<uint> Data) GenerateComplete(MapSize size, long seed = 0, WorldType type = WorldType.Pangea)
+    {
+        var (grid, integrated) = GenerateIntegrated(size, seed, type);
+        return (grid, MotionOnly(integrated));
+    }
+
+    // Historical goldens intentionally compare an explicit canonical schema-1 prefix, never a second generator.
+    internal static LayerData<uint> MotionOnly(LayerData<uint> complete)
+    {
+        uint[] words = complete.Take(checked((int)((long)complete[10] + (long)complete[11] * 5))).ToArray();
+        words[1] = 1; words[2] = 7; words[13] = words[14] = words[18] = 0;
+        Array.Clear(words, 21, 11); words[15] = (uint)words.Length;
+        return new(GenerationStage.Tectonics, words);
+    }
+
+    internal static (HexGridData Grid, LayerData<uint> Data) GenerateIntegrated(MapSize size, long seed = 0, WorldType type = WorldType.Pangea)
     {
         var orchestrator = Orchestrator();
         var context = orchestrator.CreateGeneration(Request(size, seed, type));

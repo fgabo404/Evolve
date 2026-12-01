@@ -14,6 +14,13 @@ retains the developer D evidence and [delivery-c.md](delivery-c.md) the C record
 
 ## WG-01-E documentary extension
 
+**Current E4-01:** [atomic integrated delivery](e4-01.md) implements normal
+schema 2/features 31 and preserves reading both supported schema-1 forms.
+Influence/Mantle are immutable typed fields of the same Tectonics buffer,
+using the four unchanged owner-designated frozen profiles. Historical status
+paragraphs below describe earlier deliveries; E4-01 supersedes their inactive
+publication statements. No Laboratory visualization or E5 is implemented.
+
 **Current E3-FINAL delivery:** the owner selected the historical BALANCED
 Model A/R0/A0 candidate. [Profile and verification report](e3-final.md) records
 strict internal metadata, complete candidate vectors and independent oracles.

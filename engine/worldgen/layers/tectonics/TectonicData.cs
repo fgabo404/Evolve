@@ -1,4 +1,4 @@
-// Validates and decodes schema-1 R ownership and optional approved M kinematics without exposing mutable storage.
+// Validates schema-1 legacy ownership/kinematics and complete schema-2 dynamics without mutable storage.
 // Packs one copied LayerData<uint>; immutable views remain stable independently of GenerationContext rebuilding.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
@@ -19,9 +19,13 @@ public sealed class TectonicData
     public uint PartitionRevision => words[16];
     public uint MotionRevision => words[17];
     public uint InfluenceRevision => words[18];
-    public bool HasMotion => words[2] == 7;
-    public bool HasBoundaries => words[2] == 7;
-    public bool HasInfluence => false;
+    public bool HasMotion => (words[2] & 2) != 0;
+    public bool HasBoundaries => (words[2] & 4) != 0;
+    public bool HasInfluence => SchemaVersion == 2;
+    public bool HasMantle => SchemaVersion == 2;
+    public uint MantleRevision => words[25];
+    public TectonicDynamicsProfile DynamicsProfile => HasInfluence ? TectonicDynamicsCodec.ReadProfile(words) :
+        throw new InvalidOperationException("Dynamics profile is unavailable in legacy data.");
     public int BoundaryCount => checked((int)words[11]);
 
     private TectonicData(LayerData<uint> words, HexGridData grid) => (this.words, this.grid) = (words, grid);
@@ -59,15 +63,36 @@ public sealed class TectonicData
     public TectonicBoundary GetBoundary(int boundaryIndex)
     {
         if ((uint)boundaryIndex >= (uint)BoundaryCount) throw new ArgumentOutOfRangeException(nameof(boundaryIndex));
-        int start = checked((int)words[10] + boundaryIndex * 5);
-        int first = (int)words[start], second = (int)words[start + 1];
-        return new(first, second, GetPlateId(first), GetPlateId(second), PlateBoundaryBuilder.Normal(grid, first, second),
-            BitConverter.UInt32BitsToSingle(words[start + 2]), BitConverter.UInt32BitsToSingle(words[start + 3]),
-            (TectonicInteractionKind)words[start + 4]);
+        return ReadBoundary(words, grid, boundaryIndex);
+    }
+
+    public TectonicCellInfluence GetInfluence(int cellId)
+    {
+        if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
+        if (!HasInfluence) throw new InvalidOperationException("Influence is unavailable in legacy data.");
+        return TectonicDynamicsCodec.ReadInfluence(words, cellId);
+    }
+
+    public MantleConvectionCell GetMantle(int cellId)
+    {
+        if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
+        if (!HasMantle) throw new InvalidOperationException("Mantle is unavailable in legacy data.");
+        return TectonicDynamicsCodec.ReadMantle(words, cellId);
+    }
+
+    internal static TectonicBoundary ReadBoundary(IReadOnlyList<uint> data, HexGridData grid, int index)
+    {
+        int start = checked((int)data[10] + index * 5);
+        int first = (int)data[start], second = (int)data[start + 1];
+        return new(first, second, Owner(data, first), Owner(data, second), PlateBoundaryBuilder.Normal(grid, first, second),
+            BitConverter.UInt32BitsToSingle(data[start + 2]), BitConverter.UInt32BitsToSingle(data[start + 3]),
+            (TectonicInteractionKind)data[start + 4]);
     }
 
     // A single codec owns all offsets; publication never contains draft arrays or reader references.
-    internal static LayerData<uint> CreateCandidate(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile)
+    internal static LayerData<uint> CreateCandidate(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile,
+        TectonicBoundaryDistances? distances = null, TectonicInfluenceFields? influence = null,
+        MantleConvectionField? mantle = null, Action<string>? checkpoint = null)
     {
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(draft);
@@ -76,9 +101,13 @@ public sealed class TectonicData
             throw new ArgumentException("Draft dimensions do not match Grid.", nameof(draft));
         if ((draft.Motions is null) != (draft.Boundaries is null) || draft.Motions is { Length: not 14 })
             throw new ArgumentException("Motion and boundaries must be present together.", nameof(draft));
+        bool integrated = distances is not null || influence is not null || mantle is not null;
+        if (integrated && (distances is null || influence is null || mantle is null || draft.Motions is null))
+            throw new ArgumentException("Integrated dynamics require every component and complete M data.");
         int boundaryOffset = checked(OwnerOffset + (grid.CellCount + 3) / 4);
         int boundaryCount = draft.Boundaries?.Length ?? 0;
-        uint[] buffer = new uint[checked(boundaryOffset + boundaryCount * 5)];
+        long legacyWords = checked((long)boundaryOffset + (long)boundaryCount * 5);
+        uint[] buffer = new uint[checked((int)(legacyWords + (integrated ? 8L * grid.CellCount + 12 : 0)))];
         buffer[0] = Magic; buffer[1] = 1; buffer[2] = draft.Motions is null ? 1u : 7u;
         buffer[3] = (uint)SizeOf(grid); buffer[4] = (uint)grid.CellCount; buffer[5] = 14;
         buffer[6] = HeaderWords; buffer[7] = PlateWords; buffer[8] = OwnerOffset;
@@ -116,8 +145,16 @@ public sealed class TectonicData
             buffer[start + 3] = BitConverter.SingleToUInt32Bits(boundary.SignedTangent);
             buffer[start + 4] = (uint)boundary.Kind;
         }
-        Validate(buffer, grid);
-        return new LayerData<uint>(GenerationStage.Tectonics, buffer);
+        if (integrated) TectonicDynamicsCodec.Write(buffer, grid, distances!, influence!, mantle!);
+        checkpoint?.Invoke("Encoded");
+        Validate(buffer, grid, checkpoint);
+        checkpoint?.Invoke("ValidatedDraft");
+        var result = new LayerData<uint>(GenerationStage.Tectonics, buffer);
+        checkpoint?.Invoke("ImmutableCopy");
+        // The source and defensive copy necessarily coexist during copying; retain the source through
+        // this adjacent diagnostic checkpoint so the simultaneous overlap can be observed accurately.
+        GC.KeepAlive(buffer);
+        return result;
     }
 
     private static MapSize SizeOf(HexGridData grid)
@@ -149,19 +186,22 @@ public sealed class TectonicData
     private static PlateMotion Motion(IReadOnlyList<uint> data, byte plate) =>
         new(plate, ReadDouble(data, HeaderWords + plate * PlateWords + 3), ReadDouble(data, HeaderWords + plate * PlateWords + 5));
 
-    private static void Validate(IReadOnlyList<uint> data, HexGridData grid)
+    private static void Validate(IReadOnlyList<uint> data, HexGridData grid, Action<string>? checkpoint = null)
     {
         int count = grid.CellCount;
         long ownerWords = ((long)count + 3) / 4, boundaryOffset = OwnerOffset + ownerWords;
         if (data.Count < boundaryOffset) throw new ArgumentException("Truncated tectonic schema.");
-        bool motion = data[2] == 7;
-        long expectedWords = boundaryOffset + (motion ? (long)data[11] * 5 : 0);
+        bool integrated = data[1] == 2 && data[2] == 31;
+        bool motion = data[2] == 7 || integrated;
+        long influenceOffset = checked(boundaryOffset + (motion ? (long)data[11] * 5 : 0));
+        long expectedWords = checked(influenceOffset + (integrated ? 8L * count + 12 : 0));
         // Validate exact lengths and fixed offsets before reading untrusted metadata or allocating traversal buffers.
-        if (data.Count != expectedWords || data[0] != Magic || data[1] != 1 || (data[2] != 1 && !motion) ||
+        if (data.Count != expectedWords || data[0] != Magic || (!integrated && (data[1] != 1 || (data[2] != 1 && data[2] != 7))) ||
             data[3] != (uint)SizeOf(grid) || data[4] != count || data[5] != 14 ||
             data[6] != HeaderWords || data[7] != PlateWords || data[8] != OwnerOffset ||
             data[9] != ownerWords || data[10] != boundaryOffset || (!motion && data[11] != 0) || data[12] != 5 ||
-            data[13] != 0 || data[14] != 0 || data[15] != expectedWords || data[16] != TectonicGenerationProfile.PartitionRevision)
+            data[13] != (integrated ? influenceOffset : 0) || data[14] != (integrated ? 4 : 0) ||
+            data[15] != expectedWords || data[16] != TectonicGenerationProfile.PartitionRevision)
             throw new ArgumentException("Invalid ownership-only tectonic schema.");
         if (motion && (data[17] != PlateMotionGenerator.Revision ||
             data[19] != BitConverter.SingleToUInt32Bits(PlateMotionGenerator.Activity) ||
@@ -170,6 +210,7 @@ public sealed class TectonicData
         for (int index = 17; index < HeaderWords; index++)
         {
             if (motion && index is 17 or 19 or 20) continue;
+            if (integrated && index is 18 or 21 or 22 or 23 or 24 or 25 or 26 or 27) continue;
             if (data[index] != 0) throw new ArgumentException("Unexpected optional feature or reserved word.");
         }
         int[] counts = new int[14];
@@ -224,6 +265,8 @@ public sealed class TectonicData
             if (tail != counts[plate]) throw new ArgumentException("Each plate must form one connected region.");
         }
         if (motion) ValidateBoundaries(data, grid);
+        checkpoint?.Invoke("ValidatedLegacy");
+        if (integrated) TectonicDynamicsCodec.Validate(data, grid, checkpoint);
     }
 
     // A bounded six-ID scratch scan proves completeness, order and geometry without retaining another edge set.
@@ -264,7 +307,7 @@ public readonly record struct TectonicPlate
         (PlateId, SeedCellId, CellCount, GrowthCost) = (plateId, seedCellId, cellCount, growthCost);
 }
 
-// Mutable build buffers remain private to one attempt; optional influences are deliberately absent.
+// Mutable ownership build buffers remain private to one attempt; dynamics are encoded by the shared codec.
 internal sealed record TectonicDraft(byte[] Owners, TectonicPlate[] Plates, TectonicGenerationMetrics Metrics,
     PlateMotion[]? Motions = null, TectonicBoundary[]? Boundaries = null);
 internal readonly record struct TectonicGenerationMetrics(double SeedMilliseconds, double NoiseMilliseconds,

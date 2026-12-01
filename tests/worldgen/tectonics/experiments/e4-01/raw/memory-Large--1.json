@@ -1,0 +1,187 @@
+{
+  "Size": "Large",
+  "Seed": -1,
+  "PayloadBytes": 2714464,
+  "BaselineManagedLiveBytes": 274280,
+  "MaximumObservedManagedLiveBytes": 8265872,
+  "MaximumObservedManagedLiveDeltaBytes": 7991592,
+  "ProcessPeakWorkingSetBytes": 46338048,
+  "Checkpoints": [
+    {
+      "Phase": "BaselineAfterGrid",
+      "ManagedLiveBytes": 274280,
+      "HeapSizeBytes": 300392,
+      "WorkingSetBytes": 32923648,
+      "PeakWorkingSetBytes": 32923648,
+      "ThreadAllocatedSinceStart": 14072
+    },
+    {
+      "Phase": "BeforePartition",
+      "ManagedLiveBytes": 275320,
+      "HeapSizeBytes": 305216,
+      "WorkingSetBytes": 32325632,
+      "PeakWorkingSetBytes": 32968704,
+      "ThreadAllocatedSinceStart": 18272
+    },
+    {
+      "Phase": "Partition",
+      "ManagedLiveBytes": 355816,
+      "HeapSizeBytes": 521528,
+      "WorkingSetBytes": 33169408,
+      "PeakWorkingSetBytes": 34439168,
+      "ThreadAllocatedSinceStart": 2547824
+    },
+    {
+      "Phase": "Motion",
+      "ManagedLiveBytes": 356216,
+      "HeapSizeBytes": 525168,
+      "WorkingSetBytes": 33099776,
+      "PeakWorkingSetBytes": 34439168,
+      "ThreadAllocatedSinceStart": 2551464
+    },
+    {
+      "Phase": "Boundaries",
+      "ManagedLiveBytes": 533632,
+      "HeapSizeBytes": 829216,
+      "WorkingSetBytes": 33857536,
+      "PeakWorkingSetBytes": 34439168,
+      "ThreadAllocatedSinceStart": 3125368
+    },
+    {
+      "Phase": "Sources",
+      "ManagedLiveBytes": 1573832,
+      "HeapSizeBytes": 1872968,
+      "WorkingSetBytes": 34775040,
+      "PeakWorkingSetBytes": 34775040,
+      "ThreadAllocatedSinceStart": 4346304
+    },
+    {
+      "Phase": "Distances",
+      "ManagedLiveBytes": 1893944,
+      "HeapSizeBytes": 2196304,
+      "WorkingSetBytes": 35495936,
+      "PeakWorkingSetBytes": 35495936,
+      "ThreadAllocatedSinceStart": 4989632
+    },
+    {
+      "Phase": "Influence",
+      "ManagedLiveBytes": 1813976,
+      "HeapSizeBytes": 3079392,
+      "WorkingSetBytes": 36306944,
+      "PeakWorkingSetBytes": 36814848,
+      "ThreadAllocatedSinceStart": 6913112
+    },
+    {
+      "Phase": "Mantle",
+      "ManagedLiveBytes": 3414088,
+      "HeapSizeBytes": 7243408,
+      "WorkingSetBytes": 40402944,
+      "PeakWorkingSetBytes": 40402944,
+      "ThreadAllocatedSinceStart": 11716960
+    },
+    {
+      "Phase": "Encoded",
+      "ManagedLiveBytes": 5550696,
+      "HeapSizeBytes": 9960864,
+      "WorkingSetBytes": 43151360,
+      "PeakWorkingSetBytes": 43151360,
+      "ThreadAllocatedSinceStart": 14435376
+    },
+    {
+      "Phase": "ValidatedLegacy",
+      "ManagedLiveBytes": 5550760,
+      "HeapSizeBytes": 9964120,
+      "WorkingSetBytes": 43229184,
+      "PeakWorkingSetBytes": 43229184,
+      "ThreadAllocatedSinceStart": 14839040
+    },
+    {
+      "Phase": "ValidatedProfile",
+      "ManagedLiveBytes": 5550832,
+      "HeapSizeBytes": 9967408,
+      "WorkingSetBytes": 43249664,
+      "PeakWorkingSetBytes": 43249664,
+      "ThreadAllocatedSinceStart": 14842400
+    },
+    {
+      "Phase": "ValidationSources",
+      "ManagedLiveBytes": 6591000,
+      "HeapSizeBytes": 10051208,
+      "WorkingSetBytes": 43360256,
+      "PeakWorkingSetBytes": 43360256,
+      "ThreadAllocatedSinceStart": 16063440
+    },
+    {
+      "Phase": "ValidationDistances",
+      "ManagedLiveBytes": 6911112,
+      "HeapSizeBytes": 10054488,
+      "WorkingSetBytes": 43372544,
+      "PeakWorkingSetBytes": 43372544,
+      "ThreadAllocatedSinceStart": 16706768
+    },
+    {
+      "Phase": "ValidationInfluence",
+      "ManagedLiveBytes": 6831168,
+      "HeapSizeBytes": 9977328,
+      "WorkingSetBytes": 43384832,
+      "PeakWorkingSetBytes": 43384832,
+      "ThreadAllocatedSinceStart": 18630248
+    },
+    {
+      "Phase": "ValidationPotential",
+      "ManagedLiveBytes": 6191184,
+      "HeapSizeBytes": 9980456,
+      "WorkingSetBytes": 43397120,
+      "PeakWorkingSetBytes": 43397120,
+      "ThreadAllocatedSinceStart": 19273576
+    },
+    {
+      "Phase": "ValidationMantle",
+      "ManagedLiveBytes": 7471352,
+      "HeapSizeBytes": 9983792,
+      "WorkingSetBytes": 43409408,
+      "PeakWorkingSetBytes": 43409408,
+      "ThreadAllocatedSinceStart": 22477008
+    },
+    {
+      "Phase": "ValidatedDraft",
+      "ManagedLiveBytes": 5551312,
+      "HeapSizeBytes": 9987040,
+      "WorkingSetBytes": 43413504,
+      "PeakWorkingSetBytes": 43413504,
+      "ThreadAllocatedSinceStart": 22480544
+    },
+    {
+      "Phase": "ImmutableCopy",
+      "ManagedLiveBytes": 8265872,
+      "HeapSizeBytes": 12704848,
+      "WorkingSetBytes": 46145536,
+      "PeakWorkingSetBytes": 46145536,
+      "ThreadAllocatedSinceStart": 25198584
+    },
+    {
+      "Phase": "BeforeSuccess",
+      "ManagedLiveBytes": 2991248,
+      "HeapSizeBytes": 12707552,
+      "WorkingSetBytes": 46149632,
+      "PeakWorkingSetBytes": 46149632,
+      "ThreadAllocatedSinceStart": 25201840
+    },
+    {
+      "Phase": "Published",
+      "ManagedLiveBytes": 2990824,
+      "HeapSizeBytes": 12711144,
+      "WorkingSetBytes": 46170112,
+      "PeakWorkingSetBytes": 46170112,
+      "ThreadAllocatedSinceStart": 25206184
+    },
+    {
+      "Phase": "CheckedViewRetained",
+      "ManagedLiveBytes": 2990968,
+      "HeapSizeBytes": 12578848,
+      "WorkingSetBytes": 45821952,
+      "PeakWorkingSetBytes": 46338048,
+      "ThreadAllocatedSinceStart": 33228600
+    }
+  ]
+}
