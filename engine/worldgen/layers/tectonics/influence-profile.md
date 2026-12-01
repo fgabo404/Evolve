@@ -96,5 +96,5 @@ different runtime is not an algorithm determinism promise.
 Each case also binds the original B ownership and M motion full-buffer hashes;
 all those historical files remain unchanged. These are pinned **review
 references**, not owner acceptance or published schema-2 snapshots. See
-[E2-FINAL delivery](e2-final.md) for executed checks, PERF-01/TEST-01 evidence and
+[E2-FINAL delivery](../../../../tests/worldgen/tectonics/experiments/readme.md#influence-final) for executed checks, PERF-01/TEST-01 evidence and
 unresolved governance/native limitations.

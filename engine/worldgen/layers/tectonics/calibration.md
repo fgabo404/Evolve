@@ -3,7 +3,7 @@
 **Current status:** WG-01-A/B formally accepted according to the owner's C request;
 tectonic-partition-r-v2 / revision 2 frozen, schema 1 unchanged. The separate
 [C motion comparison](motion-calibration.md) was subsequently approved for M;
-[delivery-c.md](delivery-c.md) records its implementation and verification.
+[Consolidated C evidence](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery) records its implementation and verification.
 Historical B audit/acceptance statements below describe their original delivery.
 **Branch/base:** world-tectonics, v0.0.37,
 63e968ff71dbbcaa61e1ebbba744e466e3a01332.
@@ -293,7 +293,7 @@ Raw data: [cases.json](../../../../tests/worldgen/tectonics/experiments/cal01/ca
 [cases.csv](../../../../tests/worldgen/tectonics/experiments/cal01/cases.csv),
 [areas.csv](../../../../tests/worldgen/tectonics/experiments/cal01/areas.csv).
 Full original/additional/all statistical tables with correct even-sample medians:
-[summary.md](../../../../tests/worldgen/tectonics/experiments/cal01/summary.md),
+[CAL01 statistical source](../../../../tests/worldgen/tectonics/experiments/readme.md#cal01-statistical-source),
 [summary.csv](../../../../tests/worldgen/tectonics/experiments/cal01/summary.csv).
 
 ### C. Distribution summary — all 25 seeds per size

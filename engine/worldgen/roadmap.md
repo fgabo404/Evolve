@@ -1,15 +1,15 @@
 # Evolve — World Generation: General Roadmap
 
-**Repository:** `fgabo404/Evolve`  
-**Integration branch:** `world`  
-**Status:** WG-CORE formally accepted and closed on 2026-11-18 after an independent APPROVED audit; geographic layers remain pending separate authorization.  
+**Repository:** `fgabo404/Evolve`
+**Integration branch:** `world`
+**Status:** WG-CORE formally accepted and closed on 2026-11-18 after an independent APPROVED audit. Subsequent owner authorizations delivered real Grid/Tectonics and Laboratory inspection; detailed gates remain in their module guides. This does not close Layer 01, E5 or GATE-01.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
 
 Build one reusable, reproducible hex-world generator with tectonics-driven geography, step-by-step Laboratory execution and a complete result suitable for the single active game state.
 
-This roadmap is deliberately **high-level**. Detailed scope, algorithms, acceptance criteria and implementation increments will be agreed in each layer's own `roadmap.md` before that layer is developed.
+This roadmap is deliberately **high-level**. Detailed scope, algorithms, acceptance criteria and implementation increments will be agreed in each layer's applicable roadmap before that layer is developed.
 
 ## Planned delivery sequence
 
@@ -17,7 +17,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | --- | --- | --- | --- |
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
-| [WG-01](layers/tectonics/roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
+| [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
 | [WG-02](layers/landmasses/roadmap.md) | Landmasses | `world-landmasses` | Support Pangea, 2–4 continents, archipelagos and real-Earth geography with plate-informed land configuration. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
@@ -46,7 +46,7 @@ flowchart TD
 
 ## Layer roadmap and branch policy
 
-- Every layer owns its internal `layers/<layer>/roadmap.md`; its **detailed plan must be designed and approved separately**.
+- Every layer has an applicable, separately approved plan. Most use `layers/<layer>/roadmap.md`; Tectonics consolidates its plan in `layers/tectonics/e-roadmap.md`.
 - Every layer is developed in a **dedicated Git branch** from the current `world` integration baseline, after preceding approved work has been integrated.
 - `world-core` is the existing core implementation branch. Other names above remain **proposals, not branches created by this documentation task**. They use `world-grid`, etc., rather than `world/grid`: a ref named `world` already exists, so a Git branch name beginning with `world/` would conflict.
 - The core increments have been implemented on `world-core`. The Laboratory workstream retains a proposed dedicated branch; its implementation order and increments need separate approval.
@@ -65,4 +65,4 @@ flowchart TD
 
 No C# implementation, new projects, standalone window, additional generator, geographic algorithms or new stage-specific requirements are authorized merely by creating this roadmap. Unresolved technical decisions remain in the [architecture document](../../WORLD_GENERATION_ARCHITECTURE.md).
 
-**Current status:** WG-CORE (CORE-01 through CORE-05) was formally accepted by the project owner on 2026-11-18 following the independent audit's **APPROVED** verdict. Previous documentation observations are resolved. The accepted WG-CORE implementation was integrated into `world` and `develop` at `v0.0.25`. The completed core roadmap and its headless check harness were retired afterward; both remain available in Git history. WG-00, later geographic layers and Laboratory development still require separate authorization.
+**Current status:** WG-CORE (CORE-01 through CORE-05) was formally accepted by the project owner on 2026-11-18 following the independent audit's **APPROVED** verdict. Previous documentation observations are resolved. The accepted WG-CORE implementation was integrated into `world` and `develop` at `v0.0.25`. The completed core roadmap and its headless check harness were retired afterward; both remain available in Git history. Later authorizations delivered Grid, Tectonics and Laboratory inspection; the historical sequence above is not a claim that all geography or native validation is complete. Consult the current module guides before any new increment.

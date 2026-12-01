@@ -1,135 +1,56 @@
-# WG-01-E: Integrated dynamics roadmap
+# WG-01: Tectonics roadmap and delivery gates
 
-**E1 is the accepted v0.0.43 baseline identified by the owner's E2-CAL01
-authorization. The owner's E2-FINAL specification reports E2-CAL01 formally
-accepted with observations and selects HISTORICAL for implementation/validation.
-E2-FINAL is delivered pending architectural review, independent audit and owner
-acceptance; no definitive profile freeze or normal activation is implied.
-The owner subsequently authorized E3-CAL01 at v0.0.45, treating R/M/Influence
-as frozen inputs. Only private Model A calibration is delivered; Mantle
-selection/freezing, E3-FINAL and E4/E5 were not authorized by CAL01.** The original
-[four-increment A/B/C/D roadmap](roadmap.md) remains historical and active for
-its outstanding acceptance gates. This separate extension neither closes
-Layer 01 nor resolves GATE-01. No branch merge is authorized.
+This consolidates the historical four increments A-D and the separately
+authorized E1-E5 extension. It changes no acceptance, algorithm or numerical
+decision. Branch: world-tectonics; no merge or later-stage work is authorized
+by documentation cleanup.
 
-Design package: [history](e-history-review.md), [architecture](e-architecture.md),
-[proposed schema](e-contracts.md), [documentary verification](e1-validation.md).
-Current production remains schema 1/features 7, frozen R revision 2 and M
-revision 1. All numeric Influence/mantle choices below need separate approval.
+## Current status and authority
 
-## E1 - Architecture and contracts
-
-| Item | Requirement / delivered status |
+| Increment | Recorded status and scope |
 | --- | --- |
-| Scope | Documentary historical review, integrated atomic sequence, data proposal, propagation analysis, two mantle alternatives and future LAB/consumer boundaries. |
-| Deliverables | This five-increment roadmap, schema-2 recommendation, analytical memory/work bounds, compatibility/test matrices and review evidence. |
-| Invariants | No production, executable tests, vectors, profiles, CORE, Grid or UI modifications; GATE-01 partially open. |
-| Planned checks | Links, scope inventory, arithmetic/coherence, VERSION and git diff --check; no runtime/GUI claims. |
-| Acceptance | Independent architectural audit and express owner acceptance, including schema/model recommendations; delivery is not acceptance. |
-| Dependencies | Approved R/M and Grid/CORE contracts; historical snapshot and D-FIX01 findings inspected. |
-| Risks | New mantle is stylized; schema/API proposals and numeric policies remain subject to review. |
+| A / B | Formally owner-accepted, as communicated in the C authorization; frozen fourteen-plate R revision 2. |
+| C + FIX01 | Formally accepted at v0.0.40; approved M revision 1 and always-visible Laboratory Grid. |
+| D / D-FIX01 | D delivered at v0.0.41 and audited favorably with observations according to the owner's FIX01 request. Follow-up does not establish formal D/Layer 01 closure. |
+| E1 | v0.0.43 design baseline accepted in the E2-CAL01 authorization. Historical reuse and integrated contracts are preserved. |
+| E2 | CAL01 acceptance with observations communicated by the owner; HISTORICAL Influence selected for FINAL. Later E3 authorization designates R/M/Influence frozen inputs. |
+| E3 | Model A CAL01/CAL02 comparisons retained; FINAL delivers historical BALANCED R0/A0, followed by FIX01 verification. E4-01 authorization explicitly treats all four profiles as frozen. Earlier candidate/pending statements retain their historical meaning. |
+| E4-01 | Implemented at v0.0.50: one atomic schema-2/features-31 result and schema-1 reading, submitted for architectural review/audit. E1 MINOR-01 implemented; no new independent verdict is asserted here. |
+| E4-02 | Implemented at v0.0.51: eight published-data Laboratory views and stage-specific diagnostics for E4-01 MINOR-01, pending review/audit/owner acceptance. |
+| E4-03 | Not authorized or implemented. |
+| E5 | Comprehensive verification remains pending and requires separate authorization. |
+| GATE-01 | Partially open: N01 owner-declared PASS; N02-N17 PENDING. No native/DPI/GPU or final Layer 01 closure. |
 
-## E2 - Tectonic deformation
+[Audit register](audit-fix01.md) retains the original findings and evidence
+limitations. INFO-02/MEM-01 remain OPEN; PERF-01 has developer measurements but
+its comprehensive assessment remains for E5. OBS-01 crust classification remains
+downstream. Historical OBS-04 disabled-propagation statements describe A-D;
+E2/E4 explicitly authorized frozen Influence, not optional public controls.
 
-**E2-CAL01 historical delivery:** internal experimental builders and independent
-checks were delivered for owner selection. See the
-[calibration report](e2-calibration.md) for candidates, raw evidence, limitations
-and the distinction between executed and future checks. E1 audit MINOR-02 is
-clarified in [e-contracts.md](e-contracts.md): positive finite radius/cutoff,
-checked integer reach and overflow rejection; no approved numeric range.
-E1 audit MINOR-01 (schema-1/schema-2 reader compatibility) remains open for E4.
-Neither entry concerns the separately numbered historical D-FIX01 findings.
+The historical Grid reference is v0.0.35,
+503b3ec41a89b9f54cb47dede9f92506123b6a23, described as formally closed in the
+original tectonic roadmap. Grid's own retained roadmap still records D pending
+and E not started. This discrepancy is preserved for owner reconciliation;
+CLEAN-01 neither alters Grid decisions D01-D11 nor invents acceptance.
 
-**E2-FINAL delivery:** [exact selected-profile contract](influence-profile.md)
-and [verification report](e2-final.md) specify proposed revision 1, complete
-independent oracles, separate full-field review vectors and PERF-01 measurements.
-TEST-01 and PERF-01 have developer evidence, pending independent review; E1
-MINOR-01 stays open for E4. Normal publication remains schema 1/features 7,
-without Influence or Mantle. GATE-01 remains partially open.
+## Implemented contracts and next gates
 
-| Item | Requirement |
-| --- | --- |
-| Scope | Private source extraction, nearest-boundary distance and maximum-Gaussian C/E/S fields through real Grid topology. |
-| Deliverables | Internal builders, independently verified fields, measured propagation work/memory and owner-calibrated radius/cutoff policy with frozen Influence revision and vectors. |
-| Invariants | Frozen R/M values and streams; no crust filtering, summation or fake mantle; no production partial-feature publication or new user stage. |
-| Planned tests | E-T01..04, E-T09..10 below; compare independent all-source results, source permutations, simultaneous/zero sources, final shell, seam and poles; full R/M regressions. |
-| Acceptance | Independent audit plus owner approval of numerical profile and exact output vectors; all executed results reported without invented thresholds. |
-| Dependencies | E1 accepted, explicit E2 authorization; approve numerical policy before freezing it. |
-| Risks | Large cutoff approaches O(SN); float evaluation order and pruning can change values; measured costs must guide approval. |
+R partition → M motion/boundaries → Influence → Mantle executes inside one
+TectonicPlatesLayer.Execute call. Validation and one immutable candidate precede
+CORE publication; no additional stage or coordinator exists. Schema-1 features
+1/7 remain readable; normal output is schema 2/features 31. See
+[contracts](e-contracts.md) and [technical guide](readme.md).
 
-## E3 - Mantle convection
+[Laboratory E4-02](../../../../game/laboratory/e4-02.md) reads actual published
+values, with always-visible Grid, shared camera/selection and unavailable
+INICIAR. Offscreen evidence does not close native input/DPI/resource gates.
+No active WorldState, saves or downstream geography is implemented.
 
-**E3-FINAL implementation submitted for review:** the subsequent owner
-authorization selects historical BALANCED Model A/R0/A0, exact frequencies
-2/6, weights 2/2/2 and Vref 1. [Candidate report](e3-final.md) documents the
-strict internal identity, complete vectors, independent A0/R0 oracles,
-60 historical controls and measured phase costs. Candidate revision 1 is
-implemented, not formally frozen or accepted. Normal publication is unchanged;
-MEM-01, PERF-01, E1 MINOR-01 and GATE-01 remain open as detailed in that report.
-E4/E5 require separate authorization after review, audit and owner acceptance.
-
-**E3-CAL02 delivery:** the owner authorized complementary experiments from the
-accepted v0.0.46 base, keeping BALANCED as a conceptual direction only.
-[Declared design](e3-cal02-design.md) and [results](e3-calibration-02.md) compare
-operators/units, coordinate interpretation, sampling and data-derived Vref.
-All alternatives are test-only; canonical CAL01 numerical components remain
-unchanged. E3 MINOR-01 corrects only the old double-zero documentation claim,
-preserving raw evidence. No Mantle profile, E3-FINAL, E4/E5 or closure is approved.
-
-**E3-CAL01 delivery:** [historical reuse review](e3-history-review.md) and
-[calibration report](e3-calibration.md) document unchanged sampler/RNG/Grid/
-normal reuse, eight experimental Model A candidates, complete independent
-potential/edge checks, numerical balance budgets and raw distributions/timings.
-No candidate is selected or frozen. Normal schema 1/features 7 is unchanged;
-E3-FINAL/E4/E5 require separate authorization. GATE-01 remains partially open.
-
-| Item | Requirement |
-| --- | --- |
-| Scope | Private deterministic broad/regional mantle builder, preferably model A, consuming completed deformation without changing M. |
-| Deliverables | Calibrated model/frequencies/weights/reference value, seed policy, fixed numeric order and error budgets, immutable value records and vectors. |
-| Invariants | No Landmasses/Elevation dependency, geophysical-unit claim or feedback into R/M; no production placeholder field. |
-| Planned tests | E-T05..06, E-T09..10; independent paired-edge oracle, periodic seams, polar no-flux, bounded potential, balance budget, controlled forcing and intraplate anomalies, all sizes/world types/seeds. |
-| Acceptance | Owner selects/calibrates the model after independent review; conservation and deterministic claims match executed evidence. |
-| Dependencies | Accepted E1/E2 and express E3 authorization. Selecting model B first requires a revised solver/profile contract review. |
-| Risks | Stylized circulation, aliasing, cancellation/rounding and misleading physical interpretation; no solver tolerance is silently approved. |
-
-## E4 - Integration and Laboratory
-
-**E4-02 implemented for review:** owner authorization at v0.0.50 permits eight
-real Laboratory views and stage-specific diagnostics for E4-01 MINOR-01.
-See [visual delivery](../../../../game/laboratory/e4-02.md). Frozen profiles,
-CORE, Grid and historical buffers remain unchanged. INFO-02/MEM-01 remain open;
-PERF-01 is pending E5. E4-03/E5/GATE-01 closure remain unauthorized. This is not
-independent or owner acceptance.
-
-**E4-01 implemented, submitted for review:** the owner expressly authorized
-atomic R/M/Influence/Mantle integration at v0.0.49. Normal output is schema
-2/features 31, with schema-1 read compatibility, typed values, full validation
-and simultaneous-memory/integrated-cost evidence. See [E4-01](e4-01.md).
-This does not implement or accept E4-02 Laboratory views, E5, GATE-01 or Layer 01
-closure. Independent audit and express owner acceptance remain required.
-
-| Item | Requirement |
-| --- | --- |
-| Scope | Enable one complete schema-2 result within existing Tectonics.Execute; add independent Game views of that same result. |
-| Deliverables | Full checked codec/accessors and atomic pipeline; legacy decoding; C/E/S, convection and approved optional flow views with legends; separate new full-result vectors. |
-| Invariants | One Success/publication; CORE controls states/failures; no new stages or orchestrator changes; Grid always visible; same camera/selection; INICIAR unavailable. |
-| Planned tests | E-T07..12; inject failures at every private module/validation boundary; retries/rebuild/historical snapshots/concurrency; view changes cannot regenerate; old full vectors compared through explicit legacy projections. |
-| Acceptance | Independent integration audit and owner visual review; no claim that offscreen tests alone close native GATE-01. |
-| Dependencies | E2/E3 accepted with frozen numeric policies and explicit E4 authorization; data proposal approved before codec changes. |
-| Risks | Decoder corruption/overflow, transient memory copies, legacy compatibility and GPU/native input lifecycle. |
-
-## E5 - Comprehensive verification
-
-| Item | Requirement |
-| --- | --- |
-| Scope | Integrated correctness, compatibility, performance, native LAB evidence and remaining observations; no new algorithms/features. |
-| Deliverables | Full test/benchmark mapping, reproducible raw evidence and environment details, independent audit submission, owner acceptance checklist. |
-| Invariants | Historical evidence retained; no hidden parameter changes, fabricated timings, hardware-independent thresholds or automatic Layer 01 closure. |
-| Planned tests | Entire E-T matrix, existing T01-T12 and D-FIX01 suites, CORE/Grid/menu/LAB regressions, Release Engine/Game, malformed data and real GPU/native checks where available. |
-| Acceptance | Independent audit and express owner decision; unresolved native cases stay pending. Any closure/merge needs its own authorization. |
-| Dependencies | E4 accepted; E5 expressly authorized; available hardware/runtime declared for each measurement. |
-| Risks | Environment-limited native evidence, worst-case source density, simultaneous builders/copies and cross-runtime floating-point differences. |
+E5 must consolidate correctness, compatibility, integrated memory/performance
+and native evidence, submit independent audit findings and obtain explicit
+owner acceptance. Hardware-specific timings are evidence, not universal
+thresholds. No remaining gate is silently passed; closure and branch integration
+need separate authorization.
 
 ## Compatibility matrix
 
@@ -147,8 +68,8 @@ closure. Independent audit and express owner acceptance remain required.
 
 ## Planned executable test matrix
 
-These were **future requirements at E1**. E2-CAL01's actual executed subset
-is identified in its calibration report; no E3/E4/E5 checks are claimed here.
+These were **future requirements at E1**. The consolidated experiment record's actual executed subset
+is identified in the test documentation; the matrix itself is a requirement, not a claim of execution.
 Fixtures use approved real Grid sizes and controlled sparse source fields;
 do not add tiny production MapSize values merely to simplify an oracle.
 
@@ -167,26 +88,155 @@ do not add tiny production MapSize values merely to simplify an oracle.
 | E-T11 | Switch every LAB view without generation, preserve CellId/camera, visible Grid, correct units/legends, legacy absent-feature handling and unavailable INICIAR. | E4/E5 |
 | E-T12 | Native input/DPI/resize/minimize/restore/close and GPU buffers across all sizes; distinguish offscreen evidence from owner/native confirmation. | E4/E5 |
 
-## Outstanding decisions and observations
 
-- Approve or revise schema 2 and its eight new per-cell words before E4 code.
-- Calibrate Influence radius/minimum/cutoff and freeze exact float semantics in E2.
-- Select mantle A or B; calibrate numeric/seed policies and error budgets in E3.
-- OBS-01 crust classification remains downstream. OBS-02's approved M policy and
-  OBS-03's approved R calibration stay frozen. OBS-04's optional propagation
-  remains disabled in current production until separately implemented/accepted.
-- GATE-01 remains partially open under [audit-fix01.md](audit-fix01.md).
-  Existing native/DPI/GPU limitations are not erased by new design documents.
+## Historical A-D increments
 
-The E1 publication stop was followed by E2-CAL01 and then explicit E2-FINAL
-authorization. Stop after E2-FINAL publication for architectural review,
-independent audit and express owner acceptance of the proposed profile.
-The later E3-CAL01 authorization permits only the separately recorded Model A
-calibration. Stop after its publication for architectural review, independent
-audit and owner parameter selection. No E3-FINAL/E4/E5, schema-2 publication or
-LAB changes were authorized by CAL01. The subsequent E3-CAL02 and E3-FINAL
-authorizations are documented above. Stop after E3-FINAL publication for
-architectural review, independent audit and owner decision; do not begin E4/E5.
-The subsequent E4-01 authorization permits only atomic integration and its
-verification; stop after publication for review/audit. E4-02 and E5 remain
-unauthorized. GATE-01 is not resolved by this delivery.
+Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/engine/worldgen/layers/tectonics/roadmap.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
+
+### Delivery increments (four total)
+
+#### WG-01-A — Contracts and historical adaptation design
+
+- Specify compact immutable tectonic data, exact published `LayerData<T>` representation, plate records and stage inputs without changing WG-CORE.
+- Review the legacy tectonic algorithm and identify reusable formulas, topology adaptations, deterministic stream boundaries and memory risks.
+- Specify 14-plate invariants, interfaces, parameter constraints, test oracles and implementation boundaries before writing production logic. Historical numeric values remain unapproved calibration proposals.
+
+**Documentary delivery:** [readme.md](readme.md) records historical source review,
+deterministic weighted growth, 14-seed connectivity guarantees, motion formulas,
+parameter decisions, stress-propagation risks and planned tests T01–T12.
+[contracts.md](contracts.md) defines one LayerData<uint> word buffer with a
+checked schema and immutable typed view, proposed public/internal signatures,
+future file layout and calculated memory bounds. No CORE extension, C# source,
+test project or algorithm is implemented. Baseline v0.0.36 at
+cdb00c3a6689d1e06fb25012b336b9a6a2da744d; delivery v0.0.37.
+
+**Gate A:** the owner identifies the WG-01-A design as approved in the B request.
+The referenced audit observations remain tracked; no new audit verdict is invented.
+Source/history/contract, link/scope review and git diff --check are A evidence;
+no builds or automated/GUI tests executed for documentation-only changes.
+
+#### WG-01-B — Fourteen-plate partition and CORE integration
+
+- Implement farthest-candidate seeds, varied growth profiles, periodic domain-warped multiscale noise and competitive connected growth on real `HexGridData`.
+- Ensure 14 nonempty connected regions, full unique cell assignment, deterministic replay, legal seam/pole neighbors and varied region sizes.
+- Publish ownership-only schema features through the existing stage executor and orchestrator; exercise failure, retry, prerequisites and invalidation without creating a second generator. Resolve the numeric partition profile and fixed compatibility vectors before B publication; no motion or fake boundary data.
+
+**Gate B:** exhaustive correctness/integration checks, independent audit and owner acceptance.
+
+**B delivery:** schema-1 Ownership result and independent headless checks
+implemented. R selected explicitly by the owner after CAL01; exact cost words
+and constants frozen as tectonic-partition-r-v2 (revision 2), with 15 complete
+production buffers and equivalence checks against all 75 archived R cases.
+10/10 tectonic groups, Grid/LAB/menu regressions and Release builds passed.
+[calibration.md](calibration.md) retains P0/CAL01 evidence and final measurements.
+OBS-03 numeric calibration closed; OBS-01/02/04 remain deferred as documented.
+No increment acceptance, C/D development or merge is implied.
+
+#### WG-01-C — Motions, boundaries and Laboratory display
+
+- Assign deterministic per-plate directions and speeds; detect unique inter-plate edges and classify relative convergence, divergence, transform, mixed and quiet interactions.
+- Determine and validate useful distance/stress influence fields; resolve units, speed/threshold calibration and measure propagation expense before adopting the legacy implementation. Optional influence output remains unavailable unless its semantics and cost are accepted; boundary kinematics alone must not masquerade as computed fields.
+- Add a Laboratory view of the **real published** 14-plate map, boundaries, motion and selected-cell information without changing the normal `INICIAR` behavior.
+- Preserve current LAB Grid display and accepted rendering contracts; native GPU/DPI caveats remain recorded.
+
+**Gate C:** tectonic physics/geometry and LAB regression checks, visual review, independent audit and owner acceptance.
+
+**C delivery:** the owner selected exactly M and the policy in
+[motion-calibration.md](motion-calibration.md). Motion revision 1, schema 1,
+flags 7; Influence disabled. [Consolidated C evidence](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery) records real motion,
+complete unique interfaces, immutable publication, Laboratory display, fifteen
+new complete M vectors, preservation of all fifteen B buffers, exact agreement
+with 75 M cases, 15/15 tectonic groups and regressions. OBS-02 numerical policy
+closed for delivery. C + FIX01 were subsequently formally accepted at v0.0.40.
+The later D authorization is verification-only; no broader fixes or merge is implied.
+
+#### WG-01-D — Full verification and final closure
+
+- Verify all three sizes, deterministic seeds, 14 connected regions, boundary pairs, interactions, CORE lifecycle and LAB behavior.
+- Benchmark generation, queries, allocations, stress propagation and large-map rendering as evidence, with no invented pass/fail thresholds.
+- Independently audit the complete layer, reconcile observations and present WG-01 for formal owner closure.
+
+**Gate D:** favorable independent audit and **explicit owner acceptance**. Branch integration requires a separate authorization.
+
+**D evidence:** [Consolidated D evidence](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-d-verification) maps all requirements to
+executed checks, frozen vectors, CPU/query/memory and real offscreen GL metrics.
+Tectonics 16/16, Laboratory 19/19, menu 16/16, complete Grid regressions and
+Release builds pass. No production algorithm/profile/LAB change was made.
+No blocking functional defect was found in the executed scope. The subsequent
+favorable audit with observations is recorded in [audit-fix01.md](audit-fix01.md).
+N01 is PASS by owner declaration; N02–N17 remain PENDING for native confirmation.
+No formal D acceptance or Layer 01 closure is claimed. Influence remains absent
+and unbenchmarked, pending a future decision.
+
+### Governance
+
+**Separate authorized E1 extension:** the owner requested documentation for
+integrated dynamics at baseline v0.0.42. The [five-increment E roadmap](e-roadmap.md)
+preserves the four historical increments above. E1 and E2-CAL01 were delivered;
+the separately authorized [E2-FINAL](../../../../tests/worldgen/tectonics/experiments/readme.md#influence-final) is submitted for review.
+Subsequent [E3-CAL01](../../../../tests/worldgen/tectonics/experiments/readme.md#mantle-cal01) authorizes private Model A calibration
+only; E3-FINAL and E4/E5 remain unauthorized. Frozen R/M/Influence and normal publication remain unchanged;
+this extension does not close GATE-01 or accept D/Layer 01.
+
+- Architect specifies; Dev implements only an authorized increment; independent Auditor reviews; owner accepts.
+- Every authorized repository-changing commit increments root `VERSION`, and reports an English commit message plus its full SHA.
+- A/B and the FIX01 baseline are accepted; R and M are frozen. D is explicitly authorized for verification, documentation and tests only. No changes to accepted production behavior, Grid, WG-CORE, State, Saves, other layers or normal creation are authorized; functional defects require separate owner authorization.
+- Keep the Grid audit observations and `world-grid` history intact; do not delete or retire its roadmap.
+- `world-tectonics` is a working branch based on the accepted Grid commit because `world-grid` has not been integrated into `world`. This does not authorize synchronization or merging.
+
+**Layer responsibility:** [readme.md](readme.md)
+**Data/API contract:** [contracts.md](contracts.md)
+**General roadmap:** [World Generation Roadmap](../../roadmap.md)
+
+
+## E1 documentary delivery
+
+Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/engine/worldgen/layers/tectonics/e1-validation.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
+
+### Scope and baseline
+
+Authorized branch: world-tectonics. Initial HEAD:
+`0e98ae43e3bca53f2104a87f7ca6f754d7fa0645`, VERSION v0.0.42, clean tree.
+Delivery VERSION: v0.0.43. E1 is architecture/documentation only; no production,
+executable tests, vectors or active numeric parameters are changed. No builds,
+headless suites or GUI sessions were executed for E1. Prior D/FIX01 runtime
+evidence remains historical evidence, not a new E1 result.
+
+The [history review](e-architecture.md#historical-source-review) pins the legacy snapshot and actual
+six source paths. Its whole-tree textual mantle search returned no matches
+(expected Git grep exit 1); no historical mantle implementation was identified
+in that snapshot. The [architecture](e-architecture.md) therefore labels both
+mantle alternatives as new proposals.
+
+### Documentary checks
+
+- Initial branch, full baseline SHA, VERSION and clean-tree preconditions were
+  inspected before edits.
+- Local Markdown destinations in all eight affected Markdown documents were
+  resolved against disk: **45 local targets, zero missing**. The new package
+  uses file links, not unverified
+  section-fragment links.
+- Seed-zero B counts were read directly from header word 11 of each existing
+  Small/Medium/Large motion vector: 1,870 / 2,818 / 3,944. No vectors were
+  generated or modified. These counts support the analytical tables only.
+- Payload arithmetic was checked: 624+33N+20B; seed-zero totals 698,024 /
+  1,541,984 / 2,719,504 bytes. Conservative all-edge bounds are 1,852,624 /
+  4,173,624 / 7,424,624 bytes. Gaussian visit bounds were checked from the
+  documented integer-shell formula. These are calculations, not timings.
+- Review separates current schema 1/features 7 from proposed schema 2/features
+  31, retains R/M vectors and three root RNG draws, and gives all five E
+  increments scope/deliverables/invariants/tests/acceptance/dependencies/risks.
+- Scope inventory and whitespace are checked with Git, including the staged
+  new files: **nine authorized files**, with no deletions/renames. Final
+  commit/publication SHA is obtained from Git, not embedded
+  recursively in the documents belonging to that commit.
+
+### Remaining approval and evidence
+
+E1 delivery is not independent Auditor approval. Schema 2, model A and all new
+numeric/seed policies remain proposals for express owner acceptance. E2-E5
+tests are planned, not implemented or passed. Gaussian full-field validation
+cost and mantle floating-point budgets need later executable evidence.
+GATE-01 remains partially open: N01 owner-declared PASS; N02-N17 PENDING.
+No native/DPI/GPU or final Layer 01 acceptance claim is made. Stop after E1;
+no E2, Layer 02 or merge is authorized by this delivery.

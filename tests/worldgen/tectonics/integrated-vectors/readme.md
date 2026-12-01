@@ -12,7 +12,7 @@ R/M projection resets only canonical legacy headers/lengths; every original word
 All Influence/Mantle words match their full frozen references before authoring and during normal checks.
 Never replace references automatically after a mismatch; updates need explicit review/authorization.
 
-[Report and reproduction](../../../../engine/worldgen/layers/tectonics/e4-01.md).
+[Report and reproduction](../readme.md#integrated-execution-evidence).
 
 | Size | Signed seed | Complete raw bytes | Raw SHA-256 |
 | --- | --- | ---: | --- |

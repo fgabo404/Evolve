@@ -41,12 +41,11 @@ actual executor, not fake tectonic geography or an alternate orchestrator.
 These tests do not run native events/GLSL, inspect screenshots, measure GPU
 performance or observe GPU cleanup. Use the
 [manual verification checklist](../../game/laboratory/readme.md#requested-manual-visual-verification).
-The original Laboratory/FIX01 design is accepted. WG-01-C visual acceptance
-remains pending; headless checks provide no new native visual evidence.
+The original Laboratory/FIX01 design is accepted. C+FIX01 were subsequently owner-accepted at v0.0.40; current E4-02 acceptance remains pending. Headless checks provide no new native visual evidence.
 
-## WG-01-C — Production tectonic inspection
+## Historical WG-01-C production inspection
 
-The suite now passes 19/19 checks, preserving previous assertions and adapting
+The C delivery passed 19/19 checks, preserving previous assertions and adapting
 manual advancement to the newly authorized second real stage. It links the
 actual TectonicVisualGeometry, with no OpenTK dependency, and tests published
 flags-7 data for Small/Medium/Large and signed seeds. Exhaustive fill-to-owner
@@ -56,6 +55,6 @@ reopening and stale-session replacement are checked. The earlier capability/
 retry assertions now use real TectonicPlatesLayer output.
 
 Run the same Release command above. Final logs and limits are linked from
-[WG-01-C delivery](../../engine/worldgen/layers/tectonics/delivery-c.md).
+[WG-01-C delivery](../worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery).
 Native rendering/input/DPI, minimized windows and GPU retention/disposal still
 require the owner's manual evidence and independent audit.

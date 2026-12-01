@@ -1,10 +1,12 @@
-# WG-01-E — Integrated tectonic dynamics proposal
+# WG-01-E: Integrated tectonic architecture
 
-**E1 documentary proposal; not approved implementation or calibration.**
-Baseline v0.0.42, 0e98ae43e3bca53f2104a87f7ca6f754d7fa0645, world-tectonics.
-Current production remains schema 1/features 7; Influence and mantle are absent.
-GATE-01 remains partially open (N01 owner-declared PASS; N02–N17 PENDING).
-E1 neither closes that gate nor formally accepts Layer 01.
+The E1 design below is retained with its original proposal language, including
+the unselected Model B alternative. Later authorizations selected Model A and
+the frozen profiles; E4-01 implements schema 2/features 31 and E4-02 supplies
+eight real Laboratory views. See the [current roadmap](e-roadmap.md),
+[implemented contract](e-contracts.md) and [Laboratory guide](../../../../game/laboratory/readme.md).
+Historical "future", "proposed" and "absent" statements below describe E1, not
+current production. GATE-01 remains partially open; no acceptance is invented.
 
 ## One transaction within the existing stage
 
@@ -207,3 +209,97 @@ unavailable INICIAR. Old buffers expose only their real features, not zero-fille
 new maps. Legends distinguish cm/year-equivalent influence from dimensionless
 mantle proxies; no per-map renormalization of Engine values inside a renderer.
 No view or geological structure is implemented in E1.
+
+
+## Historical source review
+
+Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/engine/worldgen/layers/tectonics/e-history-review.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
+
+### Inspected source and disposition
+
+Paths below are relative to that historical Git tree, not current files.
+
+| Historical path | Actual behavior | Recover / exclude |
+| --- | --- | --- |
+| GEvolve.Engine/World/worldgenerationold/Tectonics/TectonicMotionGenerator.cs | Project computes relative convergence/divergence/shear. Generate takes incident-edge maxima at both endpoints; Spread applies maximum Gaussian envelopes with bounded BFS | Recover source aggregation and attenuation semantics. Keep current approved M projections instead of replacing them with historical doubles/defaults. Reject old 16-plate/State/Landmass dependencies |
+| GEvolve.Engine/World/worldgenerationold/Tectonics/PlateBoundaryMap.cs | Canonical unlike-owner pairs, boundary flags, multi-source BFS distance | Reuse concept via actual HexGridData. Reject exposed mutable bool/ushort arrays and ushort distance assumptions; use checked uint publication |
+| GEvolve.Definitions/WorldGeneration/Configuration/TectonicMotionSettings.cs | Legacy speed [1,8], activity .15, Mixed .5; radius fraction .02 and cutoff 3; validation caps | These are historical proposals, not new approved parameters. Current M Mixed=.75 stays frozen. No mutable legacy settings or competing MapSize definitions |
+| GEvolve.Tests/TectonicMotionTests.cs | Hand projections, endpoint reversal, seam normals, single-source Gaussian/oracle, channel separation, repeatability, plate invariance, official-size/seed matrix and terrain/save compatibility checks | Adapt mathematical cases to current 14-plate/64-bit/headless contracts. Old tests often reuse Project as expected-value logic; add independent oracles. Do not import old services, persistence tests or mutable fixtures |
+| GEvolve.Engine/World/worldgenerationold/LandmassGeneration/ContinentalReliefGenerator.cs | Consumes crust/surface/motion, classifies collision/rift/ridge/subduction, spreads several channels, computes relief/volcanoes and sometimes changes surface | Recover only evidence that downstream geology consumes tectonic context. All crust, land/sea, age, relief, volcano and State mutation algorithms are excluded from E1/Layer 01 |
+| GEvolve.Game/Legacy/Graphics/TectonicStressPalette.cs | Fixed diagnostic scale 16 and square-root color response for three channels | UI legend/transfer-function reference only, not physics or an approved E palette/default. Never normalize or change Engine values in a renderer |
+
+### Exact historical propagation semantics
+
+Each boundary contributes C=max(0,-normal), E=max(0,normal), S=abs(tangent).
+At a cell incident to several boundaries each source channel is the **maximum**,
+not the sum. The three source channels share a traversal; a cell can carry
+several channels simultaneously without equating convergence with crust type.
+
+Historical radius is max(1,min(columns,rows)*radiusFraction). Spread uses
+limit=min(cellCount,ceil(radius*cutoffRadii)), includes that final integer shell,
+precomputes float weights from exp(-(distance/radius)^2), then multiplies source
+float by weight float before maximum reduction. It is not a continuous-distance
+cutoff test or double-only kernel. BFS uses the actual graph, clips at poles,
+crosses the horizontal seam and reuses stamped visited/distance/queue arrays.
+Order-independent maxima do not license replacing the graph metric or Gaussian.
+
+The historical Generate chooses an interior-distance arrow anchor. Current C
+uses accepted seed anchors and is frozen; E1 does not authorize replacing it.
+Old settings validate radius fraction <=.1 and cutoff in [1,5], among other
+caps; those values/limits are not automatically adopted for E. Legacy stress
+is a kinematic proxy, not force, pressure, strain or physical elevation.
+
+### Mantle search: no implementation found in this snapshot
+
+A whole-tree filename review and case-insensitive search of **all tracked text**
+(not only the six files) found no matches for the following mantle/convection
+terms. Git grep exit code 1 means no matches, not a failed source inspection.
+
+```powershell
+git ls-tree -r --name-only ef35e9f8865b02081c8f532a298a314e01091a8d
+git grep -n -i -I -E 'convec|mantle|mantel|manto|upwell|downwell|astheno|buoyan|plume' ef35e9f8865b02081c8f532a298a314e01091a8d --
+```
+
+ThermalPalette.cs was additionally inspected: it maps **annual climate Celsius**
+and is not mantle convection. No mantle implementation was identified in the
+reviewed tracked source. This bounded finding is not a claim about unavailable
+commits, external projects, binaries or uncommitted historical work. The mantle
+alternatives in [e-architecture.md](e-architecture.md) are **new design proposals**,
+not recovered historical algorithms or already calibrated physical models.
+
+
+## Mantle historical reuse
+
+Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/engine/worldgen/layers/tectonics/e3-history-review.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
+
+
+Reviewed snapshot: `ef35e9f8865b02081c8f532a298a314e01091a8d`, specifically
+`GEvolve.Engine/World/worldgenerationold/`. This extends the E1 inspection;
+it does not import historical projects or substitute another mantle model.
+
+| Historical source | Relevant behavior | Model A disposition |
+| --- | --- | --- |
+| LandmassGeneration/Shared/PeriodicNoise.cs | Three X-periodic/open-Y value-noise octaves, cubic smoothing, amplitude halving and division by fixed amplitude sum | Directly reuse the existing modern PeriodicTectonicNoise sampler, already adapted for ulong seeds, explicit hash overflow and lattice limits. Do not copy the old int-seed hash or rewrite sampling. |
+| LandmassGeneration/Shared/DeterministicRandom.cs | SplitMix64 with int seed/uint stream packing and modulo-bounded integers | Directly reuse current DeterministicStageRandom and DeriveSeed. Adapt only a private fresh WG01MNT1 domain; no old seed truncation or extra draw from R/M streams. |
+| Tectonics/TectonicMotionGenerator.cs | Periodic unit normals, paired boundary projections and maximum Gaussian envelopes | Reuse approved PlateBoundaryBuilder.Normal for all real Grid edges, including same-plate edges; consume existing frozen Influence. No copied projection, propagation or legacy defaults. |
+| LandmassGeneration/Shared/HexTopology.cs | Persistent six-neighbor cache over old mutable HexGrid | Reuse HexGridData.TryGetNeighbor, FlatHexGeometry.Center/PeriodWidth/MapHeight. No imported cache, second topology or Offset-column-as-physical-X shortcut. |
+| LandmassGeneration/PlateSurfaceInfluence.cs | Per-plate preferences, boundary-distance BFS, coast/island growth biases | Boundary-distance concept already exists in frozen Influence. Exclude crust/coast/island logic, mutable arrays and ushort distance assumptions. |
+| LandmassGeneration/PangaeaFromPlatesGenerator.cs and PangaeaBaseFields.cs | Velocity/pressure arrays, smoothed uplift, regional/local noise and a Potential converted to land elevation through quantile anchors | Useful comparison for fixed weighted noise composition only. These are surface/relief fields, not a mantle circulation implementation. Exclude land masks, smoothed pressure/uplift, per-map normalization, byte heights and later-stage dependencies. |
+| LandmassGeneration/ContinentalReliefGenerator.cs | Influence-driven geological features and local periodic detail | Consume the accepted Influence implementation instead; no relief, surface mutation, faults, crust or volcanism is imported into Model A. |
+
+Whole tracked text was searched again with `git grep -n -i -I -E
+'convec|mantle|mantel|manto|upwell|downwell|astheno|buoyan|plume' <snapshot> --`:
+zero matches (expected exit 1). Filename review and the additional Pangaea
+Potential/Pressure inspection identified no mantle circulation model. This is
+a bounded claim about that snapshot, not unavailable work or all Git history.
+No newly discovered mantle model requires architectural substitution review.
+
+Reuse existing pure samplers, RNG, coordinates, topology and normals unchanged.
+Implement only the new bounded tectonic/noise potential, canonical paired graph
+fluxes, conservation/error diagnostics and private calibration harness. Fixed
+weight normalization by wt+wb+wr follows approved Model A; historical per-world
+relief normalization does not. No numerical R/M/Influence contract is modified.
+
+The [calibration report](../../../../tests/worldgen/tectonics/experiments/readme.md#mantle-cal01) records the experimental parameters,
+new logic, tests, costs and remaining selection decisions. No Mantle profile
+is frozen and no field is enabled in normal Tectonics publication.

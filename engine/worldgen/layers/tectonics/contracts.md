@@ -4,7 +4,7 @@
 Ownership remains frozen at partition revision 2. C + FIX01 with approved M were
 formally accepted at v0.0.40; D's favorable audit has observations tracked in
 [audit-fix01.md](audit-fix01.md), with D acceptance/final closure still pending. The historical
-design below resolves to the [actual C contract](delivery-c.md); the exact
+design below resolves to the [actual C contract](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery); the exact
 approved numerical policy is recorded in [motion-calibration.md](motion-calibration.md).
 **Baseline:** v0.0.36 / cdb00c3a6689d1e06fb25012b336b9a6a2da744d.
 **A delivery:** v0.0.37. **B delivery:** v0.0.38. [Design and validation matrix](readme.md).
@@ -213,7 +213,7 @@ exists; no empty classes, new projects or general-purpose framework.
 | motion/PlateMotionGenerator.cs | C | Internal static PlateMotion[] Generate(DeterministicStageRandom random, TectonicGenerationProfile profile). Exactly 14 finite motion values, no State or ambient RNG. |
 | boundaries/PlateBoundaryBuilder.cs | C | Internal static TectonicBoundary[] Build(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile). Requires actual motions; produces canonical sorted edges and projections. |
 | boundaries/TectonicInfluenceBuilder.cs | C, conditional | Internal static TectonicCellInfluence[] Build(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile). Requires actual boundaries; enabled only after semantics/calibration/cost approval, with reusable scratch. |
-| readme.md, contracts.md, roadmap.md | A onward | Responsibilities/design, precise publication contract and four increment gates. |
+| readme.md, contracts.md, e-roadmap.md (consolidated A-D gates) | A onward | Responsibilities/design, precise publication contract and four increment gates. |
 
 Internal sealed TectonicDraft is declared with the codec, not in a new project
 or general-purpose result abstraction. It contains typed private-execution

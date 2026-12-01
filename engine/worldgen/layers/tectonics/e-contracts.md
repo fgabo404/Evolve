@@ -1,22 +1,16 @@
 # WG-01-E: Integrated data contract
 
-**E4-01 implementation:** the owner's explicit v0.0.49 authorization approves
-the schema-2/features-31 contract below for one atomic normal Tectonics result.
-The four numerical profiles remain unchanged. Legacy schema-1/features-1 and
-features-7 readers remain supported. The historical proposal text is retained
-for traceability; [E4-01 delivery](e4-01.md) records the implemented boundaries,
-measurements and pending independent review. No E4-02 visualization or E5 is
-authorized by this implementation.
+E4-01 implements this owner-authorized schema-2/features-31 contract within one
+atomic normal Tectonics result. Reading schema-1/features-1 and features-7 is
+preserved. The four numerical profiles are unchanged. E4-02 adds only
+Laboratory views and stage-specific diagnostics. E5/GATE-01 remain pending.
 
-**Historical E1 status (superseded by E4-01 above): proposal for independent review and express owner approval.** This
-document does not replace the active [schema-1 contract](contracts.md), enable
-Influence, freeze new numeric parameters or authorize implementation. See the
-[architecture](e-architecture.md) and [increment gates](e-roadmap.md).
-
-E2-FINAL separately implements the internal owner-selected HISTORICAL candidate;
-its [exact proposed revision-1 policy](influence-profile.md) and review vectors
-do not approve or activate the schema-2 layout below. The current reader and
-published payload remain schema 1/features 7; MINOR-01 compatibility is for E4.
+The original alternatives and proposed-wording sections below are retained
+as design rationale, not a claim that production still lacks schema 2.
+[Schema 1](contracts.md) remains necessary for historical readers.
+[Integrated evidence](../../../../tests/worldgen/tectonics/readme.md#integrated-execution-evidence)
+records implemented behavior, measurements and limitations;
+[current gates](e-roadmap.md) distinguish delivery from acceptance.
 
 ## Recommendation and alternatives
 

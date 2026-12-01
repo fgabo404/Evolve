@@ -1,5 +1,22 @@
-# tests
+# Automated checks
 
-Contiene las pruebas automatizadas para verificar el comportamiento de los componentes de Evolve.
+Checks exercise actual production code separately from the graphical game.
+All current projects are custom .NET 10 console runners: use dotnet run in
+Release, not dotnet test. A failed assertion returns a nonzero exit code.
 
-Las pruebas se mantendrán separadas del código del juego.
+| Suite | Instructions / responsibility |
+| --- | --- |
+| [Menu](menu/README.md) | Sixteen linked production interaction/layout checks, no OpenTK. |
+| [Laboratory](laboratory/readme.md) | Configuration, routing, manual stage execution, view/selection/camera logic; no GPU. |
+| [Grid](../engine/worldgen/layers/grid/readme.md) | Geometry, immutable API, CORE integration, independent BFS and performance. |
+| [Tectonics](worldgen/tectonics/readme.md) | R/M/Influence/Mantle, complete references, malformed data and atomic integration. |
+| [Independent Mantle auditor](worldgen/tectonics/audit/readme.md) | Framework-only complete binary verification and transport. |
+
+The retired standalone CORE runner is available in Git history; do not claim
+it exists or reran. Grid and Tectonics retain production CORE integration checks.
+Benchmarks are separate serial commands with recorded environments/variation,
+not universal acceptance thresholds. Native input/DPI/GPU cleanup remains
+manual; see the [pending native checklist](worldgen/tectonics/validation/wg01d/native-validation.md).
+
+Fixtures, raw measurements, historical logs, images and binaries remain
+unchanged. Reruns must use new report directories rather than overwrite evidence.

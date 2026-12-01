@@ -23,4 +23,4 @@ and focus reset, input takeover, unavailable notices, exit intent and real layou
 hit bounds at compact, normal and high-DPI framebuffer dimensions.
 
 Tests do not create a window, synthesize OS events or validate GPU resources.
-See `../../game/audit.md` for build evidence, manual validation and limitations.
+See [Game documentation](../../game/readme.md#ui-audit-history) for historical audit evidence and the current manual validation/limitations.

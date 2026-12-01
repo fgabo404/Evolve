@@ -2,7 +2,7 @@
 
 **Status:** M and this exact numerical policy were subsequently approved by the
 owner in the WG-01-C finalization request. M is frozen as tectonic-motion-m-v1,
-revision 1. A/B remain formally accepted. [Final C delivery](delivery-c.md).
+revision 1. A/B remain formally accepted. [Final C delivery](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery).
 **Branch/base:** world-tectonics, v0.0.38,
 ba187fe933ad494a3b81992438d694fa40fed418.
 

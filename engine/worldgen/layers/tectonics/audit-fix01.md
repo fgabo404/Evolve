@@ -12,7 +12,7 @@ reports a favorable independent D audit with observations and explicitly
 authorizes documentation, the bounded statistical correction and validation.
 The complete original Auditor report was not separately attached here; no
 additional verdict, signature, report identifier or native approval is invented.
-The original [D verification](verification-d.md) remains the developer record.
+The original [D verification](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-d-verification) remains the developer record.
 
 | Finding | Disposition | Evidence / remaining work |
 | --- | --- | --- |

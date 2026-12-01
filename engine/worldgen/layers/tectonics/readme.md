@@ -1,78 +1,88 @@
-# Layer 01 — Tectonic Plates
+# Layer 01: Tectonic Plates
 
-**Status:** WG-01-A and WG-01-B accepted. WG-01-C + FIX01 formally accepted at
-v0.0.40. WG-01-D delivered at v0.0.41 and independently audited favorably with
-observations, as communicated in the owner's D-FIX01 authorization. Formal
-WG-01-D acceptance and final Layer 01 closure remain pending. R revision 2 and
-M revision 1 are unchanged. [audit-fix01.md](audit-fix01.md) records finding
-resolutions and the outstanding native gate; [verification-d.md](verification-d.md)
-retains the developer D evidence and [delivery-c.md](delivery-c.md) the C record.
-**Working branch:** `world-tectonics`.
-**Historical B baseline:** `v0.0.37`, `63e968ff71dbbcaa61e1ebbba744e466e3a01332`.
-**Historical B delivery:** `v0.0.38`.
-**Prerequisite:** formally closed Layer 00 — Hex Grid.
+Tectonics consumes completed immutable Grid data and the generation request.
+It returns one immutable candidate; WG-CORE owns publication, progress,
+failure/retry, reconstruction and exclusivity. No UI, State, Saves or later-layer
+dependency is introduced. World type does not alter tectonic geometry/fields.
 
-## WG-01-E documentary extension
+## Current implementation
 
-**Current E4-01:** [atomic integrated delivery](e4-01.md) implements normal
-schema 2/features 31 and preserves reading both supported schema-1 forms.
-Influence/Mantle are immutable typed fields of the same Tectonics buffer,
-using the four unchanged owner-designated frozen profiles. Historical status
-paragraphs below describe earlier deliveries; E4-01 supersedes their inactive
-publication statements. No Laboratory visualization or E5 is implemented.
+TectonicPlatesLayer executes R partition, M motions/boundaries, endpoint source
+maxima, boundary distances, frozen Influence and Model-A/R0/A0 Mantle. All
+private components complete and validate before a single Success result.
+Failed attempts expose no partial data and preserve previously published Grid
+and historical snapshots.
 
-**Current E3-FINAL delivery:** the owner selected the historical BALANCED
-Model A/R0/A0 candidate. [Profile and verification report](e3-final.md) records
-strict internal metadata, complete candidate vectors and independent oracles.
-This is a review submission, not formal Mantle freezing or E3 acceptance.
-R/M/Influence stay frozen and normal publication remains schema 1/features 7;
-E4/E5, new LAB views and Layer 01 closure remain unauthorized.
-The subsequent [E3-FIX01 verification report](e3-fix01.md) documents reader
-hardening, independent global diagnostics and standalone full binary auditing;
-it does not grant formal acceptance or freezing.
+TectonicData reads schema 1/features 1 or 7 and normal schema 2/features 31.
+It retains immutable LayerData<uint> plus HexGridData, exposes readonly typed
+ownership/motion/boundary/Influence/Mantle values and rejects malformed layouts.
+No mutable array escapes; per-cell access does not regenerate or validate the
+whole world. Cache the checked view. See [schema 1](contracts.md) and
+[implemented schema 2](e-contracts.md) for exact offsets, feature restrictions,
+exceptions, arithmetic and source-identity limitations.
 
-The owner authorized E1 architecture only at v0.0.42. See the
-[historical review](e-history-review.md), [integrated design](e-architecture.md),
-[proposed schema-2 contract](e-contracts.md), [five-increment E roadmap](e-roadmap.md)
-and [documentary verification](e1-validation.md). These proposals do not replace
-the active R/M profiles or schema 1/features 7. Published Influence and mantle
-remain unavailable; E2 requires independent audit and express owner acceptance.
-GATE-01 remains partially open and Layer 01 is not formally closed.
-Subsequent [E2-FINAL](e2-final.md) implements and verifies private Influence
-components with the owner-selected HISTORICAL candidate. Normal published
-Influence remains absent; definitive profile acceptance and E4 integration
-remain pending. Its [numeric contract](influence-profile.md) is separate from
-the active schema-1 R/M publication.
+## Frozen numerical authorities
 
-The separately authorized [E3-CAL01](e3-calibration.md) reuses accepted periodic
-noise, RNG, coordinates and normals for internal Model A experiments; its
-[historical review](e3-history-review.md) distinguishes reuse from new logic.
-R/M/Influence are frozen inputs per that authorization. No Mantle profile,
-normal activation, new Laboratory view or final layer closure is implied.
+| Component | Authoritative document |
+| --- | --- |
+| R: tectonic-partition-r-v2, revision 2; fourteen connected regions | [Exact constants, compatibility and P0/CAL01 comparison](calibration.md) |
+| M: tectonic-motion-m-v1, revision 1 | [Exact speed/classification and rounding policy](motion-calibration.md) |
+| Influence: tectonic-influence-historical-v1, revision 1 | [Radius, inclusive cutoff, operation order and units](influence-profile.md) |
+| Mantle: tectonic-mantle-balanced-historical-v1, revision 1 | [Model A/R0/A0, seeds, budgets and complete references](e3-final.md) |
 
-## 1. Responsibility and boundaries
+E4-01's owner authorization treats these four inputs as frozen. Older candidate
+or inactive-publication statements in the retained records describe their
+original deliveries; no new calibration or acceptance is implied here.
+The three original stage draws remain fixed; Mantle uses its separate domain.
+Never silently refresh numerical vectors or dependency locks to hide a change.
 
-Generate exactly **14 nonempty connected regions**, with one owner in 0..13
-for every existing row-major CellId. Plate size, irregular outline and motion
-depend on seed and algorithm revision, not on landmass WorldType. This is
-ownership and kinematic information, not continents, oceanic crust assignments,
-elevation, physical stress simulation, State or Saves.
+## Production source responsibilities
 
-The [contracts](contracts.md) specify the single immutable publication buffer,
-typed API, memory accounting and errors. The A design is retained below; the
-ownership-only B subset is now implemented as recorded in section 10.
+| Files / group | Responsibility |
+| --- | --- |
+| TectonicPlatesLayer, TectonicData and codec | Execute one private transaction, validate/pack the complete result and expose immutable typed views. |
+| TectonicGenerationProfile, generation/TectonicPartitionGenerator | Frozen R constants, seed placement and connected competitive regional growth. |
+| generation/PeriodicTectonicNoise | Existing periodic multiscale sampler reused unchanged by Mantle. |
+| motion/ and boundaries/ | Frozen M directions/speeds, canonical interfaces, periodic normals and stored kinematic components. |
+| influence/TectonicInfluenceParameters and profile | Finite-positive stored parameters, checked reach and frozen HISTORICAL policy. |
+| influence/TectonicInfluenceSources | Owned endpoint channel maxima and boundary membership, including quiet endpoints. |
+| influence/TectonicBoundaryDistances | Independent nearest-boundary uint distances over real Grid topology. |
+| influence/TectonicInfluenceFields | Shared bounded traversal, float kernel/products and complete validation; no mutable output escapes. |
+| mantle/MantleCalibrationParameters and MantleHistoricalProfile | Validated internal parameters and exact selected model/operator/sampling/numeric identity. |
+| mantle/MantleNoiseFields | Two private double signals, adapting physical Grid centers to the existing sampler with isolated seeds. |
+| mantle/MantlePotentialField | Owned canonical float potential from frozen Influence and signals. |
+| mantle/MantleConvectionField | Canonical paired-edge double accumulation, final float channels and derived conservation diagnostics. |
 
-- Depend only on Engine, Grid and existing Definitions; no OpenTK, Laboratory,
-  Landmasses, State or Saves dependencies.
-- TectonicPlatesLayer implements IWorldGenerationLayer for Tectonics. Read the
-  completed single HexGridDescriptor through GenerationLayerInputs; validate
-  its size against Request.Settings.MapSize and use ToGridData(). Never mutate
-  Grid, read context internals or implement another topology.
-- Return one validated candidate through LayerExecutionResult.Success. Only the
-  real orchestrator publishes, changes progress, retries and invalidates.
-  Helpers receive immutable Grid/values, never GenerationContext.
-- LAB integration belongs to C under separate authorization and uses RunNext.
-  INICIAR remains unavailable. A changes documentation and VERSION only.
+Helpers consume immutable Grid/values rather than GenerationContext mutators.
+Controlled factories support independent tests, not another geographic generator.
+Private measurements do not create user stages or another progress source.
+
+## Status, evidence and pending work
+
+A/B and C+FIX01 are owner-accepted. D was audited favorably with observations;
+formal D/Layer 01 closure is not asserted. E4-01 and E4-02 are implemented for
+review. [The consolidated roadmap](e-roadmap.md) retains historical gates and
+current authority. E5 and GATE-01 remain pending.
+
+- [Headless tests and integrated memory/performance](../../../../tests/worldgen/tectonics/readme.md).
+- [Experimental matrices, measurements and limits](../../../../tests/worldgen/tectonics/experiments/readme.md).
+- [Historical C/D verification and graphics measurements](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md).
+- [Independent Mantle binary audit](../../../../tests/worldgen/tectonics/audit/readme.md).
+- [Audit/native observation register](audit-fix01.md).
+- [Current Laboratory controls and eight tectonic views](../../../../game/laboratory/readme.md).
+
+Measurements retain their actual environment, samples, allocation/retention
+definitions and raw data. No universal performance budget, exact between-probe
+managed peak, geophysical realism or cross-platform bit identity is claimed.
+INFO-02/MEM-01 remain open; PERF-01 awaits E5 assessment. Native input/DPI,
+driver lifecycle and owner visual verification remain separate from offscreen
+developer evidence. INICIAR remains unavailable; no other geography is generated.
+
+## Historical A design and adaptation rationale
+
+The following original technical sections retain historical proposal wording.
+Their exact modern numerical resolutions are the frozen authorities above;
+they are not instructions to restore old defaults or create a second topology.
 
 ## 2. Historical review and adaptation
 
@@ -200,54 +210,6 @@ together, leaving projections/class invariant and swapping endpoint identities.
 Preserve components for Layer 02/03; a category alone loses useful information.
 No subduction polarity, final crust type, sea level or uplift is assigned here.
 
-## 6. Conditional influence fields and propagation risk
-
-Multi-source BFS from boundary cells can compute distance in O(N+E). Calculate
-in int, publish checked uint, rather than assuming ushort capacity. A future
-interior display anchor can select maximal boundary distance per plate,
-smallest CellId on ties; no extra published anchor table is necessary.
-
-Historical spread is maximum over sources of amplitude*exp(-(distance/r)^2)
-per channel, truncated to ceil(r*cutoff). A bounded BFS for every active source
-costs O(S*(N+E)) worst case, with reusable O(N) scratch. Large has 80,000 cells
-and 239,200 undirected edges. Measure active-source count, visited cells,
-allocation and time before adopting this expensive algorithm.
-
-One nearest-boundary distance cannot reproduce differently weighted envelopes.
-Do not silently substitute sums or simple priority-based attenuation for the
-maximum-Gaussian semantics; prove equivalence with a small independent
-all-source BFS oracle or present an approved model change.
-
-The schema reserves optional fields, but B omits them. C must first resolve
-algorithm, numeric calibration and measured cost. Without acceptance publish
-boundary kinematics only and explicitly report influence unavailable, never
-fabricated zero fields. Ownership, plate records, boundaries and motion already
-give Layer 02/03 geological inputs without requiring a terrain generator.
-
-## 7. Historical A proposals and remaining C decisions
-
-This table preserves A's historical proposals. B now uses the exact frozen
-R constants in section 10/calibration.md; historical P0 values below are not
-current defaults. Motion/classification/influence parameters remain C decisions.
-
-| Parameter | Historical value / proposal | Effect and required evidence |
-| --- | --- | --- |
-| Seed candidates | 160 historically | O(14^2*K) distance queries versus separation quality; B measures spread/time. Distinct-seed fallback is mandatory for any K. |
-| Growth costs | Legacy .58,.64,.72,.79,.88,.97,1.05,1.14,1.24,1.35,1.48,1.62,1.79,1.97,2.17,2.40; propose 14 log-interpolated/shuffled costs | Controls relative expansion, not guaranteed area; B reviews actual distributions. |
-| Noise | Legacy frequencies 3,5,9,13,21,29, three octaves, amplitude halving | World-relative lobes/bays/bends; B verifies seam behavior, numeric vectors, scale and cost. |
-| Warp | Legacy .055 domain dimension at frequency 3 | Distorts fields, not Grid; B assesses artifacts and periodicity. |
-| Bands/irregularity | Legacy 1.65,1.10,.44 / 1.90 | Contour complexity; B calibration pending. |
-| Resistance | Legacy [.27,3.10] | Positive bounded increments; exact bounds not geological evidence. |
-| Speed | Legacy [1,8] cm/year, arbitrary validation cap 100 | C must justify interval/distribution and stylized versus empirical meaning; A approves no speed cap/default. |
-| Activity/mixed | Legacy .15 cm/year / .5 | C must justify unit-aware classification and synthetic equality cases. |
-| Influence | Legacy .02*min(C,R) radius, cutoff 3 | C reviews size consistency, error and propagation cost before enabling. |
-| Minimum region | At least one cell required; no further floor | B must present diversity evidence for owner decision; do not invent a percentage. |
-
-Profiles require finite parameters, positive costs/resistance, an ordered
-nonnegative speed interval, A>=0, 0<M<=1 and positive optional radius/cutoff.
-Tolerance budgets, final profiles, physical interpretation and algorithm
-compatibility vectors remain explicit B/C decisions, not approval of arbitrary
-legacy values.
 
 ## 8. Planned independent validation matrix
 
@@ -276,44 +238,3 @@ plus git diff --check only. It created no test project, generator or benchmark
 and ran no builds or automated/GUI tests for its documentation-only delivery.
 The B execution evidence is separate below. Neither delivery claims independent
 acceptance or geological validation from developer checks alone.
-
-## 9. Gates and progression
-
-- **A:** these documents, contracts, compact roadmap and VERSION only; independent
-  audit and explicit owner acceptance required before B.
-- **B:** approved R profile and Ownership-only CORE publication implemented;
-  formally accepted by the owner in the C authorization.
-- **C:** approved motions/boundaries and conditional measured influences; actual
-  LAB view implemented with M, B partition stable; influences remain absent.
-  C + FIX01 were formally accepted at v0.0.40; D native gate/final closure remain pending.
-- **D:** complete correctness/performance evidence, independent audit and formal
-  owner closure. Branch integration remains separately authorized.
-
-## 10. WG-01-B definitive R implementation
-
-The real TectonicPlatesLayer, TectonicData codec/view, frozen profile,
-TectonicPartitionGenerator and PeriodicTectonicNoise implement Ownership only.
-Coverage, metadata and connectivity are validated before publication by CORE.
-No motion, boundary/influence section, LAB integration or INICIAR change.
-
-The owner explicitly selected CAL01 R. Exact cost bits and constants are frozen
-in TectonicGenerationProfile: no experimental factory, legacy runtime cost
-interpolation or profile selector remains. Schema 1 is unchanged; partition
-revision 2 distinguishes R from P0 revision 1 and unsupported CAL01 tags.
-
-[calibration.md](calibration.md) preserves historical P0/CAL01 evidence and records
-the final constants, 15 complete production vectors, R results, measured phase/
-memory evidence and current OBS dispositions. Calibration OBS-03 is closed by
-owner profile approval and the frozen vectors; OBS-01 crust, OBS-02 motion
-policy and OBS-04 optional influences remain deferred/out of B scope.
-
-Developer checks: 10/10 tectonic groups, all Grid regressions, Laboratory 18/18
-and menu 16/16; Release Engine/Game builds with no warnings/errors. These are
-developer results, not the independent audit or formal B acceptance.
-See [test instructions](../../../../tests/worldgen/tectonics/readme.md).
-Grid, WG-CORE, UI, State and Saves production code remain unchanged.
-
-**Internal roadmap:** [roadmap.md](roadmap.md)
-**Data/API contract:** [contracts.md](contracts.md)
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)  
-**Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)

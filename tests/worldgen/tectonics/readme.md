@@ -1,283 +1,13 @@
-# WG-01-B/C — Frozen R and M headless verification
+# Tectonics headless verification
 
-The .NET 10 executable references actual production Engine code; no OpenTK,
-native window or duplicate generator. Use dotnet run, not dotnet test.
-Nonzero exit means a failed assertion.
-
-## E4-01: atomic integrated dynamics
-
-**E4-02:** the current suite has 38 groups. The added diagnostic group injects
-ArgumentException and other exceptions at all nineteen private boundaries,
-checks phase-specific messages, unchanged Grid/no partial publication and
-successful retry. A separate diagnostic-source-transition.json chains only
-TectonicPlatesLayer's authorized message-context change onto the preserved E4-01
-source transition. The four profiles, codecs and all historical bytes remain
-unchanged; [visual delivery](../../../game/laboratory/e4-02.md) records results.
-
-The E4-01 delivery has **37 groups**. Normal Tectonics publishes one complete
-schema-2/features-31 buffer; the checked reader supports legacy schema-1
-features 1 and 7 without changing their bytes. New typed Influence/Mantle
-accessors retain only the immutable packed buffer and Grid.
-The [integration report](../../../engine/worldgen/layers/tectonics/e4-01.md)
-records layout, validation, full compatibility, memory and performance evidence.
-
-Historical calibration/vector checks explicitly use MotionOnly/OwnershipOnly
-projections of the real integrated output. GenerateIntegrated and the real
-context's Published result are the production-output checks; no second legacy
-generator exists. The fifteen new [full buffers](integrated-vectors/manifest.json)
-are separate from all original R/M/Influence/Mantle references. All sixty
-size/seed/WorldType cases compare every original section word and complete
-integrated output. Failure injection covers nineteen private boundaries,
-including validation and the immutable copy, plus retries/rebuild/history and
-competing/reentrant operations. No new Laboratory visualization is included.
-
-```powershell
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-```
-
-After all tests and builds finish, run timings and isolated memory traces in a
-new empty directory. Keep measurements separate from other workloads:
-
-```powershell
-$savedTiering = $env:DOTNET_TieredCompilation
-try {
-    $env:DOTNET_TieredCompilation = '0'
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --integrated-performance .\output\e4-01-rerun
-} finally { $env:DOTNET_TieredCompilation = $savedTiering }
-```
-
-The stage/reader timing batches use the normal unobserved public layer. Twelve
-fresh memory child processes collect forced-GC live checkpoints and actual OS
-working-set high-water marks separately. This does not establish an exact
-between-checkpoint managed-heap maximum or a hardware-independent threshold.
-The internal observation hook exposes no buffers and is null in normal use.
-`--integration-checks` runs only the three integration groups; the default run
-retains all thirty-four preceding groups. `--export-integrated-vectors <empty>`
-was explicitly used to author new references after checking all frozen sections;
-normal checks never regenerate goldens.
-
-## Historical E3-FINAL: BALANCED candidate
-
-**E3-FIX01:** that delivery has **34 groups**, retaining the original 33.
-It adds controlled JSON-null/missing-field rejection, independently reconstructed
-global budgets, original physical/logical hash preservation and a 29-source
-numeric dependency lock. CompressedBytes is additive format-1 metadata;
-the fifteen compressed buffers and raw hashes are unchanged. The standalone
-[binary auditor](audit/readme.md) has no Engine reference and checks every
-channel word and all sixty input bindings. See the
-[FIX01 report](../../../engine/worldgen/layers/tectonics/e3-fix01.md) for evidence
-and limits. Mantle remains a candidate, not formally frozen or accepted.
-
-The historical E3-FINAL suite contains **33 groups**, including strict profile/manifest
-rejection, complete independent A0 signal/potential/R0 oracles, and all sixty
-logical candidate-reference cases. The fifteen unique full buffers in
-[mantle-candidate-vectors/](mantle-candidate-vectors/) are candidate references,
-not formally frozen outputs. [E3-FINAL report](../../../engine/worldgen/layers/tectonics/e3-final.md)
-records executed results, all hashes, phase measurements and limitations.
-The CAL02 real-map group now automatically checks all **60** historical
-CAL01 controls, including 24 LOW/HIGH cases; those remain experimental only.
-Normal production remains schema 1/features 7 without Influence/Mantle.
-
-```powershell
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-```
-
-After regressions/builds finish, reproduce isolated phase measurements in a
-new empty output directory (never overwrite committed evidence):
-
-```powershell
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --mantle-final-performance .\tests\worldgen\tectonics\experiments\mantle-final-rerun
-```
-
-The runner uses one warmup plus three measured batches for twelve size/seed
-cases and records raw allocation/retained GC deltas, minimum/conventional
-median/maximum, and environment details. Oracle/hashing costs are separate.
-MEM-01 stays open: isolated retention does not establish simultaneous peak.
-The explicit authoring switch `--export-mantle-candidate-vectors <empty-dir>`
-was used once after declaring the matrix; routine checks never export fixtures.
-
-## E3-CAL02: complementary spatial experiments
-
-The historical CAL02 suite passed **30/30 groups**. Three new groups retain exact CAL01
-controls, compare complete alternative operators against independent geometry,
-sample a common continuous field across sizes and exercise octave/shifted-seam
-screens. See the [declared matrix](../../../engine/worldgen/layers/tectonics/e3-cal02-design.md)
-and [CAL02 report](../../../engine/worldgen/layers/tectonics/e3-calibration-02.md).
-No canonical Engine source, sampler or frozen reference changes. Mantle remains
-experimental and normal publication stays schema 1/features 7.
-
-After regressions and builds finish, run the separate measurement tool using
-a fresh empty directory:
-
-```powershell
-dotnet build .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-$previousTiering = $env:DOTNET_TieredCompilation
-try {
-    $env:DOTNET_TieredCompilation = '0'
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --mantle-spatial-calibration .\tests\worldgen\tectonics\experiments\mantle-cal02\rerun
-} finally {
-    $env:DOTNET_TieredCompilation = $previousTiering
-}
-```
-
-The runner records its frozen-input survey and exact resolved design before
-executing alternatives. [Design/environment](experiments/mantle-cal02/raw/design.json),
-[survey](experiments/mantle-cal02/raw/influence-survey.csv),
-[controlled resolution](experiments/mantle-cal02/raw/controlled-resolution.csv),
-[octave screen](experiments/mantle-cal02/raw/sampling.csv),
-[subcell sensitivity](experiments/mantle-cal02/raw/shifts.csv),
-[paired metrics](experiments/mantle-cal02/raw/metrics.csv) and
-[raw timings](experiments/mantle-cal02/raw/timings.csv) preserve all evidence.
-All four channels are compared; alternative operator units differ, so RMS
-similarity alone does not select a policy. No Mantle goldens or profile freeze.
-
-## E3-CAL01: experimental Model A calibration
-
-The historical CAL01 suite passed **27/27 groups**, retaining all 24 E2-FINAL groups and
-adding parameter/seed checks, controlled fields and complete candidate oracles.
-See the [calibration report](../../../engine/worldgen/layers/tectonics/e3-calibration.md)
-and [historical reuse matrix](../../../engine/worldgen/layers/tectonics/e3-history-review.md).
-No Mantle candidate is selected/frozen and normal publication stays schema 1/7.
-
-Complete new candidate tests cover 96 maps: 3 sizes x 4 signed/extreme seeds x
-8 candidates, all potentials and canonical edges, independent Offset geometry,
-periodic normals and final float values. Additional controls exercise zero/
-constant/tectonic/noise/anomaly cases, malformed fields and derived balance
-bounds. Replay compares Pangea and RealEarth; prior frozen R/M/Influence tests
-continue to cover all four world types. No GPU/window validation is claimed.
-
-After the regression/build commands below finish, run measurements separately
-with an empty output directory and tiering disabled:
-
-```powershell
-dotnet build .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-$previousTiering = $env:DOTNET_TieredCompilation
-try {
-    $env:DOTNET_TieredCompilation = '0'
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --mantle-calibration .\tests\worldgen\tectonics\experiments\mantle-cal01\rerun
-} finally {
-    $env:DOTNET_TieredCompilation = $previousTiering
-}
-```
-
-Archived [environment/candidates](experiments/mantle-cal01/raw/environment.json),
-[phase timings](experiments/mantle-cal01/raw/timings.csv),
-[distributions](experiments/mantle-cal01/raw/distributions.csv),
-[balance/interior results](experiments/mantle-cal01/raw/results.csv) and
-[summaries](experiments/mantle-cal01/raw/summary.csv) preserve warmup separately.
-No old evidence is overwritten. The harness refuses a nonempty output directory.
-Hashes are experimental replay evidence, not new frozen Mantle vectors.
-
-## E2-FINAL: selected-profile validation and review vectors
-
-The historical E2-FINAL suite passed **24/24 groups**: the prior 21 plus exact selected
-policy/dense corruption checks, complete real-map oracles and complete
-Influence references bound to original R/M buffers. The proposed profile is
-`tectonic-influence-historical-v1`, revision 1; definitive acceptance remains
-pending independent audit and the owner's decision. Normal schema 1/features 7
-remain unchanged. See the [delivery report](../../../engine/worldgen/layers/tectonics/e2-final.md)
-and [reference manifest](influence-vectors/manifest.json).
-
-Complete real-map oracles cover 725,000 cells / 2,175,000 float values over
-all sizes and five signed/extreme seeds; a separate fully dense Small fixture
-covers 20,000 cells. They independently decode stored M projections, traverse
-explicit Offset topology from each target and evaluate the complete envelope.
-References compare all bytes for 60 size/seed/world-type cases, sharing only
-physically identical fixture files. No target sampling is used in those new
-oracles; the preserved CAL01 sampled checks remain additional historical coverage.
-
-Run the full regressions with the independent-audit commands below. Measure
-PERF-01 separately after builds/tests finish, using a new empty directory:
-
-```powershell
-dotnet build .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-$previousTiering = $env:DOTNET_TieredCompilation
-try {
-    $env:DOTNET_TieredCompilation = '0'
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --influence-final-performance .\tests\worldgen\tectonics\validation\influence-final-rerun
-} finally {
-    $env:DOTNET_TieredCompilation = $previousTiering
-}
-```
-
-The explicit authoring switch below verifies independent full oracles before
-export. It never overwrites existing references and is unnecessary for normal
-audit verification. Do not use it to replace failing goldens without approval.
-
-```powershell
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release -- --export-influence-vectors .\tests\worldgen\tectonics\influence-review-export
-```
-
-[PERF-01 raw rows](validation/influence-final/performance/timings.csv) separate
-source extraction, boundary distance, Gaussian propagation, structural
-validation, production recomputation and independent full-oracle validation.
-Warmup is explicit; CPU/runtime/batch settings and signed GC-retention caveats
-are recorded. No budget or hardware-independent acceptance threshold is implied.
-
-## E2-CAL01: private deformation experiments
-
-The historical CAL01 suite passed 21/21 groups: the seventeen B/C/D-FIX01 groups plus
-four internal deformation groups in TectonicInfluenceChecks.cs. See the
-[calibration report](../../../engine/worldgen/layers/tectonics/e2-calibration.md)
-for numerical policy, candidates, complete/sampled independent oracles, actual
-measurements and remaining decisions. No Influence profile is selected/frozen;
-normal publication remains schema 1/features 7. No Laboratory view or mantle
-calculation is added. E1 MINOR-01 reader compatibility remains pending for E4;
-E1 MINOR-02 finite-positive cutoff/checked reach is addressed experimentally.
-
-Run correctness/regressions with the commands below. Run calibration separately,
-after other checks/builds finish, to avoid concurrent test load. The harness
-uses five explicit candidates, all sizes, seeds 0/-1/long.MaxValue, one warmup
-then three measured batches per case. Phase times/allocations exclude analysis
-and output; signed retained-GC deltas are not peak working set. Raw batch zero
-is retained and excluded from summaries. Existing evidence is never overwritten.
-
-```powershell
-dotnet build .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
-$previousTiering = $env:DOTNET_TieredCompilation
-try {
-    $env:DOTNET_TieredCompilation = '0'
-    # Choose a new empty directory; this path is intentionally not the archived raw evidence.
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --influence-calibration .\tests\worldgen\tectonics\experiments\influence-cal01\rerun
-} finally {
-    $env:DOTNET_TieredCompilation = $previousTiering
-}
-```
-
-Archived [raw evidence](experiments/influence-cal01/raw/environment.json),
-[phase samples](experiments/influence-cal01/raw/timings.csv),
-[field distributions](experiments/influence-cal01/raw/fields.csv),
-[summaries](experiments/influence-cal01/raw/summary.csv) and
-[regression log](experiments/influence-cal01/validation/tectonics.txt) belong
-only to E2-CAL01. They do not supersede historical R/M vectors or approve E2-FINAL.
-
-**Current audit follow-up:** D-FIX01 executes 17/17 groups including the shared
-conventional graphics timing median (even/odd/repeated/extreme finite samples).
-Historical D's 16-group logs and upper-middle frame summaries are preserved.
-[audit-fix01.md](../../../engine/worldgen/layers/tectonics/audit-fix01.md) records
-MINOR-01/02 resolution and the partially resolved GATE-01. N01 is owner-declared
-PASS; N02–N17 remain PENDING. New runs/samples reside only in validation/wg01d-fix01/.
-
-The historical WG-01-D delivery executed **16/16 groups**, adding an independent Boolean category
-oracle over 324 signed/extreme pairs and 42,991 published interfaces, plus
-exact positive/negative binary midpoint rounding. Previous checks/fixtures are
-preserved. [Final verification](../../../engine/worldgen/layers/tectonics/verification-d.md)
-and [native pending matrix](validation/wg01d/native-validation.md) separate
-developer evidence from owner/independent acceptance.
-
-Run --final-performance separately after building, with tiering disabled, for
-isolated actual region/motion/boundary/codec/view/array-copy/query measurements.
-It validates full output against the real orchestrator and reports allocation
-and retained-GC deltas. Source and raw results explain diagnostic overhead and
-why the initial enumerable-copy probe is excluded from final metrics.
-
-The original B evidence below is historical; the C section records its
-historical 15-group suite and approved M publication. No historical claims of
-absent motion should be read as the current C capability inventory.
+The .NET 10 executable references actual Engine code and loads no OpenTK/GPU.
+Use dotnet run, not dotnet test; exit zero means all named groups passed.
+The current E4-02 suite has 38 groups. Historical delivery counts in archived
+logs remain historical, not the current test inventory.
 
 ## Independent audit commands
 
-From the repository root in PowerShell with .NET 10:
+From the repository root in PowerShell:
 
 ```powershell
 dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
@@ -289,118 +19,275 @@ dotnet build .\game\Evolve.Game.csproj --configuration Release
 git diff --check
 ```
 
-Measure R separately after tests/builds finish:
+The retired standalone CORE project is not present. Current Grid/Tectonics
+integration groups exercise CORE ordering, atomicity, retries, rebuilding,
+historical finalization and contention without a second orchestrator.
+
+## Executable coverage and references
+
+| Area | Actual checks / permanent evidence |
+| --- | --- |
+| T01-T03 Grid/owners/connectivity | All 145,000 cells, fourteen regions, independent Offset BFS, seam/poles. |
+| T04-T05 R determinism/profile | Five signed/extreme seeds, three sizes, four world types; 75 archived R cases and full replays; original fifteen [R buffers](vectors/readme.md). |
+| T06 malformed/immutable data | Original 204 corruptions plus later schema/offset/revision/range/canonical-zero cases, defensive copies and disconnected ownership. |
+| T07-T08 boundaries/M | Independent exact edge set/normals/projections, 75 archived M fingerprints, 324 signed/extreme category fixtures, 42,991 interfaces and binary midpoint ties; fifteen [M buffers](motion-vectors/readme.md). |
+| T10 lifecycle | Real prerequisites, complete atomic publication, failure/exception/retry, suffix/Grid rebuilds, stable history, competing/reentrant rejection. |
+| Influence | Complete independent stored-source decoding, Offset target BFS and Gaussian envelopes: 725,000 real cells/2,175,000 floats plus fully dense Small and sparse controlled cases; [reference format](influence-vectors/readme.md). |
+| Mantle | Complete independent A0 signal/potential/R0 edge words, conservation budgets, canonical zeros, invalid values and sixty CAL01/CAL02 historical controls; [references](mantle-candidate-vectors/readme.md). |
+| Integrated schema 2 | Every original R/M/Influence/Mantle section and full output over sixty cases; nineteen private failure boundaries, retry/rebuild/history/concurrency, malicious layouts and [complete integrated references](integrated-vectors/readme.md). |
+| E4-02 diagnostics | Phase-specific errors for ArgumentException and other failures at nineteen boundaries; no partial publication, intact Grid and retry. |
+| Independent binary integrity | Framework-only [auditor](audit/readme.md), fifteen full Brotli files, sixty bindings, 2,900,000 words and checked source dependencies. |
+| Laboratory/menu | Separate production-model suites: [Laboratory](../../laboratory/readme.md), [menu](../../menu/README.md); native event/GPU validation remains separate. |
+
+Historical schema-1 checks use explicit OwnershipOnly/MotionOnly projections
+of real schema-2 production output, not a second legacy generator. All fifteen
+R, M, Influence, Mantle and integrated physical reference sets remain separate.
+Routine verification compares complete words/bytes and never regenerates goldens.
+
+The specifically named friend assembly restricts internal diagnostic access.
+Test-only downstream executors supply neutral lifecycle fixtures, never
+production geography or Laboratory capabilities. No public context mutator or
+OpenTK dependency is introduced.
+
+## Benchmark and calibration reproduction
+
+Run measurements serially after correctness/builds finish. Use a new empty
+directory; never overwrite archived evidence. No benchmark acceptance threshold
+or new calibration is authorized by this documentation.
 
 ```powershell
-$previousTiering = $env:DOTNET_TieredCompilation
+$savedTiering = $env:DOTNET_TieredCompilation
 try {
     $env:DOTNET_TieredCompilation = '0'
-    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --calibration
+    dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build -- --integrated-performance .\output\e4-01-rerun
 } finally {
-    $env:DOTNET_TieredCompilation = $previousTiering
+    $env:DOTNET_TieredCompilation = $savedTiering
 }
 ```
 
-That historical CLI name now measures only frozen production R. Recorded final
-stdout is [r-performance.txt](r-performance.txt), with phase/memory summary
-[r-performance-summary.csv](r-performance-summary.csv). Original P0
-[candidate-calibration.txt](candidate-calibration.txt) is preserved unchanged.
+Use the same Release executable and isolated tiering procedure for these
+existing modes; replace output paths with fresh directories:
 
-## Executed coverage
+| Switch | Purpose / preserved method |
+| --- | --- |
+| `--calibration` | Frozen production R phase/allocation/retention measurements; historical CLI name, not profile selection. |
+| `--motion-performance` | Serial R+M build, codec and checked-view timings. |
+| `--final-performance` | D region/motion/boundary/codec/view/known-array-copy and deterministic query costs. |
+| `--compare-motion <empty-directory>` | Historical test-only four-policy comparison; never selects a production profile. |
+| `--influence-calibration <empty-directory>` | Five E2-CAL01 candidates, three sizes/seeds, warmup plus three measured batches. |
+| `--influence-final-performance <empty-directory>` | Sources, distances, Gaussian, structural, recomputed and independent validation separately. |
+| `--mantle-calibration <empty-directory>` | Eight CAL01 candidates, three sizes/four seeds, full field/distribution and phase costs. |
+| `--mantle-spatial-calibration <empty-directory>` | Declared fifteen-row CAL02 matrix, resolved design/survey persisted before runs. |
+| `--mantle-final-performance <empty-directory>` | Frozen historical BALANCED phase measurements and independent oracles. |
+| `--integrated-performance <empty-directory>` | Normal integrated stage/reader timings and separate twelve fresh memory child processes. |
+| `--integration-checks` | Only the three E4-01 integration groups; default execution retains all earlier groups. |
 
-10/10 named groups passed. T01–T03 cover all 145,000 cells, 14 owners,
-independent Offset BFS and seam/pole adjacency. T04 compares complete words for
-five signed/extreme seeds, three sizes and all four WorldTypes (60 fresh
-comparisons). T05 pins the CORE/noise vectors, warp periodicity, seed fallback,
-three stage draws, and definitive R buffers.
+[Experiment index](experiments/readme.md) preserves exact candidate matrices,
+declared operators/units, seeds, operation order, measured tables and limitations.
+[Historical C/D evidence](validation/wg01d/readme.md) retains CPU/query/graphics
+methods, upper-middle versus conventional-median distinctions, inert capture
+sources and pending native checklist. Timings, allocations, retained GC deltas,
+live checkpoints and process high-water marks are different metrics.
+Between-checkpoint managed peaks and universal performance budgets are unproven.
 
-[TectonicFrozenVectors.cs](TectonicFrozenVectors.cs) checks all words of 15
-production-generated [golden buffers](vectors/manifest.json), not only hashes.
-It also verifies exact cost bits/constants against archived CAL01 R and checks
-all 75 R sample cases: metadata plus the archived full-payload fingerprint after
-normalizing only the revision word. Each of those 75 cases has another complete
-mode/type replay and independent connectivity. This is equivalence to R, not
-P0 interpreted as R. Old revision 1 and CAL01's experiment tag are rejected.
+## Fixture policy, dependencies and audit transport
 
-T06 rejects 204 field corruptions plus malformed types/stages/lengths/Grid,
-indices, nonfinite costs, disconnected owner swaps and mutable-source changes.
-T10 exercises actual prerequisite order, atomic failures, retries, suffix and
-Grid rebuilds, historical finalization, contention and reentrancy. T11/T12 B
-scope covers dependencies/absence of C features and existing LAB/menu
-regressions, not a new tectonic UI. T07–T09 and C/D full-layer/visual acceptance
-remain deferred.
+The explicit authoring switches `--export-vectors`, `--export-motion-vectors`,
+`--export-influence-vectors`, `--export-mantle-candidate-vectors` and
+`--export-integrated-vectors` accept a new empty destination. They document
+original provenance and are not routine validation commands. Never refresh
+references without explicit algorithm/revision authorization and independent
+compatibility review.
 
-The specifically named friend assembly accesses production tectonic vectors/
-metrics only. No public test hooks or CORE mutation are used. Test-only
-downstream executors provide neutral buffers for lifecycle checks, not real
-geography. No motion, dynamic boundary classification or influences are built.
+The original numerical dependency lock remains unchanged; the separately
+authorized integration and diagnostic source transitions narrowly account for
+codec/executor changes. All other protected fingerprints and numerical bytes
+must match. Original P0/CAL01 snapshots are inert .txt files, not runtime
+dependencies. No historical algorithm, binary or vector is deleted by CLEAN-01.
+The local .gitattributes preserves raw evidence bytes across checkout.
 
-## Frozen fixture policy and provenance
+Use the [standalone audit instructions](audit/readme.md) for complete Brotli
+length/hash/decompression/channel checking and reproducible Git archive
+transport. The original Large files must be read fully, not copied from a
+truncated connector response or replaced by summaries.
 
-Profile: owner-selected R, tectonic-partition-r-v2, partition revision 2.
-Schema stays 1. The 15 .words files are complete little-endian uint32 payloads
-exported explicitly from real registered production layers through WG-CORE.
-manifest.json records all origins, areas, cost bits and canonical-text digests.
-They total 733,640 payload bytes; nothing is reconstructed from area summaries.
+## Observations and authority
 
-Normal checks never overwrite goldens. Updating them requires explicit
-algorithm/revision authorization and review. The initial authorized export was:
+[A/B/C/D history and current gates](../../../engine/worldgen/layers/tectonics/e-roadmap.md)
+distinguish owner acceptance from developer evidence. [D-FIX01](../../../engine/worldgen/layers/tectonics/audit-fix01.md)
+retains N01 owner-declared PASS and N02-N17 PENDING; no native screenshot or
+independent developer observation of N01 is invented.
 
-```powershell
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release -- --export-vectors .\tests\worldgen\tectonics\vectors
-```
+E1 MINOR-01 reading compatibility and E4-01 MINOR-01 diagnostic context are
+implemented in their authorized increments, subject to review. INFO-02/MEM-01
+remain open, PERF-01 awaits E5 assessment, and E5/GATE-01/Layer 01 closure are
+pending. Native .NET execution limitations of the Auditor are not closed by
+developer builds. Offscreen evidence does not prove native input/DPI/normal-close
+or physical GPU reclamation, geological realism or cross-runtime bit identity.
 
-It rejects an existing manifest. This is provenance, not a routine audit command.
-CORE/noise vectors remain shared because their arithmetic did not change;
-P0-specific partition fixtures are historical evidence only.
+## Integrated execution evidence
 
-## Evidence and limitations
+Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/engine/worldgen/layers/tectonics/e4-01.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
 
-[validation/](validation/) retains test/build/version outputs.
-The local .gitattributes preserves raw evidence/vector bytes across Git checkouts;
-line-ending conversion must not invalidate historical file fingerprints.
-The immutable historical CAL01 summary also retains its original empty final
-line via one file-specific attribute; source whitespace checks are unchanged.
-[calibration report](../../../engine/worldgen/layers/tectonics/calibration.md)
-contains the exact constants, observations, areas, final timing methodology and
-limits. [Historical experiments](experiments/readme.md) contain text snapshots,
-raw/summarized CAL01 evidence and PNGs; historical CAL01 sources remain inert.
-The separately authorized C numeric comparison below is executable test-only
-code. Discarded .scene geometry is regenerable; the PNGs/data remain.
+### Execution, representation and checked reading
 
-No numerical performance threshold, geological realism, cross-platform bit
-identity, native input/DPI/GPU cleanup or formal B acceptance is inferred.
+One TectonicPlatesLayer.Execute invocation performs R partition, M motion and
+boundaries, endpoint source extraction, boundary distances, frozen Influence,
+and frozen Model-A/R0/A0 Mantle. The original three input-stream draws remain
+unchanged; Mantle uses its existing separate request-seed domain. Private
+results are packed, completely validated, defensively copied once into one
+LayerData<uint>, then returned through one Success. CORE alone publishes,
+marks progress/failure, retries, rebuilds and enforces exclusivity. No CORE or
+Grid source changed, and no new stage or coordinator was added.
 
-## WG-01-C approval and verification
+The [approved contract](../../../engine/worldgen/layers/tectonics/e-contracts.md) is implemented exactly: schema 2,
+features 31; unchanged R/M offsets, Influence at the boundary-section end,
+four words/cell for each new field, then twelve profile words. All section
+arithmetic is checked in long before narrowing; lengths, revisions, reserved
+words, exact frozen parameter bits and canonical zeros are validated. Bytes
+are 624 + 33*N + 20*B. Partial masks, including legacy 15, remain unsupported.
 
-The owner has formally accepted A/B and authorized C. Before adopting kinematic
-constants, the test-only experiments/MotionProfileComparison.cs compares four
-provisional policies using the third reserved stream and real frozen production
-R Ownership data. Run with --compare-motion <new-empty-output-directory>.
-It refuses to overwrite results and never publishes C data or changes the LAB.
+TectonicData keeps only the immutable buffer and Grid. GetInfluence returns
+uint distance plus C/E/S; GetMantle returns Potential/X/Y/SignedVertical with
+derived Upwelling, Downwelling and Magnitude. DynamicsProfile exposes checked
+readonly metadata. Accessors are O(1), allocate no world arrays, and never
+rerun generators. Legacy schema-1 features 1 and 7 are read unchanged. Absent
+field/profile queries throw InvalidOperationException; invalid CellIds are
+rejected first. This implements **E1 MINOR-01**, pending independent acceptance.
 
-[Motion policy report](../../../engine/worldgen/layers/tectonics/motion-calibration.md)
-contains exact policies, commands, measurements and limitations.
-[motion-cal01/](experiments/motion-cal01/) contains all 300 cases, 900 full
-replays, exact profiles/environment, CSV summary and regression outputs.
-These fingerprints are historical comparative evidence, not the new frozen C
-vectors. The owner selected M and its exact numerical policy. Production now
-matches all 75 M fingerprints exactly, with fifteen separate complete buffers
-in motion-vectors/. Existing vectors/ and P0/CAL01 evidence remain unchanged.
+At each checked boundary, existing connectivity/kinematics validation runs,
+then sources, nearest-boundary distances and the entire frozen Gaussian field
+are recomputed and compared word for word. Stored potential is range/canonical
+checked and authoritative for canonical edge-flow reconstruction; U/V/W and
+derived conservation budgets are validated. No partition, seed or noise is
+rerun by the decoder. Consequently the decoder proves consistency, not origin
+from a particular request seed (the approved payload does not store it).
+The actual executor and full compatibility tests establish seed provenance.
+Cache the validated view, as the existing Laboratory session already does;
+full checking is deliberately not repeated by per-cell accessors.
 
-The C delivery passed 15/15 groups, retaining all B assertions and adding
-production M precision/ties, complete independent interfaces/projections,
-expanded malformed schema/canonical-zero checks, C candidate atomicity/retry,
-historical rebuilding, full output WorldType independence and complete M
-goldens. The test-only OwnershipOnly projection removes exactly the added C
-fields to preserve every original B assertion/vector. It does not rewrite
-fixtures or duplicate partition generation. Unsupported Influence remains absent.
+### Compatibility and atomicity evidence
 
-[C delivery](../../../engine/worldgen/layers/tectonics/delivery-c.md) records
-contracts, final logs, measurement methodology and native limitations. Run
---motion-performance for separate serial R+M phase/allocation measurements.
---export-motion-vectors <empty-directory> documents the explicit production
-fixture export and refuses to overwrite an existing directory's contents.
-Normal checks never export or update compatibility vectors. Native visual
-review and formal C acceptance remain pending.
-The historical B delivery was an audit submission; the later C request records owner acceptance of A/B.
+All original 15 R, 15 M, 15 Influence and 15 Mantle physical buffers and their
+manifests are unchanged. Historical checks now explicitly project schema-2
+output to canonical legacy R/M headers/lengths; they do not invoke a second
+generator. The added integration checks compare all original section words
+for all 60 size/seed/type cases, and compare complete new outputs against
+15 separate [schema-2 references](integrated-vectors/manifest.json).
+These total 24,794,180 logical bytes and 11,703,514 compressed bytes. All four
+WorldTypes were actually generated and compared; no duplicate type files.
+
+The historical 29-source numeric lock remains untouched. Only TectonicData
+and TectonicPlatesLayer have a separately recorded, owner-authorized
+[before/after source transition](integration-source-transition.json).
+The remaining 27 fingerprints, all four frozen profiles and their builders
+still match exactly. Both the main checks and independent binary auditor
+enforce the narrow transition; no general fingerprint bypass was introduced.
+
+The internal observer exposes phase names only, no buffers or context mutation.
+It is null in normal execution. Tests inject failures at all nineteen actual
+private boundaries, including full validation, the defensive copy and the
+point before Success. Every failure leaves Tectonics unpublished, Grid intact,
+and retry deterministic. Rebuilding retains historical complete snapshots.
+Concurrent/reentrant run, rebuild and finalization attempts are rejected by
+the existing CORE lease while Mantle is being computed. Malformed tests cover
+all header/profile words, overlapping/overflowing offsets, revisions/masks,
+nonfinite/noncanonical/range violations, complete field mismatch and lengths.
+
+### PERF-01: measured integrated cost
+
+Release .NET 10.0.13, Windows 10.0.26200, X64 OS/process, Intel64 Family 6
+Model 154 Stepping 3 (GenuineIntel), 16 logical processors, 10 MHz Stopwatch.
+Tiering was explicitly disabled for measurement only. Tests/builds finished
+before measurement. Twelve size/seed cases use {0,-1,MinValue,MaxValue}, one
+warmup plus three measured batches, one operation per phase: 96 raw rows,
+24 summaries. Timing/memory use Pangea; full regression proves equivalence
+across all four WorldTypes. No dedicated-machine guarantee or invented threshold.
+
+The normal public layer runs with no observer and no forced GC inside timers.
+Grid creation is outside. IntegratedStage includes CORE invocation/progress,
+R/M/Influence/Mantle, complete draft validation and the immutable copy.
+CheckedReader separately measures decoding an already published immutable
+result, including complete Gaussian and flux recomputation. Delegates/row
+recording, hashes and fixtures are outside allocation/timing counters; every
+measured result matches its complete schema-2 hash. Summaries use conventional
+medians, not means, and retain minima/maxima and allocations.
+
+Representative seed-0 values (milliseconds, three measured samples):
+
+| Size | Stage min / median / max | Reader min / median / max | Stage allocated bytes | Reader allocated bytes |
+| --- | --- | --- | ---: | ---: |
+| Small | 114.5803 / 115.8359 / 116.4673 | 39.5356 / 42.5036 / 42.5340 | 6690872 | 2051344 |
+| Medium | 274.9330 / 280.6187 / 301.3529 | 106.2441 / 106.4372 / 107.8494 | 14682544 | 4546880 |
+| Large | 594.8102 / 605.2221 / 608.7164 | 240.3322 / 240.9182 / 253.3322 | 25180048 | 8030968 |
+
+[Raw timing rows](experiments/e4-01/raw/timings.csv),
+[all summaries](experiments/e4-01/raw/summary.csv)
+and [environment/method](experiments/e4-01/raw/environment.json)
+retain every case. The cost of full checked reading is intentional; no
+trusted-builder shortcut or numerical optimization was silently introduced.
+PERF-01 now has integrated developer evidence, subject to independent review;
+no E5 performance acceptance or responsiveness guarantee is inferred.
+
+### MEM-01: simultaneous memory evidence
+
+Twelve fresh child processes, one per size/seed, execute the real pipeline
+without pipeline warmup. Each has 22 observations: after Grid baseline,
+nineteen private boundaries, published result and retained checked view.
+GC.GetTotalMemory(true) and GC heap-size snapshots observe actual simultaneous
+managed live data; OS PeakWorkingSet64 records the process high-water mark
+through generation/checked reading, before evidence serialization. Raw traces
+retain working set, GC heap size, live bytes and allocated-thread deltas.
+Timing and memory runs are separate because forced collections perturb cost.
+
+| Size, seed 0 | Payload bytes | Baseline live bytes | Maximum observed live delta | Retained view delta | OS working-set high-water bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small | 698024 | 274272 | 2038712 | 700248 | 37429248 |
+| Medium | 1541984 | 274280 | 4526632 | 1544208 | 40759296 |
+| Large | 2719504 | 274272 | 8001672 | 2721728 | 46198784 |
+
+For Large/0, the highest live observation is ImmutableCopy: 8,275,944 bytes
+absolute, versus 7,476,384 at ValidationMantle. The source packed array and
+defensive copy necessarily coexist during copying; GC.KeepAlive retains the
+source through the immediately adjacent observer to expose that real overlap.
+It does not add another copy. Across the four seeds, max-observed live deltas
+range 2,036,600..2,040,360 (Small), 4,526,632..4,531,912 (Medium), and
+7,991,592..8,001,672 (Large). Full
+[memory summaries and twelve traces](experiments/e4-01/raw/memory-summary.csv)
+are committed alongside raw child-process JSON/logs.
+
+**Limits:** allocations are not peaks; GC heap size includes fragmentation;
+live-byte observations contain small probe/row overhead and are approximate.
+Unmodified frozen builders' temporary scratch can peak between checkpoints.
+The exact global managed-live maximum is therefore not established. OS
+high-water is actual resident-process memory including runtime/startup/JIT,
+GC/probes and code, not a pure managed live-set figure. Do not sum phase
+allocations or subtract unrelated baselines to claim a peak. MEM-01 now has
+integrated simultaneous/process evidence, but closure and any further profiler
+or worst-case requirements remain for independent review/owner decision.
+
+### Validation and remaining work
+
+Final Release checks: Tectonics **37/37 groups**, including all 34 prior groups;
+60 CAL01/CAL02 historical controls; all 60 original buffers/section projections;
+isolated binary audit **15/15 Mantle files, 60/60 bindings, 2,900,000 words**;
+Grid V01-V06 with 1,160,000 geometry BFS plus 1,160,000 API BFS comparisons;
+Laboratory **19/19**; menu **16/16**. Engine/Game Release builds: zero warnings
+and errors. Game ProductVersion is v0.0.50, FileVersion 0.0.50.0. The preliminary
+targeted integration run reported one nullable tooling warning; it was fixed
+before the final full suite/builds and measurement (integration-initial.txt).
+
+[Validation logs](validation/e4-01/),
+[all affected files](validation/e4-01/files.csv)
+and [reproduction commands](readme.md)
+provide the audit entry points. Run the four custom headless projects with
+dotnet run --configuration Release, and build Engine/Game in Release.
+Use --integrated-performance with a new empty directory after other work ends.
+git diff --check and git diff HEAD^ HEAD --check validate whitespace.
+
+No Game source or visual design changed. The Laboratory regression only updates
+the expected published capabilities to 31 while preserving existing views and
+stage controls; E4-02 visualization remains pending. No native/DPI/GPU audit,
+other geographic layers, active WorldState, Saves, branch merge, E5, GATE-01 or
+Layer 01 closure was performed. Stop after publication for architectural review
+and independent audit; final acceptance belongs to the owner.
