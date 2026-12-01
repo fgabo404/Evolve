@@ -25,9 +25,18 @@ internal static class LaboratoryPresentation
             Lines(renderer, prompt, new(view.X + 8, view.Y + view.Height / 2, view.Width - 16, 50 * layout.Scale), layout.Scale, true);
         }
         else
-            Lines(renderer, session.SelectedView == GenerationStage.Tectonics
-                ? $"RUEDA: ZOOM | DERECHO: MOVER | F: AJUSTAR | B: LIMITES {(session.ShowBoundaries ? "SI" : "NO")} | V: FLECHAS {(session.ShowMotion ? "SI" : "NO")}" : "RUEDA: ZOOM | DERECHO: MOVER | F: AJUSTAR",
-                new(view.X + 8, view.Y + view.Height - 22 * layout.Scale, view.Width - 16, 20 * layout.Scale), layout.Scale, true);
+        {
+            string hint = "RUEDA: ZOOM | DERECHO: MOVER | F: AJUSTAR";
+            if (session.SelectedView == GenerationStage.Tectonics)
+            {
+                hint += $" | B: LIMITES {(session.ShowBoundaries ? "SI" : "NO")}";
+                if (session.TectonicView is TectonicView.Plates or TectonicView.Motion or TectonicView.MantleFlow)
+                    hint += $" | V: FLECHAS {(session.ShowMotion ? "SI" : "NO")}";
+            }
+            Lines(renderer, hint, new(view.X + 8, view.Y + view.Height - 42 * layout.Scale, view.Width - 16, 40 * layout.Scale), layout.Scale, true);
+            if (session.SelectedView == GenerationStage.Tectonics && session.Display is not null)
+                Legend(renderer, session, layout);
+        }
         renderer.Rectangle(0, 0, (float)layout.SidebarWidth, height, MainMenuStyle.Background);
         renderer.End();
 
@@ -52,7 +61,7 @@ internal static class LaboratoryPresentation
                     LaboratoryAction.WorldType => session.WorldType.ToString(),
                     LaboratoryAction.Seed => session.SeedText + (ui.EditingSeed ? "_" : ""),
                     LaboratoryAction.Randomize => "R",
-                    LaboratoryAction.View => session.SelectedView?.ToString() ?? "SIN DATOS",
+                    LaboratoryAction.View => session.ViewName,
                     LaboratoryAction.Fit => "AJUSTAR",
                     LaboratoryAction.Create => "CREAR SESION",
                     _ => "CONFIGURACION"
@@ -95,14 +104,14 @@ internal static class LaboratoryPresentation
                 {
                     LaboratoryAction.Size => Enum.GetNames<MapSize>(),
                     LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
-                    _ => ["Grid", "Tectonics"]
+                    _ => Enumerable.Range(0, TectonicDisplay.OptionCount).Select(TectonicDisplay.OptionName).ToArray()
                 };
-                for (int index = 0; index < options.Length; index++)
+                for (int index = ui.FirstOption; index < Math.Min(options.Length, ui.FirstOption + layout.VisibleOptions(options.Length)); index++)
                 {
-                    var bounds = layout.DropdownOption(popup, index, options.Length);
+                    var bounds = layout.DropdownOption(popup, index, options.Length, ui.FirstOption);
                     Card(renderer, bounds, ui.HighlightedOption == index);
                     Label(renderer, options[index], bounds, layout.Scale,
-                        popup == LaboratoryAction.View && !session.IsCompleted((GenerationStage)index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
+                        popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
                 }
             }
             renderer.End();
@@ -120,6 +129,49 @@ internal static class LaboratoryPresentation
             renderer.Rectangle((float)(layout.SidebarWidth - 5 * layout.Scale), (float)y, (float)(2 * layout.Scale), (float)thumb, MainMenuStyle.Border);
         }
         renderer.End();
+    }
+
+    private static void Legend(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
+    {
+        var viewport = layout.Viewport; double pixel = layout.Scale;
+        double width = Math.Max(1, Math.Min(330 * pixel, viewport.Width - 12 * pixel));
+        double height = Math.Max(1, Math.Min(118 * pixel, viewport.Height - 40 * pixel));
+        var bounds = new LaboratoryBounds(viewport.X + 6 * pixel, viewport.Y + 6 * pixel, width, height);
+        Card(renderer, bounds);
+        Label(renderer, session.ViewName, new(bounds.X, bounds.Y + 3 * pixel, width, 12 * pixel), pixel);
+        var mode = session.TectonicView; var display = session.Display!;
+        var scale = display.Scale(mode);
+        Label(renderer, scale.Unit, new(bounds.X, bounds.Y + 17 * pixel, width, 10 * pixel), pixel, MainMenuStyle.VersionText);
+        if (mode == TectonicView.Plates)
+        {
+            double swatch = (width - 12 * pixel) / 7;
+            for (byte plate = 0; plate < 14; plate++)
+            {
+                var color = TectonicVisualGeometry.Color(plate);
+                var cell = new LaboratoryBounds(bounds.X + 6 * pixel + plate % 7 * swatch, bounds.Y + (34 + plate / 7 * 18) * pixel, swatch - pixel, 16 * pixel);
+                renderer.Rectangle((float)cell.X, (float)cell.Y, (float)cell.Width, (float)cell.Height, new(color.X, color.Y, color.Z, 1));
+                Label(renderer, plate.ToString("00"), cell, pixel, new Color4(.06f,.09f,.12f,1), true);
+            }
+            Lines(renderer, "14 TERRITORIOS REALES\nB: LIMITES | V: MOVIMIENTO", new(bounds.X, bounds.Y + 76 * pixel, width, 36 * pixel), pixel);
+            return;
+        }
+        for (int index = 0; index < 48; index++)
+        {
+            var color = display.ColorAt(mode, scale.Minimum + (scale.Maximum - scale.Minimum) * index / 47d);
+            renderer.Rectangle((float)(bounds.X + 6 * pixel + index * (width - 12 * pixel) / 48), (float)(bounds.Y + 34 * pixel),
+                (float)((width - 12 * pixel) / 48 + .25), (float)(9 * pixel), new(color.X, color.Y, color.Z, 1));
+        }
+        Label(renderer, TectonicDisplay.Format(scale.Minimum), new(bounds.X, bounds.Y + 46 * pixel, width / 2, 10 * pixel), pixel);
+        Label(renderer, TectonicDisplay.Format(scale.Maximum), new(bounds.X + width / 2, bounds.Y + 46 * pixel, width / 2, 10 * pixel), pixel);
+        string note = mode switch
+        {
+            TectonicView.Motion => "FLECHAS: DIRECCION Y VELOCIDAD\nLONGITUD PROPORCIONAL; V: MOSTRAR",
+            TectonicView.MantleFlow => "FLECHAS: MUESTRA DE CELDAS REALES\nLONGITUD PROPORCIONAL A MAGNITUD\nX: ESTE | Y: SUR | V: MOSTRAR",
+            TectonicView.VerticalMotion => "- DESCENSO | 0 NEUTRO | + ASCENSO\nINDICADOR DISCRETO, NO VELOCIDAD",
+            TectonicView.MantlePotential => "NEGATIVO / CERO / POSITIVO\nESCALA SIMETRICA DEL RESULTADO",
+            _ => "CERO A MAXIMO DEL RESULTADO\nDIAGNOSTICO CINEMATICO, NO PRESION"
+        };
+        Lines(renderer, note, new(bounds.X, bounds.Y + 63 * pixel, width, Math.Max(1, height - 66 * pixel)), pixel);
     }
 
     private static void Card(PixelMenuRenderer renderer, LaboratoryBounds bounds, bool selected = false, bool enabled = true)

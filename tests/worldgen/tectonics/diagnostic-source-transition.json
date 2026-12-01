@@ -1,0 +1,7 @@
+{
+    "Authorization":  "WG-01-E4-02 MINOR-01; stage-specific diagnostics only",
+    "BaselineCommit":  "3cdb01802dcb8039ce81007db8e6734d8303d839",
+    "Path":  "engine/worldgen/layers/tectonics/TectonicPlatesLayer.cs",
+    "BeforeNormalizedSha256":  "AED5B50964C4271F3349B5BF3E1076634E9D76D6B4C7295EBD7586B0692C867A",
+    "AfterNormalizedSha256":  "1ED37E01715A83BB86602F1351C7A27F775E3A38DDBE6721E6C15092AAF658C5"
+}

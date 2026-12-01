@@ -30,7 +30,18 @@ internal static class TectonicIntegrationChecks
         Require(rows.Length==2,"Unexpected numeric source exception count.");
         var row=rows.Single(item=>item.GetProperty("Path").GetString()==path);
         Require(row.GetProperty("BeforeNormalizedSha256").GetString()==previous,"Historical dependency hash was replaced.");
-        return row.GetProperty("AfterNormalizedSha256").GetString()!;
+        string expected=row.GetProperty("AfterNormalizedSha256").GetString()!;
+        string diagnostic=Path.Combine(root,"tests/worldgen/tectonics/diagnostic-source-transition.json");
+        if(path=="engine/worldgen/layers/tectonics/TectonicPlatesLayer.cs" && File.Exists(diagnostic))
+        {
+            using var followup=JsonDocument.Parse(File.ReadAllText(diagnostic));var change=followup.RootElement;
+            Require(change.GetProperty("Authorization").GetString()=="WG-01-E4-02 MINOR-01; stage-specific diagnostics only" &&
+                change.GetProperty("BaselineCommit").GetString()=="3cdb01802dcb8039ce81007db8e6734d8303d839" &&
+                change.GetProperty("Path").GetString()==path && change.GetProperty("BeforeNormalizedSha256").GetString()==expected,
+                "Unknown diagnostic source transition.");
+            expected=change.GetProperty("AfterNormalizedSha256").GetString()!;
+        }
+        return expected;
     }
 
     internal static byte[] Bytes(LayerData<uint> words)
@@ -194,5 +205,34 @@ internal static class TectonicIntegrationChecks
         finally{release.Set();}work.GetAwaiter().GetResult();
         Require(active.GetProgress().GetStatus(GenerationStage.Tectonics)==GenerationStageStatus.Completed,"Concurrent/reentrant rejection damaged pipeline.");
         Console.WriteLine($"E4 ATOMIC: {Steps.Length} private boundaries failed/retried/rebuilt without partial publication; historical snapshots and concurrent/reentrant rejection passed.");
+    }
+
+    internal static void Diagnostics()
+    {
+        string[] labels=["R partition","R partition","M motion","M boundaries","Influence sources","Influence distances",
+            "Influence propagation","Mantle generation","encoding","R/M validation","profile validation","Influence sources validation",
+            "Influence distances validation","Influence field validation","Mantle potential validation","Mantle flow validation",
+            "complete candidate validation","immutable copy","completion"];
+        for(int index=0;index<Steps.Length;index++)
+        foreach(bool argumentFailure in new[]{true,false})
+        {
+            bool inject=true;string step=Steps[index];
+            var runner=Orchestrator(new TectonicPlatesLayer(current=>
+            {
+                if(inject && current==step)
+                {
+                    inject=false;
+                    if(argumentFailure)throw new ArgumentException("diagnostic probe");
+                    throw new InvalidOperationException("diagnostic probe");
+                }
+            }));
+            var context=runner.CreateGeneration(Request(MapSize.Small));runner.RunNext(context);var grid=context.GetLayerData(GenerationStage.Grid);
+            var progress=runner.RunNext(context);string message=progress.GetFailure(GenerationStage.Tectonics)??"";
+            Require(progress.GetStatus(GenerationStage.Tectonics)==GenerationStageStatus.Failed && message.Contains(labels[index],StringComparison.Ordinal) &&
+                message.Contains("diagnostic probe",StringComparison.Ordinal) && !message.Contains("Invalid tectonic partition",StringComparison.Ordinal) &&
+                context.GetLayerData(GenerationStage.Tectonics) is null && ReferenceEquals(grid,context.GetLayerData(GenerationStage.Grid)),"Wrong failure phase or partial publication.");
+            runner.RunNext(context);Require(context.GetProgress().GetStatus(GenerationStage.Tectonics)==GenerationStageStatus.Completed,"Diagnostic failure damaged retry.");
+        }
+        Console.WriteLine("E4-02 DIAGNOSTICS: 38 phase-tagged argument/exception failures, intact Grid, no partial publication and deterministic retry passed.");
     }
 }

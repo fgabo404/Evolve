@@ -19,6 +19,11 @@ internal sealed class LaboratorySession
     public GenerationContext? Context { get; private set; }
     public HexGridData? Grid { get; private set; }
     public TectonicData? Tectonics { get; private set; }
+    public TectonicDisplay? Display { get; private set; }
+    public TectonicView TectonicView { get; private set; } = TectonicView.Plates;
+    private LayerData? tectonicPublication;
+    private LayerData? gridPublication;
+    public string ViewName => SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
     public bool ShowBoundaries { get; private set; } = true;
     public bool ShowMotion { get; private set; } = true;
     public int? SelectedCell { get; private set; }
@@ -84,6 +89,7 @@ internal sealed class LaboratorySession
         Context = null;
         Grid = null;
         Tectonics = null;
+        Display = null; tectonicPublication = gridPublication = null; TectonicView = TectonicView.Plates;
         SelectedCell = null;
         SelectedView = null;
         Notice = "CONFIGURE Y CREE UNA NUEVA SESION.";
@@ -99,6 +105,7 @@ internal sealed class LaboratorySession
         Context = orchestrator.CreateGeneration(request!);
         Grid = null;
         Tectonics = null;
+        Display = null; tectonicPublication = gridPublication = null; TectonicView = TectonicView.Plates;
         SelectedCell = null;
         SelectedView = null;
         Notice = "SESION CREADA. GRID PENDIENTE.";
@@ -108,6 +115,7 @@ internal sealed class LaboratorySession
     // Advance exactly one eligible Laboratory stage; unavailable capabilities never execute.
     public bool RunNextStage()
     {
+        RefreshPublishedData();
         if (!CanAdvance)
         {
             Notice = Context is null ? "PRIMERO CREE UNA SESION." : "LA SIGUIENTE ETAPA NO ESTA DISPONIBLE.";
@@ -135,11 +143,54 @@ internal sealed class LaboratorySession
         var data = Context!.GetLayerData(GenerationStage.Grid) as LayerData<HexGridDescriptor>;
         if (data is null || data.Count != 1 || data[0].Size != Context.Request.Settings.MapSize)
             throw new InvalidOperationException("Published Grid does not match the immutable request.");
-        Grid ??= data[0].ToGridData();
+        if (!ReferenceEquals(gridPublication, data))
+        {
+            Grid = data[0].ToGridData(); gridPublication = data;
+            Tectonics = null; Display = null; tectonicPublication = null; SelectedCell = null;
+        }
         if (stage == GenerationStage.Tectonics)
-            Tectonics ??= TectonicData.FromLayerData(Context.GetLayerData(stage)!, Grid);
+        {
+            var activeGrid = Grid ?? throw new InvalidOperationException("Published Grid view is unavailable.");
+            var published = Context.GetLayerData(stage)!;
+            if (!ReferenceEquals(tectonicPublication, published))
+            {
+                Tectonics = TectonicData.FromLayerData(published, activeGrid);
+                Display = new TectonicDisplay(Tectonics); tectonicPublication = published;
+            }
+            if (!Display!.IsAvailable(TectonicView)) TectonicView = TectonicView.Plates;
+        }
         SelectedView = stage;
         return true;
+    }
+
+    public bool CanSelectViewOption(int option) => option == 0 ? IsCompleted(GenerationStage.Grid) :
+        option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) &&
+        Display?.IsAvailable((TectonicView)(option - 1)) == true;
+    public bool SelectViewOption(int option) => option == 0 ? SelectView(GenerationStage.Grid) :
+        option > 0 && option < TectonicDisplay.OptionCount && SelectTectonicView((TectonicView)(option - 1));
+    public bool SelectTectonicView(TectonicView view)
+    {
+        if (!Enum.IsDefined(view)) throw new ArgumentOutOfRangeException(nameof(view));
+        RefreshPublishedData();
+        if (!IsCompleted(GenerationStage.Tectonics) || Display?.IsAvailable(view) != true) return false;
+        TectonicView = view; SelectedView = GenerationStage.Tectonics; return true;
+    }
+
+    // Rebuild/invalidation belongs to CORE. Project it into cached display references before rendering,
+    // so externally rebuilt or failed contexts never keep a stale geographic image on screen.
+    public void RefreshPublishedData()
+    {
+        if (Grid is not null && (!IsCompleted(GenerationStage.Grid) || !ReferenceEquals(gridPublication, Context!.GetLayerData(GenerationStage.Grid))))
+        {
+            Grid = null; Tectonics = null; Display = null; tectonicPublication = gridPublication = null; SelectedCell = null; SelectedView = null;
+            if (IsCompleted(GenerationStage.Grid)) SelectView(GenerationStage.Grid);
+        }
+        else if (Tectonics is not null && (!IsCompleted(GenerationStage.Tectonics) ||
+            !ReferenceEquals(tectonicPublication, Context!.GetLayerData(GenerationStage.Tectonics))))
+        {
+            Tectonics = null; Display = null; tectonicPublication = null;
+            if (SelectedView == GenerationStage.Tectonics) SelectedView = Grid is not null ? GenerationStage.Grid : null;
+        }
     }
 
     public void ToggleBoundaries() => ShowBoundaries = !ShowBoundaries;
@@ -154,8 +205,26 @@ internal sealed class LaboratorySession
         if (SelectedView == GenerationStage.Tectonics && Tectonics is { } tectonics)
         {
             byte owner = tectonics.GetPlateId(id);
-            var plate = tectonics.GetPlate(owner); var motion = tectonics.GetMotion(owner);
-            text += FormattableString.Invariant($"\nPLATEID: {owner}\nCELDAS: {plate.CellCount} ({100d * plate.CellCount / grid.CellCount:F2}%)\nDIRECCION: {motion.DirectionDegrees:F2} GRADOS\nVELOCIDAD: {motion.SpeedCmPerYear:F3} CM/ANO\nINFLUENCIAS: NO DISPONIBLES");
+            var plate = tectonics.GetPlate(owner);
+            text += FormattableString.Invariant($"\nPLATEID: {owner}\nCELDAS: {plate.CellCount} ({100d * plate.CellCount / grid.CellCount:F2}%)");
+            if (tectonics.HasMotion)
+            {
+                var motion = tectonics.GetMotion(owner);
+                text += FormattableString.Invariant($"\nDIRECCION: {motion.DirectionDegrees:G17} GRADOS\nVELOCIDAD: {motion.SpeedCmPerYear:G17} CM/ANO");
+            }
+            else text += "\nMOVIMIENTO: NO DISPONIBLE";
+            if (tectonics.HasInfluence)
+            {
+                var value = tectonics.GetInfluence(id);
+                text += FormattableString.Invariant($"\nDIST. LIMITE: {value.DistanceToBoundary} PASOS\nC: {value.Compression:G9}\nE: {value.Extension:G9}\nCIZALLA: {value.Shear:G9}\nC/E/S: CM/ANO EQUIVALENTES");
+            }
+            else text += "\nINFLUENCIAS: NO DISPONIBLES";
+            if (tectonics.HasMantle)
+            {
+                var value = tectonics.GetMantle(id);
+                text += FormattableString.Invariant($"\nPOTENCIAL: {value.Potential:G9}\nFLUJO X: {value.FlowX:G9}\nFLUJO Y: {value.FlowY:G9}\nMAGNITUD: {value.Magnitude:G17}\nVERTICAL: {value.SignedVertical:G9}\nASCENSO: {value.Upwelling:G9}\nDESCENSO: {value.Downwelling:G9}\nMANTLE: ADIMENSIONAL");
+            }
+            else text += "\nMANTLE: NO DISPONIBLE";
         }
         return text;
     }

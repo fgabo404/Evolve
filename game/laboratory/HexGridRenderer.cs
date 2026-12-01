@@ -14,6 +14,9 @@ internal sealed class HexGridRenderer : IDisposable
     private int vertexCount, overlayCount;
     private int fillArray, fillBuffer, boundaryArray, boundaryBuffer, arrowArray, arrowBuffer;
     private int boundaryCount, arrowCount;
+    private int colorBuffer;
+    private TectonicView? coloredView;
+    private float[] plateArrows = [];
     private int[] starts = [], counts = [];
     private TectonicData? tectonics;
     private HexGridData? grid;
@@ -28,6 +31,10 @@ internal sealed class HexGridRenderer : IDisposable
             CreateBuffer(out fillArray, out fillBuffer);
             CreateBuffer(out boundaryArray, out boundaryBuffer);
             CreateBuffer(out arrowArray, out arrowBuffer);
+            colorBuffer = GL.GenBuffer();
+            GL.BindVertexArray(fillArray);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
+            GL.VertexAttribPointer(1, 4, VertexAttribPointerType.UnsignedByte, true, sizeof(uint), 0);
         }
         catch { Dispose(); throw; }
     }
@@ -45,20 +52,36 @@ internal sealed class HexGridRenderer : IDisposable
 
     public void Synchronize(LaboratorySession session)
     {
+        session.RefreshPublishedData();
         if (!ReferenceEquals(tectonics, session.Tectonics))
         {
             tectonics = session.Tectonics;
             boundaryCount = arrowCount = 0;
             starts = counts = [];
+            coloredView = null; plateArrows = [];
             if (tectonics is not null && session.Grid is { } publishedGrid)
             {
                 var mesh = TectonicVisualGeometry.Build(publishedGrid, tectonics);
                 Upload(fillBuffer, mesh.Positions);
                 Upload(boundaryBuffer, mesh.Boundaries);
                 Upload(arrowBuffer, mesh.Arrows);
+                plateArrows = mesh.Arrows;
                 starts = mesh.Starts; counts = mesh.Counts;
                 boundaryCount = mesh.Boundaries.Length / 2; arrowCount = mesh.Arrows.Length / 2;
             }
+        }
+        if (tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
+        {
+            coloredView = session.TectonicView;
+            if (coloredView != TectonicView.Plates)
+            {
+                uint[] colors = TectonicFieldGeometry.Colors(display, coloredView.Value, starts);
+                GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
+                GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
+            }
+            float[] arrows = coloredView == TectonicView.Plates ? plateArrows :
+                coloredView is TectonicView.Motion or TectonicView.MantleFlow ? TectonicFieldGeometry.Arrows(map, display, coloredView.Value) : [];
+            Upload(arrowBuffer, arrows); arrowCount = arrows.Length / 2;
         }
         if (!ReferenceEquals(grid, session.Grid))
         {
@@ -99,16 +122,26 @@ internal sealed class HexGridRenderer : IDisposable
             if (tectonicView)
             {
                 GL.BindVertexArray(fillArray);
-                for (byte plate = 0; plate < 14; plate++)
+                if (session.TectonicView != TectonicView.Plates)
                 {
-                    var color = TectonicVisualGeometry.Color(plate);
-                    Tint(new Color4(color.X, color.Y, color.Z, 1));
-                    GL.DrawArrays(PrimitiveType.Triangles, starts[plate], counts[plate]);
+                    GL.EnableVertexAttribArray(1);
+                    GL.DrawArrays(PrimitiveType.Triangles, 0, counts.Sum());
+                }
+                else
+                {
+                    GL.DisableVertexAttribArray(1);
+                    for (byte plate = 0; plate < 14; plate++)
+                    {
+                        var color = TectonicVisualGeometry.Color(plate);
+                        Tint(new Color4(color.X, color.Y, color.Z, 1));
+                        GL.DrawArrays(PrimitiveType.Triangles, starts[plate], counts[plate]);
+                    }
                 }
             }
             // Reuse the same static Grid buffer over every layer; overlays and selection stay above it.
             DrawLines(vertexArray, vertexCount, tectonicView
-                ? new Color4(.20f, .25f, .29f, 1) : new Color4(0.38f, 0.47f, 0.51f, 1));
+                ? session.TectonicView == TectonicView.Plates ? new Color4(.20f, .25f, .29f, 1) : new Color4(.10f,.14f,.19f,1)
+                : new Color4(0.38f, 0.47f, 0.51f, 1));
             if (tectonicView)
             {
                 if (session.ShowBoundaries) DrawLines(boundaryArray, boundaryCount, new Color4(.09f,.12f,.17f,1));
@@ -149,10 +182,12 @@ internal sealed class HexGridRenderer : IDisposable
         if (fillBuffer != 0) GL.DeleteBuffer(fillBuffer);
         if (boundaryBuffer != 0) GL.DeleteBuffer(boundaryBuffer);
         if (arrowBuffer != 0) GL.DeleteBuffer(arrowBuffer);
+        if (colorBuffer != 0) GL.DeleteBuffer(colorBuffer);
         if (fillArray != 0) GL.DeleteVertexArray(fillArray);
         if (boundaryArray != 0) GL.DeleteVertexArray(boundaryArray);
         if (arrowArray != 0) GL.DeleteVertexArray(arrowArray);
         fillBuffer = boundaryBuffer = arrowBuffer = fillArray = boundaryArray = arrowArray = 0;
+        colorBuffer = 0;
         vertexBuffer = overlayBuffer = vertexArray = overlayArray = 0;
     }
 }

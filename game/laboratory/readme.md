@@ -1,5 +1,42 @@
 # World Generation Laboratory
 
+## Current E4-02 delivery (v0.0.51, pending audit/owner acceptance)
+
+The owner authorized eight real Tectonics views: Plates, Motion, Compression,
+Extension, Shear, MantlePotential, MantleFlow and VerticalMotion. Grid remains
+the separate ninth dropdown entry. [E4-02 report](e4-02.md) records final
+evidence; earlier inactive-Influence statements below are historical.
+
+All modes read one published TectonicData; switching never calls RunNext or
+changes camera, Grid, selection or context. Eight small range records are cached
+per result. Colors use actual result maxima; signed fields use symmetric ranges
+with neutral zero. Legends distinguish cm/year-equivalent C/E/S from dimensionless
+Mantle. Vertical intensity remains resolution-dependent, not physical velocity.
+Motion arrows scale by stored speed. Flow arrows sample 800/903/968 actual cells
+for Small/Medium/Large, without interpolation or averaging. Their direction and
+relative length use published X/east, Y/south and magnitude; zero vectors draw no
+arrow. Grid remains visible with boundaries, white vectors and selection above it.
+
+The scrollable cell card shows published floats with G9 and doubles with G17,
+plus CellId, geography, plate/area, motion, boundary steps, C/E/S and all Mantle
+channels. Legacy results disable absent modes instead of inventing zeros.
+The selector supports pointer, Up/Down/Enter and wheel scrolling; clipping and
+hit bounds agree at short/DPI-scaled sizes. Rebuilds discard stale cache
+references, including Grid replacement between frames. Existing manual stages,
+back/menu, zoom/pan/selection and unavailable INICIAR remain unchanged.
+
+The same position/Grid buffers are reused. One RGBA8 color buffer updates only
+on mode/result changes, using 1.44/3.24/5.76 MB for the three sizes; one arrow
+buffer is reused. No world mesh/field rebuild occurs per frame. Storage retention
+policy remains unchanged. INFO-02 and MEM-01 remain OPEN; PERF-01 is pending E5.
+GATE-01/native/DPI/driver-lifecycle limitations are not closed.
+
+Developer checks: 24/24 Laboratory, 38/38 Tectonics, Grid regressions, 16/16 menu
+and clean Release builds. [Actual hidden-context images](../../tests/laboratory/validation/e4-02/visual/)
+cover all eight modes in all sizes, selection/zoom, compact and scale-2 layouts.
+These are developer offscreen rendering checks, not native-event/DPI-transition
+validation, a framerate guarantee or formal owner visual approval.
+
 **Status:** LAB-GRID-02 including FIX01 formally accepted by the owner, as confirmed in the WG-00-D authorization. Two non-blocking observations remain open below.
 **Branch:** `world-grid`.
 **FIX01 baseline:** `v0.0.33`, `ceaa289018b1a56eafe3417a0d64e6b4fb3c5b70`.

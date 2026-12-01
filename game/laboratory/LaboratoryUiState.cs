@@ -10,11 +10,12 @@ internal sealed class LaboratoryUiState
     public LaboratoryAction? Dropdown { get; private set; }
     public double Scroll { get; private set; }
     public int HighlightedOption { get; private set; }
+    public int FirstOption { get; private set; }
     public int OptionCount => Dropdown switch
     {
         LaboratoryAction.Size => Enum.GetValues<MapSize>().Length,
         LaboratoryAction.WorldType => Enum.GetValues<WorldType>().Length,
-        LaboratoryAction.View => 2,
+        LaboratoryAction.View => TectonicDisplay.OptionCount,
         _ => 0
     };
 
@@ -24,14 +25,30 @@ internal sealed class LaboratoryUiState
             throw new ArgumentOutOfRangeException(nameof(action));
         Dropdown = Dropdown == action ? null : action;
         HighlightedOption = 0;
+        FirstOption = 0;
         EditingSeed = false;
     }
 
-    public void CloseTransient() { Dropdown = null; EditingSeed = false; HighlightedOption = 0; }
+    public void CloseTransient() { Dropdown = null; EditingSeed = false; HighlightedOption = 0; FirstOption = 0; }
     public void Reset() { CloseTransient(); Scroll = 0; }
-    public void MoveOption(int direction)
+    public void MoveOption(int direction, LaboratoryLayout? layout = null)
     {
         if (OptionCount > 0) HighlightedOption = (HighlightedOption + direction % OptionCount + OptionCount) % OptionCount;
+        if (layout is not null) EnsureVisible(layout);
+    }
+
+    public void EnsureVisible(LaboratoryLayout layout)
+    {
+        int visible = layout.VisibleOptions(OptionCount);
+        if (HighlightedOption < FirstOption) FirstOption = HighlightedOption;
+        if (HighlightedOption >= FirstOption + visible) FirstOption = HighlightedOption - visible + 1;
+        FirstOption = Math.Clamp(FirstOption, 0, Math.Max(0, OptionCount - visible));
+    }
+    public void ScrollOptions(int direction, LaboratoryLayout layout)
+    {
+        int visible = layout.VisibleOptions(OptionCount);
+        FirstOption = Math.Clamp(FirstOption + direction, 0, Math.Max(0, OptionCount - visible));
+        HighlightedOption = Math.Clamp(HighlightedOption, FirstOption, Math.Min(OptionCount - 1, FirstOption + visible - 1));
     }
     public void HoverOption(int index)
     {
@@ -44,5 +61,5 @@ internal sealed class LaboratoryUiState
     }
 
     public LaboratoryHit? HitTest(LaboratoryLayout layout, double x, double y) =>
-        layout.HitTest(x, y, Dropdown, OptionCount);
+        layout.HitTest(x, y, Dropdown, OptionCount, FirstOption);
 }

@@ -17,5 +17,9 @@
     <Compile Include="../../game/laboratory/GridCamera.cs" Link="Production/GridCamera.cs" />
     <Compile Include="../../game/laboratory/GridVisualGeometry.cs" Link="Production/GridVisualGeometry.cs" />
     <Compile Include="../../game/laboratory/TectonicVisualGeometry.cs" Link="Production/TectonicVisualGeometry.cs" />
+    <Compile Include="../../game/laboratory/TectonicView.cs" Link="Production/TectonicView.cs" />
+    <Compile Include="../../game/laboratory/TectonicDisplay.cs" Link="Production/TectonicDisplay.cs" />
+    <Compile Include="../../game/laboratory/TectonicFieldGeometry.cs" Link="Production/TectonicFieldGeometry.cs" />
+    <None Include="../worldgen/tectonics/motion-vectors/Small-0.words" Link="legacy-m.words" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

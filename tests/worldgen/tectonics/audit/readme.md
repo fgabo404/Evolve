@@ -14,6 +14,10 @@ the historical lock and all four numerical profiles/references remain unchanged.
 The auditor checks this narrow authorization when present; the other 27 source
 dependencies must still match exactly. This changes no binary reference check.
 
+E4-02 adds one explicit chained diagnostic-source-transition.json for
+TectonicPlatesLayer only, rooted at the E4-01 commit and requiring its exact
+previous source hash. It changes message context, not profiles or buffers.
+
 From the repository root, with a new empty report directory:
 
 ```powershell
@@ -34,7 +38,7 @@ standalone verification (no production project will be built by this tool):
 
 ```powershell
 New-Item -ItemType Directory -Force .\output | Out-Null
-git archive --format=zip --output=output/Evolve-E3-FIX01-audit.zip HEAD architecture.MD VERSION engine/worldgen definitions/worldgen tests/worldgen/tectonics/audit tests/worldgen/tectonics/mantle-verification-lock.json tests/worldgen/tectonics/integration-source-transition.json tests/worldgen/tectonics/mantle-candidate-vectors tests/worldgen/tectonics/vectors tests/worldgen/tectonics/motion-vectors tests/worldgen/tectonics/influence-vectors
+git archive --format=zip --output=output/Evolve-E3-FIX01-audit.zip HEAD architecture.MD VERSION engine/worldgen definitions/worldgen tests/worldgen/tectonics/audit tests/worldgen/tectonics/mantle-verification-lock.json tests/worldgen/tectonics/integration-source-transition.json tests/worldgen/tectonics/diagnostic-source-transition.json tests/worldgen/tectonics/mantle-candidate-vectors tests/worldgen/tectonics/vectors tests/worldgen/tectonics/motion-vectors tests/worldgen/tectonics/influence-vectors
 Get-FileHash .\output\Evolve-E3-FIX01-audit.zip -Algorithm SHA256
 Expand-Archive -LiteralPath .\output\Evolve-E3-FIX01-audit.zip -DestinationPath .\output\mantle-audit-source
 dotnet run --project .\output\mantle-audit-source\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release -- .\output\mantle-audit-source\tests\worldgen\tectonics .\output\mantle-audit-transport-report

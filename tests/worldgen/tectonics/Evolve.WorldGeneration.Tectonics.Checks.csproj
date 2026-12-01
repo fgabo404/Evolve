@@ -9,6 +9,7 @@
     <Compile Remove="audit/**/*.cs" />
     <None Update="mantle-verification-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="integration-source-transition.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="diagnostic-source-transition.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="integrated-vectors/**/*" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <None Update="vectors/**/*" CopyToOutputDirectory="PreserveNewest" />

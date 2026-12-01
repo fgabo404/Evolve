@@ -1,0 +1,6 @@
+GL_VENDOR=NVIDIA Corporation; GL_RENDERER=NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2; GL_VERSION=3.3.0 NVIDIA 592.00
+OS=Microsoft Windows 10.0.26200; runtime=.NET 10.0.13; hidden context; no native input approval
+PASS GPU Small: eight real fields, persistent Grid/publication, selection, zoom/pan and cached packed colors rendered.
+PASS GPU Medium: eight real fields, persistent Grid/publication, selection, zoom/pan and cached packed colors rendered.
+PASS GPU Large: eight real fields, persistent Grid/publication, selection, zoom/pan and cached packed colors rendered.
+PASS GPU explicit test-context disposal; native EvolveWindow shutdown/DPI/input/retention still pending.

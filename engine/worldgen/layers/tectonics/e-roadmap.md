@@ -95,6 +95,13 @@ E3-FINAL/E4/E5 require separate authorization. GATE-01 remains partially open.
 
 ## E4 - Integration and Laboratory
 
+**E4-02 implemented for review:** owner authorization at v0.0.50 permits eight
+real Laboratory views and stage-specific diagnostics for E4-01 MINOR-01.
+See [visual delivery](../../../../game/laboratory/e4-02.md). Frozen profiles,
+CORE, Grid and historical buffers remain unchanged. INFO-02/MEM-01 remain open;
+PERF-01 is pending E5. E4-03/E5/GATE-01 closure remain unauthorized. This is not
+independent or owner acceptance.
+
 **E4-01 implemented, submitted for review:** the owner expressly authorized
 atomic R/M/Influence/Mantle integration at v0.0.49. Normal output is schema
 2/features 31, with schema-1 read compatibility, typed values, full validation

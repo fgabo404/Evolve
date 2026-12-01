@@ -1,5 +1,16 @@
 # Laboratory-only Interface Checks
 
+**E4-02:** the current executable runs 24 checks, retaining all prior 19.
+It additionally links TectonicView, TectonicDisplay and TectonicFieldGeometry:
+eight exhaustive value/color mappings, actual range extrema, glyph directions
+and proportional lengths, nine-option popup/DPI/hit behavior, immutable view
+switching, failure/retry/rebuild and legacy unavailable fields. Expectations
+come from actual published data; no OpenTK is loaded by headless checks.
+The linked legacy M fixture remains unchanged. See
+[delivery](../../game/laboratory/e4-02.md) and
+[offscreen GPU evidence](validation/e4-02/readme.md). Developer rendering evidence
+does not replace native input/DPI/driver lifecycle review or owner acceptance.
+
 ```powershell
 dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release
 ```
@@ -7,7 +18,7 @@ dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --config
 This .NET 10 executable links production WorldConfiguration, LaboratorySession,
 LaboratoryUiState, LaboratoryLayout, GridCamera, GridVisualGeometry and menu
 button identities. It references actual Engine/Definitions and loads no OpenTK.
-All 18 named checks must pass for exit code zero.
+All 24 named checks must pass for exit code zero (the original delivery had 18).
 
 Coverage retains numeric seeds, enum cycling, real Grid across 24 configurations,
 metadata replacement, canonical selection, camera/picking/outlines and headless

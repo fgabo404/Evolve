@@ -27,7 +27,12 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("explicit seed randomization creates valid requests", Randomization),
     ("dropdown navigation and scrolling agree with hit detection", Dropdowns),
     ("completed views and inspection survive LAB reopening", SharedInspection),
-    ("real Tectonics data, colors, geometry, arrows and inspection", TectonicInspection)
+    ("real Tectonics data, colors, geometry, arrows and inspection", TectonicInspection),
+    ("eight real field views, exact values/scales/colors and no generation on selection", LaboratoryDynamicsChecks.Views),
+    ("motion and sampled Mantle glyphs preserve published direction and magnitude", LaboratoryDynamicsChecks.Arrows),
+    ("nine-option popup remains reachable with keyboard, wheel, resize and DPI", LaboratoryDynamicsChecks.Popups),
+    ("rebuild/failure/navigation discard stale fields without changing the camera or Grid", LaboratoryDynamicsChecks.Lifecycle),
+    ("legacy data disables missing field views instead of inventing values", LaboratoryDynamicsChecks.Legacy)
 ];
 int failures = 0;
 foreach (var (name, check) in checks)
@@ -480,7 +485,7 @@ static void TectonicInspection()
         session.SelectView(GenerationStage.Grid); session.SelectView(GenerationStage.Tectonics);
         Require(camera.ToScreen(100, 50) == transform && ReferenceEquals(session.Grid, grid), "View switch requires a different Grid/camera.");
         var layout = new LaboratoryLayout(800, 500, double.MaxValue, 2, true);
-        Require(layout.InformationHeight == 166 && layout.Card(610, layout.InformationHeight).Y + 166 * layout.Scale <=
+        Require(layout.InformationHeight >= 260 && layout.Card(610, layout.InformationHeight).Y + layout.InformationHeight * layout.Scale <=
             layout.SidebarClip.Y + layout.SidebarClip.Height, "Plate information cannot be reached by scrolling.");
         session.SetSeedText("1");
         Require(session.Tectonics is null && session.Grid is null, "Changed request retained stale Tectonics.");

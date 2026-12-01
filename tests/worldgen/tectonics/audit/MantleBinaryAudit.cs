@@ -124,6 +124,15 @@ internal static class MantleBinaryAudit
                 var change=permitted.Single(row=>Text(row,"Path")==relative);
                 Check(Text(change,"BeforeNormalizedSha256")==expectedHash,"Historical source lock was replaced.");
                 expectedHash=Text(change,"AfterNormalizedSha256");
+                string diagnosticPath=Path.Combine(directory,"diagnostic-source-transition.json");
+                if(relative=="engine/worldgen/layers/tectonics/TectonicPlatesLayer.cs" && File.Exists(diagnosticPath))
+                {
+                    using var diagnostic=JsonDocument.Parse(File.ReadAllText(diagnosticPath));var fix=diagnostic.RootElement;
+                    Check(Text(fix,"Authorization")=="WG-01-E4-02 MINOR-01; stage-specific diagnostics only" &&
+                        Text(fix,"BaselineCommit")=="3cdb01802dcb8039ce81007db8e6734d8303d839" && Text(fix,"Path")==relative &&
+                        Text(fix,"BeforeNormalizedSha256")==expectedHash,"Unknown diagnostic source transition.");
+                    expectedHash=Text(fix,"AfterNormalizedSha256");
+                }
             }
             Check(Hash(Encoding.UTF8.GetBytes(normalized))==expectedHash,"Dependency fingerprint differs: "+relative); dependencies++;
         }

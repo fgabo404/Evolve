@@ -20,6 +20,8 @@ No implementa reglas ni cálculos de simulación.
   state for manual LAB. Normal game creation remains unimplemented.
   WG-01-C adds real published Tectonics, static plate fills/boundaries/motion
   arrows and selected-plate information using the same window and camera.
+  E4-02 adds eight views over published integrated dynamics, field legends,
+  packed colors and sampled real flow vectors, without generation logic.
   Its [readme](laboratory/readme.md) and [roadmap](laboratory/roadmap.md) document
   engine boundaries, controls and pending visual acceptance.
 - `readme.md` and `audit.md` stay in the root of `game/`.

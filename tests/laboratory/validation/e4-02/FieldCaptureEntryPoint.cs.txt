@@ -1,0 +1,122 @@
+// Captures the actual Laboratory renderer/presentation on one hidden OpenGL context for E4-02 evidence.
+// Uses reflection only in this isolated harness; it does not simulate native input or approve GPU lifecycle.
+using System.Buffers.Binary;
+using System.IO.Compression;
+using System.Reflection;
+using System.Text;
+using Evolve.Definitions.WorldGeneration;
+using Evolve.Engine.WorldGeneration;
+using Evolve.Engine.WorldGeneration.Layers.Grid;
+using OpenTK.Graphics.OpenGL4;
+using OpenTK.Mathematics;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+
+internal static class FieldCaptureEntryPoint
+{
+    private const BindingFlags All=BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+    private static readonly Assembly Game=Assembly.Load("Evolve.Game");
+    private static Type Type(string name)=>Game.GetType("Evolve.Game."+name,true)!;
+    private static object New(string name,params object?[] args)=>Activator.CreateInstance(Type(name),All,null,args,null)!;
+    private static object? Call(object target,string name,params object[] args)=>target.GetType().GetMethod(name,All)!.Invoke(target,args);
+    private static object? Property(object target,string name)=>target.GetType().GetProperty(name,All)!.GetValue(target);
+    private static int Buffer(object target,string name)=>(int)target.GetType().GetField(name,All)!.GetValue(target)!;
+    private static void Require(bool value,string message){if(!value)throw new InvalidOperationException(message);}
+
+    [STAThread]
+    private static void Main(string[] args)
+    {
+        string directory=Path.GetFullPath(args.Single());Directory.CreateDirectory(directory);
+        using var window=new NativeWindow(new NativeWindowSettings{ClientSize=new Vector2i(1280,720),StartVisible=false,StartFocused=false,
+            API=ContextAPI.OpenGL,APIVersion=new Version(3,3),Profile=ContextProfile.Core,Flags=ContextFlags.ForwardCompatible});
+        window.Context.MakeCurrent();
+        object renderer=New("PixelMenuRenderer"),map=New("HexGridRenderer"),session=New("LaboratorySession",new object?[]{null}),camera=New("GridCamera"),ui=New("LaboratoryUiState");
+        int framebuffer=GL.GenFramebuffer(),texture=GL.GenTexture();int width=1280,height=720;
+        Console.WriteLine($"GL_VENDOR={GL.GetString(StringName.Vendor)}; GL_RENDERER={GL.GetString(StringName.Renderer)}; GL_VERSION={GL.GetString(StringName.Version)}");
+        Console.WriteLine($"OS={System.Runtime.InteropServices.RuntimeInformation.OSDescription}; runtime={System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription}; hidden context; no native input approval");
+        var csv=new StringBuilder("Size,View,Width,Height,GridBufferBytes,FillBufferBytes,ColorBufferBytes,FlowVertices\n");
+        try
+        {
+            Resize(1280,720);Call(session,"Open");
+            foreach(var size in Enum.GetValues<MapSize>())
+            {
+                Call(session,"SetSize",size);Call(session,"SetSeedText","0");Call(session,"CreateSession");Require((bool)Call(session,"RunNextStage")!,"Grid failed.");
+                object grid=Property(session,"Grid")!;object layout=Layout(1);Call(camera,"SetViewport",Property(layout,"Viewport")!);
+                Call(camera,"SetBounds",Type("GridVisualGeometry").GetMethod("Bounds",All)!.Invoke(null,[grid])!);
+                Draw(1);int lineBuffer=Buffer(map,"vertexBuffer");Capture($"{size}-Grid.png");
+                Require((bool)Call(session,"RunNextStage")!,"Tectonics failed.");
+                var context=(GenerationContext)Property(session,"Context")!;var published=(LayerData<uint>)context.GetLayerData(GenerationStage.Tectonics)!;uint[] original=published.ToArray();
+                Call(session,"Select",((HexGridData)grid).CellCount/2);
+                foreach(string name in Enum.GetNames(Type("TectonicView")))
+                {
+                    Require((bool)Call(session,"SelectTectonicView",Enum.Parse(Type("TectonicView"),name))!,"Unavailable real field.");
+                    Draw(1);Capture($"{size}-{name}.png");
+                    Require(Buffer(map,"vertexBuffer")==lineBuffer&&ReferenceEquals(grid,Property(session,"Grid"))&&published.SequenceEqual(original)&&
+                        ReferenceEquals(published,context.GetLayerData(GenerationStage.Tectonics)),"View switch regenerated or changed Grid/publication.");
+                    int colors=Size(Buffer(map,"colorBuffer"));
+                    csv.AppendLine($"{size},{name},{width},{height},{Size(lineBuffer)},{Size(Buffer(map,"fillBuffer"))},{colors},{Buffer(map,"arrowCount")}");
+                    if(name!="Plates")Require(colors==((HexGridData)grid).CellCount*18*4,"Packed per-vertex color bytes differ.");
+                }
+                Call(ui,"ScrollBy",100000d,Layout(1));Draw(1);Capture($"{size}-Selection.png");Call(ui,"Reset");
+                var viewport=Property(Layout(1),"Viewport")!;double x=(double)Property(viewport,"X")!+(double)Property(viewport,"Width")!/2;
+                double y=(double)Property(viewport,"Y")!+(double)Property(viewport,"Height")!/2;
+                Call(camera,"Zoom",3d,x,y);Call(camera,"Pan",23d,-17d);Draw(1);Capture($"{size}-Vertical-zoom.png");Call(camera,"Fit");
+                if(size==MapSize.Small)
+                {
+                    Resize(400,300);Draw(1);Capture("Compact-Vertical.png");Call(ui,"Toggle",Enum.Parse(Type("LaboratoryAction"),"View"));Draw(1);Capture("Compact-ViewPopup.png");Call(ui,"Reset");Resize(1280,720);
+                }
+                if(size==MapSize.Large)
+                {
+                    Resize(2560,1440);Call(session,"SelectTectonicView",Enum.Parse(Type("TectonicView"),"MantleFlow"));Draw(2);Capture("Large-MantleFlow-scale2.png");Resize(1280,720);
+                }
+                Require(GL.GetError()==ErrorCode.NoError,"OpenGL error in field capture.");
+                Console.WriteLine($"PASS GPU {size}: eight real fields, persistent Grid/publication, selection, zoom/pan and cached packed colors rendered.");
+            }
+            File.WriteAllText(Path.Combine(directory,"buffers.csv"),csv.ToString());
+            int[] buffers=new[]{"vertexBuffer","overlayBuffer","fillBuffer","boundaryBuffer","arrowBuffer","colorBuffer"}.Select(name=>Buffer(map,name)).ToArray();
+            ((IDisposable)map).Dispose();((IDisposable)renderer).Dispose();
+            Require(buffers.All(buffer=>!GL.IsBuffer(buffer))&&GL.GetError()==ErrorCode.NoError,"Explicit resource disposal did not delete test buffers.");
+            Console.WriteLine("PASS GPU explicit test-context disposal; native EvolveWindow shutdown/DPI/input/retention still pending.");
+        }
+        finally
+        {
+            ((IDisposable)map).Dispose();((IDisposable)renderer).Dispose();GL.BindFramebuffer(FramebufferTarget.Framebuffer,0);
+            GL.DeleteTexture(texture);GL.DeleteFramebuffer(framebuffer);
+        }
+
+        object Layout(double scale)=>New("LaboratoryLayout",width,height,(double)Property(ui,"Scroll")!,scale,Property(session,"SelectedView")?.ToString()=="Tectonics");
+        void Draw(double scale)
+        {
+            var layout=Layout(scale);Call(camera,"SetViewport",Property(layout,"Viewport")!);Call(map,"Synchronize",session);
+            GL.ClearColor(.075f,.09f,.10f,1);GL.Clear(ClearBufferMask.ColorBufferBit);
+            Call(map,"Draw",renderer,camera,width,height,session);
+            Type("LaboratoryPresentation").GetMethod("Draw",All)!.Invoke(null,[renderer,session,layout,width,height,ui]);GL.Finish();
+        }
+        int Size(int buffer){GL.BindBuffer(BufferTarget.ArrayBuffer,buffer);GL.GetBufferParameter(BufferTarget.ArrayBuffer,BufferParameterName.BufferSize,out int result);return result;}
+        void Resize(int w,int h)
+        {
+            width=w;height=h;GL.BindTexture(TextureTarget.Texture2D,texture);
+            GL.TexImage2D(TextureTarget.Texture2D,0,PixelInternalFormat.Rgba8,w,h,0,PixelFormat.Rgba,PixelType.UnsignedByte,IntPtr.Zero);
+            GL.BindFramebuffer(FramebufferTarget.Framebuffer,framebuffer);GL.FramebufferTexture2D(FramebufferTarget.Framebuffer,FramebufferAttachment.ColorAttachment0,TextureTarget.Texture2D,texture,0);
+            Require(GL.CheckFramebufferStatus(FramebufferTarget.Framebuffer)==FramebufferErrorCode.FramebufferComplete,"Incomplete framebuffer.");GL.ReadBuffer(ReadBufferMode.ColorAttachment0);
+        }
+        void Capture(string name)
+        {byte[] pixels=new byte[width*height*4];GL.ReadPixels(0,0,width,height,PixelFormat.Rgba,PixelType.UnsignedByte,pixels);Png(Path.Combine(directory,name),width,height,pixels);}
+    }
+
+    private static void Png(string path,int width,int height,byte[] pixels)
+    {
+        using var output=File.Create(path);output.Write(new byte[]{137,80,78,71,13,10,26,10});byte[] header=new byte[13];
+        BinaryPrimitives.WriteInt32BigEndian(header,width);BinaryPrimitives.WriteInt32BigEndian(header.AsSpan(4),height);header[8]=8;header[9]=6;Chunk("IHDR",header);
+        using var data=new MemoryStream();using(var zip=new ZLibStream(data,CompressionLevel.Optimal,true))
+            for(int row=height-1;row>=0;row--){zip.WriteByte(0);zip.Write(pixels,row*width*4,width*4);}
+        Chunk("IDAT",data.ToArray());Chunk("IEND",[]);
+        void Chunk(string type,byte[] bytes)
+        {
+            Span<byte> integer=stackalloc byte[4];BinaryPrimitives.WriteInt32BigEndian(integer,bytes.Length);output.Write(integer);
+            byte[] label=Encoding.ASCII.GetBytes(type);output.Write(label);output.Write(bytes);uint crc=uint.MaxValue;
+            foreach(byte value in label.Concat(bytes)){crc^=value;for(int bit=0;bit<8;bit++)crc=(crc&1)!=0?0xEDB88320^(crc>>1):crc>>1;}
+            BinaryPrimitives.WriteUInt32BigEndian(integer,~crc);output.Write(integer);
+        }
+    }
+}

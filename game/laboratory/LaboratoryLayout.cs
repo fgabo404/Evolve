@@ -30,7 +30,7 @@ internal sealed class LaboratoryLayout
         SidebarWidth = Math.Min(width - 80 * Scale, Math.Clamp(width / Scale * 0.23, 200, 280) * Scale);
         SidebarWidth = Math.Max(1, SidebarWidth);
         SidebarClip = new(8 * Scale, 8 * Scale, SidebarWidth - 16 * Scale, Math.Max(1, height - 56 * Scale));
-        InformationHeight = tectonicInformation ? 166 : 106;
+        InformationHeight = tectonicInformation ? 310 : 106;
         MaximumScroll = Math.Max(0, (620 + InformationHeight) * Scale - SidebarClip.Height);
         Scroll = Math.Clamp(scroll, 0, MaximumScroll);
         Viewport = new(SidebarWidth + 12 * Scale, 12 * Scale,
@@ -58,25 +58,27 @@ internal sealed class LaboratoryLayout
 
     public LaboratoryBounds Stage(GenerationStage stage) => Card(380 + (int)stage * 27, 24);
 
-    public LaboratoryBounds DropdownOption(LaboratoryAction action, int index, int count)
+    public int VisibleOptions(int count) => Math.Max(1, Math.Min(count, (int)(SidebarClip.Height / (26 * Scale))));
+
+    public LaboratoryBounds DropdownOption(LaboratoryAction action, int index, int count, int first = 0)
     {
         var control = Control(action);
-        double popupHeight = count * 26 * Scale;
+        double popupHeight = VisibleOptions(count) * 26 * Scale;
         double y = control.Y + control.Height + 3 * Scale;
         if (y + popupHeight > SidebarClip.Y + SidebarClip.Height)
             y = control.Y - popupHeight - 3 * Scale;
         y = Math.Clamp(y, SidebarClip.Y, Math.Max(SidebarClip.Y, SidebarClip.Y + SidebarClip.Height - popupHeight));
-        return new(control.X, y + index * 26 * Scale, control.Width, 26 * Scale);
+        return new(control.X, y + (index - first) * 26 * Scale, control.Width, Math.Min(26 * Scale, SidebarClip.Height));
     }
 
-    public LaboratoryHit? HitTest(double x, double y, LaboratoryAction? dropdown = null, int optionCount = 0)
+    public LaboratoryHit? HitTest(double x, double y, LaboratoryAction? dropdown = null, int optionCount = 0, int firstOption = 0)
     {
         if (Control(LaboratoryAction.Back).Contains(x, y)) return new(LaboratoryAction.Back);
         if (!SidebarClip.Contains(x, y)) return null;
         if (dropdown is { } popup)
         {
-            for (int index = 0; index < optionCount; index++)
-                if (DropdownOption(popup, index, optionCount).Contains(x, y)) return new(LaboratoryAction.Option, index);
+            for (int index = firstOption; index < Math.Min(optionCount, firstOption + VisibleOptions(optionCount)); index++)
+                if (DropdownOption(popup, index, optionCount, firstOption).Contains(x, y)) return new(LaboratoryAction.Option, index);
             return null;
         }
         foreach (var action in Controls)

@@ -52,6 +52,7 @@ internal static class TectonicVisualGeometry
         var arrows = new List<float>(14 * 12);
         for (byte plate = 0; plate < 14; plate++)
         {
+            if (!data.HasMotion) break;
             var motion = data.GetMotion(plate);
             var start = FlatHexGeometry.Center(grid.GetOffset(Anchor(data, plate)));
             var velocity = motion.Velocity;

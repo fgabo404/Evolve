@@ -71,7 +71,8 @@ internal static class TectonicCheckEntryPoint
             ("E3-FIX01 JSON trust boundary, independent budgets and numeric dependency lock", MantleVerificationChecks.Run),
             ("E4-01 full schema-2 output and all legacy dynamics bindings", TectonicIntegrationChecks.Compatibility),
             ("E4-01 checked offsets, complete content and immutable typed readers", TectonicIntegrationChecks.Malformed),
-            ("E4-01 every private boundary stays atomic with retry, rebuild and exclusivity", TectonicIntegrationChecks.Atomic)
+            ("E4-01 every private boundary stays atomic with retry, rebuild and exclusivity", TectonicIntegrationChecks.Atomic),
+            ("E4-02 phase-specific diagnostics preserve atomic failure/retry", TectonicIntegrationChecks.Diagnostics)
         ];
         Console.WriteLine("Historical checks use explicit canonical schema-1 R/M prefix projections; E4-01 groups check actual complete schema-2 production output.");
         int failures = 0;

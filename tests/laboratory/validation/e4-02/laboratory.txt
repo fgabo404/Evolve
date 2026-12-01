@@ -1,0 +1,34 @@
+PASS LAB-GRID-02-FIX01 navigation stays within the existing session model
+PASS LAB-GRID-02-FIX01 enum selectors cycle only approved values
+PASS LAB-GRID-02-FIX01 numeric seeds use signed 64-bit invariant validation
+PASS LAB-GRID-02-FIX01 only real Grid runs for every configuration
+PASS LAB-GRID-02-FIX01 metadata edits discard stale visible results
+PASS LAB-GRID-02-FIX01 selection uses valid engine identities
+PASS LAB-GRID-02-FIX01 responsive layout and high-DPI hit detection agree
+PASS LAB-GRID-02-FIX01 camera transforms preserve scale, anchors and navigation
+PASS LAB-GRID-02-FIX01 static outlines retain approved centers and regular shape
+PASS LAB-GRID-02-FIX01 picking centers, boundaries and seam IDs is consistent
+PASS LAB-GRID-02-FIX01 Laboratory checks remain graphics independent
+PASS LAB-GRID-02-FIX01 INICIAR stays unavailable without opening or generating
+PASS LAB-GRID-02-FIX01 LAB creates a pending context and advances only manually
+PASS LAB-GRID-02-FIX01 manual capabilities advance exactly once per explicit request
+PASS LAB-GRID-02-FIX01 failure projection and manual retry preserve partial Grid
+PASS LAB-GRID-02-FIX01 explicit seed randomization creates valid requests
+PASS LAB-GRID-02-FIX01 dropdown navigation and scrolling agree with hit detection
+PASS LAB-GRID-02-FIX01 completed views and inspection survive LAB reopening
+PASS LAB-GRID-02-FIX01 real Tectonics data, colors, geometry, arrows and inspection
+E4-02 VIEWS Small/0: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+E4-02 VIEWS Small/-1: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+E4-02 VIEWS Medium/0: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+E4-02 VIEWS Medium/-1: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+E4-02 VIEWS Large/0: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+E4-02 VIEWS Large/-1: eight exhaustive values/color mappings and unchanged publication/camera/selection passed.
+PASS LAB-GRID-02-FIX01 eight real field views, exact values/scales/colors and no generation on selection
+E4-02 GLYPHS Small: 14 motion arrows and 800 real-cell flow samples passed.
+E4-02 GLYPHS Medium: 14 motion arrows and 903 real-cell flow samples passed.
+E4-02 GLYPHS Large: 14 motion arrows and 968 real-cell flow samples passed.
+PASS LAB-GRID-02-FIX01 motion and sampled Mantle glyphs preserve published direction and magnitude
+PASS LAB-GRID-02-FIX01 nine-option popup remains reachable with keyboard, wheel, resize and DPI
+PASS LAB-GRID-02-FIX01 rebuild/failure/navigation discard stale fields without changing the camera or Grid
+PASS LAB-GRID-02-FIX01 legacy data disables missing field views instead of inventing values
+LAB-GRID-02-FIX01: 24/24 checks passed.

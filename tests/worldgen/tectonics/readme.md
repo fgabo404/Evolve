@@ -6,7 +6,15 @@ Nonzero exit means a failed assertion.
 
 ## E4-01: atomic integrated dynamics
 
-The current suite has **37 groups**. Normal Tectonics publishes one complete
+**E4-02:** the current suite has 38 groups. The added diagnostic group injects
+ArgumentException and other exceptions at all nineteen private boundaries,
+checks phase-specific messages, unchanged Grid/no partial publication and
+successful retry. A separate diagnostic-source-transition.json chains only
+TectonicPlatesLayer's authorized message-context change onto the preserved E4-01
+source transition. The four profiles, codecs and all historical bytes remain
+unchanged; [visual delivery](../../../game/laboratory/e4-02.md) records results.
+
+The E4-01 delivery has **37 groups**. Normal Tectonics publishes one complete
 schema-2/features-31 buffer; the checked reader supports legacy schema-1
 features 1 and 7 without changing their bytes. New typed Influence/Mantle
 accessors retain only the immutable packed buffer and Grid.

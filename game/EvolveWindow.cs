@@ -207,8 +207,8 @@ internal sealed class EvolveWindow : GameWindow
             }
             else if (laboratoryUi.Dropdown is not null)
             {
-                if (args.Key == Keys.Up) laboratoryUi.MoveOption(-1);
-                if (args.Key == Keys.Down) laboratoryUi.MoveOption(1);
+                if (args.Key == Keys.Up) laboratoryUi.MoveOption(-1, CurrentLaboratoryLayout());
+                if (args.Key == Keys.Down) laboratoryUi.MoveOption(1, CurrentLaboratoryLayout());
                 if (args.Key == Keys.Enter) ActivateLaboratory(new(LaboratoryAction.Option, laboratoryUi.HighlightedOption));
             }
             else if (laboratoryUi.EditingSeed)
@@ -318,6 +318,7 @@ internal sealed class EvolveWindow : GameWindow
 
     private LaboratoryLayout CurrentLaboratoryLayout()
     {
+        laboratory.RefreshPublishedData();
         double scale = ClientSize.X > 0 && ClientSize.Y > 0
             ? Math.Min(FramebufferSize.X / (double)ClientSize.X, FramebufferSize.Y / (double)ClientSize.Y) : 1;
         var layout = new LaboratoryLayout(FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale,
@@ -343,7 +344,7 @@ internal sealed class EvolveWindow : GameWindow
             if (hit.Index < 0 || hit.Index >= laboratoryUi.OptionCount) return;
             if (popup == LaboratoryAction.Size) laboratory.SetSize(Enum.GetValues<Evolve.Definitions.WorldGeneration.MapSize>()[hit.Index]);
             if (popup == LaboratoryAction.WorldType) laboratory.SetWorldType(Enum.GetValues<Evolve.Definitions.WorldGeneration.WorldType>()[hit.Index]);
-            if (popup == LaboratoryAction.View) laboratory.SelectView((Evolve.Engine.WorldGeneration.GenerationStage)hit.Index);
+            if (popup == LaboratoryAction.View) laboratory.SelectViewOption(hit.Index);
             laboratoryUi.CloseTransient();
             return;
         }
@@ -396,7 +397,9 @@ internal sealed class EvolveWindow : GameWindow
         var layout = CurrentLaboratoryLayout();
         if (point.X < layout.SidebarWidth)
         {
-            laboratoryUi.ScrollBy(-args.OffsetY * 45 * layout.Scale, layout);
+            if (laboratoryUi.Dropdown is not null)
+                laboratoryUi.ScrollOptions(-Math.Sign(args.OffsetY), layout);
+            else laboratoryUi.ScrollBy(-args.OffsetY * 45 * layout.Scale, layout);
             laboratoryPress = null;
         }
         else if (layout.Viewport.Contains(point.X, point.Y))
