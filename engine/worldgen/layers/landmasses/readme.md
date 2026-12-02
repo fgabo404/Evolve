@@ -26,6 +26,7 @@ Seam-aware connected components; world-type constraints; meaningful tectonic rel
 
 These descriptions are preliminary: precise algorithms, data models, tests and success criteria must be approved during the stage-specific design.
 
-**Internal roadmap:** [roadmap.md](roadmap.md)  
+**Approved roadmap (implementation not started):** [WG-02 Landmass](../landmass/roadmap.md)
+
 **General roadmap:** [World Generation Roadmap](../../roadmap.md)  
 **Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)

@@ -18,7 +18,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
-| [WG-02](layers/landmasses/roadmap.md) | Landmasses | `world-landmasses` | Support Pangea, 2–4 continents, archipelagos and real-Earth geography with plate-informed land configuration. |
+| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmasses` | Approved plan for independent Pangea, 2–4-continent and archipelago generators, a shared output contract and future world-type extensibility. Implementation not started. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/roadmap.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
@@ -28,6 +28,10 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-FINAL | Integration and acceptance | `world` | Verify entire world pipeline, visual inspection, performance and owner acceptance |
 
 **Sequencing:** approve and implement the common orchestration/context contract first; build layers 00 through 07 in dependency order. Laboratory functionality is an **incremental, cross-cutting workstream**, initially able to show grid results and expanded as each layer is delivered; it must never get its own generation algorithms. Final integration follows completion of the pipeline.
+
+WG-02-A is gated on formal closure of both WG-01-E5 and GATE-01. Registering the
+approved [Landmass roadmap](layers/landmass/roadmap.md) authorizes documentation
+only; it does not start implementation or close either prerequisite.
 
 ```mermaid
 flowchart TD
