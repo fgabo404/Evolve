@@ -11,6 +11,12 @@ Historical B audit/acceptance statements below describe their original delivery.
 records, preserved unchanged in substance. Their old pending/local-only status
 statements are superseded only by the final R delivery record at the end.
 
+**WG-CLEAN-03 availability note:** the 23 CAL01 PNGs and five derived/log files
+were retired from the checkout. Their links below target exact historical
+content at commit 209b9c199e71bcbbba176dbdd08a4a86c50d3459. Active JSON inputs
+and experimental context remain local. Historical delivery statements and every
+numerical parameter, measurement and acceptance status are unchanged.
+
 ## Candidate revision 1 and approval decision
 
 The candidate uses these 14 canonical float costs, before deterministic shuffle:
@@ -290,11 +296,11 @@ cutoffs. Effective plate count is exp(-sum(p*ln p)); it describes diversity,
 not a minimization target or geological realism.
 
 Raw data: [cases.json](../../../../tests/worldgen/tectonics/experiments/cal01/cases.json),
-[cases.csv](../../../../tests/worldgen/tectonics/experiments/cal01/cases.csv),
-[areas.csv](../../../../tests/worldgen/tectonics/experiments/cal01/areas.csv).
+[cases.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/cases.csv),
+[areas.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/areas.csv).
 Full original/additional/all statistical tables with correct even-sample medians:
 [CAL01 statistical source](../../../../tests/worldgen/tectonics/experiments/readme.md#cal01-statistical-source),
-[summary.csv](../../../../tests/worldgen/tectonics/experiments/cal01/summary.csv).
+[summary.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/summary.csv).
 
 ### C. Distribution summary — all 25 seeds per size
 
@@ -352,13 +358,13 @@ Five further triptychs cover the additional-sample P2 minimum/maximum tails
 P0/P2/R at seed 0 for every size.
 
 Primary seed-zero comparisons:
-[Small](../../../../tests/worldgen/tectonics/experiments/cal01/images/Small-0-original.png),
-[Medium](../../../../tests/worldgen/tectonics/experiments/cal01/images/Medium-0-original.png),
-[Large](../../../../tests/worldgen/tectonics/experiments/cal01/images/Large-0-original.png).
+[Small](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Small-0-original.png),
+[Medium](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Medium-0-original.png),
+[Large](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Large-0-original.png).
 Resistance-control comparisons:
-[Small P0/P2/R](../../../../tests/worldgen/tectonics/experiments/cal01/images/Small-0-control-P0-P2-R.png),
-[Medium P0/P2/R](../../../../tests/worldgen/tectonics/experiments/cal01/images/Medium-0-control-P0-P2-R.png),
-[Large P0/P2/R](../../../../tests/worldgen/tectonics/experiments/cal01/images/Large-0-control-P0-P2-R.png).
+[Small P0/P2/R](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Small-0-control-P0-P2-R.png),
+[Medium P0/P2/R](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Medium-0-control-P0-P2-R.png),
+[Large P0/P2/R](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/images/Large-0-control-P0-P2-R.png).
 
 Every panel uses identical extent, uniform geometric scale, orientation and
 PlateId palette for that world. Real engine centers and six unit corners
@@ -445,7 +451,7 @@ OBS-01..OBS-04 register above remains unresolved, not silently closed.
 
 [Experiment instructions](../../../../tests/worldgen/tectonics/experiments/readme.md)
 provide exact build/run/render/summary commands and the Windows script-policy
-limitation. [local-files.csv](../../../../tests/worldgen/tectonics/experiments/cal01/local-files.csv)
+limitation. [local-files.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/local-files.csv)
 lists every changed/new local file relative to the authorized Git baseline,
 including the pre-existing WG-01-B work. Its categories distinguish existing
 future-delivery code, temporary experimental edits, and experiment-only

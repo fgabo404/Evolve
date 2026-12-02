@@ -109,7 +109,8 @@ authorized integration and diagnostic source transitions narrowly account for
 codec/executor changes. All other protected fingerprints and numerical bytes
 must match. Original P0/CAL01 source snapshots were inert .txt files, not runtime
 dependencies; WG-CLEAN-02 retires those six files with pinned Git provenance.
-All numerical fixtures, manifests, historical controls and raw evidence remain.
+All numerical fixtures, manifests and historical controls remain. WG-CLEAN-03
+retires only obsolete CAL01 plots/derived tables/logs, with [historical provenance](experiments/readme.md#cal01-evidence-retirement); other raw evidence remains.
 The local .gitattributes preserves raw evidence bytes across checkout.
 
 Use the [standalone audit instructions](audit/readme.md) for complete Brotli

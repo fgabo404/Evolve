@@ -19,8 +19,8 @@ All measured tables retain their environment, seeds, iteration counts, raw
 evidence links and limitations. Historical proposed/not-authorized statements
 describe the named increment, not current production. Later owner authority is
 tracked in the [consolidated roadmap](../../../../engine/worldgen/layers/tectonics/e-roadmap.md).
-Vectors, raw CSV/JSON, PNG and binary evidence remain unchanged. Retired source
-files retain the pinned provenance below.
+Active regression data, all 75 buffers and their manifests remain unchanged.
+Retired source and CAL01 evidence retain pinned historical provenance below.
 
 ## Retired source provenance
 
@@ -43,7 +43,20 @@ of their original deliveries, not lists of files still present in this checkout.
 All 38 default groups, historical CAL01/CAL02 controls, the 75 buffers and their
 manifests, locks, raw measurements and visual evidence remain. Frozen-profile
 and integrated performance tools remain available for MEM-01/PERF-01 review.
-CLEAN-03 and E5 are not started; GATE-01 remains pending.
+CLEAN-02 did not authorize further cleanup. The subsequent CLEAN-03 retirement
+is recorded below; E5 is not started and GATE-01 remains pending.
+
+## CAL01 evidence retirement
+
+WG-CLEAN-03 retires exactly 23 PNGs and areas.csv, cases.csv, local-files.csv,
+checks.txt and summary.csv from this checkout. Their exact historical content
+remains at commit 209b9c199e71bcbbba176dbdd08a4a86c50d3459; current links below
+and the image index point there. No historical result is regenerated or changed.
+The original cases.json/profiles.json remain active inputs, and environment.json,
+seeds.json and image-index.md remain. Other experiments, captures, raw metrics,
+the 75 buffers/manifests and observations INFO-02/MEM-01/PERF-01/GATE-01 are
+preserved. Historical "retained" statements in consolidated reports describe
+their original deliveries; they do not imply that these 28 files remain local.
 
 ## R CAL01 archive
 
@@ -57,11 +70,14 @@ are superseded by the final record in
 
 - [Original P0 measurements](../candidate-calibration.txt): unchanged archive.
 - cal01/profiles.json and seeds.json: exact experiment definitions and samples.
-- cal01/cases.json, cases.csv and areas.csv: all 375 cases and 5,250 plate rows.
-- cal01/checks.txt: coverage, connectivity and full-replay evidence.
-- cal01/summary.csv and environment.json: statistical/method details.
-- [image-index.md](cal01/image-index.md): all 23 actual PNG comparisons retained.
-- cal01/local-files.csv: historical pre-finalization inventory, not a current
+- cal01/cases.json: retained complete case data and active R compatibility input.
+- [Historical cases.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/cases.csv)
+  and [areas.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/areas.csv):
+  retired derived tables; the original experiment covered 375 cases and 5,250 plate rows.
+- [Historical checks.txt](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/checks.txt): retired CAL01 coverage/connectivity/replay log.
+- [Historical summary.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/summary.csv): retired statistics; environment.json remains local.
+- [image-index.md](cal01/image-index.md): pinned historical links for all 23 retired PNG comparisons.
+- [Historical local-files.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/local-files.csv): retired pre-finalization inventory, not a current
   delivery manifest; some source paths were archived and scene files removed.
 - [Historical archive](https://github.com/fgabo404/Evolve/tree/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive):
   six original code/profile/tool/readme snapshots, retired by WG-CLEAN-02.
@@ -1181,4 +1197,4 @@ and owner decisions; no E3-FINAL/E4/E5, Layer 02 or branch merge is authorized.
 
 ## CAL01 statistical source
 
-The retired summary.md duplicated [summary.csv](cal01/summary.csv). That original table, [environment](cal01/environment.json), exact profiles, seeds, all case/area rows and image index remain unchanged. Historical P0/CAL01 acceptance language is interpreted at its original delivery; the frozen R contract remains authoritative.
+The retired summary.md duplicated [summary.csv](https://github.com/fgabo404/Evolve/blob/209b9c199e71bcbbba176dbdd08a4a86c50d3459/tests/worldgen/tectonics/experiments/cal01/summary.csv). The original table remains available at the pinned historical commit; [environment](cal01/environment.json), exact profiles, seeds, complete cases.json and the updated image index remain local. Historical P0/CAL01 acceptance language is interpreted at its original delivery; the frozen R contract remains authoritative.
