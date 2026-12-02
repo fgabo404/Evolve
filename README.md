@@ -42,8 +42,9 @@ Requires the .NET 10 SDK. Graphical execution additionally needs a desktop and
 an OpenGL 3.3-capable driver. From the repository root in PowerShell:
 
 ```powershell
-dotnet build .\engine\worldgen\Evolve.Engine.WorldGeneration.csproj --configuration Release
-dotnet build .\game\Evolve.Game.csproj --configuration Release
+dotnet sln .\Evolve.sln list
+dotnet restore .\Evolve.sln
+dotnet build .\Evolve.sln --configuration Release
 dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
 
 dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
@@ -60,6 +61,41 @@ native input, DPI behavior, GPU lifetime or owner visual acceptance.
 
 Root [VERSION](VERSION) is the single source of game version metadata.
 Game reads AssemblyInformationalVersion, preserving the prefix and leading zeros.
+
+## Centralized solution and editors
+
+[Evolve.sln](Evolve.sln) includes exactly the eight existing projects. Its logical
+folders do not move files or change project references, dependencies or target
+frameworks. Debug and Release configurations retain each project's Any CPU
+configuration, including when selected through the solution's x64/x86 aliases.
+
+| Solution folder | Existing project |
+| --- | --- |
+| Definitions | `definitions/worldgen/Evolve.Definitions.WorldGeneration.csproj` |
+| Engine | `engine/worldgen/Evolve.Engine.WorldGeneration.csproj` |
+| Game | `game/Evolve.Game.csproj` |
+| Tests | `tests/menu/Evolve.Menu.Checks.csproj` |
+| Tests | `tests/laboratory/Evolve.Laboratory.Checks.csproj` |
+| Tests | `tests/worldgen/grid/Evolve.WorldGeneration.Grid.Checks.csproj` |
+| Tests | `tests/worldgen/tectonics/Evolve.WorldGeneration.Tectonics.Checks.csproj` |
+| Tests | `tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj` |
+
+The solution builds all eight projects; running checks or the independent Mantle
+auditor remains an explicit operation. Existing per-project commands still work.
+
+For Visual Studio, open Evolve.sln, select Release / Any CPU and build the
+solution; choose Evolve.Game as the startup project for graphical execution.
+Targeting .NET 10 requires Visual Studio 2026 (18.0+) with a compatible .NET 10 SDK;
+see Microsoft's [SDK/Visual Studio compatibility policy](https://learn.microsoft.com/en-us/dotnet/core/porting/versioning-sdk-msbuild-vs).
+The validation machine has Visual Studio 2022 (17.14), so native solution loading
+and building in a supported Visual Studio installation remain a manual check.
+
+For VS Code, open the repository folder with C# Dev Kit and the .NET 10 SDK
+installed. Its [Solution Explorer](https://code.visualstudio.com/docs/csharp/project-management)
+loads the single Evolve.sln; the integrated terminal can run the commands above.
+C# Dev Kit is installed on the validation machine, but interactive IDE loading
+is not established by the CLI build and remains a manual check. No editor
+extensions or project dependencies are added by this solution.
 
 ## Technical documentation
 
