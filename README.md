@@ -32,8 +32,9 @@ Landmasses, Elevation, Landforms, Hydrology, Climate and Biomes are unavailable.
 [Laboratory](game/laboratory/readme.md) manually runs Grid then Tectonics through
 the same orchestrator. It offers Grid plus eight real tectonic views with zoom,
 pan and cell inspection. Switching views never generates data. LAB-GRID-02/FIX01
-is owner-accepted; E4-02 is delivered for review, not automatically accepted.
-E5, GATE-01 and final Layer 01 closure remain pending.
+is owner-accepted. The owner declares E4-03 manual validation **7/7 PASS** and
+formal WG-01-E4 closure with observations. This declaration is distinct from
+independent technical checks; E5, GATE-01 and final Layer 01 closure remain pending.
 
 ## Build, run and verify
 

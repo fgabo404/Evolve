@@ -41,7 +41,11 @@ actual executor, not fake tectonic geography or an alternate orchestrator.
 These tests do not run native events/GLSL, inspect screenshots, measure GPU
 performance or observe GPU cleanup. Use the
 [manual verification checklist](../../game/laboratory/readme.md#requested-manual-visual-verification).
-The original Laboratory/FIX01 design is accepted. C+FIX01 were subsequently owner-accepted at v0.0.40; current E4-02 acceptance remains pending. Headless checks provide no new native visual evidence.
+The original Laboratory/FIX01 design is accepted. C+FIX01 were subsequently
+owner-accepted at v0.0.40. The owner now declares E4-03 manual validation
+**7/7 PASS** and formal E4 closure with observations. This is distinct from
+independent technical checks and from the headless suite's execution;
+E5 and GATE-01 remain pending. See the [current status](../../engine/worldgen/layers/tectonics/e-roadmap.md).
 
 ## Historical WG-01-C production inspection
 

@@ -60,9 +60,11 @@ Private measurements do not create user stages or another progress source.
 ## Status, evidence and pending work
 
 A/B and C+FIX01 are owner-accepted. D was audited favorably with observations;
-formal D/Layer 01 closure is not asserted. E4-01 and E4-02 are implemented for
-review. [The consolidated roadmap](e-roadmap.md) retains historical gates and
-current authority. E5 and GATE-01 remain pending.
+formal D/Layer 01 closure is not asserted. WG-01-E4 is formally closed with
+observations by the owner, who declares E4-03 manual validation **7/7 PASS**.
+This owner declaration is distinct from independent technical checks.
+[The consolidated roadmap](e-roadmap.md) retains historical gates and current
+authority. E5 and GATE-01 remain pending.
 
 - [Headless tests and integrated memory/performance](../../../../tests/worldgen/tectonics/readme.md).
 - [Experimental matrices, measurements and limits](../../../../tests/worldgen/tectonics/experiments/readme.md).

@@ -15,9 +15,10 @@ by documentation cleanup.
 | E1 | v0.0.43 design baseline accepted in the E2-CAL01 authorization. Historical reuse and integrated contracts are preserved. |
 | E2 | CAL01 acceptance with observations communicated by the owner; HISTORICAL Influence selected for FINAL. Later E3 authorization designates R/M/Influence frozen inputs. |
 | E3 | Model A CAL01/CAL02 comparisons retained; FINAL delivers historical BALANCED R0/A0, followed by FIX01 verification. E4-01 authorization explicitly treats all four profiles as frozen. Earlier candidate/pending statements retain their historical meaning. |
-| E4-01 | Implemented at v0.0.50: one atomic schema-2/features-31 result and schema-1 reading, submitted for architectural review/audit. E1 MINOR-01 implemented; no new independent verdict is asserted here. |
-| E4-02 | Implemented at v0.0.51: eight published-data Laboratory views and stage-specific diagnostics for E4-01 MINOR-01, pending review/audit/owner acceptance. |
-| E4-03 | Not authorized or implemented. |
+| E4-01 | Implemented at v0.0.50: one atomic schema-2/features-31 result and schema-1 reading. E1 MINOR-01 implemented; included in the owner's formal E4 closure with observations. |
+| E4-02 | Implemented at v0.0.51: eight published-data Laboratory views and stage-specific diagnostics for E4-01 MINOR-01; included in the owner's formal E4 closure with observations. |
+| E4-03 | Manual validation: **7/7 PASS**, declared by the project owner. This is owner-reported manual evidence, not independently executed technical checks. |
+| WG-01-E4 | Formally closed with observations by the project owner, as communicated in the WG-CLEAN-01-FIX01 authorization. No new independent audit verdict or technical execution is asserted. |
 | E5 | Comprehensive verification remains pending and requires separate authorization. |
 | GATE-01 | Partially open: N01 owner-declared PASS; N02-N17 PENDING. No native/DPI/GPU or final Layer 01 closure. |
 
@@ -45,6 +46,15 @@ CORE publication; no additional stage or coordinator exists. Schema-1 features
 values, with always-visible Grid, shared camera/selection and unavailable
 INICIAR. Offscreen evidence does not close native input/DPI/resource gates.
 No active WorldState, saves or downstream geography is implemented.
+
+The owner reports E4-03 manual validation **7/7 PASS** and formally closes E4
+with observations. Earlier delivery-time pending/unauthorized statements in the
+historical reports retain their original scope and are superseded for current
+E4 status by this declaration. Owner manual validation, developer automated/
+offscreen evidence and independent technical verification remain distinct.
+The declaration does not close INFO-02/MEM-01, E5, GATE-01 or Layer 01, and does
+not independently establish physical GPU reclamation or resolve the historical
+native checklist.
 
 E5 must consolidate correctness, compatibility, integrated memory/performance
 and native evidence, submit independent audit findings and obtain explicit

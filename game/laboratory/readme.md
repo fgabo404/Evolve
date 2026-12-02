@@ -1,10 +1,12 @@
 # World Generation Laboratory
 
 LAB-GRID-02 including FIX01 is formally owner-accepted, as confirmed in the
-WG-00-D authorization. The current E4-02 extension (v0.0.51) provides eight
-real tectonic views and is delivered for architectural review, independent
-audit and owner acceptance. [E4-02 evidence](e4-02.md) records developer checks
-and offscreen images; no native or formal visual approval is inferred.
+WG-00-D authorization. The E4-02 extension (v0.0.51) provides eight real tectonic
+views. The owner declares E4-03 manual validation **7/7 PASS** and formal
+WG-01-E4 closure with observations, as communicated in WG-CLEAN-01-FIX01.
+This is owner-reported manual validation, distinct from independent technical
+checks. [E4-02 evidence](e4-02.md) retains the historical developer checks and
+offscreen images; E5 and GATE-01 remain pending.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -106,6 +108,12 @@ DPI transitions, normal close or physical GPU reclamation.
 
 ## Requested manual visual verification
 
+The owner declares **7/7 E4-03 manual checks PASS**. This records the owner's
+validation, not a new Codex execution or independent Auditor verification.
+The checklist below remains a reproduction guide; the declaration does not
+independently verify each listed environment or close the historical native/
+DPI/GPU observations, E5 or GATE-01.
+
 ```powershell
 dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
 $LASTEXITCODE
@@ -136,9 +144,10 @@ builds, headless checks and offscreen GPU evidence.
 
 ## Non-blocking observations retained after acceptance
 
-1. Native input, DPI transitions and actual GPU lifecycle/resource deletion still
-   require recorded manual evidence. Headless checks and developer builds do not
-   establish these properties, nor remove the Auditor's .NET 10 execution limit.
+1. E4-03 has owner-declared manual validation (7/7 PASS). Independent technical
+   verification of native input, DPI transitions and actual GPU lifecycle/
+   resource deletion remains separate; the declaration does not close the
+   historical GATE-01 matrix or remove the Auditor's .NET 10 execution limit.
 2. GPU buffer retention is unchanged: returning to the menu retains the LAB
    session/mesh, and clearing a session resets draw counts without immediately
    shrinking the existing buffer allocation. A later upload replaces storage;
