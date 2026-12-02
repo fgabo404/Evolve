@@ -632,6 +632,11 @@ Historical executable experiment sources/tools were preserved as inert text
 snapshots under experiments/archive; compare/control CLI options and the
 production factory were removed. All 23 PNGs, raw/summarized CAL01 cases,
 exact profiles/seeds, original P0 data and source provenance remain.
+
+WG-CLEAN-02 subsequently retired those six inert source snapshots; their exact
+contents remain in the [historical archive](https://github.com/fgabo404/Evolve/tree/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive).
+This preserves the original B delivery record without changing its numeric policy.
+
 The 23 regenerable binary scene files were deleted locally to avoid carrying
 redundant geometry. Historical local-files.csv describes the old experiment;
 [delivery-files.csv](../../../../tests/worldgen/tectonics/delivery-files.csv)

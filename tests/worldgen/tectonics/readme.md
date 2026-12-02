@@ -74,10 +74,7 @@ existing modes; replace output paths with fresh directories:
 | `--motion-performance` | Serial R+M build, codec and checked-view timings. |
 | `--final-performance` | D region/motion/boundary/codec/view/known-array-copy and deterministic query costs. |
 | `--compare-motion <empty-directory>` | Historical test-only four-policy comparison; never selects a production profile. |
-| `--influence-calibration <empty-directory>` | Five E2-CAL01 candidates, three sizes/seeds, warmup plus three measured batches. |
 | `--influence-final-performance <empty-directory>` | Sources, distances, Gaussian, structural, recomputed and independent validation separately. |
-| `--mantle-calibration <empty-directory>` | Eight CAL01 candidates, three sizes/four seeds, full field/distribution and phase costs. |
-| `--mantle-spatial-calibration <empty-directory>` | Declared fifteen-row CAL02 matrix, resolved design/survey persisted before runs. |
 | `--mantle-final-performance <empty-directory>` | Frozen historical BALANCED phase measurements and independent oracles. |
 | `--integrated-performance <empty-directory>` | Normal integrated stage/reader timings and separate twelve fresh memory child processes. |
 | `--integration-checks` | Only the three E4-01 integration groups; default execution retains all earlier groups. |
@@ -89,6 +86,14 @@ methods, upper-middle versus conventional-median distinctions, inert capture
 sources and pending native checklist. Timings, allocations, retained GC deltas,
 live checkpoints and process high-water marks are different metrics.
 Between-checkpoint managed peaks and universal performance budgets are unproven.
+
+WG-CLEAN-02 retires only the three exploratory CLI modes
+`--influence-calibration`, `--mantle-calibration` and
+`--mantle-spatial-calibration`, together with their runners. They are no longer
+supported commands. All 38 default check groups, CAL01/CAL02 historical controls
+and retained frozen-profile/integrated measurement modes remain unchanged.
+[Source provenance](experiments/readme.md#retired-source-provenance) pins the
+retired runners and six inert archive files to the exact historical commit.
 
 ## Fixture policy, dependencies and audit transport
 
@@ -102,8 +107,9 @@ compatibility review.
 The original numerical dependency lock remains unchanged; the separately
 authorized integration and diagnostic source transitions narrowly account for
 codec/executor changes. All other protected fingerprints and numerical bytes
-must match. Original P0/CAL01 snapshots are inert .txt files, not runtime
-dependencies. No historical algorithm, binary or vector is deleted by CLEAN-01.
+must match. Original P0/CAL01 source snapshots were inert .txt files, not runtime
+dependencies; WG-CLEAN-02 retires those six files with pinned Git provenance.
+All numerical fixtures, manifests, historical controls and raw evidence remain.
 The local .gitattributes preserves raw evidence bytes across checkout.
 
 Use the [standalone audit instructions](audit/readme.md) for complete Brotli

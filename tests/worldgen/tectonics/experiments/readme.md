@@ -19,7 +19,31 @@ All measured tables retain their environment, seeds, iteration counts, raw
 evidence links and limitations. Historical proposed/not-authorized statements
 describe the named increment, not current production. Later owner authority is
 tracked in the [consolidated roadmap](../../../../engine/worldgen/layers/tectonics/e-roadmap.md).
-No vectors, raw CSV/JSON, PNG, binary evidence or archived source are removed.
+Vectors, raw CSV/JSON, PNG and binary evidence remain unchanged. Retired source
+files retain the pinned provenance below.
+
+## Retired source provenance
+
+WG-CLEAN-02 removes only these nine files and the three exploratory CLI routes.
+Their exact contents are retained at commit e78cda937fc4654545a0a36fed434ffa3832a6e2.
+Use that historical checkout for source review; these are not current CLI commands.
+Existing delivery-files.csv/local-files.csv inventories remain unchanged records
+of their original deliveries, not lists of files still present in this checkout.
+
+- [TectonicInfluenceCalibration.cs](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/TectonicInfluenceCalibration.cs)
+- [MantleCalibrationRunner.cs](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/MantleCalibrationRunner.cs)
+- [MantleSpatialRunner.cs](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/MantleSpatialRunner.cs)
+- [RenderComparisons.ps1.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/RenderComparisons.ps1.txt)
+- [SummarizeComparisons.ps1.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/SummarizeComparisons.ps1.txt)
+- [TectonicComparisonRasterizer.cs.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/TectonicComparisonRasterizer.cs.txt)
+- [TectonicGenerationProfile.cs.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/TectonicGenerationProfile.cs.txt)
+- [TectonicProfileComparison.cs.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/TectonicProfileComparison.cs.txt)
+- [readme-cal01.md.txt](https://github.com/fgabo404/Evolve/blob/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive/readme-cal01.md.txt)
+
+All 38 default groups, historical CAL01/CAL02 controls, the 75 buffers and their
+manifests, locks, raw measurements and visual evidence remain. Frozen-profile
+and integrated performance tools remain available for MEM-01/PERF-01 review.
+CLEAN-03 and E5 are not started; GATE-01 remains pending.
 
 ## R CAL01 archive
 
@@ -39,14 +63,14 @@ are superseded by the final record in
 - [image-index.md](cal01/image-index.md): all 23 actual PNG comparisons retained.
 - cal01/local-files.csv: historical pre-finalization inventory, not a current
   delivery manifest; some source paths were archived and scene files removed.
-- [archive/](archive/): original experiment code/profile/tool/readme snapshots
-  with .txt suffixes, excluded from C# compilation and unavailable as runtime
-  profile selectors. They document how historical outputs were produced.
+- [Historical archive](https://github.com/fgabo404/Evolve/tree/e78cda937fc4654545a0a36fed434ffa3832a6e2/tests/worldgen/tectonics/experiments/archive):
+  six original code/profile/tool/readme snapshots, retired by WG-CLEAN-02.
+  Their .txt suffixes excluded them from compilation and runtime selection.
 
 The 23 bulky .scene files held regenerable centers/masks/owners used to make
 the PNGs. They were removed during final cleanup; no original numeric result,
 profile, PNG or compatibility evidence was deleted. No generated graphics are
-bundled into Engine or Game. The text source snapshots have no build dependency
+bundled into Engine or Game. The historical source snapshots have no build dependency
 on Windows GDI+, old models, System.Drawing.Common or a dynamic profile factory.
 
 Historical CLI options --compare-profiles/--export-control-maps and the

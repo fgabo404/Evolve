@@ -2,7 +2,6 @@ candidate-calibration.txt -text whitespace=blank-at-eol,blank-at-eof,space-befor
 experiments/cal01/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 experiments/motion-cal01/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 experiments/cal01/summary.md -text whitespace=blank-at-eol,-blank-at-eof,space-before-tab,cr-at-eol
-experiments/archive/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 vectors/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 motion-vectors/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 influence-vectors/*.br -text

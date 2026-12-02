@@ -1,5 +1,5 @@
-// Exercises frozen R/M/Influence data, independent geometry, CORE lifecycle and private E2/E3 calibration.
-// Compares complete payloads and dispatches isolated calibration tools without changing production execution.
+// Exercises frozen tectonic data, independent geometry, CORE lifecycle and historical E2/E3 controls.
+// Compares complete payloads and dispatches retained measurements and explicit fixture exports.
 using System.Reflection;
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
@@ -20,11 +20,8 @@ internal static class TectonicCheckEntryPoint
         if (args.SequenceEqual(new[] { "--integration-checks" }))
         { TectonicIntegrationChecks.Compatibility(); TectonicIntegrationChecks.Malformed(); TectonicIntegrationChecks.Atomic(); return 0; }
         if (args.SequenceEqual(new[] { "--calibration" })) { TectonicCalibrationChecks.Run(); return 0; }
-        if (args.Length == 2 && args[0] == "--influence-calibration") { TectonicInfluenceCalibration.Run(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--export-influence-vectors") { TectonicInfluenceVectors.Export(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--influence-final-performance") { TectonicInfluenceFinalPerformance.Run(args[1]); return 0; }
-        if (args.Length == 2 && args[0] == "--mantle-calibration") { MantleCalibrationRunner.Run(args[1]); return 0; }
-        if (args.Length == 2 && args[0] == "--mantle-spatial-calibration") { MantleSpatialRunner.Run(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--export-mantle-candidate-vectors") { MantleCandidateVectors.Export(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--mantle-final-performance") { MantleFinalPerformance.Run(args[1]); return 0; }
         if (args.Length == 2 && args[0] == "--compare-motion") { MotionProfileComparison.Run(args[1]); return 0; }
