@@ -57,6 +57,20 @@ internal static class LaboratoryDynamicsChecks
                     text.Contains(FormattableString.Invariant($"CIZALLA: {i.Shear:G9}"))&&text.Contains(FormattableString.Invariant($"POTENCIAL: {m.Potential:G9}"))&&
                     text.Contains(FormattableString.Invariant($"FLUJO X: {m.FlowX:G9}"))&&text.Contains(FormattableString.Invariant($"FLUJO Y: {m.FlowY:G9}"))&&
                     text.Contains(FormattableString.Invariant($"VERTICAL: {m.SignedVertical:G9}")),"Cell card does not show actual values.");
+                var motion=data.GetMotion(data.GetPlateId(grid.CellCount-1));
+                Require(text.Contains(FormattableString.Invariant($"DIRECCION: {motion.DirectionDegrees:G17} GRADOS"))&&
+                    text.Contains(FormattableString.Invariant($"VELOCIDAD: {motion.SpeedCmPerYear:G17} CM/ANO"))&&
+                    text.Contains(FormattableString.Invariant($"MAGNITUD: {m.Magnitude:G17}"))&&
+                    text.Contains(FormattableString.Invariant($"ASCENSO: {m.Upwelling:G9}"))&&
+                    text.Contains(FormattableString.Invariant($"DESCENSO: {m.Downwelling:G9}")),"Selection formatting lost approved precision or labels.");
+                // A locale change must not alter the existing invariant player-facing text.
+                var previousCulture=System.Globalization.CultureInfo.CurrentCulture;
+                try
+                {
+                    System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.GetCultureInfo("es-ES");
+                    Require(session.DescribeSelection()==text,"Selection text depends on the system culture.");
+                }
+                finally { System.Globalization.CultureInfo.CurrentCulture=previousCulture; }
                 session.ReturnToMenu();session.OpenFromMenu(MainMenuButton.Laboratory);
                 Require(session.TectonicView==view&&session.SelectedCell==grid.CellCount-1,"LAB reopening lost field/selection.");
             }
@@ -140,10 +154,24 @@ internal static class LaboratoryDynamicsChecks
         Require(session.RunNextStage()&&invocations==3&&old.GetMantle(0)==selected&&session.Tectonics!.GetMantle(0)==selected&&!ReferenceEquals(old,session.Tectonics),"Rebuild/retry changed historical data.");
         coordinator.RebuildFrom(session.Context!,GenerationStage.Grid);session.RefreshPublishedData();
         Require(session.Grid is null&&session.Tectonics is null&&session.Display is null&&session.SelectedCell is null&&session.SelectedView is null,"Grid invalidation retained stale rendering.");
+        Require(session.TectonicView==TectonicView.VerticalMotion,"Grid invalidation reset the retained field preference.");
         Require(session.RunNextStage(),"Manual Grid rebuild failed.");var rebuilt=session.Grid;session.Select(0);
         coordinator.RebuildFrom(session.Context!,GenerationStage.Grid);coordinator.RunNext(session.Context!);session.RefreshPublishedData();
         Require(session.Grid is not null&&!ReferenceEquals(rebuilt,session.Grid)&&session.SelectedCell is null&&session.Display is null,
             "A completed Grid replacement between frames retained stale references.");
+        // Creating a context and clearing it share view cleanup but retain their distinct context/notice policies.
+        Require(session.RunNextStage()&&session.SelectTectonicView(TectonicView.VerticalMotion),"Replacement Tectonics setup failed.");
+        session.Select(0);session.ToggleBoundaries();session.ToggleMotion();var previous=session.Context!;
+        Require(session.CreateSession()&&!ReferenceEquals(previous,session.Context)&&session.Grid is null&&session.Tectonics is null&&
+            session.Display is null&&session.SelectedCell is null&&session.SelectedView is null&&session.TectonicView==TectonicView.Plates&&
+            !session.ShowBoundaries&&!session.ShowMotion&&session.Notice=="SESION CREADA. GRID PENDIENTE.","New session retained old views or changed overlays/notices.");
+        Require(previous.GetProgress().GetStatus(GenerationStage.Tectonics)==GenerationStageStatus.Completed&&old.GetMantle(0)==selected,
+            "View cleanup changed the previous context or historical data.");
+        Require(session.RunNextStage(),"Fresh manual Grid failed.");session.Select(0);session.ClearSession();
+        Require(session.Context is null&&session.Grid is null&&session.Tectonics is null&&session.Display is null&&session.SelectedCell is null&&
+            session.SelectedView is null&&session.TectonicView==TectonicView.Plates&&!session.ShowBoundaries&&!session.ShowMotion&&
+            session.Notice=="CONFIGURE Y CREE UNA NUEVA SESION."&&session.DescribeSelection()=="SELECCIONE UN HEXAGONO EN EL MAPA.",
+            "ClearSession retained data or changed the existing empty selection text.");
     }
 
     internal static void Legacy()

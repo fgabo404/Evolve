@@ -14,6 +14,15 @@ internal static class LaboratoryPresentation
     public static void Draw(PixelMenuRenderer renderer, LaboratorySession session,
         LaboratoryLayout layout, int width, int height, LaboratoryUiState ui)
     {
+        DrawMapFrame(renderer, session, layout, width, height);
+        DrawSidebar(renderer, session, layout, width, height, ui);
+        DrawNavigation(renderer, layout, width, height);
+    }
+
+    // Map guidance and legends stay below the sidebar, in the original first rendering batch.
+    private static void DrawMapFrame(PixelMenuRenderer renderer, LaboratorySession session,
+        LaboratoryLayout layout, int width, int height)
+    {
         var view = layout.Viewport;
         renderer.Begin(width, height);
         renderer.Border((float)view.X, (float)view.Y, (float)view.Width, (float)view.Height, 1, MainMenuStyle.Border);
@@ -39,85 +48,120 @@ internal static class LaboratoryPresentation
         }
         renderer.Rectangle(0, 0, (float)layout.SidebarWidth, height, MainMenuStyle.Background);
         renderer.End();
+    }
 
-        // Sidebar contents scroll as a single clipped column; back navigation stays outside the clip.
+    // All scrolling content shares one scissor region and one batch; popups remain its final elements.
+    private static void DrawSidebar(PixelMenuRenderer renderer, LaboratorySession session,
+        LaboratoryLayout layout, int width, int height, LaboratoryUiState ui)
+    {
         var clip = layout.SidebarClip;
         GL.Enable(EnableCap.ScissorTest);
         try
         {
             GL.Scissor((int)clip.X, (int)(height - clip.Y - clip.Height), (int)clip.Width, (int)clip.Height);
             renderer.Begin(width, height);
-            Label(renderer, "GENERACION DE MUNDO", layout.Card(0, 18), 2 * layout.Scale);
-            Label(renderer, "LABORATORIO", layout.Card(20, 12), layout.Scale);
-            Label(renderer, "TIPO DE MAPA", layout.Card(40, 10), layout.Scale);
-            Label(renderer, "TAMANO", layout.Card(90, 10), layout.Scale);
-            Label(renderer, "SEMILLA", layout.Card(140, 10), layout.Scale);
-            Label(renderer, "VISTA", layout.Card(190, 10), layout.Scale);
-            foreach (var action in LaboratoryLayout.Controls.Where(action => action != LaboratoryAction.Back))
-            {
-                string label = action switch
-                {
-                    LaboratoryAction.Size => session.Size.ToString(),
-                    LaboratoryAction.WorldType => session.WorldType.ToString(),
-                    LaboratoryAction.Seed => session.SeedText + (ui.EditingSeed ? "_" : ""),
-                    LaboratoryAction.Randomize => "R",
-                    LaboratoryAction.View => session.ViewName,
-                    LaboratoryAction.Fit => "AJUSTAR",
-                    LaboratoryAction.Create => "CREAR SESION",
-                    _ => "CONFIGURACION"
-                };
-                Card(renderer, layout.Control(action), action == LaboratoryAction.Seed && ui.EditingSeed);
-                Label(renderer, label, layout.Control(action), Math.Min(2, layout.Scale));
-                if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
-                {
-                    var field = layout.Control(action);
-                    for (int row = 0; row < 3; row++)
-                    {
-                        double x = field.X + field.Width - (12 - row) * layout.Scale;
-                        renderer.Rectangle((float)x, (float)(field.Y + (10 + row) * layout.Scale),
-                            (float)layout.Scale, (float)layout.Scale, MainMenuStyle.Text);
-                        renderer.Rectangle((float)(x + (4 - 2 * row) * layout.Scale), (float)(field.Y + (10 + row) * layout.Scale),
-                            (float)layout.Scale, (float)layout.Scale, MainMenuStyle.Text);
-                    }
-                }
-            }
-            Card(renderer, layout.Card(312, 44));
-            Lines(renderer, session.Notice, layout.Card(314, 40), layout.Scale);
-            Label(renderer, "GENERACION MANUAL",
-                layout.Card(366, 10), layout.Scale);
-            foreach (var stage in Enum.GetValues<GenerationStage>())
-            {
-                var bounds = layout.Stage(stage);
-                bool enabled = session.IsCompleted(stage) ||
-                    (session.Context?.GetProgress().NextStage == stage && session.CanAdvance);
-                Card(renderer, bounds, session.SelectedView == stage, enabled);
-                Label(renderer, $"{(int)stage:00} - {stage}", new(bounds.X + 4, bounds.Y + 2, bounds.Width - 8, 9 * layout.Scale), layout.Scale);
-                Label(renderer, session.StageStatus(stage), new(bounds.X + 4, bounds.Y + 12 * layout.Scale, bounds.Width - 8, 9 * layout.Scale), layout.Scale,
-                    enabled ? MainMenuStyle.Text : MainMenuStyle.VersionText);
-            }
-            Card(renderer, layout.Card(610, layout.InformationHeight));
-            Label(renderer, "INFORMACION DE CELDA", layout.Card(614, 12), layout.Scale);
-            Lines(renderer, session.DescribeSelection(), layout.Card(632, layout.InformationHeight - 28), layout.Scale);
-            if (ui.Dropdown is { } popup)
-            {
-                string[] options = popup switch
-                {
-                    LaboratoryAction.Size => Enum.GetNames<MapSize>(),
-                    LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
-                    _ => Enumerable.Range(0, TectonicDisplay.OptionCount).Select(TectonicDisplay.OptionName).ToArray()
-                };
-                for (int index = ui.FirstOption; index < Math.Min(options.Length, ui.FirstOption + layout.VisibleOptions(options.Length)); index++)
-                {
-                    var bounds = layout.DropdownOption(popup, index, options.Length, ui.FirstOption);
-                    Card(renderer, bounds, ui.HighlightedOption == index);
-                    Label(renderer, options[index], bounds, layout.Scale,
-                        popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
-                }
-            }
+            DrawConfiguration(renderer, session, layout, ui);
+            DrawStageProgress(renderer, session, layout);
+            DrawSelectionInformation(renderer, session, layout);
+            DrawDropdown(renderer, session, layout, ui);
             renderer.End();
         }
         finally { GL.Disable(EnableCap.ScissorTest); }
+    }
 
+    // Configuration labels and controls retain their original order and geometry.
+    private static void DrawConfiguration(PixelMenuRenderer renderer, LaboratorySession session,
+        LaboratoryLayout layout, LaboratoryUiState ui)
+    {
+        Label(renderer, "GENERACION DE MUNDO", layout.Card(0, 18), 2 * layout.Scale);
+        Label(renderer, "LABORATORIO", layout.Card(20, 12), layout.Scale);
+        Label(renderer, "TIPO DE MAPA", layout.Card(40, 10), layout.Scale);
+        Label(renderer, "TAMANO", layout.Card(90, 10), layout.Scale);
+        Label(renderer, "SEMILLA", layout.Card(140, 10), layout.Scale);
+        Label(renderer, "VISTA", layout.Card(190, 10), layout.Scale);
+        foreach (var action in LaboratoryLayout.Controls.Where(action => action != LaboratoryAction.Back))
+        {
+            string label = action switch
+            {
+                LaboratoryAction.Size => session.Size.ToString(),
+                LaboratoryAction.WorldType => session.WorldType.ToString(),
+                LaboratoryAction.Seed => session.SeedText + (ui.EditingSeed ? "_" : ""),
+                LaboratoryAction.Randomize => "R",
+                LaboratoryAction.View => session.ViewName,
+                LaboratoryAction.Fit => "AJUSTAR",
+                LaboratoryAction.Create => "CREAR SESION",
+                _ => "CONFIGURACION"
+            };
+            Card(renderer, layout.Control(action), action == LaboratoryAction.Seed && ui.EditingSeed);
+            Label(renderer, label, layout.Control(action), Math.Min(2, layout.Scale));
+            if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
+            {
+                var field = layout.Control(action);
+                for (int row = 0; row < 3; row++)
+                {
+                    double x = field.X + field.Width - (12 - row) * layout.Scale;
+                    renderer.Rectangle((float)x, (float)(field.Y + (10 + row) * layout.Scale),
+                        (float)layout.Scale, (float)layout.Scale, MainMenuStyle.Text);
+                    renderer.Rectangle((float)(x + (4 - 2 * row) * layout.Scale), (float)(field.Y + (10 + row) * layout.Scale),
+                        (float)layout.Scale, (float)layout.Scale, MainMenuStyle.Text);
+                }
+            }
+        }
+    }
+
+    // Progress and notices are projected from the same session without executing generation.
+    private static void DrawStageProgress(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
+    {
+        Card(renderer, layout.Card(312, 44));
+        Lines(renderer, session.Notice, layout.Card(314, 40), layout.Scale);
+        Label(renderer, "GENERACION MANUAL",
+            layout.Card(366, 10), layout.Scale);
+        foreach (var stage in Enum.GetValues<GenerationStage>())
+        {
+            var bounds = layout.Stage(stage);
+            bool enabled = session.IsCompleted(stage) ||
+                (session.Context?.GetProgress().NextStage == stage && session.CanAdvance);
+            Card(renderer, bounds, session.SelectedView == stage, enabled);
+            Label(renderer, $"{(int)stage:00} - {stage}", new(bounds.X + 4, bounds.Y + 2, bounds.Width - 8, 9 * layout.Scale), layout.Scale);
+            Label(renderer, session.StageStatus(stage), new(bounds.X + 4, bounds.Y + 12 * layout.Scale, bounds.Width - 8, 9 * layout.Scale), layout.Scale,
+                enabled ? MainMenuStyle.Text : MainMenuStyle.VersionText);
+        }
+    }
+
+    // The information card delegates text formatting through the unchanged session API.
+    private static void DrawSelectionInformation(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
+    {
+        Card(renderer, layout.Card(610, layout.InformationHeight));
+        Label(renderer, "INFORMACION DE CELDA", layout.Card(614, 12), layout.Scale);
+        Lines(renderer, session.DescribeSelection(), layout.Card(632, layout.InformationHeight - 28), layout.Scale);
+    }
+
+    // Dropdown options draw after the underlying cards inside the same sidebar clip.
+    private static void DrawDropdown(PixelMenuRenderer renderer, LaboratorySession session,
+        LaboratoryLayout layout, LaboratoryUiState ui)
+    {
+        if (ui.Dropdown is { } popup)
+        {
+            string[] options = popup switch
+            {
+                LaboratoryAction.Size => Enum.GetNames<MapSize>(),
+                LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
+                _ => Enumerable.Range(0, TectonicDisplay.OptionCount).Select(TectonicDisplay.OptionName).ToArray()
+            };
+            for (int index = ui.FirstOption; index < Math.Min(options.Length, ui.FirstOption + layout.VisibleOptions(options.Length)); index++)
+            {
+                var bounds = layout.DropdownOption(popup, index, options.Length, ui.FirstOption);
+                Card(renderer, bounds, ui.HighlightedOption == index);
+                Label(renderer, options[index], bounds, layout.Scale,
+                    popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
+            }
+        }
+    }
+
+    // Pinned navigation and the scrollbar remain the final batch, outside the sidebar clip.
+    private static void DrawNavigation(PixelMenuRenderer renderer, LaboratoryLayout layout, int width, int height)
+    {
+        var clip = layout.SidebarClip;
         renderer.Begin(width, height);
         Card(renderer, layout.Control(LaboratoryAction.Back));
         Label(renderer, "< SALIR AL MENU", layout.Control(LaboratoryAction.Back), layout.Scale);

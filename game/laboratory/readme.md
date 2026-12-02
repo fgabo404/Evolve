@@ -64,11 +64,20 @@ for the remaining registry slots; those guards cannot produce fake results.
 CreateSession creates context only; explicit RunNextStage advances once.
 GenerationProgress is the sole authoritative progress source.
 
+LaboratorySession shares private view-cleanup operations while preserving the
+different policies for new sessions and invalidated results. Its existing
+DescribeSelection API delegates to LaboratorySelectionText, which reads published
+values and preserves all labels and invariant G9/G17 formats without owning state.
+
 LaboratoryUiState owns editing/dropdowns/scrolling. LaboratoryLayout shares
 drawing/hit bounds in framebuffer coordinates; window input uses the current
 client/framebuffer ratios. LaboratoryPresentation uses the existing bitmap
 renderer. GridCamera, GridVisualGeometry, TectonicVisualGeometry and
 HexGridRenderer consume accepted Engine coordinates/topology/results.
+
+LaboratoryPresentation composes the same map frame, clipped sidebar and pinned
+navigation batches through private drawing methods. Configuration, progress,
+selection and popup drawing retain their original order within the sidebar.
 
 Draw order is active fill, always-visible thin Grid lines, enabled contrasting
 boundaries, white vectors, then selection. There is no Grid-hide toggle.

@@ -20,6 +20,10 @@ LaboratoryUiState, LaboratoryLayout, GridCamera, GridVisualGeometry and menu
 button identities. It references actual Engine/Definitions and loads no OpenTK.
 All 24 named checks must pass for exit code zero (the original delivery had 18).
 
+The selection and lifecycle checks also guard invariant G9/G17 text across
+cultures, view-cache cleanup during context replacement, retained overlay/field
+preferences and the unchanged empty-selection and session notices.
+
 Coverage retains numeric seeds, enum cycling, real Grid across 24 configurations,
 metadata replacement, canonical selection, camera/picking/outlines and headless
 dependencies. The old toolbar-layout expectation is replaced by the authorized
