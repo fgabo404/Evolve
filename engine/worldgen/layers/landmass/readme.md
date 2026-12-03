@@ -3,9 +3,10 @@
 WG-02-A establishes the shared immutable contract and unavailable executor on
 `world-landmass`, v0.0.57. It does not implement a geographic generator or
 Laboratory integration in that increment. WG-02-A is now formally owner-accepted;
-WG-02-B is also formally accepted. MINOR-01/MINOR-02 technical corrections are
-implemented in v0.0.59, pending independent audit before WG-02-C1. The binary
-contract is unchanged and no real generators are added. [The single roadmap](roadmap.md) records delivery,
+WG-02-B is also formally accepted. The owner formally accepts the v0.0.59
+MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
+experimental tectonic Pangea assembly; its calibration, audit and acceptance are
+pending. The binary contract is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
 
@@ -28,15 +29,14 @@ results are rejected with a prerequisite diagnostic and no candidate. This
 does not remove Tectonics' legacy-reader compatibility or change its contracts.
 Normal current Tectonics publication contains schema 2/features 31.
 
-The existing WorldType switch has four explicit unavailable branches. Each
-returns LayerExecutionResult.Failed, never Success with synthetic data. Request
+The existing WorldType switch invokes PangeaGenerator only for Pangea. The other
+three branches return LayerExecutionResult.Failed, never synthetic geography. Request
 enums remain validated by definitions. Argument/stage errors are explicit;
 malformed prerequisites return failure diagnostics. WG-CORE alone owns execution,
 publication, progress, exceptions/retry, rebuild and invalidation. No orchestrator,
-context mutator, PRNG, local seed derivation or simulation dependency is added.
-The supplied GenerationLayerInputs.Random remains the only future stage stream;
-the unavailable branches consume no random words. Per-generator algorithms and
-stream subdivision are deferred until individually authorized, not guessed here.
+context mutator, PRNG algorithm or simulation dependency is added. The supplied
+GenerationLayerInputs.Random is the only source of Pangea substream seeds;
+unavailable branches consume no random words.
 
 ## LandmassData immutable contract
 
@@ -109,15 +109,17 @@ Cache a validated immutable view; do not revalidate per cell or rendered frame.
 
 The contract does not decide land coverage targets, coast smoothing, tectonic
 influence policy, generator algorithms, or continent-count thresholds beyond
-the already approved future two-to-four-continent objective. Shared helpers,
-generator folders/profiles and Laboratory views are intentionally deferred.
+the already approved future two-to-four-continent objective. Those policies
+belong to each authorized generator, not this shared codec.
 The previous documentation under landmasses/ is consolidated here; its historical
 roadmap scaffold remains in Git, without a second active plan.
 
 ## Files and validation
 
-- LandmassLayer.cs: prerequisite checks, WorldType selection and explicit unavailable result.
+- LandmassLayer.cs: prerequisite checks, Pangea dispatch and explicit unavailable results for other types.
 - LandmassData.cs: checked candidate/view, compact layout, canonical components and queries.
+- pangea/: experimental PangeaGenerator and centralized adjustable PangeaProfile.
+- shared/: canonical component labeling and composition of the existing periodic noise primitive.
 - [Headless checks](../../../../tests/worldgen/landmass/readme.md): synthetic partitions and actual WG-CORE integration.
 - [General roadmap](../../roadmap.md) and [logical architecture](../../../../architecture.MD).
 
@@ -126,3 +128,103 @@ dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.C
 dotnet build .\Evolve.sln --configuration Debug
 dotnet build .\Evolve.sln --configuration Release
 ```
+
+## Experimental Pangea assembly (WG-02-C1)
+
+`PangeaGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)`
+returns the existing checked `LayerData<int>` candidate. It neither publishes
+nor changes context/progress. Algorithm label: `pangea-assembly-experimental-v1`;
+this is an experimental revision, not a frozen numerical compatibility profile.
+
+1. Choose 4-6 connected tectonic regions using actual plate adjacency and the
+   stage stream. Sample 3-6 distinct, separated partial nuclei inside those
+   regions, scoring real deformation/circulation and periodic noise. Whole plate
+   territory is never automatically land. Placement has no fixed map center.
+2. Connect nuclei by a weighted minimum-distance spanning tree over their Grid
+   distances; each edge follows a positive-cost Dijkstra route on real neighbors.
+   Dilate every route by `ceil(Rows * .035)` (at least two cells), then combine
+   differently sized partial core patches. Broad joins exist before coast growth.
+3. Grow the connected assembly with a multi-source first-arrival frontier using
+   positive tectonic/noise costs until its exact sampled land budget is reached.
+   No circular/elliptical global mask or independent topology is used.
+4. Rank eligible secondary nuclei by the same tectonic field, periodic noise and
+   deterministic jitter; grow island patches to the remaining exact budget.
+   A real-neighbor ocean ring excludes mainland adjacency, including the seam.
+5. Label maximal land/ocean components canonically, call the unchanged checked
+   codec, and validate total coverage and dominant-component share. At most three
+   private attempts run. Exhaustion throws an explicit diagnostic; CORE records
+   failure without publishing any scratch data. Retry/rebuild uses the same stream.
+
+### Initial adjustable profile
+
+All tuning lives in PangeaProfile; the frozen R/M/Influence/Mantle profiles are
+read-only inputs. Source is authoritative for exact defaults and validation.
+
+| Control | Initial value |
+| --- | --- |
+| Total land fraction | 0.40-0.45, never below 0.40 |
+| Main component / all land | 0.90-0.97; secondary islands are the remainder |
+| Partial nuclei / selected connected regions | 3-6 / 4-6 |
+| Candidate samples per nucleus | 1,024 |
+| Minimum nucleus separation / maximum distance from first | Rows * 0.125 / Rows * 0.9 |
+| Nucleus separation weight/cap; extent penalty | 3 / 0.35; 0.8 |
+| Core radius and independent scale | Rows * 0.065; 0.7-1.5, at least two cells |
+| Join radius / maximum initial assembly budget | Rows * 0.035 rounded up / 0.32 of all cells |
+| Warp fraction; broad/regional/coastal frequencies | 0.045; 3 / 9 / 24 |
+| Broad/regional/coastal mix | 0.55 / 0.30 / 0.15 |
+| Growth cost | clamp(exp(-0.75 * favor - 2.6 * noise), 0.18, 6) |
+| Individual island budget | 0.0006-0.003 of all cells, at least three, capped to remainder |
+| Island noise/jitter weights | 2 / 0.15 |
+| Region / motion / compression / extension / shear weights | 0.65 / 0.25 / 0.65 / 0.45 / 0.20 |
+| Boundary / potential / horizontal flow / vertical weights | 0.25 / 0.30 / 0.25 / 0.45 |
+| Bounded attempts | 3 |
+
+`favor` adds selected-region membership (+1/-1), M velocity projected on a
+seed-selected heading (normalized by the accepted M maximum of 8 cm/year),
+compression, negative extension, shear, boundary proximity `1/(1+distance)`,
+signed mantle potential, projected horizontal flow and signed vertical motion.
+Deformation channels use observed maxima; signed potential/vertical use maximum
+absolute value and flow uses maximum magnitude, with zero-safe normalization.
+These are dimensionless geographic preferences, not elevation or crust classes.
+
+Noise directly reuses the existing pure PeriodicTectonicNoise Sample/Hash
+implementation in the same Engine assembly. Each sample has its existing three
+octaves, doubled frequencies and half amplitude. X/Y warp salts are B537/C891;
+broad/regional/coastal salts are 301/702/A03 (hex), XORed with the attempt noise
+seed. Coordinates use Offset column and row + 0.5 * column parity; periodic X
+and open Y preserve Grid's even-column seam. No new PRNG or frozen profile change.
+
+One UInt64 from CORE's Landmasses stream seeds a fresh existing SplitMix64 stream
+per attempt. Unit values use the top 53 bits divided by 2^53; bounded integer
+choices use unsigned remainder. Heap priorities explicitly break cost ties by
+CellId; island ranking also breaks ties by CellId. No ambient randomness,
+runtime hash ordering, parallel execution or world seed truncation participates.
+Minor modulo bias is retained as an explicit experimental selection policy.
+
+### Historical comparison and reuse
+
+Reviewed at `ef35e9f8865b02081c8f532a298a314e01091a8d` under
+`GEvolve.Engine/World/worldgenerationold/LandmassGeneration/`:
+
+| Historical component | Current decision |
+| --- | --- |
+| PangaeaFromPlatesGenerator | Adapt its real plate-adjacency/connected-subset idea and noisy connected growth. Replace whole-plate initialization, fixed sixteen-plate assumptions and reconstructed random motion with partial nuclei and actual published 14-plate R/M/Influence/Mantle inputs. |
+| Shared/PeriodicNoise | Reuse its already-adapted successor PeriodicTectonicNoise directly; add only Landmass-specific periodic domain warp and scale composition. No duplicate lattice/hash implementation. |
+| Shared/HexRegionUtilities | Adapt separated-nucleus sampling, bounded local island growth and explicit budgets. Replace old topology/random APIs with accepted Grid/CORE; canonical labels follow current LandmassData. |
+| PangaeaBaseFields and elevation/pocket filling | Do not import retained debug world fields, elevation or unconditional inland-water filling. Such filling would change the exact approved land budget. |
+| New work | Broad weighted assembly joins, all published dynamics scoring, island separation, final quota checks and canonical publication integration. |
+
+No historical session, geography codec, topology, mantle model or graphical
+framework is imported. This is an adaptation of compatible techniques, not a
+restoration of old outputs.
+
+### Limits and evidence
+
+The [single roadmap](roadmap.md#wg-02-c1-experimental-delivery) records actual
+results. Real output may touch polar boundaries, cross the seam or contain
+enclosed water components; no ice margin or hydrological classification is
+implemented. Broad joins do not guarantee a global minimum neck width after
+growth. Statistical realism and aesthetic quality remain calibration tasks;
+the fifteen declared cases are not exhaustive over Int64. Scratch arrays and
+priority queues are temporary O(N) storage, with no persisted cell objects or
+neighbor cache. Reported thread allocations are cumulative, not peak memory.

@@ -4,15 +4,24 @@ namespace Evolve.WorldGeneration.Landmass.Checks;
 
 internal static class LandmassCheckEntryPoint
 {
-    private static int Main()
+    private static int Main(string[] args)
     {
-        int failures = 0;
-        foreach (var (name, check) in LandmassContractChecks.All)
+        if (args.Length != 0)
         {
-            try { check(); Console.WriteLine($"PASS WG-02-A {name}"); }
-            catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL WG-02-A {name}: {exception}"); }
+            if (args.Length != 2 || args[0] != "--report")
+            { Console.Error.WriteLine("Usage: [--report <new-directory>]"); return 2; }
+            if (Directory.Exists(args[1])) { Console.Error.WriteLine("Report destination must not already exist."); return 2; }
+            PangeaGenerationChecks.ReportDirectory = Path.GetFullPath(args[1]);
         }
-        Console.WriteLine($"WG-02-A: {LandmassContractChecks.All.Length - failures}/{LandmassContractChecks.All.Length} checks passed.");
+        int failures = 0;
+        var checks = LandmassContractChecks.All.Concat(PangeaGenerationChecks.All).ToArray();
+        foreach (var (name, check) in checks)
+        {
+            try { check(); Console.WriteLine($"PASS WG-02 {name}"); }
+            catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL WG-02 {name}: {exception}"); }
+        }
+        PangeaGenerationChecks.WriteReports();
+        Console.WriteLine($"WG-02: {checks.Length - failures}/{checks.Length} checks passed.");
         return failures == 0 ? 0 : 1;
     }
 }

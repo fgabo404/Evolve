@@ -30,8 +30,10 @@ WG-02-B adds LaboratoryLandmassChecks: three synthetic-only Landmass views acros
 all 145,000 approved cells, correct grouped colors/coasts/component IDs, statistics
 and 0/100% bar endpoints, explicit selection labels, unchanged G9/G17 fields,
 culture independence, twelve-option scrolling, shared immutable publications,
-rebuild/failure/retry/history and invalid-result suppression. All four normal
-WorldTypes remain unable to execute or publish Landmass. Synthetic executors
+rebuild/failure/retry/history and invalid-result suppression. WG-02-C1 updates
+normal capability coverage: Pangea alone runs the real generator manually, its
+three views preserve publication, and changing to an unsupported type clears
+data/capability. Continents, Archipelagos and RealEarth stay unavailable. Synthetic executors
 exist only in this test assembly, with no Game reference to it.
 
 The graphical diagnostic under ignored output/wg02b-capture/ loads this exact

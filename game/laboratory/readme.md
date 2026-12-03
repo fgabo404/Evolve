@@ -9,7 +9,9 @@ checks. [E4-02 evidence](e4-02.md) retains the historical developer checks and
 offscreen images. WG-01, E5 and GATE-01 were later formally owner-closed after
 the definitive favorable independent audit, retaining documented limits.
 WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
-MINOR-01/MINOR-02 technical corrections remain subject to independent audit.
+MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
+authorization. v0.0.60 enables experimental real Pangea generation; its visual
+calibration, independent audit and formal acceptance remain pending.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -27,7 +29,8 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   framework cryptographic bytes without consuming deterministic stage streams.
 - CREAR SESION / N (or Enter while editing seed) creates a pending context only.
   A stage click / G calls RunNext exactly once for the next implemented stage:
-  Grid, then Tectonics. The remaining six stages stay unavailable, not completed.
+  Grid, then Tectonics, then Landmasses for Pangea only. Other WorldTypes stop
+  after Tectonics; the five later stages remain unavailable, not completed.
 - CONFIGURACION discards the temporary session/map, preserving editable settings.
   Escape closes a popup/edit first; back/Escape returns to the menu. Reopening
   LAB retains inspection state.
@@ -63,9 +66,10 @@ cached per result; rebuilds discard stale references.
 WG-02-B appends TIERRA Y OCEANOS, MASAS TERRESTRES and COSTAS after the nine
 existing Grid/Tectonics options. Landmass options are disabled until a complete
 published result passes the unchanged LandmassData reader. Normal production
-capabilities still stop after Tectonics: no real Landmass generator is implemented
-or registered, and no synthetic executor ships in Game. The injection point is
-exercised only by tests/laboratory fixtures.
+capabilities include the real LandmassLayer only for WorldType.Pangea. It consumes
+published Grid/Tectonics through CORE; no synthetic executor ships in Game.
+Continents, Archipelagos and RealEarth retain NO DISPONIBLE for Landmasses.
+Changing WorldType clears the old context and dependent visual references.
 
 When valid Landmass data exists, the same scrolling column gains its coverage
 bar, land/ocean percentages, total/land/ocean cells and land/ocean component counts.
@@ -100,9 +104,38 @@ These are not generated geographic worlds or native input/DPI acceptance.
 
 WorldConfiguration is the sole editable settings/seed model and constructs the
 existing WorldGenerationSettings/GenerationRequest. LaboratorySession discovers
-real HexGridLayer/TectonicPlatesLayer capabilities and supplies unavailable guards
+real HexGridLayer/TectonicPlatesLayer/LandmassLayer capabilities and supplies unavailable guards
 for the remaining registry slots; those guards cannot produce fake results.
 CreateSession creates context only; explicit RunNextStage advances once.
+
+### Real Pangea validation
+
+For each Small/Medium/Large size, select Pangea, enter seed 0, -1, Int64.MinValue,
+Int64.MaxValue or 1, create a session, then explicitly generate Grid, Tectonics
+and Landmasses. Inspect TIERRA Y OCEANOS, MASAS TERRESTRES, COSTAS and the same
+world's tectonic plates; scroll the sidebar/cell card for counts and selection.
+View switches must preserve publication, camera and selection without generation.
+Confirm zoom/pan, fit, return to menu and unsupported WorldType gating. INICIAR
+still reports unavailable; no active game or save is created.
+
+Local developer evidence: output/wg02c1-capture/final-evidence/ contains all 75 real
+screenshots (five per each declared case), cases.csv, sha256.txt and environment.txt.
+Unlike the earlier WG-02-B images, these use the default production session,
+without test injection. Same six GL buffer names and published references are
+checked across views. Captures use one hidden OpenGL 3.3 context on NVIDIA RTX
+3050 Laptop / driver 592.00, not native user input. Source and project are local
+ignored diagnostics under output/wg02c1-capture/; they are not guaranteed in a
+fresh clone. After building Game Release, rerun locally with a new destination:
+
+```powershell
+dotnet run --project .\output\wg02c1-capture\Capture.csproj --configuration Release -- .\output\wg02c1-visual-rerun
+```
+
+The contact sheet includes all fifteen land/ocean maps without selecting only
+favorable shapes. See the [Landmass guide](../../engine/worldgen/layers/landmass/readme.md)
+for assembly policy and experimental limitations. Existing native/DPI/GPU-memory
+evidence retains its original scope; no new driver-memory release or independent
+visual approval is inferred from these offscreen captures.
 GenerationProgress is the sole authoritative progress source.
 
 LaboratorySession shares private view-cleanup operations while preserving the

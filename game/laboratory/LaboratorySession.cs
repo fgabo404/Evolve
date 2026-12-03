@@ -44,7 +44,7 @@ internal sealed class LaboratorySession
     // This inventory is the single extension point for future real executors; missing stages are capability guards.
     public LaboratorySession(IEnumerable<IWorldGenerationLayer>? availableLayers = null)
     {
-        available = (availableLayers ?? new IWorldGenerationLayer[] { new HexGridLayer(), new TectonicPlatesLayer() }).ToDictionary(layer => layer.Stage);
+        available = (availableLayers ?? new IWorldGenerationLayer[] { new HexGridLayer(), new TectonicPlatesLayer(), new LandmassLayer() }).ToDictionary(layer => layer.Stage);
         if (available.Keys.Any(stage => !Enum.IsDefined(stage)))
             throw new ArgumentException("Unknown generation capability.", nameof(availableLayers));
         var layers = Enum.GetValues<GenerationStage>().Select(stage =>
@@ -60,7 +60,9 @@ internal sealed class LaboratorySession
         Open();
         return true;
     }
-    public bool IsImplemented(GenerationStage stage) => available.ContainsKey(stage);
+    // Production Landmass capability follows the selected WorldType; injected test executors remain test-owned.
+    public bool IsImplemented(GenerationStage stage) => available.TryGetValue(stage, out var layer) &&
+        (layer is not LandmassLayer || WorldType == WorldType.Pangea);
 
     // Availability is a display projection; the context remains the sole writable source of stage progress.
     public string StageStatus(GenerationStage stage) => !IsImplemented(stage) ? "NO DISPONIBLE"

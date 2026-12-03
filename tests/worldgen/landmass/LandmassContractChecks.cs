@@ -181,7 +181,7 @@ internal static class LandmassContractChecks
         Reject<ArgumentOutOfRangeException>(() => data.GetCellId(new(0, grid.Rows)));
     }
 
-    // Remaining stages are test fixtures only; production Landmass always fails unavailable until WG-02-C.
+    // Remaining stages are test fixtures only; production dispatch enables only the authorized Pangea generator.
     private sealed class FixtureLayer(GenerationStage stage, Func<GenerationLayerInputs, LayerExecutionResult> execute) : IWorldGenerationLayer
     {
         public GenerationStage Stage => stage;
@@ -207,8 +207,16 @@ internal static class LandmassContractChecks
             runner.RunUntil(context, GenerationStage.Tectonics);
             var previous = context.GetLayerData(GenerationStage.Tectonics);
             Require(previous is not null, "Real prerequisite failed.");
-            runner.RunAll(context);
+            runner.RunUntil(context, GenerationStage.Landmasses);
             var progress = context.GetProgress();
+            if (type == WorldType.Pangea)
+            {
+                Require(progress.GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Completed &&
+                    context.GetLayerData(GenerationStage.Landmasses) is LayerData<int> &&
+                    ReferenceEquals(previous, context.GetLayerData(GenerationStage.Tectonics)) &&
+                    progress.GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Pending, "Real Pangea dispatch failed.");
+                continue;
+            }
             Require(progress.GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Failed &&
                 context.GetLayerData(GenerationStage.Landmasses) is null && ReferenceEquals(previous, context.GetLayerData(GenerationStage.Tectonics)) &&
                 progress.GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Pending, "Unavailable selector published or advanced.");
@@ -232,7 +240,7 @@ internal static class LandmassContractChecks
             Require(inputs.Random.NextUInt64() == expected.NextUInt64(), "Unavailable dispatch consumed or replaced the CORE stream.");
             return result;
         });
-        var runner = Runner(land, grid); var context = runner.CreateGeneration(Request(seed: long.MinValue));
+        var runner = Runner(land, grid); var context = runner.CreateGeneration(Request(WorldType.Continents, seed: long.MinValue));
         Require(context.GetProgress().NextStage == GenerationStage.Grid, "Prerequisites skipped.");
         runner.RunNext(context);
         Require(context.GetProgress().NextStage == GenerationStage.Tectonics, "Landmass ran before Tectonics.");

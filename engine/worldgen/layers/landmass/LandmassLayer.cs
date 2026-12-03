@@ -1,5 +1,5 @@
-// Validates Landmasses prerequisites and selects the future generator using the existing WorldType contract.
-// Produces explicit unavailable failures until real generators exist; WG-CORE owns all lifecycle changes.
+// Validates Landmasses prerequisites and selects an authorized generator using the existing WorldType contract.
+// Returns only checked candidates; WG-CORE owns publication and all lifecycle changes.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
@@ -11,7 +11,7 @@ public sealed class LandmassLayer : IWorldGenerationLayer
     public GenerationStage Stage => GenerationStage.Landmasses;
 
     // The orchestrator supplies completed immutable inputs and its isolated deterministic Random stream.
-    // No stream values are consumed until a real world-type generator is separately authorized.
+    // Unimplemented world types fail explicitly without consuming the deterministic stream.
     public LayerExecutionResult Execute(GenerationLayerInputs inputs)
     {
         ArgumentNullException.ThrowIfNull(inputs);
@@ -20,10 +20,12 @@ public sealed class LandmassLayer : IWorldGenerationLayer
         if (inputs.GetLayerData(GenerationStage.Grid) is not LayerData<HexGridDescriptor> descriptors ||
             descriptors.Count != 1 || descriptors[0].Size != inputs.Request.Settings.MapSize)
             return LayerExecutionResult.Failed("Landmass Grid prerequisite failed: expected one matching Grid descriptor.");
+        HexGridData grid;
+        TectonicData tectonics;
         try
         {
-            var grid = descriptors[0].ToGridData();
-            var tectonics = TectonicData.FromLayerData(inputs.GetLayerData(GenerationStage.Tectonics), grid);
+            grid = descriptors[0].ToGridData();
+            tectonics = TectonicData.FromLayerData(inputs.GetLayerData(GenerationStage.Tectonics), grid);
             // Structural reading proves region validity; Landmass additionally requires the complete dynamics set.
             // Legacy codecs remain supported by Tectonics itself, but insufficient results cannot feed this layer.
             if (tectonics.CellCount != grid.CellCount || tectonics.PlateCount <= 0 || !tectonics.HasMotion ||
@@ -34,10 +36,10 @@ public sealed class LandmassLayer : IWorldGenerationLayer
         {
             return LayerExecutionResult.Failed($"Landmass prerequisite validation failed: {exception.Message}");
         }
-        // Each future branch will invoke its own generator with these inputs and return its checked candidate.
+        // Pangea alone is authorized. A bounded assembly failure is caught by the existing CORE lifecycle.
         return inputs.Request.Settings.WorldType switch
         {
-            WorldType.Pangea => LayerExecutionResult.Failed("Landmass Pangea generator is not implemented."),
+            WorldType.Pangea => LayerExecutionResult.Success(new PangeaGenerator().Generate(grid, tectonics, inputs.Random)),
             WorldType.Continents => LayerExecutionResult.Failed("Landmass Continents generator is not implemented."),
             WorldType.Archipelagos => LayerExecutionResult.Failed("Landmass Archipelagos generator is not implemented."),
             WorldType.RealEarth => LayerExecutionResult.Failed("Landmass RealEarth generator is not implemented."),

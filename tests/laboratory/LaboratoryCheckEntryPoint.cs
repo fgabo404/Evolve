@@ -12,7 +12,7 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("navigation stays within the existing session model", Navigation),
     ("enum selectors cycle only approved values", Configuration),
     ("numeric seeds use signed 64-bit invariant validation", Seeds),
-    ("only real Grid runs for every configuration", Generation),
+    ("real stages remain manual and capabilities follow WorldType", Generation),
     ("metadata edits discard stale visible results", SessionReplacement),
     ("selection uses valid engine identities", Selection),
     ("responsive layout and high-DPI hit detection agree", Layout),
@@ -36,7 +36,7 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("synthetic-only Landmass views preserve real values and shared mesh ordering", LaboratoryLandmassChecks.Views),
     ("Landmass statistics, coverage bar, labels and scrolling agree with data", LaboratoryLandmassChecks.StatisticsAndSelection),
     ("Landmass rebuild, failure, replacement and invalid publications clear visual references", LaboratoryLandmassChecks.Lifecycle),
-    ("normal game cannot generate synthetic Landmass for any WorldType", LaboratoryLandmassChecks.ProductionUnavailable),
+    ("only Pangea enables real Landmass; other WorldTypes stay unavailable", LaboratoryLandmassChecks.ProductionCapabilities),
     ("invalid Landmass presentation preserves its diagnostic and CORE ownership", LaboratoryLandmassChecks.InvalidPublicationDiagnostic)
 ];
 int failures = 0;
@@ -307,13 +307,22 @@ static void ManualStages()
             session.GridStatus == GenerationStageStatus.Completed, "Manual Grid failed");
         Require(session.Context!.GetProgress().NextStage == GenerationStage.Tectonics && session.CanAdvance &&
             session.Tectonics is null, "Tectonics executed without a second request");
-        Require(session.RunNextStage() && session.Tectonics is not null && !session.CanAdvance && !session.RunNextStage(),
+        Require(session.RunNextStage() && session.Tectonics is not null && session.CanAdvance == (type == WorldType.Pangea),
             "Real Tectonics failed or flow advanced past capability");
         Require(session.StageStatus(GenerationStage.Grid) == "COMPLETADA", "Completed projection");
         foreach (var stage in Enum.GetValues<GenerationStage>().Skip(2))
+        {
+            if (stage == GenerationStage.Landmasses && type == WorldType.Pangea)
+            {
+                Require(session.IsImplemented(stage) && session.Context.GetLayerData(stage) is null &&
+                    session.Context.GetProgress().GetStatus(stage) == GenerationStageStatus.Pending,
+                    "Pangea executed without its own manual request.");
+                continue;
+            }
             Require(!session.IsImplemented(stage) && session.StageStatus(stage) == "NO DISPONIBLE" &&
                 session.Context.GetProgress().GetStatus(stage) == GenerationStageStatus.Pending &&
                 session.Context.GetLayerData(stage) is null, "Unavailable stage reported fake completion");
+        }
         session.ClearSession();
         Require(session.Grid is null && session.Context is null && session.Size == size && session.WorldType == type &&
             session.SeedText == "-12345", "Returning to configuration discarded selected settings");
@@ -443,8 +452,8 @@ static void TectonicInspection()
         var data = session.Tectonics!;
         var published = (LayerData<uint>)session.Context!.GetLayerData(GenerationStage.Tectonics)!;
         var words = published.ToArray();
-        Require(published[1] == 2 && published[2] == 31 && data.HasMotion && data.HasBoundaries && data.HasInfluence && data.HasMantle && !session.CanAdvance,
-            "Integrated data must preserve the existing Laboratory's stage controls without enabling new views.");
+        Require(published[1] == 2 && published[2] == 31 && data.HasMotion && data.HasBoundaries && data.HasInfluence && data.HasMantle && session.CanAdvance,
+            "Integrated data must preserve manual progression and expose the pending Pangea capability.");
         var mesh = TectonicVisualGeometry.Build(grid, data);
         Require(mesh.Positions.Length == grid.CellCount * 36 && mesh.Counts.Sum() == grid.CellCount * 18 &&
             mesh.Arrows.Length == 14 * 12, "Incomplete visible regions/arrows.");

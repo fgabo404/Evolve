@@ -1,4 +1,4 @@
-// Verifies published synthetic Landmass fixtures through actual Laboratory models and WG-CORE execution.
+// Verifies synthetic Landmass fixture views and real Pangea capability through Laboratory and WG-CORE.
 // Synthetic executors exist only in this test assembly and are never registered by the normal game.
 using System.Globalization;
 using System.Numerics;
@@ -184,12 +184,25 @@ internal static class LaboratoryLandmassChecks
             "Inspection changed publication ownership or overwrote its diagnostic.");
     }
 
-    internal static void ProductionUnavailable()
+    internal static void ProductionCapabilities()
     {
         foreach (var type in Enum.GetValues<WorldType>())
         {
             var session = new LaboratorySession(); session.SetWorldType(type);
             Require(session.CreateSession() && session.RunNextStage() && session.RunNextStage(), "Production setup failed.");
+            if (type == WorldType.Pangea)
+            {
+                Require(session.IsImplemented(GenerationStage.Landmasses) && session.CanAdvance && session.RunNextStage() &&
+                    session.Landmass is not null && session.Landmass.LandCoveragePercentage >= 40 &&
+                    session.CanSelectViewOption(9) && session.CanSelectViewOption(10) && session.CanSelectViewOption(11) &&
+                    !session.CanAdvance, "Real Pangea capability or publication failed.");
+                var published = session.Context!.GetLayerData(GenerationStage.Landmasses);
+                for (int view = 9; view < 12; view++) Require(session.SelectViewOption(view), "Real Pangea view unavailable.");
+                Require(ReferenceEquals(published, session.Context.GetLayerData(GenerationStage.Landmasses)), "View switch regenerated Pangea.");
+                session.SetWorldType(WorldType.Continents);
+                Require(!session.IsImplemented(GenerationStage.Landmasses) && session.Landmass is null, "Changed WorldType retained capability/publication.");
+                continue;
+            }
             Require(!session.IsImplemented(GenerationStage.Landmasses) && !session.CanAdvance && !session.RunNextStage() &&
                 session.Landmass is null && session.Context!.GetLayerData(GenerationStage.Landmasses) is null &&
                 !session.CanSelectViewOption(9) && !session.CanSelectViewOption(10) && !session.CanSelectViewOption(11), "Normal game published synthetic Landmass.");

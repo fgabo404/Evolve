@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A and WG-02-B formally owner-accepted. MINOR-01/MINOR-02 corrections implemented, pending independent audit; no geographic generator started.
+**Status:** WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. WG-02-C1 experimental Pangea implemented at v0.0.60, pending calibration, independent audit and formal acceptance. No C2 or later increment started.
 
 **General roadmap:** [World generation](../../roadmap.md)
 
@@ -32,7 +32,9 @@ generators and test rejection of insufficient historical results. WG-02-B does
 not resolve this observation or change existing tectonic contracts/readers.
 The subsequent WG-02-C preparation authorization formally accepts B and
 authorizes only MINOR-01/MINOR-02 corrections, not C1 generation. Their technical
-resolution and pending audit are recorded at the end of this roadmap.
+resolution and originally pending audit are recorded below. The subsequent C1
+authorization formally accepts both corrections at baseline v0.0.59 /
+`723c6aeef35c7386447bd6bfd94b1e2b70bb4b21` and authorizes experimental Pangea.
 
 ## Approved increments
 
@@ -81,7 +83,7 @@ item above does not mark the increment or layer formally closed.
 | --- | --- | --- | --- | --- |
 | WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc` | Favorable independent audit reported by owner; MINOR-01 follow-up below | Formally accepted in WG-02-B authorization |
 | WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `10b43fe519007045acd88e8e2362cab056cb4084` | Original 28/28 Laboratory, regressions and synthetic GPU record retained; MINOR-02 follow-up below | Formally accepted in WG-02-C preparation authorization |
-| WG-02-C1 | Not started | None | Not executed | Pending |
+| WG-02-C1 | Experimental tectonic assembly, checked canonical output and WorldType-gated Laboratory capability | v0.0.60 / `feat(worldgen): implement tectonic pangea landmass generator` | Developer checks/evidence below; calibration and independent audit pending | Pending |
 | WG-02-C2 | Not started | None | Not executed | Pending |
 | WG-02-C3 | Not started | None | Not executed | Pending |
 | WG-02-C4 | Not started | None | Not executed | Pending |
@@ -242,8 +244,8 @@ The complete publication SHA is delivered separately and retained in Git.
 
 | Observation | Implemented technical correction | Audit / acceptance |
 | --- | --- | --- |
-| MINOR-01 | LandmassLayer first uses the unchanged checked TectonicData reader for valid regions, then explicitly requires matching cell count, nonempty regions, motion, boundaries, Influence and Mantle before the WorldType switch. Valid historical R/M data without the full fields fails with a prerequisite diagnostic and no Landmass candidate. | Pending independent audit; not silently closed by implementation. |
-| MINOR-02 | RunNextStage returns false when SelectView fails; its invalid-publication diagnostic is not overwritten by a generic completion notice. UI rejection does not rewrite progress, failure state or the buffer published by CORE. | Pending independent audit; separate from owner acceptance of B. |
+| MINOR-01 | LandmassLayer first uses the unchanged checked TectonicData reader for valid regions, then explicitly requires matching cell count, nonempty regions, motion, boundaries, Influence and Mantle before the WorldType switch. Valid historical R/M data without the full fields fails with a prerequisite diagnostic and no Landmass candidate. | Originally pending at v0.0.59; now closed by explicit formal owner acceptance in the C1 authorization. |
+| MINOR-02 | RunNextStage returns false when SelectView fails; its invalid-publication diagnostic is not overwritten by a generic completion notice. UI rejection does not rewrite progress, failure state or the buffer published by CORE. | Originally pending at v0.0.59; now closed by explicit formal owner acceptance in the C1 authorization. |
 
 Historical Tectonics codecs are unchanged and remain readable for their original
 consumers. The restriction is solely at Landmass's input boundary. Tests link
@@ -288,5 +290,145 @@ the checks directory and a new external report directory:
 `C:/Users/fgabo/AppData/Local/Temp/Evolve-WG02C-prep-Mantle-e41fc78d-448c-4cb8-808c-7e0cc878dbf5/`.
 No numerical reference was regenerated. No visual/native rerun or independent
 approval is inferred.
-WG-02-C1 remains not started and requires separate owner authorization after
-review of these corrections.
+At that preparation delivery WG-02-C1 had not started and required separate
+owner authorization. That authorization and its subsequent experimental delivery
+are recorded next; the preceding measurements retain their historical scope.
+
+## WG-02-C1 experimental delivery
+
+The owner formally accepts MINOR-01 and MINOR-02, closing both corrections, and
+authorizes this first experimental Pangea implementation. This does not formally
+accept C1 or freeze a geographic profile. Branch world-landmass; baseline
+v0.0.59 / `723c6aeef35c7386447bd6bfd94b1e2b70bb4b21`; delivery v0.0.60.
+Commit: `feat(worldgen): implement tectonic pangea landmass generator`.
+Its full publication SHA is reported separately and retained in Git.
+
+### Implementation and historical reuse
+
+LandmassLayer selects the real PangeaGenerator only for WorldType.Pangea.
+The [module guide](readme.md#experimental-pangea-assembly-wg-02-c1) documents
+the exact adjustable PangeaProfile, seed/tie policy, weighted partial-nucleus
+assembly, broad joins, warped multiscale coast growth, separated island budget,
+bounded recovery and canonical checked output. Regions, M velocity, compression,
+extension, shear, boundary distance and all Mantle channels affect the field.
+No elevation, whole-plate land assignment or global circular mask is used.
+
+Historical review used `ef35e9f8865b02081c8f532a298a314e01091a8d`:
+PangaeaFromPlatesGenerator, PangaeaBaseFields, Shared/PeriodicNoise and
+Shared/HexRegionUtilities. The guide records reused connected-region/separated
+seed ideas, direct reuse of their already-adapted PeriodicTectonicNoise successor,
+and replacement of legacy topology, sixteen-plate assumptions, fabricated
+velocities, unconditional pocket filling and elevation. No old framework imported.
+
+New source: pangea/PangeaGenerator.cs, pangea/PangeaProfile.cs,
+shared/LandmassConnectivity.cs, shared/LandmassNoise.cs. Existing codec,
+WG-CORE, Grid, Tectonics, profiles, buffers and manifests are untouched.
+LaboratorySession registers the actual executor and gates its capability on
+WorldType. The three existing views/statistics/selection renderer are reused.
+INICIAR stays unavailable, and the other world types still stop after Tectonics.
+Tests add PangeaGenerationChecks to the existing project; no new project/package.
+
+### Actual geography and ablation evidence
+
+All fifteen declared cases (all sizes, seeds 0, -1, Int64.MinValue,
+Int64.MaxValue, 1) passed independent BFS of land/ocean components and full-word
+replay after rebuild. Total land is 41.2275-42.2400%; the largest component holds
+90.519696-96.815119% of land. Secondary land is the complementary share.
+There are 3-8 land components and 1-4 ocean components. Distinct seeds change
+actual land/ocean membership. Original prerequisites remain immutable and
+reference-identical; failed bounded assembly publishes nothing and retries.
+
+Controlled Small/0 ablations hold the seed, actual Grid/Tectonics and every
+other tuning parameter fixed; zero only the named scoring weight:
+
+| Removed score | Land/ocean cells changed |
+| --- | ---: |
+| Selected region | 2,456 |
+| M motion | 330 |
+| Compression | 1,564 |
+| Extension | 450 |
+| Shear | 368 |
+| Boundary distance | 470 |
+| Mantle potential | 330 |
+| Mantle horizontal flow | 194 |
+| Mantle vertical motion | 342 |
+
+These prove computational influence for this controlled case, not geological
+realism or optimal weights. Region ablation removes its scoring term while
+retaining region-based nucleus eligibility. No published tectonic input is edited.
+
+### Measured generation cost
+
+Final isolated run: .NET 10.0.13, Windows 10.0.26300, x64, Intel Core i7-12650H,
+16 logical processors. One unmeasured Small/42 real execution warmed JIT.
+One measured Landmasses RunNext per declared case, after Grid/Tectonics, includes
+the checked prerequisite reader, generator, codec validation and CORE publication;
+excludes independent BFS, hashing, report work and replay. Stopwatch allocation
+is included. Full per-case CSV, complete-buffer SHA-256 and environment are in
+ignored local output/wg02c1-final/; export is reproducible from the permanent suite.
+
+| Size | Observed time range (ms) | Thread-allocated bytes range | Forced-GC retained delta (bytes) |
+| --- | ---: | ---: | ---: |
+| Small | 47.207-59.112 | 11,607,384-14,160,496 | 80,072-80,112 |
+| Medium | 107.545-113.480 | 25,529,904-32,561,904 | 180,072 |
+| Large | 205.061-215.023 | 46,195,848-55,615,104 | 320,072-328,296 |
+
+These are five different-seed observations per size, not repeated benchmark
+distributions or acceptance thresholds. Allocations accumulate temporary arrays,
+heaps and validation; they are not simultaneous/peak memory. Retained deltas
+include GC/runtime noise; payload remains 16+4N bytes. No hardware-independent
+performance, physical GPU release or all-seed success guarantee is asserted.
+
+### Graphical evidence and limits
+
+All fifteen worlds were captured through the actual default production Laboratory
+session and renderer, without synthetic injection or selecting favorable results.
+Local output/wg02c1-capture/final-evidence/ contains 75 PNGs: land/ocean, components,
+coasts, tectonic plates of the same world, and statistics/selection for every case;
+plus cases.csv, SHA-256 index and environment. The adjacent contact sheet shows
+all fifteen land/ocean maps. Same six GL buffer names and immutable publication
+references remain stable across view switches; no renderer code changes.
+
+Developer offscreen capture used OpenGL 3.3 / NVIDIA RTX 3050 Laptop, driver
+592.00. Representative full-resolution views and the complete contact sheet
+were inspected. This is real generated geography, unlike the explicitly
+synthetic B fixtures, but not native-input/DPI/driver-lifecycle verification or
+owner aesthetic acceptance. Some worlds reach polar edges, cross the visual
+seam or enclose water; no elevation, ice margin or hydrological distinction is
+implemented. Calibration, independent audit and formal C1 acceptance remain open.
+C2/C3/C4 and D remain not started.
+
+### Executed regression and reproduction record
+
+| Check | Actual result |
+| --- | --- |
+| Landmass | 18/18 groups PASS, including all 15 production Pangea cases, independent BFS, full-word replay, nine ablations, bounded atomic failure/retry and profile controls. |
+| Tectonics | 38/38 groups PASS; 60/60 integrated cases and all 75 existing integrated/historical buffers preserved. |
+| Grid | Complete V01-V06 PASS; 145,000 cells, 1,160,000 independent geometry BFS + 1,160,000 Grid API BFS comparisons and 10/10 CORE integration groups. |
+| Laboratory / menu | 29/29 and 16/16 PASS, including real Pangea gating/manual progression and unchanged INICIAR behavior. |
+| Isolated Mantle auditor | 15/15 complete Brotli files, 60 bindings, 2,900,000 float words and 29 source fingerprints PASS, without regeneration. |
+| Evolve.sln Debug / Release | Nine projects, zero warnings/errors in each. Compiled Game ProductVersion / AssemblyInformationalVersion equals v0.0.60 in both. |
+| OpenGL developer diagnostic | All 15 declared worlds, four views plus statistics/selection each; 75 final PNGs, stable GL names/publications, no GL error. All final images match the inspected output after parameter centralization. |
+| Scope / docs | LandmassData binary contract, CORE/Grid/Tectonics source and reference files unchanged; all 59 Markdown files, 377 relative links and 44 anchors checked with zero errors; git diff --check PASS. |
+
+Executed from the root (PowerShell):
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build --no-restore -- --report .\output\wg02c1-final
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build --no-restore -- .\tests\worldgen\tectonics .\output\wg02c1-mantle-audit
+dotnet run --project .\output\wg02c1-capture\Capture.csproj --configuration Release -- .\output\wg02c1-capture\final-evidence
+git diff --check
+```
+
+Reports require new destination directories on rerun; omit --no-restore on a
+fresh clone. The graphics source/project is ignored local diagnostic tooling,
+not a dependency of the headless suite. Logs are output/wg02c1-*.log and the
+corresponding report directories. No reference-export option was executed.
+No independent audit, manual user-input acceptance or numerical freeze of Pangea
+is inferred. Stop for review/calibration/audit and formal owner acceptance.
