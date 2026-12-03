@@ -10,6 +10,7 @@ Release, not dotnet test. A failed assertion returns a nonzero exit code.
 | [Laboratory](laboratory/readme.md) | Configuration, routing, manual stage execution, view/selection/camera logic; no GPU. |
 | [Grid](../engine/worldgen/layers/grid/readme.md) | Geometry, immutable API, CORE integration, independent BFS and performance. |
 | [Tectonics](worldgen/tectonics/readme.md) | R/M/Influence/Mantle, complete references, malformed data and atomic integration. |
+| [Landmass](worldgen/landmass/readme.md) | Immutable component contract, unavailable selectors, synthetic-only candidate fixtures and existing CORE lifecycle. |
 | [Independent Mantle auditor](worldgen/tectonics/audit/readme.md) | Framework-only complete binary verification and transport. |
 
 The retired standalone CORE runner is available in Git history; do not claim

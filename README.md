@@ -27,14 +27,18 @@ the implementation details. No branch integration is implied.
 WG-CORE is formally accepted. Grid exposes immutable, calculated spatial queries
 and its accepted compact descriptor. Tectonics executes frozen R, M, Influence
 and Mantle in one atomic schema-2/features-31 result, retaining schema-1 reading.
-Landmasses, Elevation, Landforms, Hydrology, Climate and Biomes are unavailable.
+Landmass has an immutable contract and an executor that explicitly reports each
+world-type generator unavailable. Elevation, Landforms, Hydrology, Climate and
+Biomes remain unavailable. No complete playable world is generated.
 
 [Laboratory](game/laboratory/readme.md) manually runs Grid then Tectonics through
 the same orchestrator. It offers Grid plus eight real tectonic views with zoom,
 pan and cell inspection. Switching views never generates data. LAB-GRID-02/FIX01
 is owner-accepted. The owner declares E4-03 manual validation **7/7 PASS** and
 formal WG-01-E4 closure with observations. This declaration is distinct from
-independent technical checks; E5, GATE-01 and final Layer 01 closure remain pending.
+independent technical checks. The owner subsequently formally accepted WG-01,
+E5 and GATE-01 following the definitive favorable audit, retaining documented
+limits. WG-02-A is implemented on world-landmass, pending its own audit/acceptance.
 
 ## Build, run and verify
 
@@ -48,6 +52,7 @@ dotnet build .\Evolve.sln --configuration Release
 dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
 
 dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release
 dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release
 dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release
@@ -64,7 +69,7 @@ Game reads AssemblyInformationalVersion, preserving the prefix and leading zeros
 
 ## Centralized solution and editors
 
-[Evolve.sln](Evolve.sln) includes exactly the eight existing projects. Its logical
+[Evolve.sln](Evolve.sln) includes exactly nine projects. Its logical
 folders do not move files or change project references, dependencies or target
 frameworks. Debug and Release configurations retain each project's Any CPU
 configuration, including when selected through the solution's x64/x86 aliases.
@@ -78,9 +83,10 @@ configuration, including when selected through the solution's x64/x86 aliases.
 | Tests | `tests/laboratory/Evolve.Laboratory.Checks.csproj` |
 | Tests | `tests/worldgen/grid/Evolve.WorldGeneration.Grid.Checks.csproj` |
 | Tests | `tests/worldgen/tectonics/Evolve.WorldGeneration.Tectonics.Checks.csproj` |
+| Tests | `tests/worldgen/landmass/Evolve.WorldGeneration.Landmass.Checks.csproj` |
 | Tests | `tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj` |
 
-The solution builds all eight projects; running checks or the independent Mantle
+The solution builds all nine projects; running checks or the independent Mantle
 auditor remains an explicit operation. Existing per-project commands still work.
 
 For Visual Studio, open Evolve.sln, select Release / Any CPU and build the
@@ -102,6 +108,7 @@ extensions or project dependencies are added by this solution.
 - [Development standards](AGENTS.md) and [general generation roadmap](engine/worldgen/roadmap.md).
 - WG-CORE: [architecture](engine/worldgen/core-architecture.md) and [contracts](engine/worldgen/core-contracts.md).
 - Grid: [module guide](engine/worldgen/layers/grid/readme.md) and [D01-D11/validation roadmap](engine/worldgen/layers/grid/roadmap.md).
+- Landmass: [data and executor contract](engine/worldgen/layers/landmass/readme.md) and [single roadmap](engine/worldgen/layers/landmass/roadmap.md).
 - Tectonics: [module guide](engine/worldgen/layers/tectonics/readme.md),
   [schema 1](engine/worldgen/layers/tectonics/contracts.md),
   [schema 2](engine/worldgen/layers/tectonics/e-contracts.md),
@@ -119,4 +126,5 @@ extensions or project dependencies are added by this solution.
 Completed/duplicate reports retired by WG-CLEAN-01 remain available in Git.
 Their unique methods, measurements and unresolved observations are consolidated
 in the documents above. Tests, vectors, binary evidence and output/ are retained.
-No CLEAN-02, E5 or GATE-01 closure is included.
+Later cleanup authorizations and the formal tectonic closure retain their own
+scope and evidence. Landmass architecture does not authorize WG-02-B or geographic generators.
