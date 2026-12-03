@@ -322,7 +322,8 @@ internal sealed class EvolveWindow : GameWindow
         double scale = ClientSize.X > 0 && ClientSize.Y > 0
             ? Math.Min(FramebufferSize.X / (double)ClientSize.X, FramebufferSize.Y / (double)ClientSize.Y) : 1;
         var layout = new LaboratoryLayout(FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale,
-            laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Tectonics);
+            laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Tectonics,
+            laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Landmasses, laboratory.Landmass is not null);
         gridCamera.SetViewport(layout.Viewport);
         if (!ReferenceEquals(cameraGrid, laboratory.Grid))
         {

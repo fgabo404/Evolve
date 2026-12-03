@@ -120,7 +120,7 @@ internal static class LaboratoryDynamicsChecks
         {
             var layout=new LaboratoryLayout(size.Item1,size.Item2,0,size.Item3,true);var ui=new LaboratoryUiState();ui.Toggle(LaboratoryAction.View);
             var reached=new HashSet<int>();
-            for(int index=0;index<9;index++)
+            for(int index=0;index<LaboratorySession.ViewOptionCount;index++)
             {
                 ui.EnsureVisible(layout);int selected=ui.HighlightedOption;
                 var bounds=layout.DropdownOption(LaboratoryAction.View,selected,ui.OptionCount,ui.FirstOption);
@@ -128,9 +128,9 @@ internal static class LaboratoryDynamicsChecks
                 Require(layout.SidebarClip.Contains(x,y)&&ui.HitTest(layout,x,y)==new LaboratoryHit(LaboratoryAction.Option,selected),"Keyboard popup option is clipped or misaligned.");
                 reached.Add(selected);ui.MoveOption(1,layout);
             }
-            Require(reached.Count==9&&ui.HighlightedOption==0,"Nine choices do not wrap.");
+            Require(reached.Count==LaboratorySession.ViewOptionCount&&ui.HighlightedOption==0,"View choices do not wrap.");
             for(int count=0;count<20;count++)ui.ScrollOptions(1,layout);
-            Require(ui.FirstOption==Math.Max(0,9-layout.VisibleOptions(9))&&ui.Dropdown==LaboratoryAction.View,"Wheel lost popup or last option.");
+            Require(ui.FirstOption==Math.Max(0,ui.OptionCount-layout.VisibleOptions(ui.OptionCount))&&ui.Dropdown==LaboratoryAction.View,"Wheel lost popup or last option.");
             ui.CloseTransient();Require(ui.FirstOption==0&&ui.Dropdown is null,"Focus/resize cancellation retained popup state.");
         }
     }

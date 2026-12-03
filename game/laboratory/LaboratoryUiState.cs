@@ -15,7 +15,7 @@ internal sealed class LaboratoryUiState
     {
         LaboratoryAction.Size => Enum.GetValues<MapSize>().Length,
         LaboratoryAction.WorldType => Enum.GetValues<WorldType>().Length,
-        LaboratoryAction.View => TectonicDisplay.OptionCount,
+        LaboratoryAction.View => LaboratorySession.ViewOptionCount,
         _ => 0
     };
 

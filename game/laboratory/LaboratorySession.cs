@@ -4,6 +4,7 @@ using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
+using Evolve.Engine.WorldGeneration.Layers.Landmass;
 
 namespace Evolve.Game;
 
@@ -20,10 +21,17 @@ internal sealed class LaboratorySession
     public HexGridData? Grid { get; private set; }
     public TectonicData? Tectonics { get; private set; }
     public TectonicDisplay? Display { get; private set; }
+    public LandmassData? Landmass { get; private set; }
+    public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
+    private LayerData? landmassPublication;
+    public const int ViewOptionCount = TectonicDisplay.OptionCount + 3;
+    public static string ViewOptionName(int option) => option < TectonicDisplay.OptionCount
+        ? TectonicDisplay.OptionName(option) : LandmassVisualGeometry.Name((LandmassView)(option - TectonicDisplay.OptionCount));
     public TectonicView TectonicView { get; private set; } = TectonicView.Plates;
     private LayerData? tectonicPublication;
     private LayerData? gridPublication;
-    public string ViewName => SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
+    public string ViewName => SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
+        SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
     public bool ShowBoundaries { get; private set; } = true;
     public bool ShowMotion { get; private set; } = true;
     public int? SelectedCell { get; private set; }
@@ -120,7 +128,7 @@ internal sealed class LaboratorySession
             Notice = progress.GetFailure(stage) ?? "LA ETAPA NO SE COMPLETO.";
             return false;
         }
-        if (stage is GenerationStage.Grid or GenerationStage.Tectonics) SelectView(stage);
+        if (stage is GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) SelectView(stage);
         Notice = $"{stage}: COMPLETADA. LAS CAPAS RESTANTES PUEDEN NO ESTAR DISPONIBLES.";
         return true;
     }
@@ -131,7 +139,7 @@ internal sealed class LaboratorySession
     // Only completed data with a real visualization may be selected, never a placeholder image.
     public bool SelectView(GenerationStage stage)
     {
-        if (stage is not (GenerationStage.Grid or GenerationStage.Tectonics) || !IsCompleted(stage)) return false;
+        if (stage is not (GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) || !IsCompleted(stage)) return false;
         var data = Context!.GetLayerData(GenerationStage.Grid) as LayerData<HexGridDescriptor>;
         if (data is null || data.Count != 1 || data[0].Size != Context.Request.Settings.MapSize)
             throw new InvalidOperationException("Published Grid does not match the immutable request.");
@@ -140,10 +148,10 @@ internal sealed class LaboratorySession
             Grid = data[0].ToGridData(); gridPublication = data;
             ClearTectonicView(); SelectedCell = null;
         }
-        if (stage == GenerationStage.Tectonics)
+        if (stage is GenerationStage.Tectonics or GenerationStage.Landmasses)
         {
             var activeGrid = Grid ?? throw new InvalidOperationException("Published Grid view is unavailable.");
-            var published = Context.GetLayerData(stage)!;
+            var published = Context.GetLayerData(GenerationStage.Tectonics)!;
             if (!ReferenceEquals(tectonicPublication, published))
             {
                 Tectonics = TectonicData.FromLayerData(published, activeGrid);
@@ -151,15 +159,24 @@ internal sealed class LaboratorySession
             }
             if (!Display!.IsAvailable(TectonicView)) TectonicView = TectonicView.Plates;
         }
+        if (stage == GenerationStage.Landmasses && !ReadLandmassPublication()) return false;
         SelectedView = stage;
         return true;
     }
 
     public bool CanSelectViewOption(int option) => option == 0 ? IsCompleted(GenerationStage.Grid) :
-        option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) &&
-        Display?.IsAvailable((TectonicView)(option - 1)) == true;
-    public bool SelectViewOption(int option) => option == 0 ? SelectView(GenerationStage.Grid) :
-        option > 0 && option < TectonicDisplay.OptionCount && SelectTectonicView((TectonicView)(option - 1));
+        option >= TectonicDisplay.OptionCount && option < ViewOptionCount ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
+        option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) && Display?.IsAvailable((TectonicView)(option - 1)) == true;
+    public bool SelectViewOption(int option)
+    {
+        RefreshPublishedData();
+        if (option >= TectonicDisplay.OptionCount && option < ViewOptionCount && CanSelectViewOption(option))
+        {
+            LandmassView = (LandmassView)(option - TectonicDisplay.OptionCount);
+            return SelectView(GenerationStage.Landmasses);
+        }
+        return option == 0 ? SelectView(GenerationStage.Grid) : option > 0 && option < TectonicDisplay.OptionCount && SelectTectonicView((TectonicView)(option - 1));
+    }
     public bool SelectTectonicView(TectonicView view)
     {
         if (!Enum.IsDefined(view)) throw new ArgumentOutOfRangeException(nameof(view));
@@ -181,8 +198,28 @@ internal sealed class LaboratorySession
             !ReferenceEquals(tectonicPublication, Context!.GetLayerData(GenerationStage.Tectonics))))
         {
             ClearTectonicView();
-            if (SelectedView == GenerationStage.Tectonics) SelectedView = Grid is not null ? GenerationStage.Grid : null;
+            if (SelectedView is GenerationStage.Tectonics or GenerationStage.Landmasses) SelectedView = Grid is not null ? GenerationStage.Grid : null;
         }
+        if (!IsCompleted(GenerationStage.Landmasses))
+        {
+            ClearLandmassView();
+            if (SelectedView == GenerationStage.Landmasses) SelectedView = Tectonics is not null ? GenerationStage.Tectonics : Grid is not null ? GenerationStage.Grid : null;
+        }
+        else if (Grid is not null && Tectonics is not null && !ReadLandmassPublication() && SelectedView == GenerationStage.Landmasses)
+            SelectedView = GenerationStage.Tectonics;
+    }
+
+    // Decode only a changed publication; an invalid result never becomes an available visual capability.
+    private bool ReadLandmassPublication()
+    {
+        var published = Context!.GetLayerData(GenerationStage.Landmasses);
+        if (!ReferenceEquals(landmassPublication, published))
+        {
+            Landmass = null; landmassPublication = published;
+            try { Landmass = LandmassData.FromLayerData(published!, Grid!); }
+            catch (ArgumentException) { Notice = "RESULTADO LANDMASS INVALIDO."; }
+        }
+        return Landmass is not null;
     }
 
     public void ToggleBoundaries() => ShowBoundaries = !ShowBoundaries;
@@ -190,7 +227,7 @@ internal sealed class LaboratorySession
 
     // Presentation reads the already validated result; it never regenerates or guesses plate metadata.
     public string DescribeSelection() =>
-        LaboratorySelectionText.Format(SelectedCell, Grid, SelectedView, Tectonics);
+        LaboratorySelectionText.Format(SelectedCell, Grid, SelectedView, Tectonics, Landmass);
 
     public void Select(int? cellId)
     {
@@ -205,6 +242,7 @@ internal sealed class LaboratorySession
         ClearTectonicView();
         gridPublication = null;
         TectonicView = TectonicView.Plates;
+        LandmassView = LandmassView.LandAndOcean;
         SelectedCell = null;
         SelectedView = null;
     }
@@ -212,10 +250,13 @@ internal sealed class LaboratorySession
     // Tectonics invalidation preserves the Grid, selection and chosen field until the caller applies its policy.
     private void ClearTectonicView()
     {
+        ClearLandmassView();
         Tectonics = null;
         Display = null;
         tectonicPublication = null;
     }
+
+    private void ClearLandmassView() { Landmass = null; landmassPublication = null; }
 
     private sealed class UnavailableLayer(GenerationStage stage) : IWorldGenerationLayer
     {

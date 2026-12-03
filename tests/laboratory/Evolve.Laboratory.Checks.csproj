@@ -14,6 +14,8 @@
     <Compile Include="../../game/laboratory/LaboratoryUiState.cs" Link="Production/LaboratoryUiState.cs" />
     <Compile Include="../../game/laboratory/LaboratorySession.cs" Link="Production/LaboratorySession.cs" />
     <Compile Include="../../game/laboratory/LaboratorySelectionText.cs" Link="Production/LaboratorySelectionText.cs" />
+    <Compile Include="../../game/laboratory/LandmassVisualGeometry.cs" Link="Production/LandmassVisualGeometry.cs" />
+    <Compile Include="../../game/rendering/LegacyBitmapFont.cs" Link="Production/LegacyBitmapFont.cs" />
     <Compile Include="../../game/laboratory/LaboratoryLayout.cs" Link="Production/LaboratoryLayout.cs" />
     <Compile Include="../../game/laboratory/GridCamera.cs" Link="Production/GridCamera.cs" />
     <Compile Include="../../game/laboratory/GridVisualGeometry.cs" Link="Production/GridVisualGeometry.cs" />

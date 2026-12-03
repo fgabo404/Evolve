@@ -2,7 +2,10 @@
 
 WG-02-A establishes the shared immutable contract and unavailable executor on
 `world-landmass`, v0.0.57. It does not implement a geographic generator or
-Laboratory integration. [The single roadmap](roadmap.md) records delivery,
+Laboratory integration in that increment. WG-02-A is now formally owner-accepted;
+MINOR-01 (required tectonic fields/historical insufficiency) stays pending before
+WG-02-C1. WG-02-B prepares Laboratory inspection without changing this binary
+contract or adding real generators. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
 

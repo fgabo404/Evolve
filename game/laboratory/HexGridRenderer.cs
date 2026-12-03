@@ -1,8 +1,9 @@
-// Owns static Grid/tectonic GPU meshes and a small selection overlay from published immutable results.
+// Owns shared Grid/tectonic meshes, Landmass/field colors and selection overlays from published immutable results.
 // Reuses the existing pixel renderer's shader; only camera uniforms change during normal frames.
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
+using Evolve.Engine.WorldGeneration.Layers.Landmass;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 
@@ -16,6 +17,8 @@ internal sealed class HexGridRenderer : IDisposable
     private int boundaryCount, arrowCount;
     private int colorBuffer;
     private TectonicView? coloredView;
+    private LandmassData? coloredLandmass;
+    private LandmassView? coloredLandmassView;
     private float[] plateArrows = [];
     private int[] starts = [], counts = [];
     private TectonicData? tectonics;
@@ -59,6 +62,7 @@ internal sealed class HexGridRenderer : IDisposable
             boundaryCount = arrowCount = 0;
             starts = counts = [];
             coloredView = null; plateArrows = [];
+            coloredLandmass = null; coloredLandmassView = null;
             if (tectonics is not null && session.Grid is { } publishedGrid)
             {
                 var mesh = TectonicVisualGeometry.Build(publishedGrid, tectonics);
@@ -70,8 +74,9 @@ internal sealed class HexGridRenderer : IDisposable
                 boundaryCount = mesh.Boundaries.Length / 2; arrowCount = mesh.Arrows.Length / 2;
             }
         }
-        if (tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
+        if (session.SelectedView != GenerationStage.Landmasses && tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
         {
+            coloredLandmassView = null;
             coloredView = session.TectonicView;
             if (coloredView != TectonicView.Plates)
             {
@@ -82,6 +87,16 @@ internal sealed class HexGridRenderer : IDisposable
             float[] arrows = coloredView == TectonicView.Plates ? plateArrows :
                 coloredView is TectonicView.Motion or TectonicView.MantleFlow ? TectonicFieldGeometry.Arrows(map, display, coloredView.Value) : [];
             Upload(arrowBuffer, arrows); arrowCount = arrows.Length / 2;
+        }
+        if (session.Landmass is null) { coloredLandmass = null; coloredLandmassView = null; }
+        if (session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
+            (!ReferenceEquals(coloredLandmass, landmass) || coloredLandmassView != session.LandmassView))
+        {
+            // Recolor the existing grouped mesh; no additional position or GPU buffer is created.
+            uint[] colors = LandmassVisualGeometry.Colors(landmass, session.LandmassView, tectonics, starts);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
+            GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
+            coloredLandmass = landmass; coloredLandmassView = session.LandmassView; coloredView = null;
         }
         if (!ReferenceEquals(grid, session.Grid))
         {
@@ -119,10 +134,11 @@ internal sealed class HexGridRenderer : IDisposable
             GL.Scissor((int)view.X, (int)(height - view.Y - view.Height), (int)view.Width, (int)view.Height);
             GL.LineWidth(1);
             bool tectonicView = session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
-            if (tectonicView)
+            bool landmassView = session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
+            if (tectonicView || landmassView)
             {
                 GL.BindVertexArray(fillArray);
-                if (session.TectonicView != TectonicView.Plates)
+                if (landmassView || session.TectonicView != TectonicView.Plates)
                 {
                     GL.EnableVertexAttribArray(1);
                     GL.DrawArrays(PrimitiveType.Triangles, 0, counts.Sum());
@@ -139,7 +155,7 @@ internal sealed class HexGridRenderer : IDisposable
                 }
             }
             // Reuse the same static Grid buffer over every layer; overlays and selection stay above it.
-            DrawLines(vertexArray, vertexCount, tectonicView
+            DrawLines(vertexArray, vertexCount, landmassView ? new Color4(.10f,.14f,.19f,1) : tectonicView
                 ? session.TectonicView == TectonicView.Plates ? new Color4(.20f, .25f, .29f, 1) : new Color4(.10f,.14f,.19f,1)
                 : new Color4(0.38f, 0.47f, 0.51f, 1));
             if (tectonicView)

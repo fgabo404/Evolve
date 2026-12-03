@@ -45,6 +45,16 @@ internal static class LaboratoryPresentation
             Lines(renderer, hint, new(view.X + 8, view.Y + view.Height - 42 * layout.Scale, view.Width - 16, 40 * layout.Scale), layout.Scale, true);
             if (session.SelectedView == GenerationStage.Tectonics && session.Display is not null)
                 Legend(renderer, session, layout);
+            if (session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null)
+            {
+                string legend = session.LandmassView switch
+                {
+                    LandmassView.Components => "COLORES POR MASA TERRESTRE | AZUL: OCEANO",
+                    LandmassView.Coasts => "AMARILLO: COSTA (TIERRA Y OCEANO)",
+                    _ => "VERDE: TIERRA | AZUL: OCEANO"
+                };
+                Lines(renderer, legend, new(view.X + 8, view.Y + 8, view.Width - 16, 42 * layout.Scale), layout.Scale, true);
+            }
         }
         renderer.Rectangle(0, 0, (float)layout.SidebarWidth, height, MainMenuStyle.Background);
         renderer.End();
@@ -63,6 +73,7 @@ internal static class LaboratoryPresentation
             DrawConfiguration(renderer, session, layout, ui);
             DrawStageProgress(renderer, session, layout);
             DrawSelectionInformation(renderer, session, layout);
+            DrawLandmassStatistics(renderer, session, layout);
             DrawDropdown(renderer, session, layout, ui);
             renderer.End();
         }
@@ -146,7 +157,7 @@ internal static class LaboratoryPresentation
             {
                 LaboratoryAction.Size => Enum.GetNames<MapSize>(),
                 LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
-                _ => Enumerable.Range(0, TectonicDisplay.OptionCount).Select(TectonicDisplay.OptionName).ToArray()
+                _ => Enumerable.Range(0, LaboratorySession.ViewOptionCount).Select(LaboratorySession.ViewOptionName).ToArray()
             };
             for (int index = ui.FirstOption; index < Math.Min(options.Length, ui.FirstOption + layout.VisibleOptions(options.Length)); index++)
             {
@@ -156,6 +167,20 @@ internal static class LaboratoryPresentation
                     popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
             }
         }
+    }
+
+    // Statistics are a read-only projection in the existing scrolling column, shown only for a valid publication.
+    private static void DrawLandmassStatistics(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
+    {
+        if (session.Landmass is not { } data || layout.StatisticsHeight == 0) return;
+        Card(renderer, layout.Card(layout.StatisticsY, layout.StatisticsHeight));
+        Label(renderer, "COBERTURA DEL MUNDO", layout.Card(layout.StatisticsY + 4, 12), layout.Scale);
+        var bar = layout.At(4, layout.StatisticsY + 22, layout.SidebarClip.Width / layout.Scale - 8, 12);
+        float landWidth = (float)(bar.Width * LandmassVisualGeometry.LandFraction(data));
+        var land = LandmassVisualGeometry.Land; var ocean = LandmassVisualGeometry.Ocean;
+        renderer.Rectangle((float)bar.X, (float)bar.Y, (float)bar.Width, (float)bar.Height, new Color4(ocean.X, ocean.Y, ocean.Z, 1));
+        renderer.Rectangle((float)bar.X, (float)bar.Y, landWidth, (float)bar.Height, new Color4(land.X, land.Y, land.Z, 1));
+        Lines(renderer, LandmassVisualGeometry.Statistics(data), layout.Card(layout.StatisticsY + 40, layout.StatisticsHeight - 44), layout.Scale);
     }
 
     // Pinned navigation and the scrollbar remain the final batch, outside the sidebar clip.

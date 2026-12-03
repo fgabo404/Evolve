@@ -18,7 +18,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
-| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A: immutable shared data contract and unavailable WorldType executor implemented, pending acceptance. B/C/D and actual geographic generators not started. |
+| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A formally accepted, MINOR-01 pending before C1. B prepares Laboratory views/statistics without generators, pending acceptance; C/D not started. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/roadmap.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |

@@ -18,7 +18,22 @@ dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --config
 This .NET 10 executable links production WorldConfiguration, LaboratorySession,
 LaboratoryUiState, LaboratoryLayout, GridCamera, GridVisualGeometry and menu
 button identities. It references actual Engine/Definitions and loads no OpenTK.
-All 24 named checks must pass for exit code zero (the original delivery had 18).
+All 28 named checks must pass for exit code zero (24 before WG-02-B).
+
+WG-02-B adds LaboratoryLandmassChecks: three synthetic-only Landmass views across
+all 145,000 approved cells, correct grouped colors/coasts/component IDs, statistics
+and 0/100% bar endpoints, explicit selection labels, unchanged G9/G17 fields,
+culture independence, twelve-option scrolling, shared immutable publications,
+rebuild/failure/retry/history and invalid-result suppression. All four normal
+WorldTypes remain unable to execute or publish Landmass. Synthetic executors
+exist only in this test assembly, with no Game reference to it.
+
+The graphical diagnostic under ignored output/wg02b-capture/ loads this exact
+fixture assembly into an isolated test host and renders the actual Game classes.
+Its 14 SYNTHETIC PNGs and buffers.csv are developer test evidence, not geographic
+generation or native/independent approval. The existing twelve-choice popup
+regression replaces only the former nine-choice expectation; original tectonic
+mode identities and legacy fixtures remain unchanged.
 
 The selection and lifecycle checks also guard invariant G9/G17 text across
 cultures, view-cache cleanup during context replacement, retained overlay/field

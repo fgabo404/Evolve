@@ -6,7 +6,9 @@ views. The owner declares E4-03 manual validation **7/7 PASS** and formal
 WG-01-E4 closure with observations, as communicated in WG-CLEAN-01-FIX01.
 This is owner-reported manual validation, distinct from independent technical
 checks. [E4-02 evidence](e4-02.md) retains the historical developer checks and
-offscreen images; E5 and GATE-01 remain pending.
+offscreen images. WG-01, E5 and GATE-01 were later formally owner-closed after
+the definitive favorable independent audit, retaining documented limits.
+WG-02-B prepares three Landmass views; its own audit and acceptance remain pending.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -56,6 +58,41 @@ Float/double values use G9/G17 respectively. Eight small range records are
 cached per result; rebuilds discard stale references.
 
 ## Responsibilities and rendering
+
+WG-02-B appends TIERRA Y OCEANOS, MASAS TERRESTRES and COSTAS after the nine
+existing Grid/Tectonics options. Landmass options are disabled until a complete
+published result passes the unchanged LandmassData reader. Normal production
+capabilities still stop after Tectonics: no real Landmass generator is implemented
+or registered, and no synthetic executor ships in Game. The injection point is
+exercised only by tests/laboratory fixtures.
+
+When valid Landmass data exists, the same scrolling column gains its coverage
+bar, land/ocean percentages, total/land/ocean cells and land/ocean component counts.
+Selection retains Grid/Tectonics values and adds explicit MASA TERRESTRE #N or
+OCEANO #N and coastal SI/NO. Missing polar neighbors are not coast; the accepted
+contract highlights both sides of real land/ocean adjacencies. No elevation or
+depth is displayed. Future Elevation's sea=0/land=1..99 scale is independent.
+
+LandmassVisualGeometry derives deterministic display colors from canonical IDs,
+coverage from LandmassData, and vertex colors in the existing plate-grouped
+triangle order. HexGridRenderer reuses its current fill/color buffers and static
+Grid; no second renderer, mesh/topology or persistent per-cell copy is introduced.
+Color uploads occur on publication/view changes. Tectonic boundaries/arrows remain
+tectonic-only overlays. The selection overlay and visible Grid remain above fills.
+The bitmap font adds only the missing #/% glyphs needed for labels/percentages.
+
+Rebuild/failure/context replacement clears dependent Landmass references and
+falls back to valid predecessor views. Viewing never invokes RunNext; the
+orchestrator remains the sole progress/publication/rebuild authority. Invalid
+test publications never become selectable maps or statistics.
+
+Local offscreen WG-02-B evidence is under output/wg02b-capture/evidence/:
+14 PNGs explicitly named SYNTHETIC, actual center-pixel checks for all three
+modes across Small/Medium/Large, unchanged GL handles/publications, statistics,
+selection, compact popup and return to Tectonics. Grid/Tectonics are real;
+Landmass comes exclusively from the test assembly's valid four-band fixture.
+These are not generated geographic worlds or native input/DPI acceptance.
+
 
 WorldConfiguration is the sole editable settings/seed model and constructs the
 existing WorldGenerationSettings/GenerationRequest. LaboratorySession discovers

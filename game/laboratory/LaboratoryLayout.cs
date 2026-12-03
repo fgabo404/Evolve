@@ -23,15 +23,19 @@ internal sealed class LaboratoryLayout
     public LaboratoryBounds SidebarClip { get; }
     public LaboratoryBounds Viewport { get; }
     public double InformationHeight { get; }
+    public double StatisticsHeight { get; }
+    public double StatisticsY => 620 + InformationHeight;
 
-    public LaboratoryLayout(int width, int height, double scroll = 0, double scale = 1, bool tectonicInformation = false)
+    public LaboratoryLayout(int width, int height, double scroll = 0, double scale = 1, bool tectonicInformation = false,
+        bool landmassInformation = false, bool landmassStatistics = false)
     {
         Scale = Math.Clamp(scale, 1, 3);
         SidebarWidth = Math.Min(width - 80 * Scale, Math.Clamp(width / Scale * 0.23, 200, 280) * Scale);
         SidebarWidth = Math.Max(1, SidebarWidth);
         SidebarClip = new(8 * Scale, 8 * Scale, SidebarWidth - 16 * Scale, Math.Max(1, height - 56 * Scale));
-        InformationHeight = tectonicInformation ? 310 : 106;
-        MaximumScroll = Math.Max(0, (620 + InformationHeight) * Scale - SidebarClip.Height);
+        InformationHeight = landmassInformation ? 390 : tectonicInformation ? 310 : 106;
+        StatisticsHeight = landmassStatistics ? 170 : 0;
+        MaximumScroll = Math.Max(0, (620 + InformationHeight + (landmassStatistics ? StatisticsHeight + 10 : 0)) * Scale - SidebarClip.Height);
         Scroll = Math.Clamp(scroll, 0, MaximumScroll);
         Viewport = new(SidebarWidth + 12 * Scale, 12 * Scale,
             Math.Max(1, width - SidebarWidth - 24 * Scale), Math.Max(1, height - 24 * Scale));

@@ -38,7 +38,9 @@ is owner-accepted. The owner declares E4-03 manual validation **7/7 PASS** and
 formal WG-01-E4 closure with observations. This declaration is distinct from
 independent technical checks. The owner subsequently formally accepted WG-01,
 E5 and GATE-01 following the definitive favorable audit, retaining documented
-limits. WG-02-A is implemented on world-landmass, pending its own audit/acceptance.
+limits. WG-02-A is formally owner-accepted. WG-02-B prepares three Landmass views,
+coverage statistics and cell labels, pending its own audit/acceptance; normal
+generation remains unavailable until a real world-type generator exists.
 
 ## Build, run and verify
 

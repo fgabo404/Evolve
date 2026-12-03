@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A implemented, pending independent audit and formal owner acceptance.
+**Status:** WG-02-A formally accepted; WG-02-B implemented, pending independent audit and formal owner acceptance.
 
 **General roadmap:** [World generation](../../roadmap.md)
 
@@ -23,17 +23,23 @@ world-landmass was created directly from that closure without merging branches.
 WG-02-A delivery uses v0.0.57 and
 `feat(worldgen): establish landmass layer architecture`. Its exact publication
 SHA is reported with delivery and retained in Git rather than embedded recursively
-in its own commit. Owner acceptance of WG-02-A remains pending.
+in its own commit. The owner formally accepts WG-02-A following the favorable
+independent audit in the WG-02-B authorization. Its implementation SHA is
+`3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc`.
+MINOR-01 remains OPEN before WG-02-C1. The owner supplied the Auditor's exact
+finding: explicitly require the necessary tectonic fields before implementing
+generators and test rejection of insufficient historical results. WG-02-B does
+not resolve this observation or change existing tectonic contracts/readers.
 
 ## Approved increments
 
-- [x] **WG-02-A — Architecture: implemented; audit and acceptance pending**
+- [x] **WG-02-A — Architecture: formally accepted by the owner**
   - Folder and file structure.
   - Common data contract.
   - WorldType selector.
   - Shared tools.
   - Integration with the existing orchestrator.
-- [ ] **WG-02-B — Laboratory integration**
+- [x] **WG-02-B — Laboratory integration: implemented; audit and acceptance pending**
   - Landmass and ocean visualization.
   - Hexagon inspection.
   - Preparation for testing each generator independently.
@@ -70,8 +76,8 @@ item above does not mark the increment or layer formally closed.
 
 | Increment | Implementation | Version / commit | Validation / independent audit | Formal owner acceptance |
 | --- | --- | --- | --- | --- |
-| WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `feat(worldgen): establish landmass layer architecture` | Validation recorded below; independent audit pending | Pending |
-| WG-02-B | Not started | None | Not executed | Pending |
+| WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc` | Favorable independent audit reported by owner; MINOR-01 pending before C1 | Formally accepted in WG-02-B authorization |
+| WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `feat(laboratory): integrate landmass visualization` | 28/28 Laboratory; regressions/builds and synthetic GPU evidence below; audit pending | Pending |
 | WG-02-C1 | Not started | None | Not executed | Pending |
 | WG-02-C2 | Not started | None | Not executed | Pending |
 | WG-02-C3 | Not started | None | Not executed | Pending |
@@ -137,3 +143,86 @@ The isolated audit report was written outside the repository under
 No GUI validation was needed or executed for this headless architecture increment.
 No geographic generator, native/visual acceptance, independent WG-02-A audit or
 formal owner acceptance is inferred. WG-02-B remains not started.
+
+## WG-02-B delivery
+
+Owner acceptance of A and the favorable independent audit are registered above.
+The prior A validation section remains its historical execution record. B is
+implemented, not formally accepted. Its commit is
+`feat(laboratory): integrate landmass visualization`, version v0.0.58; the full
+SHA is delivered separately and retained in Git. C1 has not started.
+
+The existing selector retains Grid and its eight tectonic identities, followed
+by TIERRA Y OCEANOS, MASAS TERRESTRES and COSTAS. The session caches a checked
+LandmassData only from a completed immutable publication. Invalid/missing,
+failed, rebuilt or replaced results cannot remain visible. No view switch runs
+generation or changes camera/selection. The production capability inventory
+still includes only actual Grid/Tectonics generators, so normal execution cannot
+create Landmass or inject any synthetic data for any WorldType.
+
+LandmassVisualGeometry centralizes colors, canonical component-ID palettes,
+statistics and the coverage fraction. HexGridRenderer reuses the existing
+tectonic triangle order, fill buffer, packed-color buffer and Grid lines. It
+does not allocate a second GPU mesh or retain another per-cell data model.
+Color uploads occur only on view/publication changes. Tectonic borders/vectors
+remain in their existing views; Grid/selection stay above every fill.
+
+The same sidebar gains statistics only for valid LandmassData: percentages,
+total/land/ocean hex counts, landmass/ocean-component counts and proportional
+green/blue bar. Selected Landmass cells retain prior Grid/Tectonics values and
+add explicit land/ocean type, MASA TERRESTRE #N or OCEANO #N and coastal SI/NO.
+The bitmap adds only missing #/% glyphs; existing glyph shapes are unchanged.
+No elevation/depth is displayed; future Elevation's sea=0, land=1..99 scale is
+independent and not implemented here. No custom geographic names are introduced.
+
+### Files and scope
+
+- game/laboratory/: LaboratorySession, LaboratoryPresentation,
+  LaboratorySelectionText, LaboratoryUiState, LaboratoryLayout and
+  HexGridRenderer updated; LandmassVisualGeometry.cs added.
+- EvolveWindow changes only the existing layout call's information/statistics
+  flags; event routing, camera policy and lifecycle are unchanged.
+- LegacyBitmapFont adds #/% needed for readable IDs and percentages.
+- The existing Laboratory project links the new visual model/font and adds
+  LaboratoryLandmassChecks.cs. Original numerical fixtures are untouched.
+- Relevant README/general-roadmap references and VERSION updated. No engine
+  source, binary contract, frozen profile, CORE, Grid or Tectonics is changed.
+
+### Executed validation
+
+| Check | Result |
+| --- | --- |
+| Laboratory | 28/28 PASS: original 24 plus all synthetic view/color/statistics/label, lifecycle and normal-production gating checks. |
+| Landmass | 13/13 PASS; unchanged data/schema validation. |
+| Grid | Full V01-V06 PASS, including 1,160,000 geometry BFS and 1,160,000 API BFS comparisons. |
+| Tectonics / menu | 38/38 and 16/16 PASS. |
+| Solution Debug / Release | Nine projects, zero warnings/errors in both; display metadata v0.0.58. |
+| Actual OpenGL diagnostic | Three Landmass modes for all three sizes, actual filled-center RGB checks, stable six GPU buffer names and publication references, return to Tectonics, statistics/selection and compact popup. |
+
+Build commands: `dotnet build Evolve.sln --configuration Debug` and the same
+command with Release. Each of the five existing checks was run with
+`dotnet run --project <project> --configuration Release --no-build --no-restore`.
+All production checks use their normal entry points; no reference export was run.
+
+Graphical evidence is explicitly SYNTHETIC, not a geographic generator result:
+`output/wg02b-capture/evidence/` contains 14 PNGs, buffers.csv and environment.txt.
+The isolated diagnostic source/project is in output/wg02b-capture/. It loads the
+test assembly's actual FixtureLayer through CreateLayer; no test generator is
+copied into Game. Grid/Tectonics are real published production results; Landmass
+is a valid four-band fixture created solely in tests/laboratory.
+
+Reproduction after building Game and Laboratory Release:
+
+```powershell
+dotnet run --project .\output\wg02b-capture\Capture.csproj --configuration Release -- .\output\wg02b-visual-rerun
+```
+
+Use a new destination; the diagnostic is local ignored tooling, not guaranteed
+in a fresh clone. The permanent fixture/headless tests remain in the existing
+Laboratory project. The rendering environment was NVIDIA RTX 3050 Laptop,
+OpenGL 3.3 driver 592.00, .NET 10.0.13. Screenshots were inspected, including the
+statistics/selection panel, component colors and compact selector. No native
+input, monitor-DPI transition, performance budget or independent visual approval
+is inferred. Production Landmass views remain unavailable until real generators
+are individually authorized. MINOR-01 stays OPEN before C1, without tectonic
+contract modifications. Stop for independent audit and owner acceptance of B.

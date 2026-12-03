@@ -30,9 +30,13 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("real Tectonics data, colors, geometry, arrows and inspection", TectonicInspection),
     ("eight real field views, exact values/scales/colors and no generation on selection", LaboratoryDynamicsChecks.Views),
     ("motion and sampled Mantle glyphs preserve published direction and magnitude", LaboratoryDynamicsChecks.Arrows),
-    ("nine-option popup remains reachable with keyboard, wheel, resize and DPI", LaboratoryDynamicsChecks.Popups),
+    ("view popup remains reachable with keyboard, wheel, resize and DPI", LaboratoryDynamicsChecks.Popups),
     ("rebuild/failure/navigation discard stale fields without changing the camera or Grid", LaboratoryDynamicsChecks.Lifecycle),
-    ("legacy data disables missing field views instead of inventing values", LaboratoryDynamicsChecks.Legacy)
+    ("legacy data disables missing field views instead of inventing values", LaboratoryDynamicsChecks.Legacy),
+    ("synthetic-only Landmass views preserve real values and shared mesh ordering", LaboratoryLandmassChecks.Views),
+    ("Landmass statistics, coverage bar, labels and scrolling agree with data", LaboratoryLandmassChecks.StatisticsAndSelection),
+    ("Landmass rebuild, failure, replacement and invalid publications clear visual references", LaboratoryLandmassChecks.Lifecycle),
+    ("normal game cannot generate synthetic Landmass for any WorldType", LaboratoryLandmassChecks.ProductionUnavailable)
 ];
 int failures = 0;
 foreach (var (name, check) in checks)
@@ -383,7 +387,8 @@ static void Dropdowns()
         var layout = new LaboratoryLayout(400, 300);
         for (int index = 0; index < ui.OptionCount; index++)
         {
-            var option = layout.DropdownOption(action, index, ui.OptionCount);
+            ui.HoverOption(index); ui.EnsureVisible(layout);
+            var option = layout.DropdownOption(action, index, ui.OptionCount, ui.FirstOption);
             double x = option.X + option.Width / 2, y = option.Y + option.Height / 2;
             Require(layout.SidebarClip.Contains(x, y) && ui.HitTest(layout, x, y) ==
                 new LaboratoryHit(LaboratoryAction.Option, index), "Popup clipped or inconsistent hit target");
