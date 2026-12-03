@@ -8,7 +8,8 @@ This is owner-reported manual validation, distinct from independent technical
 checks. [E4-02 evidence](e4-02.md) retains the historical developer checks and
 offscreen images. WG-01, E5 and GATE-01 were later formally owner-closed after
 the definitive favorable independent audit, retaining documented limits.
-WG-02-B prepares three Landmass views; its own audit and acceptance remain pending.
+WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
+MINOR-01/MINOR-02 technical corrections remain subject to independent audit.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -84,7 +85,10 @@ The bitmap font adds only the missing #/% glyphs needed for labels/percentages.
 Rebuild/failure/context replacement clears dependent Landmass references and
 falls back to valid predecessor views. Viewing never invokes RunNext; the
 orchestrator remains the sole progress/publication/rebuild authority. Invalid
-test publications never become selectable maps or statistics.
+test publications never become selectable maps or statistics. If checked
+SelectView fails after a completed CORE stage, RunNextStage returns false and
+preserves the specific diagnostic; it does not overwrite it with a completed
+notice or change CORE's authoritative state/publication.
 
 Local offscreen WG-02-B evidence is under output/wg02b-capture/evidence/:
 14 PNGs explicitly named SYNTHETIC, actual center-pixel checks for all three

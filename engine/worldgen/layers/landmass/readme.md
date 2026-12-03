@@ -3,9 +3,9 @@
 WG-02-A establishes the shared immutable contract and unavailable executor on
 `world-landmass`, v0.0.57. It does not implement a geographic generator or
 Laboratory integration in that increment. WG-02-A is now formally owner-accepted;
-MINOR-01 (required tectonic fields/historical insufficiency) stays pending before
-WG-02-C1. WG-02-B prepares Laboratory inspection without changing this binary
-contract or adding real generators. [The single roadmap](roadmap.md) records delivery,
+WG-02-B is also formally accepted. MINOR-01/MINOR-02 technical corrections are
+implemented in v0.0.59, pending independent audit before WG-02-C1. The binary
+contract is unchanged and no real generators are added. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
 
@@ -21,9 +21,12 @@ LandmassLayer implements IWorldGenerationLayer with GenerationStage.Landmasses
 (the existing plural enum identity remains unchanged). Execute reads only
 GenerationLayerInputs: one Grid descriptor matching request MapSize, and a
 Tectonics result accepted by the existing checked TectonicData reader. This
-reader supports its accepted schema-1/schema-2 contracts; any future generator
-requiring particular optional fields must check them explicitly. Normal current
-Tectonics publication contains schema 2/features 31.
+reader still supports its accepted schema-1/schema-2 contracts. LandmassLayer
+now additionally requires valid regions, motion, boundaries, Influence and
+Mantle before its WorldType switch; valid but insufficient historical R/M
+results are rejected with a prerequisite diagnostic and no candidate. This
+does not remove Tectonics' legacy-reader compatibility or change its contracts.
+Normal current Tectonics publication contains schema 2/features 31.
 
 The existing WorldType switch has four explicit unavailable branches. Each
 returns LayerExecutionResult.Failed, never Success with synthetic data. Request

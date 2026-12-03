@@ -23,7 +23,12 @@ public sealed class LandmassLayer : IWorldGenerationLayer
         try
         {
             var grid = descriptors[0].ToGridData();
-            _ = TectonicData.FromLayerData(inputs.GetLayerData(GenerationStage.Tectonics), grid);
+            var tectonics = TectonicData.FromLayerData(inputs.GetLayerData(GenerationStage.Tectonics), grid);
+            // Structural reading proves region validity; Landmass additionally requires the complete dynamics set.
+            // Legacy codecs remain supported by Tectonics itself, but insufficient results cannot feed this layer.
+            if (tectonics.CellCount != grid.CellCount || tectonics.PlateCount <= 0 || !tectonics.HasMotion ||
+                !tectonics.HasBoundaries || !tectonics.HasInfluence || !tectonics.HasMantle)
+                return LayerExecutionResult.Failed("Landmass requires valid tectonic regions, motion, boundaries, Influence and Mantle.");
         }
         catch (ArgumentException exception)
         {

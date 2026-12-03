@@ -7,5 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
+    <None Include="../tectonics/vectors/Small-0.words" Link="historical-r.words" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../tectonics/motion-vectors/Small-0.words" Link="historical-m.words" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

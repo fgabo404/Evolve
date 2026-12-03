@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A formally accepted; WG-02-B implemented, pending independent audit and formal owner acceptance.
+**Status:** WG-02-A and WG-02-B formally owner-accepted. MINOR-01/MINOR-02 corrections implemented, pending independent audit; no geographic generator started.
 
 **General roadmap:** [World generation](../../roadmap.md)
 
@@ -26,10 +26,13 @@ SHA is reported with delivery and retained in Git rather than embedded recursive
 in its own commit. The owner formally accepts WG-02-A following the favorable
 independent audit in the WG-02-B authorization. Its implementation SHA is
 `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc`.
-MINOR-01 remains OPEN before WG-02-C1. The owner supplied the Auditor's exact
+MINOR-01 was recorded before WG-02-C1. The owner supplied the Auditor's exact
 finding: explicitly require the necessary tectonic fields before implementing
 generators and test rejection of insufficient historical results. WG-02-B does
 not resolve this observation or change existing tectonic contracts/readers.
+The subsequent WG-02-C preparation authorization formally accepts B and
+authorizes only MINOR-01/MINOR-02 corrections, not C1 generation. Their technical
+resolution and pending audit are recorded at the end of this roadmap.
 
 ## Approved increments
 
@@ -39,7 +42,7 @@ not resolve this observation or change existing tectonic contracts/readers.
   - WorldType selector.
   - Shared tools.
   - Integration with the existing orchestrator.
-- [x] **WG-02-B — Laboratory integration: implemented; audit and acceptance pending**
+- [x] **WG-02-B — Laboratory integration: formally accepted by the owner**
   - Landmass and ocean visualization.
   - Hexagon inspection.
   - Preparation for testing each generator independently.
@@ -76,8 +79,8 @@ item above does not mark the increment or layer formally closed.
 
 | Increment | Implementation | Version / commit | Validation / independent audit | Formal owner acceptance |
 | --- | --- | --- | --- | --- |
-| WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc` | Favorable independent audit reported by owner; MINOR-01 pending before C1 | Formally accepted in WG-02-B authorization |
-| WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `feat(laboratory): integrate landmass visualization` | 28/28 Laboratory; regressions/builds and synthetic GPU evidence below; audit pending | Pending |
+| WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc` | Favorable independent audit reported by owner; MINOR-01 follow-up below | Formally accepted in WG-02-B authorization |
+| WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `10b43fe519007045acd88e8e2362cab056cb4084` | Original 28/28 Laboratory, regressions and synthetic GPU record retained; MINOR-02 follow-up below | Formally accepted in WG-02-C preparation authorization |
 | WG-02-C1 | Not started | None | Not executed | Pending |
 | WG-02-C2 | Not started | None | Not executed | Pending |
 | WG-02-C3 | Not started | None | Not executed | Pending |
@@ -147,8 +150,9 @@ formal owner acceptance is inferred. WG-02-B remains not started.
 ## WG-02-B delivery
 
 Owner acceptance of A and the favorable independent audit are registered above.
-The prior A validation section remains its historical execution record. B is
-implemented, not formally accepted. Its commit is
+The prior A validation section remains its historical execution record. The
+following B record describes its delivery before the later formal owner acceptance
+recorded above; original pending observations retain that historical scope. Its commit is
 `feat(laboratory): integrate landmass visualization`, version v0.0.58; the full
 SHA is delivered separately and retained in Git. C1 has not started.
 
@@ -226,3 +230,63 @@ input, monitor-DPI transition, performance budget or independent visual approval
 is inferred. Production Landmass views remain unavailable until real generators
 are individually authorized. MINOR-01 stays OPEN before C1, without tectonic
 contract modifications. Stop for independent audit and owner acceptance of B.
+
+## WG-02-C preparation: MINOR-01 and MINOR-02
+
+The owner formally accepts WG-02-B in the preparation authorization, at baseline
+v0.0.58 / `10b43fe519007045acd88e8e2362cab056cb4084`. This does not accept
+the follow-up corrections automatically and authorizes no Pangea/other generator.
+Version: v0.0.59. Commit:
+`fix(worldgen): enforce landmass prerequisites and preserve diagnostics`.
+The complete publication SHA is delivered separately and retained in Git.
+
+| Observation | Implemented technical correction | Audit / acceptance |
+| --- | --- | --- |
+| MINOR-01 | LandmassLayer first uses the unchanged checked TectonicData reader for valid regions, then explicitly requires matching cell count, nonempty regions, motion, boundaries, Influence and Mantle before the WorldType switch. Valid historical R/M data without the full fields fails with a prerequisite diagnostic and no Landmass candidate. | Pending independent audit; not silently closed by implementation. |
+| MINOR-02 | RunNextStage returns false when SelectView fails; its invalid-publication diagnostic is not overwritten by a generic completion notice. UI rejection does not rewrite progress, failure state or the buffer published by CORE. | Pending independent audit; separate from owner acceptance of B. |
+
+Historical Tectonics codecs are unchanged and remain readable for their original
+consumers. The restriction is solely at Landmass's input boundary. Tests link
+the original frozen Small/0 R and M .words files without editing or regenerating
+them. For all four WorldTypes, the tests verify historical reader success,
+explicit field availability, rejection before generator dispatch, no partial
+Landmass publication, unchanged Grid/Tectonics references/bytes and pending
+downstream stages through RunNext, RunAll and RunUntil. Supported complete
+schema-2 data still reaches the existing unavailable-generator branches.
+
+The dedicated UI test publishes malformed data only through a test fixture.
+The real orchestrator records that test candidate as Completed; checked view
+decoding then fails. RunNextStage returns false, retains exactly
+`RESULTADO LANDMASS INVALIDO.`, keeps prior inspection, and does not change the
+CORE state to Failed, delete its result or execute the next stage. Repeated
+inspection also preserves the diagnostic and authoritative buffer references.
+This distinguishes generation failure from presentation validation failure.
+
+Files: LandmassLayer.cs; LaboratorySession.cs; the existing Landmass test
+project/checks and Laboratory entry/checks; directly affected READMEs, general
+roadmap, this sole roadmap and VERSION. No new project, dependency, mutator,
+geographic generator, binary schema change or Laboratory redesign is introduced.
+CORE/Grid/Tectonics source, numerical profiles and LandmassData.cs remain intact.
+
+Executed results at v0.0.59:
+
+| Check | Result |
+| --- | --- |
+| Landmass | 14/14 PASS, including original R/M fixture rejection and atomicity for all WorldTypes and forward modes. |
+| Laboratory | 29/29 PASS, including the specific false return/diagnostic/CORE-ownership regression. |
+| Tectonics | 38/38 PASS; all existing historical and integrated field checks retained. |
+| Grid / menu | Full Grid V01-V06 PASS (1,160,000 geometry BFS + 1,160,000 API BFS comparisons); menu 16/16 PASS. |
+| Isolated Mantle auditor | 15/15 files, 60 bindings, 2,900,000 words and 29 source fingerprints PASS. |
+| Evolve.sln | Nine projects built Debug and Release; zero warnings/errors; Game metadata v0.0.59 in both. |
+| Scope / documentation | CORE/Grid/Tectonics source, frozen profiles and reference buffers unchanged; 59 Markdown files, 373 local links and 41 anchors checked without errors; git diff --check passed. |
+
+Build commands were `dotnet build Evolve.sln --configuration Debug` and
+`dotnet build Evolve.sln --configuration Release`. Each of the existing five
+console suites ran with `dotnet run --project <project> --configuration Release
+--no-build --no-restore`. The isolated audit used its same Release command with
+the checks directory and a new external report directory:
+`C:/Users/fgabo/AppData/Local/Temp/Evolve-WG02C-prep-Mantle-e41fc78d-448c-4cb8-808c-7e0cc878dbf5/`.
+No numerical reference was regenerated. No visual/native rerun or independent
+approval is inferred.
+WG-02-C1 remains not started and requires separate owner authorization after
+review of these corrections.

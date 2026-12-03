@@ -8,7 +8,7 @@ includes this single new project under Tests, for nine projects total.
 dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 ```
 
-All thirteen named groups must pass for exit code zero. Failed assertions print
+All fourteen named groups must pass for exit code zero. Failed assertions print
 their exception and return nonzero; this is a console runner, not dotnet test.
 
 | Group | Evidence |
@@ -23,6 +23,7 @@ their exception and return nonzero; this is a console runner, not dotnet test.
 | Selectors | All four WorldTypes with real Grid/Tectonics; correct unavailable diagnostic, no publication, no later-stage execution and no fake retry result. |
 | Prerequisites | Real forward ordering, wrong-stage/null inputs rejected, own/future buffer access denied; unavailable layer leaves the CORE-derived stage random stream untouched. |
 | Invalid prerequisites | Injected malformed Grid descriptor/type/size and malformed Tectonics fail without Landmass output or prior-result replacement. |
+| Insufficient history | Original frozen Small/0 R and M buffers remain readable by Tectonics but are rejected by Landmass for all four WorldTypes. RunNext/RunAll/RunUntil fail atomically before generator selection; preceding references/bytes and pending downstream states remain intact. |
 | Lifecycle | Test-only valid candidate through real orchestrator; no accidental rerun, suffix rebuild, replay and immutable historical finalization. |
 | Atomic failure | Invalid factory data, layer exceptions and wrong-stage candidate fail atomically; valid synthetic retry succeeds. |
 | Boundaries | Production interface/stage identity, no OpenTK dependency or public context publisher. |

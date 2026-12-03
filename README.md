@@ -38,8 +38,8 @@ is owner-accepted. The owner declares E4-03 manual validation **7/7 PASS** and
 formal WG-01-E4 closure with observations. This declaration is distinct from
 independent technical checks. The owner subsequently formally accepted WG-01,
 E5 and GATE-01 following the definitive favorable audit, retaining documented
-limits. WG-02-A is formally owner-accepted. WG-02-B prepares three Landmass views,
-coverage statistics and cell labels, pending its own audit/acceptance; normal
+limits. WG-02-A and WG-02-B are formally owner-accepted. The three Landmass views,
+coverage statistics and cell labels are ready for actual results; normal
 generation remains unavailable until a real world-type generator exists.
 
 ## Build, run and verify
@@ -129,4 +129,5 @@ Completed/duplicate reports retired by WG-CLEAN-01 remain available in Git.
 Their unique methods, measurements and unresolved observations are consolidated
 in the documents above. Tests, vectors, binary evidence and output/ are retained.
 Later cleanup authorizations and the formal tectonic closure retain their own
-scope and evidence. Landmass architecture does not authorize WG-02-B or geographic generators.
+scope and evidence. The prerequisite/diagnostic corrections remain pending audit
+and do not authorize geographic generators.

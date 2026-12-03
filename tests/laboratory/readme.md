@@ -18,7 +18,13 @@ dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --config
 This .NET 10 executable links production WorldConfiguration, LaboratorySession,
 LaboratoryUiState, LaboratoryLayout, GridCamera, GridVisualGeometry and menu
 button identities. It references actual Engine/Definitions and loads no OpenTK.
-All 28 named checks must pass for exit code zero (24 before WG-02-B).
+All 29 named checks must pass for exit code zero (28 at WG-02-B).
+
+The MINOR-02 regression separately verifies that an invalid test-only Landmass
+publication makes RunNextStage return false and preserves the exact checked-view
+diagnostic. It also asserts that UI rejection does not rewrite CORE's completed
+state, failure table or immutable buffer, advance downstream stages or replace
+Grid/Tectonics. This distinguishes presentation failure from generation failure.
 
 WG-02-B adds LaboratoryLandmassChecks: three synthetic-only Landmass views across
 all 145,000 approved cells, correct grouped colors/coasts/component IDs, statistics

@@ -128,7 +128,9 @@ internal sealed class LaboratorySession
             Notice = progress.GetFailure(stage) ?? "LA ETAPA NO SE COMPLETO.";
             return false;
         }
-        if (stage is GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) SelectView(stage);
+        // A completed CORE stage can still fail checked presentation; preserve its specific diagnostic and state.
+        if ((stage is GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) && !SelectView(stage))
+            return false;
         Notice = $"{stage}: COMPLETADA. LAS CAPAS RESTANTES PUEDEN NO ESTAR DISPONIBLES.";
         return true;
     }

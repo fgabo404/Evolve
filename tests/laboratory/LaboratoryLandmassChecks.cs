@@ -153,9 +153,35 @@ internal static class LaboratoryLandmassChecks
         Require(session.Landmass is null && session.Grid is null && session.SelectedCell is null, "Grid rebuild kept dependent caches.");
         Require(session.RunNextStage() && session.RunNextStage(), "Grid replay failed.");
         fixture.Mode = 2;
-        Require(session.RunNextStage() && session.Landmass is null && !session.CanSelectViewOption(9), "Malformed published fixture became available.");
+        Require(!session.RunNextStage() && session.Landmass is null && !session.CanSelectViewOption(9), "Malformed published fixture became available.");
         session.SetWorldType(WorldType.Continents);
         Require(session.Context is null && session.Landmass is null && session.LandmassView == LandmassView.LandAndOcean, "Configuration retained previous result.");
+    }
+
+    // Presentation failure must neither claim success nor replace CORE's completed state with a second progress source.
+    internal static void InvalidPublicationDiagnostic()
+    {
+        var fixture = new FixtureLayer { Mode = 2 };
+        var session = new LaboratorySession([new HexGridLayer(), new TectonicPlatesLayer(), fixture]);
+        Require(session.CreateSession() && session.RunNextStage() && session.RunNextStage(), "Real prerequisites failed.");
+        session.Select(0);
+        var context = session.Context!;
+        var grid = context.GetLayerData(GenerationStage.Grid);
+        var tectonics = context.GetLayerData(GenerationStage.Tectonics);
+        Require(!session.RunNextStage(), "RunNextStage ignored failed SelectView.");
+        Require(session.Notice == "RESULTADO LANDMASS INVALIDO." && session.Landmass is null &&
+            session.SelectedView == GenerationStage.Tectonics && session.SelectedCell == 0 && !session.CanSelectViewOption(9),
+            "Specific invalid-publication diagnostic or predecessor inspection was lost.");
+        var published = context.GetLayerData(GenerationStage.Landmasses);
+        Require(published is not null && context.GetProgress().GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Completed &&
+            context.GetProgress().GetFailure(GenerationStage.Landmasses) is null &&
+            context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Pending && fixture.Calls == 1,
+            "UI mutated CORE state, executed another stage or regenerated data.");
+        session.RefreshPublishedData();
+        Require(!session.SelectView(GenerationStage.Landmasses) && session.Notice == "RESULTADO LANDMASS INVALIDO." &&
+            ReferenceEquals(published, context.GetLayerData(GenerationStage.Landmasses)) &&
+            ReferenceEquals(grid, context.GetLayerData(GenerationStage.Grid)) && ReferenceEquals(tectonics, context.GetLayerData(GenerationStage.Tectonics)),
+            "Inspection changed publication ownership or overwrote its diagnostic.");
     }
 
     internal static void ProductionUnavailable()

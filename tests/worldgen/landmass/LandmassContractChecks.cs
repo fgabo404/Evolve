@@ -23,6 +23,7 @@ internal static class LandmassContractChecks
         ("WorldType dispatch never publishes fictional geography", Selectors),
         ("prerequisites, input bounds and deterministic stream ownership", Prerequisites),
         ("malformed prerequisite results fail atomically", InvalidPrerequisites),
+        ("valid historical tectonic results lacking required fields fail atomically", HistoricalPrerequisites),
         ("synthetic publication, rebuild and historical immutable views", Lifecycle),
         ("invalid candidates, exceptions and retry preserve earlier outputs", AtomicFailure),
         ("headless dependencies and public mutability boundaries", Boundaries)
@@ -265,6 +266,52 @@ internal static class LandmassContractChecks
         var badContext = badRunner.CreateGeneration(Request()); badRunner.RunAll(badContext);
         Require(badContext.GetProgress().GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Failed &&
             badContext.GetLayerData(GenerationStage.Landmasses) is null, "Malformed Tectonics accepted.");
+    }
+
+    // Reuse original frozen bytes to distinguish valid historical codecs from insufficient Landmass prerequisites.
+    private static void HistoricalPrerequisites()
+    {
+        var grid = new HexGridData(MapSize.Small);
+        foreach (string file in new[] { "historical-r.words", "historical-m.words" })
+        {
+            byte[] bytes = File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, file));
+            var values = new uint[bytes.Length / sizeof(uint)];
+            for (int index = 0; index < values.Length; index++)
+                values[index] = System.Buffers.Binary.BinaryPrimitives.ReadUInt32LittleEndian(bytes.AsSpan(index * sizeof(uint), sizeof(uint)));
+            var historical = new LayerData<uint>(GenerationStage.Tectonics, values);
+            var view = TectonicData.FromLayerData(historical, grid);
+            Require(view.SchemaVersion == 1 && view.CellCount == grid.CellCount && view.PlateCount == 14 &&
+                !view.HasInfluence && !view.HasMantle, "Fixture is not valid insufficient historical data.");
+            Require(view.HasMotion == (file == "historical-m.words") && view.HasBoundaries == view.HasMotion,
+                "Historical field availability differs.");
+            foreach (var worldType in Enum.GetValues<WorldType>())
+            {
+                var runner = Runner(tectonics: new FixtureLayer(GenerationStage.Tectonics, _ => LayerExecutionResult.Success(historical)));
+                var context = runner.CreateGeneration(Request(worldType));
+                runner.RunUntil(context, GenerationStage.Tectonics);
+                var priorGrid = context.GetLayerData(GenerationStage.Grid);
+                Require(ReferenceEquals(historical, context.GetLayerData(GenerationStage.Tectonics)), "Fixture was not published by CORE.");
+                for (int attempt = 0; attempt < 3; attempt++)
+                {
+                    if (attempt == 0) runner.RunNext(context);
+                    else if (attempt == 1) runner.RunAll(context);
+                    else runner.RunUntil(context, GenerationStage.Landmasses);
+                    var progress = context.GetProgress();
+                    string failure = progress.GetFailure(GenerationStage.Landmasses) ?? "";
+                    Require(progress.GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Failed &&
+                        context.GetLayerData(GenerationStage.Landmasses) is null &&
+                        progress.GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Pending,
+                        "Insufficient history published or advanced a stage.");
+                    Require(failure.Contains("requires valid tectonic regions, motion, boundaries, Influence and Mantle", StringComparison.Ordinal) &&
+                        !failure.Contains("not implemented", StringComparison.Ordinal), "Prerequisite rejection did not precede generator selection.");
+                    Require(ReferenceEquals(priorGrid, context.GetLayerData(GenerationStage.Grid)) &&
+                        ReferenceEquals(historical, context.GetLayerData(GenerationStage.Tectonics)) && historical.SequenceEqual(values) &&
+                        progress.GetStatus(GenerationStage.Grid) == GenerationStageStatus.Completed &&
+                        progress.GetStatus(GenerationStage.Tectonics) == GenerationStageStatus.Completed,
+                        "Rejected history corrupted preceding immutable results.");
+                }
+            }
+        }
     }
 
     private static void Lifecycle()

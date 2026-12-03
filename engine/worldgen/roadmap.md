@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed following the definitive favorable independent audit. WG-02-A establishes the Landmass contract and unavailable executor, pending its own audit and acceptance; no later generation is implied.
+**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B formally owner-accepted; prerequisite/diagnostic corrections are pending independent audit. No actual Landmass generator is implemented or authorized here.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -18,7 +18,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
-| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A formally accepted, MINOR-01 pending before C1. B prepares Laboratory views/statistics without generators, pending acceptance; C/D not started. |
+| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A/B formally accepted. MINOR-01/MINOR-02 technically corrected pending audit; C1 and geographic generators not started. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/roadmap.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
@@ -32,7 +32,8 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 WG-02-A's prerequisites were formally closed by the owner and published at
 `f6d5168db0a2179adb2c82d484cef3d1b1b80cba`. Its separately authorized
 [Landmass implementation](layers/landmass/roadmap.md) is on world-landmass,
-created directly from that closure without a merge. WG-02-B requires separate approval.
+created directly from that closure without a merge. B is now owner-accepted;
+the C preparation fixes authorize no geographic generator or C1 execution.
 
 ```mermaid
 flowchart TD

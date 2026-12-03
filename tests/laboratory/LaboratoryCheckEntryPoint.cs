@@ -36,7 +36,8 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("synthetic-only Landmass views preserve real values and shared mesh ordering", LaboratoryLandmassChecks.Views),
     ("Landmass statistics, coverage bar, labels and scrolling agree with data", LaboratoryLandmassChecks.StatisticsAndSelection),
     ("Landmass rebuild, failure, replacement and invalid publications clear visual references", LaboratoryLandmassChecks.Lifecycle),
-    ("normal game cannot generate synthetic Landmass for any WorldType", LaboratoryLandmassChecks.ProductionUnavailable)
+    ("normal game cannot generate synthetic Landmass for any WorldType", LaboratoryLandmassChecks.ProductionUnavailable),
+    ("invalid Landmass presentation preserves its diagnostic and CORE ownership", LaboratoryLandmassChecks.InvalidPublicationDiagnostic)
 ];
 int failures = 0;
 foreach (var (name, check) in checks)
