@@ -328,7 +328,8 @@ internal sealed class EvolveWindow : GameWindow
         if (!ReferenceEquals(cameraGrid, laboratory.Grid))
         {
             cameraGrid = laboratory.Grid;
-            if (cameraGrid is not null) gridCamera.SetBounds(GridVisualGeometry.Bounds(cameraGrid));
+            if (cameraGrid is not null)
+                gridCamera.SetBounds(GridVisualGeometry.Bounds(cameraGrid), GridVisualGeometry.PeriodWidth(cameraGrid));
         }
         return layout;
     }

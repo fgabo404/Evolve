@@ -1,6 +1,6 @@
 # Laboratory-only Interface Checks
 
-**E4-02:** the current executable runs 24 checks, retaining all prior 19.
+**Historical E4-02:** that delivery ran 24 checks, retaining all prior 19.
 It additionally links TectonicView, TectonicDisplay and TectonicFieldGeometry:
 eight exhaustive value/color mappings, actual range extrema, glyph directions
 and proportional lengths, nine-option popup/DPI/hit behavior, immutable view
@@ -18,7 +18,34 @@ dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --config
 This .NET 10 executable links production WorldConfiguration, LaboratorySession,
 LaboratoryUiState, LaboratoryLayout, GridCamera, GridVisualGeometry and menu
 button identities. It references actual Engine/Definitions and loads no OpenTK.
-All 29 named checks must pass for exit code zero (28 at WG-02-B).
+All 35 named checks must pass for exit code zero (29 before LAB-WRAP-01).
+
+## Cylindrical presentation checks (LAB-WRAP-01)
+
+LaboratoryWrappingChecks adds six headless groups using the actual camera,
+picking, visual geometry and default production session:
+
+- Exact engine period (300/450/600 at unit radius), distinct from the polygon
+  bounding width; dynamic intersecting images, protruding glyph footprints,
+  multi-image viewports, minimum/maximum zoom, DPI scales and minimized viewport.
+- Repeated east/west crossings, full and million-turn translations, a finite
+  1e300-pixel pan, bounded origin and cursor zoom preserved modulo the period.
+  Resizing preserves user navigation; the existing open-Y transform is unchanged.
+- Canonical IDs at translated centers/near polygon edges, including the seam,
+  polar rows, signed million-image indices and framebuffer-coordinate conversion.
+  No vertical repetition or cell outside the real polar boundary is invented.
+- One stored segment per logical tectonic boundary, unique modulo the period;
+  independently verify both endpoints belong to both adjacent hexagons, including
+  real seam boundaries. Instancing replaces the former two physical-cut segments.
+- All twelve real published views for each size retain identical cell inspection
+  within a view across images, camera state and every publication reference.
+- 100,000 turns per size allocate zero managed bytes in Pan/VisibleCopies after
+  warm-up. No per-turn history, image-array cache or new world data is retained.
+
+These checks do not load OpenTK. Actual GPU evidence and its limits are described
+in the [Laboratory guide](../../game/laboratory/readme.md#continuous-horizontal-navigation-lab-wrap-01)
+and [existing Landmass roadmap](../../engine/worldgen/layers/landmass/roadmap.md#lab-wrap-01-technical-interlude).
+No new project, geographic fixture or secondary roadmap is introduced.
 
 The MINOR-02 regression separately verifies that an invalid test-only Landmass
 publication makes RunNextStage return false and preserves the exact checked-view

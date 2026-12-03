@@ -8,6 +8,10 @@
 
 **Status:** WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. WG-02-C1 experimental Pangea implemented at v0.0.60, pending calibration, independent audit and formal acceptance. No C2 or later increment started.
 
+**Technical interlude:** LAB-WRAP-01, v0.0.61, is implemented pending review,
+independent audit and formal acceptance. C1 audit resumes after this interlude
+closes. It is not a new principal WG-02 increment or authorization for C2.
+
 **General roadmap:** [World generation](../../roadmap.md)
 
 ## Authorization and prerequisites
@@ -432,3 +436,97 @@ not a dependency of the headless suite. Logs are output/wg02c1-*.log and the
 corresponding report directories. No reference-export option was executed.
 No independent audit, manual user-input acceptance or numerical freeze of Pangea
 is inferred. Stop for review/calibration/audit and formal owner acceptance.
+
+## LAB-WRAP-01 technical interlude
+
+The owner separately authorizes continuous cylindrical Laboratory navigation on
+world-landmass from v0.0.60 / `8afdbdd3fbea86749f3e962bb22ca5750ff3608a`.
+This parenthesis neither accepts Pangea nor advances C2 or another principal
+increment. C1's independent audit is paused until this improvement is closed.
+Delivery version: v0.0.61. Commit:
+`feat(laboratory): enable seamless horizontal world wrapping`.
+Full publication SHA is reported separately and retained in Git. Independent
+audit, visual review and formal owner acceptance of this interlude remain pending.
+
+### Implementation and affected responsibilities
+
+- GridCamera: exact supplied horizontal period, bounded origin, precision-preserving
+  pan, periodic cursor-anchored zoom and dynamic visible-instance interval.
+- GridVisualGeometry: direct engine period query, canonical periodic picking and
+  local X normalization. No new Grid/topology or persistent repeated coordinates.
+- HexGridRenderer: instanced reuse of its six buffers with globally ordered
+  fill/line/border/vector/selection passes; active glyph footprint affects culling.
+- PixelMenuRenderer: one shared shader period uniform and gl_InstanceID translation;
+  ordinary UI/menu Begin resets the period to zero.
+- TectonicVisualGeometry: one segment per logical boundary, including the seam;
+  periodic rendering replaces the old duplicate physical-cut segments.
+- EvolveWindow: pass real Grid bounds/period only when the Grid reference changes.
+- LaboratoryWrappingChecks and the existing check entry point: six new headless
+  groups; original coverage retained with the new single-boundary representation.
+- This roadmap, the Laboratory/test guides and VERSION record the interlude.
+
+Only visual coordinates repeat. CORE, Grid, Tectonics and their profiles,
+PangeaGenerator/PangeaProfile, LandmassData, reference buffers/manifests and all
+geographic values remain unchanged. No native window, renderer, navigation
+framework, generator, per-turn cache or repeated data publication is introduced.
+The Y transform/polar limits remain nonperiodic; no new vertical clamp is added.
+
+### Actual evidence
+
+See the [Laboratory guide](../../../../game/laboratory/readme.md#continuous-horizontal-navigation-lab-wrap-01)
+for rendering contracts, memory/performance observations, local capture command
+and reproducible manual checklist. Permanent headless checks cover the three
+sizes, both crossing directions, full/million turns, 1e300-pixel displacement,
+periodic zoom anchors, min/max scale, wide viewports, resize/DPI/empty viewport,
+translated canonical picking and unchanged cell inspection/publications in all
+twelve views. 100,000 Pan/VisibleCopies turns per size allocate zero managed bytes.
+
+The real OpenGL diagnostic covers twelve views for every size with real Pangea
+seed 0: whole-turn framebuffers match byte-for-byte, an interior transect has no
+unfilled seam pixels, all six buffer names/sizes and immutable publications remain
+stable, and static Grid/fill buffer hashes survive 600 rendered navigation frames
+per size. Sixty PNGs plus raw checks, timings, memory, environment and SHA-256
+index are local under output/lab-wrap-01-capture/final-evidence/ (ignored).
+
+Observed minimum zoom cost is significant: 326/218/164 instances at 1280x720
+for Small/Medium/Large; single warmed Draw+glFinish samples 55.700/71.262/112.882
+ms on RTX 3050 Laptop, .NET 10.0.13 / OpenGL 3.3 NVIDIA 592.00. These are not
+hardware-independent thresholds or timing distributions. Buffers and camera
+history do not grow per turn; diagnostic-host memory includes harness/cache
+noise, and physical GPU-memory reclamation is not asserted. Native input/monitor
+DPI and formal aesthetic acceptance remain manual. No LOD was authorized.
+
+### Executed regression record and commands
+
+| Check | Actual result |
+| --- | --- |
+| Laboratory | 35/35 PASS, including six new periodic presentation groups; original contract/interaction/view checks retained. |
+| Landmass | 18/18 PASS; every complete buffer SHA-256 in the fifteen-case matrix equals the v0.0.60 Pangea delivery. No output reference regenerated. |
+| Tectonics | 38/38 PASS; all 75 integrated/historical buffers and frozen profiles preserved. |
+| Grid | Full V01-V06 PASS: 145,000 cells, 1,160,000 geometry BFS and 1,160,000 Grid API BFS comparisons; 10/10 CORE integration groups. |
+| Menu | 16/16 PASS, including existing unavailable behavior and navigation. |
+| Isolated Mantle auditor | 15/15 files, 60 bindings, 2,900,000 float words and 29 source fingerprints PASS. |
+| Solution | Nine projects built Debug and Release, zero warnings/errors; compiled Game display metadata v0.0.61 in both. |
+| OpenGL diagnostic | 36 size/view combinations PASS, four signed full/million-turn framebuffer comparisons each, stable buffers/publications, 1,800 navigation frames and 60 real screenshots. |
+| Scope / docs | No Engine C# source changes; links/anchors and git diff --check passed. No principal increment, profile, algorithm or binary contract changed. |
+
+Executed from the repository root:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build --no-restore -- --report .\output\lab-wrap-01-landmass
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build --no-restore -- .\tests\worldgen\tectonics .\output\lab-wrap-01-mantle-audit
+dotnet run --project .\output\lab-wrap-01-capture\Capture.csproj --configuration Release -- .\output\lab-wrap-01-capture\final-evidence
+git diff --check
+```
+
+Use new report destinations on rerun and omit --no-restore for a fresh clone.
+The GPU harness remains ignored local tooling; permanent headless coverage is
+part of the existing Laboratory project. Actual logs are output/lab-wrap-01-*.log.
+The new native manual checklist is not reported as executed. No independent
+Auditor approval or owner acceptance is inferred; stop for review of this interlude.

@@ -1,5 +1,5 @@
 // Renders colored rectangles and bitmap text in one OpenGL batch.
-// Uses LegacyBitmapFont glyphs and owns the GPU resources managed by EvolveWindow.
+// Shares its shader with instanced cylindrical map drawing and owns resources managed by EvolveWindow.
 
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
@@ -16,6 +16,7 @@ internal sealed class PixelMenuRenderer : IDisposable
     private int viewportUniform;
     private int worldScaleUniform;
     private int worldOffsetUniform;
+    private int worldPeriodUniform;
 
     private const string VertexShaderSource = """
         #version 330 core
@@ -24,10 +25,12 @@ internal sealed class PixelMenuRenderer : IDisposable
         uniform vec2 viewportSize;
         uniform float worldScale;
         uniform vec2 worldOffset;
+        uniform float worldPeriod;
         out vec4 tint;
         void main()
         {
-            vec2 normalized = (position * worldScale + worldOffset) / viewportSize;
+            vec2 imagePosition = position + vec2(float(gl_InstanceID) * worldPeriod, 0.0);
+            vec2 normalized = (imagePosition * worldScale + worldOffset) / viewportSize;
             gl_Position = vec4(normalized.x * 2.0 - 1.0, 1.0 - normalized.y * 2.0, 0.0, 1.0);
             tint = vertexColor;
         }
@@ -52,6 +55,7 @@ internal sealed class PixelMenuRenderer : IDisposable
             viewportUniform = GL.GetUniformLocation(program, "viewportSize");
             worldScaleUniform = GL.GetUniformLocation(program, "worldScale");
             worldOffsetUniform = GL.GetUniformLocation(program, "worldOffset");
+            worldPeriodUniform = GL.GetUniformLocation(program, "worldPeriod");
             vertexArray = GL.GenVertexArray();
             vertexBuffer = GL.GenBuffer();
             GL.BindVertexArray(vertexArray);
@@ -82,15 +86,17 @@ internal sealed class PixelMenuRenderer : IDisposable
         GL.Uniform2(viewportUniform, (float)width, (float)height);
         GL.Uniform1(worldScaleUniform, 1f);
         GL.Uniform2(worldOffsetUniform, 0f, 0f);
+        GL.Uniform1(worldPeriodUniform, 0f);
     }
 
-    // The Laboratory shares this shader while retaining its own static line buffers.
-    public void UseWorldView(int width, int height, GridCamera camera)
+    // The first image offset is resolved in double precision; gl_InstanceID translates the shared mesh.
+    public void UseWorldView(int width, int height, GridCamera camera, double horizontalOffset = 0)
     {
         Begin(width, height);
-        var origin = camera.ToScreen(0, 0);
+        var origin = camera.ToScreen(horizontalOffset, 0);
         GL.Uniform1(worldScaleUniform, (float)camera.Scale);
         GL.Uniform2(worldOffsetUniform, (float)origin.X, (float)origin.Y);
+        GL.Uniform1(worldPeriodUniform, (float)camera.HorizontalPeriod);
     }
 
     // Glyph pixels and menu surfaces share the existing colored triangle batch.

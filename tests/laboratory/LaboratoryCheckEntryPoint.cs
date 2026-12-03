@@ -37,7 +37,13 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("Landmass statistics, coverage bar, labels and scrolling agree with data", LaboratoryLandmassChecks.StatisticsAndSelection),
     ("Landmass rebuild, failure, replacement and invalid publications clear visual references", LaboratoryLandmassChecks.Lifecycle),
     ("only Pangea enables real Landmass; other WorldTypes stay unavailable", LaboratoryLandmassChecks.ProductionCapabilities),
-    ("invalid Landmass presentation preserves its diagnostic and CORE ownership", LaboratoryLandmassChecks.InvalidPublicationDiagnostic)
+    ("invalid Landmass presentation preserves its diagnostic and CORE ownership", LaboratoryLandmassChecks.InvalidPublicationDiagnostic),
+    ("cylindrical period and dynamic visible instances agree at all zooms/DPI", LaboratoryWrappingChecks.PeriodsAndInstances),
+    ("continuous turns, normalized camera and periodic cursor zoom", LaboratoryWrappingChecks.Navigation),
+    ("all repeated images and seam picking return canonical identities", LaboratoryWrappingChecks.Picking),
+    ("tectonic seam edges have one stored shared periodic segment", LaboratoryWrappingChecks.Boundaries),
+    ("all twelve views retain real inspection and immutable publications", LaboratoryWrappingChecks.Views),
+    ("prolonged cylindrical navigation allocates no turn history", LaboratoryWrappingChecks.Allocations)
 ];
 int failures = 0;
 foreach (var (name, check) in checks)
@@ -457,9 +463,8 @@ static void TectonicInspection()
         var mesh = TectonicVisualGeometry.Build(grid, data);
         Require(mesh.Positions.Length == grid.CellCount * 36 && mesh.Counts.Sum() == grid.CellCount * 18 &&
             mesh.Arrows.Length == 14 * 12, "Incomplete visible regions/arrows.");
-        int seams = Enumerable.Range(0, data.BoundaryCount).Select(data.GetBoundary).Count(edge =>
-            Math.Abs(grid.GetOffset(edge.FirstCellId).Column - grid.GetOffset(edge.SecondCellId).Column) > 1);
-        Require(mesh.Boundaries.Length == 4 * (data.BoundaryCount + seams), "Seam interfaces not shown on both cuts.");
+        Require(mesh.Boundaries.Length == 4 * data.BoundaryCount,
+            "Periodic presentation must store one segment per logical boundary, including the seam.");
         Require(Enumerable.Range(0, 14).Select(id => TectonicVisualGeometry.Color((byte)id)).Distinct().Count() == 14, "Indistinguishable palette entries.");
         int[] cursor = mesh.Starts.Select(value => value * 2).ToArray();
         for (int cell = 0; cell < grid.CellCount; cell++)

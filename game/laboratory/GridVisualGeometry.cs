@@ -14,6 +14,18 @@ internal static class GridVisualGeometry
 
     internal static Vector2 Corner(int index) => Corners[index];
 
+    public static double PeriodWidth(HexGridData grid) => FlatHexGeometry.PeriodWidth(grid.Columns);
+
+    // Presentation coordinates may name any cylindrical image; keep their local representative bounded.
+    public static double NormalizeX(double x, double period)
+    {
+        if (!double.IsFinite(x) || !double.IsFinite(period) || period <= 0)
+            throw new ArgumentOutOfRangeException(nameof(x));
+        double normalized = x % period;
+        if (normalized < 0) normalized += period;
+        return normalized == period ? 0 : normalized;
+    }
+
     public static LaboratoryBounds Bounds(HexGridData grid)
     {
         double left = double.MaxValue, top = double.MaxValue, right = double.MinValue, bottom = double.MinValue;
@@ -57,19 +69,26 @@ internal static class GridVisualGeometry
         }
     }
 
-    // Linear nearest-center picking happens only on click; no duplicated axial inverse or neighbor algorithm.
+    // Pick the nearest periodic image of each real cell on click, then test its original regular polygon.
+    // Canonical IDs and polar boundaries come from Grid; no inverse/topology or repeated cell array is added.
     public static int? Pick(HexGridData grid, double x, double y)
     {
-        int closest = 0;
-        double best = double.MaxValue;
+        if (!double.IsFinite(x) || !double.IsFinite(y)) return null;
+        double period = PeriodWidth(grid);
+        x = NormalizeX(x, period);
+        int closest = -1;
+        double best = double.PositiveInfinity, closestX = 0;
         for (int id = 0; id < grid.CellCount; id++)
         {
             var center = FlatHexGeometry.Center(grid.GetOffset(id));
-            double distance = (center.X - x) * (center.X - x) + (center.Y - y) * (center.Y - y);
-            if (distance < best) { best = distance; closest = id; }
+            double dx = x - center.X;
+            dx -= period * Math.Round(dx / period);
+            double distance = dx * dx + (center.Y - y) * (center.Y - y);
+            if (distance < best) { best = distance; closest = id; closestX = dx; }
         }
+        if (closest < 0) return null;
         var origin = FlatHexGeometry.Center(grid.GetOffset(closest));
-        double px = x - origin.X, py = y - origin.Y;
+        double px = closestX, py = y - origin.Y;
         for (int edge = 0; edge < 6; edge++)
         {
             var a = Corners[edge]; var b = Corners[(edge + 1) % 6];

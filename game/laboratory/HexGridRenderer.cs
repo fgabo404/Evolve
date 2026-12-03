@@ -1,5 +1,5 @@
 // Owns shared Grid/tectonic meshes, Landmass/field colors and selection overlays from published immutable results.
-// Reuses the existing pixel renderer's shader; only camera uniforms change during normal frames.
+// Repeats the same GPU buffers with cylindrical instances; camera navigation never rebuilds world meshes.
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
@@ -24,6 +24,8 @@ internal sealed class HexGridRenderer : IDisposable
     private TectonicData? tectonics;
     private HexGridData? grid;
     private int? selection;
+    private LaboratoryBounds gridBounds;
+    private double arrowMinimumX = double.PositiveInfinity, arrowMaximumX = double.NegativeInfinity;
 
     public HexGridRenderer()
     {
@@ -60,6 +62,7 @@ internal sealed class HexGridRenderer : IDisposable
         {
             tectonics = session.Tectonics;
             boundaryCount = arrowCount = 0;
+            arrowMinimumX = double.PositiveInfinity; arrowMaximumX = double.NegativeInfinity;
             starts = counts = [];
             coloredView = null; plateArrows = [];
             coloredLandmass = null; coloredLandmassView = null;
@@ -68,7 +71,7 @@ internal sealed class HexGridRenderer : IDisposable
                 var mesh = TectonicVisualGeometry.Build(publishedGrid, tectonics);
                 Upload(fillBuffer, mesh.Positions);
                 Upload(boundaryBuffer, mesh.Boundaries);
-                Upload(arrowBuffer, mesh.Arrows);
+                UploadArrows(mesh.Arrows);
                 plateArrows = mesh.Arrows;
                 starts = mesh.Starts; counts = mesh.Counts;
                 boundaryCount = mesh.Boundaries.Length / 2; arrowCount = mesh.Arrows.Length / 2;
@@ -86,7 +89,7 @@ internal sealed class HexGridRenderer : IDisposable
             }
             float[] arrows = coloredView == TectonicView.Plates ? plateArrows :
                 coloredView is TectonicView.Motion or TectonicView.MantleFlow ? TectonicFieldGeometry.Arrows(map, display, coloredView.Value) : [];
-            Upload(arrowBuffer, arrows); arrowCount = arrows.Length / 2;
+            UploadArrows(arrows);
         }
         if (session.Landmass is null) { coloredLandmass = null; coloredLandmassView = null; }
         if (session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
@@ -106,6 +109,7 @@ internal sealed class HexGridRenderer : IDisposable
             vertexCount = 0;
             if (grid is not null)
             {
+                gridBounds = GridVisualGeometry.Bounds(grid);
                 var lines = GridVisualGeometry.BuildLines(grid);
                 GL.BindBuffer(BufferTarget.ArrayBuffer, vertexBuffer);
                 GL.BufferData(BufferTarget.ArrayBuffer, lines.Length * sizeof(float), lines, BufferUsageHint.StaticDraw);
@@ -127,21 +131,25 @@ internal sealed class HexGridRenderer : IDisposable
     {
         if (vertexCount == 0) return;
         var view = camera.Viewport;
-        renderer.UseWorldView(width, height, camera);
+        bool tectonicView = session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
+        bool landmassView = session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
+        bool motionVisible = tectonicView && session.ShowMotion && arrowCount > 0;
+        var copies = camera.VisibleCopies(motionVisible ? Math.Min(gridBounds.X, arrowMinimumX) : gridBounds.X,
+            motionVisible ? Math.Max(gridBounds.X + gridBounds.Width, arrowMaximumX) : gridBounds.X + gridBounds.Width);
+        if (copies.Count == 0) return;
+        renderer.UseWorldView(width, height, camera, copies.First * camera.HorizontalPeriod);
         GL.Enable(EnableCap.ScissorTest);
         try
         {
             GL.Scissor((int)view.X, (int)(height - view.Y - view.Height), (int)view.Width, (int)view.Height);
             GL.LineWidth(1);
-            bool tectonicView = session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
-            bool landmassView = session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
             if (tectonicView || landmassView)
             {
                 GL.BindVertexArray(fillArray);
                 if (landmassView || session.TectonicView != TectonicView.Plates)
                 {
                     GL.EnableVertexAttribArray(1);
-                    GL.DrawArrays(PrimitiveType.Triangles, 0, counts.Sum());
+                    GL.DrawArraysInstanced(PrimitiveType.Triangles, 0, counts.Sum(), copies.Count);
                 }
                 else
                 {
@@ -150,26 +158,27 @@ internal sealed class HexGridRenderer : IDisposable
                     {
                         var color = TectonicVisualGeometry.Color(plate);
                         Tint(new Color4(color.X, color.Y, color.Z, 1));
-                        GL.DrawArrays(PrimitiveType.Triangles, starts[plate], counts[plate]);
+                        GL.DrawArraysInstanced(PrimitiveType.Triangles, starts[plate], counts[plate], copies.Count);
                     }
                 }
             }
-            // Reuse the same static Grid buffer over every layer; overlays and selection stay above it.
+            // Each pass draws all visible images before the next pass, so neighboring fills cannot
+            // erase protruding glyphs or selection. Instance translations allocate no geometry or IDs.
             DrawLines(vertexArray, vertexCount, landmassView ? new Color4(.10f,.14f,.19f,1) : tectonicView
                 ? session.TectonicView == TectonicView.Plates ? new Color4(.20f, .25f, .29f, 1) : new Color4(.10f,.14f,.19f,1)
-                : new Color4(0.38f, 0.47f, 0.51f, 1));
+                : new Color4(0.38f, 0.47f, 0.51f, 1), copies.Count);
             if (tectonicView)
             {
-                if (session.ShowBoundaries) DrawLines(boundaryArray, boundaryCount, new Color4(.09f,.12f,.17f,1));
-                if (session.ShowMotion) DrawLines(arrowArray, arrowCount, new Color4(1f,1f,1f,1));
+                if (session.ShowBoundaries) DrawLines(boundaryArray, boundaryCount, new Color4(.09f,.12f,.17f,1), copies.Count);
+                if (session.ShowMotion) DrawLines(arrowArray, arrowCount, new Color4(1f,1f,1f,1), copies.Count);
             }
             if (overlayCount > 0)
             {
                 GL.BindVertexArray(overlayArray);
                 Tint(new Color4(0.35f, 0.8f, 1f, 1));
-                GL.DrawArrays(PrimitiveType.Lines, 12, overlayCount - 12);
+                GL.DrawArraysInstanced(PrimitiveType.Lines, 12, overlayCount - 12, copies.Count);
                 Tint(new Color4(1f, 0.82f, 0.25f, 1));
-                GL.DrawArrays(PrimitiveType.Lines, 0, 12);
+                GL.DrawArraysInstanced(PrimitiveType.Lines, 0, 12, copies.Count);
             }
         }
         finally { GL.Disable(EnableCap.ScissorTest); }
@@ -182,10 +191,23 @@ internal sealed class HexGridRenderer : IDisposable
         GL.BindBuffer(BufferTarget.ArrayBuffer, buffer);
         GL.BufferData(BufferTarget.ArrayBuffer, data.Length * sizeof(float), data, BufferUsageHint.StaticDraw);
     }
-    private static void DrawLines(int array, int count, Color4 color)
+    private static void DrawLines(int array, int count, Color4 color, int copies)
     {
         GL.BindVertexArray(array); Tint(color);
-        GL.DrawArrays(PrimitiveType.Lines, 0, count);
+        GL.DrawArraysInstanced(PrimitiveType.Lines, 0, count, copies);
+    }
+
+    // Track only the current glyph footprint, including arrows crossing the canonical strip edge.
+    // Visible-instance culling must include those ends without retaining a second arrow array.
+    private void UploadArrows(float[] data)
+    {
+        Upload(arrowBuffer, data); arrowCount = data.Length / 2;
+        arrowMinimumX = double.PositiveInfinity; arrowMaximumX = double.NegativeInfinity;
+        for (int index = 0; index < data.Length; index += 2)
+        {
+            arrowMinimumX = Math.Min(arrowMinimumX, data[index]);
+            arrowMaximumX = Math.Max(arrowMaximumX, data[index]);
+        }
     }
 
     // The owning EvolveWindow disposes these buffers before releasing its graphics context.

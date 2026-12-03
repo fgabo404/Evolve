@@ -45,9 +45,7 @@ internal static class TectonicVisualGeometry
         {
             var boundary = data.GetBoundary(index);
             WriteEdge(boundary.FirstCellId, boundary.SecondCellId);
-            // Draw both physical cuts of a logical seam edge; no extra cells, IDs or topological edges.
-            if (Math.Abs(grid.GetOffset(boundary.FirstCellId).Column - grid.GetOffset(boundary.SecondCellId).Column) > 1)
-                WriteEdge(boundary.SecondCellId, boundary.FirstCellId);
+            // Instancing supplies the opposite image of seam edges; store every logical boundary only once.
         }
         var arrows = new List<float>(14 * 12);
         for (byte plate = 0; plate < 14; plate++)

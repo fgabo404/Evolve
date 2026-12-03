@@ -41,6 +41,100 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   Click a hex to select its canonical CellId; seam neighbors keep original IDs.
   B toggles tectonic boundaries and V the existing vector overlay.
 
+## Continuous horizontal navigation (LAB-WRAP-01)
+
+v0.0.61 adds an authorized technical interlude on world-landmass; it does not
+accept or extend WG-02-C1. Its audit resumes after this interlude is formally
+closed. See the [existing roadmap](../../engine/worldgen/layers/landmass/roadmap.md#lab-wrap-01-technical-interlude).
+
+Right drag/arrows can circle the world indefinitely in either horizontal
+direction. No new toggle or screen is added. The engine's
+FlatHexGeometry.PeriodWidth supplies the exact unit-radius period: 1.5 * Columns,
+not the hex polygon bounding width (which is half a unit wider). The current
+Grid, eight tectonic modes, three Landmass modes and selection all repeat.
+Only X is periodic. Existing Y pan/zoom behavior and polar cell limits remain
+unchanged: no vertical images or new camera clamp is introduced.
+
+- EvolveWindow passes real Grid bounds and period when the Grid reference changes,
+  rather than resetting the camera on view changes.
+- GridCamera keeps CenterX in [0, period). Pan reduces the framebuffer displacement
+  modulo the screen-space period before arithmetic, avoiding an ever-growing
+  world origin. Zoom preserves the pointer's world point modulo the period.
+  ToWorld returns local presentation coordinates; ToScreen projects the explicit
+  image coordinate supplied by the caller. Whole-period origin changes merely
+  relabel indistinguishable images and do not change the rendered scene.
+- VisibleCopies computes the inclusive intersecting instance range with ceiling
+  and floor against the camera viewport. Active arrow extents participate in
+  culling; minimized/empty viewports draw no images. No image list is retained.
+- HexGridRenderer reuses all six GPU buffers. The shared OpenGL 3.3 shader adds
+  gl_InstanceID * period; the first instance offset is projected on the CPU in
+  double precision. Instanced passes draw all fills, Grid lines, tectonic borders,
+  arrows, neighbor highlights and selected outlines in that order. A later image's
+  fill cannot erase another image's protruding glyph or selection.
+- TectonicVisualGeometry stores a logical boundary once. Its periodic instance
+  supplies the opposite seam image, removing the old duplicate physical cuts.
+  Grid lines retain the same regular polygons and ordinary shared-edge overlap.
+- GridVisualGeometry.Pick normalizes X and tests each canonical cell's nearest
+  periodic polygon. Every image returns the original CellId; inspection reads
+  the same immutable data. Picking remains linear and occurs only on clicks.
+- PixelMenuRenderer.Begin resets the periodic uniform for ordinary UI/menu
+  drawing. No font, colors, menu behavior, profile, geographic result, renderer
+  instance, publication or per-image persistent mesh is added or duplicated.
+
+### Executed graphics evidence and limitations
+
+Local ignored source/project: output/lab-wrap-01-capture/. Actual production
+sessions use Small/Medium/Large, Pangea seed 0 and the existing three manual
+RunNext calls; no synthetic executor participates. The 60 PNGs under
+output/lab-wrap-01-capture/final-evidence/ cover all twelve views, selected seam
+cells, both crossing directions, min/max zoom, wide 3072x900 viewports and 150%
+framebuffer-DPI simulation. checks.csv, timings.csv, memory.csv, environment.txt
+and SHA-256 index accompany them. Earlier ignored capture tools target their
+original delivery; use this interlude's diagnostic for current camera/rendering.
+
+Real OpenGL checks compare complete map framebuffers after east/west one-turn
+and million-turn translations (identical bytes for every view/size), test an
+interior horizontal transect for unfilled seam pixels with a diagnostic clear
+color, verify stable six buffer names/sizes and immutable publications, hash the
+unchanged static Grid/fill buffer contents, and draw 600 navigation frames per
+size. UI captures use the normal approved background. Selected-cell and arrow
+repetitions are visible; no new geographic generation occurs during navigation.
+
+One developer diagnostic run used .NET 10.0.13, NVIDIA RTX 3050 Laptop / OpenGL
+3.3 driver 592.00. At 1280x720, minimum scale 0.01 required 326/218/164 instances
+for Small/Medium/Large. Single observed Draw+glFinish costs were 55.700/71.262/
+112.882 ms, versus 0.402/0.559/0.900 ms at scale 2 (two intersecting images).
+Maximum scale 500 cost 0.321/0.518/0.864 ms. These are single warmed wall-clock
+samples excluding UI, not statistical benchmarks or performance acceptance.
+The full mesh is still processed for each visible image: extreme zoom-out has
+substantial GPU cost and tiny/unreadable hexagons. No LOD policy is introduced.
+
+Three 200-frame batches per size retained identical buffer names/sizes. Forced-GC
+managed memory of the whole diagnostic host was approximately 25.48-25.51 MB,
+26.50-26.52 MB and 27.95-27.97 MB, with no monotonic per-turn growth. These totals
+include reflection/report/runtime caches; production camera tests separately
+measure zero navigation allocations. Logical GPU storage reuse and stable
+observations do not prove physical driver-memory reclamation.
+
+Reproduce locally with a new destination after building Game Release:
+
+```powershell
+dotnet run --project .\output\lab-wrap-01-capture\Capture.csproj --configuration Release -- .\output\lab-wrap-01-visual-rerun
+```
+
+The diagnostic is local ignored tooling, not guaranteed in a fresh clone.
+Permanent headless coverage remains in tests/laboratory/. Actual mouse/keyboard
+feel, monitor DPI transitions and owner visual acceptance remain manual; offscreen
+DPI/resizing checks do not claim native event or monitor verification.
+
+Manual review: for all sizes, generate Grid/Tectonics/Pangea; pan through several
+east/west turns in every view, select the same seam cell in different images,
+zoom at the pointer across the seam, use min/max zoom, resize/move across DPI
+scales, minimize/restore, toggle B/V, switch views and return to menu. Confirm
+unchanged inspection/publications, no horizontal blank strip or camera jump,
+and unchanged nonperiodic polar edges. Independent audit and formal owner
+acceptance of LAB-WRAP-01 remain pending; WG-02-C2 is not started.
+
 ## Published views and cell values
 
 Grid is a separate entry alongside eight Tectonics views:
