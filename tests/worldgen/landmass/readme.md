@@ -8,7 +8,7 @@ includes this single new project under Tests, for nine projects total.
 dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 ```
 
-All eighteen named groups must pass for exit code zero (fourteen before C1). Failed assertions print
+All twenty-two named groups must pass for exit code zero (fourteen before C1, eighteen before C2). Failed assertions print
 their exception and return nonzero; this is a console runner, not dotnet test.
 
 | Group | Evidence |
@@ -20,7 +20,7 @@ their exception and return nonzero; this is a console runner, not dotnet test.
 | Immutability | Original-array mutation and extracted-copy mutation leave candidate/view unchanged; no mutable collection or public view setters. |
 | Invalid data | Corrupt header/revision/size/length/type/ownership, zero/overflow labels, disconnected reuse, adjacent split, gaps and reordered IDs in both namespaces, bounded overlong enumeration, nulls. |
 | Queries | Invalid CellIds and offsets rejected by real queries. |
-| Selectors | Real Pangea publishes through CORE; the other three WorldTypes retain unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
+| Selectors | Real Pangea and Continents publish through CORE; Archipelagos and RealEarth retain unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
 | Prerequisites | Real forward ordering, wrong-stage/null inputs rejected, own/future buffer access denied; unavailable layer leaves the CORE-derived stage random stream untouched. |
 | Invalid prerequisites | Injected malformed Grid descriptor/type/size and malformed Tectonics fail without Landmass output or prior-result replacement. |
 | Insufficient history | Original frozen Small/0 R and M buffers remain readable by Tectonics but are rejected by Landmass for all four WorldTypes. RunNext/RunAll/RunUntil fail atomically before generator selection; preceding references/bytes and pending downstream states remain intact. |
@@ -88,3 +88,46 @@ Prior default failures on unavailable Pangea were replaced by actual production
 dispatch checks; all contract fixtures and original R/M historical buffers remain
 unchanged. See the [sole roadmap](../../../engine/worldgen/layers/landmass/roadmap.md#wg-02-c1-experimental-delivery)
 for actual results and pending calibration/audit.
+
+## Continents checks
+
+Four C2 groups bring the total to 22, without removing the original 18 groups:
+
+- Thirty production worlds: all three sizes with seeds 0, -1, Int64.MinValue,
+  Int64.MaxValue, 1, 2, 17, 42, 8675309, -2026. Independent public-neighbor BFS
+  checks canonical maximal land/ocean components and approved coverage/quotas.
+  Rebuild, full-word replay, stable prerequisites, pending successors, consumer
+  copy mutation and retained historical views remain checked. The matrix includes
+  real results with two, three and four main continents.
+- Nine one-weight tectonic ablations plus separate directional-growth, broad-noise
+  and fine-coast-noise controls. Inputs/seed and all other controls remain fixed.
+  Changed land/ocean membership demonstrates algorithmic influence, not realism.
+- True Small/1 first-attempt collapse into one continent and forced impossible
+  anchor spacing both exhaust a one-attempt test profile. CORE must fail with
+  diagnostics and no partial result; default-profile retry succeeds. No test-only
+  publisher, production mutator or separate orchestrator is introduced.
+- Invalid quotas/profiles, null inputs and fixed two-/four-nucleus controls.
+
+The same optional --report command exports continents-measurements.csv,
+continents-ablations.csv and continents-components.json. Timings measure exactly
+one warmed Landmasses RunNext per world after real prerequisites; include the
+actual generator's failed internal attempts, checked codec and CORE publication.
+Exclude BFS, shape measurements, hashing, report serialization and replay.
+Allocated bytes are cumulative thread allocations, not peak resident memory;
+forced-GC retained deltas include runtime noise. One unmeasured Small/42 execution
+warms the C2 path. Existing environment.txt describes the same runtime and scope.
+
+ContinentsShapeMeasurements is diagnostic-only. Polygon area is cellCount times
+3*sqrt(3)/2. Outline counts unit edges facing real ocean plus missing polar
+neighbors; CoastEdges counts only real land/ocean edges. Compactness is
+4*pi*area/outline^2. Center covariance gives sqrt(majorEigenvalue/minorEigenvalue),
+or null for degenerate point/line centers. A convex hull of actual cell polygons
+provides outline/hull-perimeter ratio and area/hull-area fill as additional shape
+descriptors. Longitude is cut at the component's largest unoccupied interval,
+avoiding an artificial seam. AllColumnsOccupied flags the case without a natural
+planar cut; planar covariance/hull values are limited descriptions of that
+cylindrical shape. No geometric threshold or aesthetic acceptance is invented.
+
+The 34 Pangea/FIX01 hashes and channel metrics remain mandatory and unchanged.
+No experimental C2 full-buffer golden vectors or raw screenshots enter Git;
+calibration and independent audit follow architectural/visual review.

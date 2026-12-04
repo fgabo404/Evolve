@@ -36,11 +36,11 @@ public sealed class LandmassLayer : IWorldGenerationLayer
         {
             return LayerExecutionResult.Failed($"Landmass prerequisite validation failed: {exception.Message}");
         }
-        // Pangea alone is authorized. A bounded assembly failure is caught by the existing CORE lifecycle.
+        // Authorized generators return candidates only. Bounded failures use the existing CORE lifecycle.
         return inputs.Request.Settings.WorldType switch
         {
             WorldType.Pangea => LayerExecutionResult.Success(new PangeaGenerator().Generate(grid, tectonics, inputs.Random)),
-            WorldType.Continents => LayerExecutionResult.Failed("Landmass Continents generator is not implemented."),
+            WorldType.Continents => LayerExecutionResult.Success(new ContinentsGenerator().Generate(grid, tectonics, inputs.Random)),
             WorldType.Archipelagos => LayerExecutionResult.Failed("Landmass Archipelagos generator is not implemented."),
             WorldType.RealEarth => LayerExecutionResult.Failed("Landmass RealEarth generator is not implemented."),
             _ => LayerExecutionResult.Failed("Unsupported Landmass world type.")

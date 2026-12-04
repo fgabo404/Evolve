@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. WG-02-C1 experimental Pangea implemented, pending calibration, independent audit and acceptance.
+**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Experimental Continents C2 implemented, awaiting architectural review and visual calibration before independent audit.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -18,7 +18,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
-| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A/B and prerequisite/diagnostic fixes formally accepted. Experimental Pangea C1 implemented pending review; other generators not started. |
+| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A/B, prerequisite/diagnostic fixes, Pangea/FIX01 and LAB-WRAP-01 accepted. Continents C2 implemented experimentally pending review/calibration; C3/C4 not started. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/roadmap.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
@@ -34,7 +34,9 @@ WG-02-A's prerequisites were formally closed by the owner and published at
 [Landmass implementation](layers/landmass/roadmap.md) is on world-landmass,
 created directly from that closure without a merge. B is now owner-accepted;
 the C preparation fixes were subsequently accepted, and the separate C1
-authorization permits experimental Pangea only. No C2/C3/C4 or later layer is authorized.
+authorization initially permitted experimental Pangea only. The later C2
+authorization formally accepts Pangea/FIX01 and LAB-WRAP-01 and authorizes
+experimental Continents. No C3/C4 or later layer is authorized.
 
 ```mermaid
 flowchart TD

@@ -14,13 +14,14 @@ internal static class LandmassCheckEntryPoint
             PangeaGenerationChecks.ReportDirectory = Path.GetFullPath(args[1]);
         }
         int failures = 0;
-        var checks = LandmassContractChecks.All.Concat(PangeaGenerationChecks.All).ToArray();
+        var checks = LandmassContractChecks.All.Concat(PangeaGenerationChecks.All).Concat(ContinentsGenerationChecks.All).ToArray();
         foreach (var (name, check) in checks)
         {
             try { check(); Console.WriteLine($"PASS WG-02 {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL WG-02 {name}: {exception}"); }
         }
         PangeaGenerationChecks.WriteReports();
+        ContinentsGenerationChecks.WriteReports();
         Console.WriteLine($"WG-02: {checks.Length - failures}/{checks.Length} checks passed.");
         return failures == 0 ? 0 : 1;
     }

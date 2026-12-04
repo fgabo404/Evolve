@@ -10,8 +10,9 @@ offscreen images. WG-01, E5 and GATE-01 were later formally owner-closed after
 the definitive favorable independent audit, retaining documented limits.
 WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
 MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
-authorization. v0.0.60 enables experimental real Pangea generation; its visual
-calibration, independent audit and formal acceptance remain pending.
+authorization. The owner formally accepts real Pangea, FIX01 and LAB-WRAP-01
+in the C2 authorization. v0.0.63 adds experimental Continents through the same
+real LandmassLayer; its architecture and visual calibration await owner review.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -29,7 +30,7 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   framework cryptographic bytes without consuming deterministic stage streams.
 - CREAR SESION / N (or Enter while editing seed) creates a pending context only.
   A stage click / G calls RunNext exactly once for the next implemented stage:
-  Grid, then Tectonics, then Landmasses for Pangea only. Other WorldTypes stop
+  Grid, then Tectonics, then Landmasses for Pangea or Continents. Other WorldTypes stop
   after Tectonics; the five later stages remain unavailable, not completed.
 - CONFIGURACION discards the temporary session/map, preserving editable settings.
   Escape closes a popup/edit first; back/Escape returns to the menu. Reopening
@@ -160,9 +161,9 @@ cached per result; rebuilds discard stale references.
 WG-02-B appends TIERRA Y OCEANOS, MASAS TERRESTRES and COSTAS after the nine
 existing Grid/Tectonics options. Landmass options are disabled until a complete
 published result passes the unchanged LandmassData reader. Normal production
-capabilities include the real LandmassLayer only for WorldType.Pangea. It consumes
+capabilities include the real LandmassLayer for WorldType.Pangea and WorldType.Continents. It consumes
 published Grid/Tectonics through CORE; no synthetic executor ships in Game.
-Continents, Archipelagos and RealEarth retain NO DISPONIBLE for Landmasses.
+Archipelagos and RealEarth retain NO DISPONIBLE for Landmasses.
 Changing WorldType clears the old context and dependent visual references.
 
 When valid Landmass data exists, the same scrolling column gains its coverage

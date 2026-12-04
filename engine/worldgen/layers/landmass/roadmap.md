@@ -6,11 +6,11 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. C1's v0.0.60 independent verdict is APPROVED WITH OBSERVATIONS, without blockers. The owner visually approves FIX01's isolated experiment and authorizes its production integration at v0.0.62. FIX01 integration awaits architectural review, independent audit and formal acceptance. No C2 or later increment started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is implemented experimentally at v0.0.63, pending architectural review and visual calibration before independent audit. C3/C4/D are not started.
 
-**Technical interlude:** LAB-WRAP-01, v0.0.61, retains the historical delivery
-and limitations below. C1's subsequently supplied independent verdict and FIX01
-authorization are recorded at the end. Neither interlude authorizes C2.
+**Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
+are formally accepted in the C2 authorization. Historical delivery evidence and
+limitations below retain their original scope; the new acceptance/C2 record follows.
 
 **General roadmap:** [World generation](../../roadmap.md)
 
@@ -53,7 +53,7 @@ authorization formally accepts both corrections at baseline v0.0.59 /
   - Hexagon inspection.
   - Preparation for testing each generator independently.
 - [ ] **WG-02-C — Individual generation**
-  - [ ] **C1 — Pangea.**
+  - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [ ] **C2 — Continents:** between two and four main landmasses.
   - [ ] **C3 — Archipelagos:** island chains and clusters.
   - [ ] **C4 — Extensibility for future world types.**
@@ -87,8 +87,8 @@ item above does not mark the increment or layer formally closed.
 | --- | --- | --- | --- | --- |
 | WG-02-A | LandmassData / LandmassLayer, consolidated docs, one headless project and solution entry | v0.0.57 / `3a2ee5be5ad9d4adf6e74c3022fe53360be5ffdc` | Favorable independent audit reported by owner; MINOR-01 follow-up below | Formally accepted in WG-02-B authorization |
 | WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `10b43fe519007045acd88e8e2362cab056cb4084` | Original 28/28 Laboratory, regressions and synthetic GPU record retained; MINOR-02 follow-up below | Formally accepted in WG-02-C preparation authorization |
-| WG-02-C1 | Experimental tectonic assembly, checked canonical output and WorldType-gated Laboratory capability | v0.0.60 / `feat(worldgen): implement tectonic pangea landmass generator` | Developer checks/evidence below; calibration and independent audit pending | Pending |
-| WG-02-C2 | Not started | None | Not executed | Pending |
+| WG-02-C1 | Tectonic Pangea and FIX01 natural secondary growth | v0.0.60 and v0.0.62 / `607dd9917b4cbf68664c4c86d88d240bd5dadbca` (FIX01) | Original verdict APPROVED WITH OBSERVATIONS; historical developer evidence and limits below | Formally accepted, including FIX01, in C2 authorization |
+| WG-02-C2 | Experimental multiple tectonic assembly and real Laboratory capability | v0.0.63 / `feat(worldgen): implement tectonic continents landmass generator` | 30 real worlds, 42 attempts, 22/22 Landmass groups and real GPU evidence; architectural/visual review pending before audit | Pending |
 | WG-02-C3 | Not started | None | Not executed | Pending |
 | WG-02-C4 | Not started | None | Not executed | Pending |
 | WG-02-D | Not started | None | Not executed | Pending |
@@ -694,3 +694,232 @@ without regeneration, return to menu and close. Native input/DPI and owner final
 visual review are not represented as independently passed by the programmatic
 capture. Stop after publication for architectural review and independent audit;
 this record does not formally accept FIX01 or authorize WG-02-C2.
+
+## WG-02-C2 experimental Continents delivery
+
+### Acceptance and authorization
+
+The owner explicitly and formally accepts LAB-WRAP-01 (v0.0.61),
+WG-02-C1 Pangea (v0.0.60) and WG-02-C1-FIX01 (v0.0.62) in the C2 request.
+This supersedes their publication-time pending statuses retained in historical
+sections above; it does not rewrite their original checks or audit provenance.
+MINOR-03 remains the non-blocking Pangea fallback observation, unchanged.
+LAB-WRAP-01 minimum-zoom graphics cost and broader WG-02-D seed coverage remain
+visible limitations, not silently resolved by acceptance.
+
+C2 baseline: world-landmass, v0.0.62 /
+`607dd9917b4cbf68664c4c86d88d240bd5dadbca`.
+Delivery: v0.0.63. Commit:
+`feat(worldgen): implement tectonic continents landmass generator`.
+The exact publication SHA is reported with delivery and retained in Git rather
+than recursively embedded in its own commit. This is a first experimental
+implementation awaiting architectural review and owner visual calibration;
+independent audit is not requested before that review. C2 is not formally closed.
+No C3, RealEarth, Elevation or other layer is implemented or authorized here.
+
+### Implementation and boundaries
+
+- continents/ContinentsGenerator.cs and ContinentsProfile.cs: private multiple
+  connected-nucleus assembly, unequal group quotas, competitive directional growth,
+  soft space-aware secondary births, actual component validation and bounded recovery.
+- shared/LandmassGrowth.cs: weighted path joining, pre-growth broadening,
+  unrestricted island growth and graph distances used by this generator.
+- shared/LandmassNoise.cs: a separate SampleContinents entry for independent C2
+  controls, directly composing the existing periodic primitive. Pangea's original
+  Sample body/evaluation order and diagnostic reflection name remain unchanged.
+- LandmassLayer: existing WorldType switch invokes the real Continents generator.
+  LaboratorySession changes only its capability predicate to enable this branch;
+  no rendering, layout, inspection, camera or navigation implementation changes.
+- Existing Landmass/Laboratory checks and directly affected documentation are
+  updated. Two focused test files add real C2 regressions and diagnostic shape
+  measurements. No project, package, binary schema or public CORE contract changes.
+
+The [module guide](readme.md#experimental-continents-assembly-wg-02-c2) records the
+algorithm, exact initial parameters, random/tie policy and criterion. Main
+continents are maximal connected components containing at least ceil(10% of all
+land). Final main count is 2-4, secondary components 0-6 with aggregate share at
+most 5%, and total land 40-45% of actual Grid cells. Small islands cannot count
+as continents. Existing Laboratory landmass IDs/counts include all components;
+no new classification is inserted into LandmassData or its binary buffer.
+
+Each initial group has 2-4 nuclei and an asymmetric, tectonic/noise-guided
+assembly. Actual motion, compression, extension, shear, boundary distance and all
+Mantle channels affect costs; connected plate regions are preferences, not whole
+continents. Broad warp, multiple nuclei, unequal budgets and directional edge
+costs create structural variation before fine coastal noise. Growth has no
+territorial partition or continental-adjacency exclusion. Adjacent ocean is
+eligible and frontiers can traverse existing land. Natural connections are never
+cut; an all-united candidate is rejected intact. Secondary reserve is recalculated
+against actual components and the remaining land budget; no independent-island
+minimum, compensating archipelago, widened ocean band or global fill is used.
+A maximum of 16 deterministic complete attempts supplies a candidate or fails.
+CORE exclusively owns publication, progress, retry, rebuild and invalidation.
+
+Pangea/FIX01, PangeaProfile, LandmassData, CORE, Grid, Tectonics, all frozen
+profiles and all existing reference buffers/manifests remain untouched.
+Normal INICIAR remains unavailable. Archipelagos and RealEarth remain unavailable
+in both the real switch and Laboratory capability guard. No second renderer,
+orchestrator, active world, save system or placeholder geography is introduced.
+
+### Actual matrix, attempts and numerical evidence
+
+The declared matrix is all Small/Medium/Large sizes with seeds 0, -1,
+Int64.MinValue, Int64.MaxValue, 1, 2, 17, 42, 8675309, -2026: 30 distinct worlds.
+All 30 pass the unchanged authorized geographic envelope. Their full buffers
+match between traced real private attempts, the public generator, actual CORE
+execution/rebuild and real Laboratory publication. No experimental C2 output is
+frozen as a permanent binary reference.
+
+| Observation | Actual result |
+| --- | --- |
+| Attempts | 42 actual production attempts: 30 accepted, 12 rejected because only one main continent remained; 23 worlds succeed first try, seven recover; maximum five attempts. Every rejected mask/report is retained. |
+| Main components | Fifteen worlds have two, twelve have three, three have four; 78 main components total. |
+| Land fraction | 40.320000-43.440000% of Grid cells. |
+| Main / independent land | 96.529596-100% / 0-3.470404% of land; all inside 95-100% / 0-5%. |
+| Independent islands | 0-3 observed, including ten worlds without independent islands; configured maximum remains six. |
+| Initial versus final groups | Seventeen accepted worlds have natural group unions, nineteen net initial-group mergers. Each initial group's nuclei belong to one real final component. Thirteen worlds preserve all groups independently. |
+| Unequal sizes | Main components range from 1,669 to 21,832 cells across sizes; per-world min/max counts are recorded, not confused with cross-size comparisons. |
+| Shape descriptors | Main-component compactness 0.207394-0.508807; center-covariance elongation 1.067629-6.138372; outline/hull ratio 1.294496-1.687016; outline perimeter 370-1,654 unit edges; hull fill 0.707368-0.963666. These are measurements, not invented acceptance thresholds. |
+
+Shape metrics use true Grid neighbors/centers and actual cell polygons. Outline
+includes missing polar edges, while coastline counts only real land/ocean edges.
+Longitude is cut at the largest unoccupied interval before covariance/hull work.
+Medium/42 component 5 occupies all columns and is explicitly flagged; its planar
+covariance/hull descriptions have cylindrical-cut limitations. Analytic interior
+and polar single-hex fixtures verify perimeter, coastline, compactness and hull
+semantics without changing production data. No shape threshold or physical
+geological realism is claimed.
+
+Controlled Small/0 ablations retain inputs, seed and all other parameters. Actual
+land/ocean cells changed when removing just the named term:
+
+| Removed contribution | Changed cells |
+| --- | ---: |
+| Regions | 7,048 |
+| M motion | 5,222 |
+| Compression | 334 |
+| Extension | 6,047 |
+| Shear | 270 |
+| Boundary distance | 3,608 |
+| Mantle potential | 3,830 |
+| Mantle horizontal flow | 3,752 |
+| Mantle signed vertical | 4,884 |
+| Directional growth/drift | 1,028 |
+| Broad noise | 4,268 |
+| Fine coastal noise | 424 |
+
+These controls demonstrate effective input/structural influence and avoid relying
+only on fine noise. They do not independently prove Earth-like morphology;
+removing a term can also change which bounded attempt passes. Exact masks,
+component sizes and attempt traces remain available locally.
+
+### Executed regressions and native evidence
+
+| Check | Actual result |
+| --- | --- |
+| Landmass | 22/22 groups PASS; original 18 retained. All 30 C2 worlds, independent component BFS, full-word replay, immutable history/defensive copies, unchanged prerequisites, quotas, 12 ablations, bounded placement/unification failures and normal-profile retry; shape analytic fixtures pass. |
+| Pangea/FIX01 | All 34 accepted full-buffer hashes and channel counts remain exact; total 1,439 -> 25 and original cases 287 -> 4 are preserved. No Pangea source/profile or reference change. |
+| Tectonics | 38/38 groups PASS, including all 75 historical/integrated buffers and frozen profiles. |
+| Grid | Full V01-V06 PASS: 145,000 cells; 1,160,000 independent geometry BFS plus 1,160,000 Grid API BFS comparisons; 10/10 CORE integration groups. |
+| Laboratory / menu | 35/35 and 16/16 PASS; Pangea and Continents use real manual execution/views; unsupported types cannot publish; INICIAR unchanged. |
+| Isolated Mantle auditor | 15/15 original files, 60/60 bindings, 2,900,000 words and 29 source fingerprints PASS, without regeneration. |
+| Solution | Nine projects built Debug and Release; zero warnings/errors; Game display version v0.0.63 in both configurations. |
+| Real graphics | 150/150 native OpenGL captures: every declared world in land/ocean, components, coasts, tectonic plates and statistics/selection. Full Laboratory buffer hashes match headless results. Buffer names/publications remain stable across views; canonical picking, menu return and production graphics disposal pass programmatically. |
+
+The native host runs the actual EvolveWindow.Run event loop with real default
+LaboratorySession, manual three-stage progression and existing renderer. It uses
+one hidden native window and an offscreen framebuffer, OpenGL 3.3 / NVIDIA GeForce
+RTX 3050 Laptop / driver 592.00. No synthetic geography is injected. Representative
+two-, three- and four-continent captures and detailed/statistical views were
+inspected. This is developer graphics evidence, not manual native input/DPI,
+physical driver-memory reclamation, independent audit or owner visual acceptance.
+
+All 12 rejected attempts also have clearly labeled diagnostic images/metrics
+from actual private masks; they never become published Laboratory results.
+Their different diagnostic palette is not confused with the native screenshots.
+Large/8675309 retains its four rejected attempts before the fifth passes; these
+unfavorable outcomes and their generation cost are not hidden by the accepted map.
+
+### Measured costs and limitations
+
+Final headless run: .NET 10.0.13, Windows 10.0.26300, x64, Intel family 6/model
+154/stepping 3, 16 logical processors. One Small/42 execution warms the C2 path.
+One Landmasses RunNext is timed per case after real prerequisites, including all
+internal failed attempts, checked codec and CORE publication. BFS, shape metrics,
+hashing, report serialization and replay are excluded. Thread allocations are
+cumulative, not peak memory; forced-GC retained deltas include runtime noise.
+Each size has ten distinct-seed observations, not a repeated statistical benchmark.
+
+| Size | Mean time ms (observed range) | Mean allocated bytes (observed range) |
+| --- | ---: | ---: |
+| Small | 118.974 (70.453-215.416) | 13,921,357 (8,258,968-25,242,864) |
+| Medium | 273.430 (183.233-522.769) | 31,426,308 (18,170,656-55,691,752) |
+| Large | 598.521 (320.639-1,496.735) | 61,900,822 (32,167,272-154,585,736) |
+
+Large/8675309's five internal attempts explain the largest measured sample.
+No universal speed, memory threshold or all-Int64 success claim follows. The
+current shapes can remain compact, touch polar limits, wrap horizontally or
+contain inland water. Existing narrow straits are not automatically defects.
+The owner must decide whether the requested very high structural irregularity
+is aesthetically sufficient or needs calibration. No accepted Pangea result is
+recalibrated to obtain these Continents examples. MINOR-03 and C3 remain untouched.
+
+### Evidence locations and reproduction
+
+Ignored local output/continents-c2/ contains:
+
+- matrix-initial/: all 42 private attempts, full masks, nuclei/final group IDs,
+  success/failure and per-case public-generator costs; none omitted.
+- headless-verified/: final complete C2/Pangea measurement CSVs, ablations,
+  component shape JSON and environment; headless-verified.log records 22/22.
+- native-evidence-final/: all 150 actual Laboratory PNGs, checks.json, environment,
+  SHA-256 image index and visual-index.md covering every case.
+- rejected-review/: twelve clearly labeled diagnostic maps and rejected metrics.
+- profile.json, performance-summary.json and ignored diagnostic/native/review
+  sources; earlier smoke/intermediate reports/logs remain available for provenance.
+- Individual Grid/Tectonics/Laboratory/menu/Mantle and Debug/Release logs.
+
+The native harness's first run hit a local CSV-column indexing error before any
+case generation; its failed log is retained and the corrected local tool succeeds.
+No production workaround or changed numerical result was used. No screenshots,
+large raw results or experimental tool projects enter the repository.
+
+Permanent headless reproduction from the root, PowerShell:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build -- --report .\output\continents-audit
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- .\tests\worldgen\tectonics .\output\continents-mantle-audit
+dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
+git diff --check
+```
+
+Use new report destinations. Actual builds used --no-restore. Unchanged regression
+runners used --no-build --no-restore; Landmass rebuilt with --no-restore and the
+same --report option for the retained final report. Native/diagnostic tools are
+local optional evidence hosts, not permanent test dependencies. No reference-export
+or regeneration option was invoked. Final source/scope and relative-link/anchor
+checks are recorded with delivery.
+
+Manual visual review: select CONTINENTS in LAB; run Grid, Tectonics and Landmasses
+one stage at a time. Compare Small/2 (two), Small/0 (three) and Medium/0 (four)
+main components, plus all declared cases and rejected diagnostics. Inspect all
+three Landmass views and Tectonics, polar/seam behavior, camera/selection and
+statistics. Main-component classification belongs to the generator/report, while
+the UI shows actual canonical landmass components. Do not infer C2 acceptance
+from passing numerical checks or automatically request audit before calibration.
+
+### Mandatory cleanup after WG-02-D acceptance
+
+When WG-02-D has finished and been formally accepted, its closure must remove
+obsolete test results, captures, temporary reports, experimental files, temporary
+binary buffers and validation tools specific to these increments that are no
+longer needed. Review dependencies first and preserve permanent regressions,
+required reference vectors/manifests, frozen profiles and any still-needed audit
+evidence. Keep the necessary evidence until the current audits finish. No such
+cleanup occurs in C2, and no unrelated retained references are deleted now.

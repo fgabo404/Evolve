@@ -6,9 +6,9 @@ Laboratory integration in that increment. WG-02-A is now formally owner-accepted
 WG-02-B is also formally accepted. The owner formally accepts the v0.0.59
 MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
-OBSERVATIONS, without blockers; formal acceptance is distinct. The owner visually
-approves the FIX01 island experiment and authorizes its v0.0.62 production
-integration, pending correction audit and formal acceptance. The binary contract
+OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
+FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
+Continents pending architectural review and visual calibration. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -32,13 +32,14 @@ results are rejected with a prerequisite diagnostic and no candidate. This
 does not remove Tectonics' legacy-reader compatibility or change its contracts.
 Normal current Tectonics publication contains schema 2/features 31.
 
-The existing WorldType switch invokes PangeaGenerator only for Pangea. The other
-three branches return LayerExecutionResult.Failed, never synthetic geography. Request
+The existing WorldType switch invokes PangeaGenerator for Pangea and
+ContinentsGenerator for Continents. The other two branches return
+LayerExecutionResult.Failed, never synthetic geography. Request
 enums remain validated by definitions. Argument/stage errors are explicit;
 malformed prerequisites return failure diagnostics. WG-CORE alone owns execution,
 publication, progress, exceptions/retry, rebuild and invalidation. No orchestrator,
 context mutator, PRNG algorithm or simulation dependency is added. The supplied
-GenerationLayerInputs.Random is the only source of Pangea substream seeds;
+GenerationLayerInputs.Random is the only source of either generator's substream seeds;
 unavailable branches consume no random words.
 
 ## LandmassData immutable contract
@@ -119,10 +120,11 @@ roadmap scaffold remains in Git, without a second active plan.
 
 ## Files and validation
 
-- LandmassLayer.cs: prerequisite checks, Pangea dispatch and explicit unavailable results for other types.
+- LandmassLayer.cs: prerequisite checks, Pangea/Continents dispatch and explicit unavailable results for other types.
 - LandmassData.cs: checked candidate/view, compact layout, canonical components and queries.
 - pangea/: PangeaGenerator, its private PangeaIslandGrowth partial implementation and PangeaProfile.
-- shared/: canonical component labeling and composition of the existing periodic noise primitive.
+- continents/: independent experimental ContinentsGenerator and its centralized ContinentsProfile.
+- shared/: canonical component labeling, separate noise entries preserving Pangea, and C2 weighted assembly/growth primitives.
 - [Headless checks](../../../../tests/worldgen/landmass/readme.md): synthetic partitions and actual WG-CORE integration.
 - [General roadmap](../../roadmap.md) and [logical architecture](../../../../architecture.MD).
 
@@ -268,3 +270,119 @@ islands and raised coverage in three cases. Narrow natural straits remain: 25
 one-water-cell channel cells across the 34 cases, four in the original problem
 worlds. No claim of geological realism, statistical closure or elimination of
 every strait follows. MINOR-03 nucleus fallback remains unchanged and open.
+
+## Experimental Continents assembly (WG-02-C2)
+
+ContinentsGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)
+returns the same immutable LayerData<int> candidate as Pangea. Only the existing
+LandmassLayer switch selects it; only CORE publishes it. Complete R/M/Influence/
+Mantle and the request-matched Grid remain prerequisites. Laboratory changes
+only its real-generator capability guard and reuses all existing views/resources.
+Archipelagos, RealEarth and later layers remain unavailable.
+
+### Main-continent criterion
+
+A main continent is a maximal connected land component with at least
+ceil(totalLandCells * MinimumContinentShare) cells; the default share is 0.10.
+The final partition must contain two to four such components. All other components
+together occupy at most 5% of land and number zero to six. Consequently a component
+between 5% and 10% cannot be hidden as an island: the candidate fails. No tiny
+island can count toward the two-continent minimum. These are generator validation
+rules, not new LandmassData flags, IDs or binary fields. Existing Laboratory
+MASAS TERRESTRES counts every land component, including secondary islands.
+
+### Assembly, competition and natural connections
+
+1. Sample the total land budget (40-45%), two to four initial groups and zero to
+   six possible island patches from CORE's existing Landmasses substream. Each
+   bounded attempt consumes one stage word and creates a private SplitMix64 stream.
+2. Sample anchors over the whole real Grid, with tectonic/noise preferences and
+   cylindrical graph-distance spread. Anchors have no fixed longitude/latitude,
+   symmetric layout or Voronoi territory. Each group has its own direction and
+   connected set of two to four tectonic preference regions; no whole plate is land.
+3. Allocate unequal continental budgets. For k groups, a non-final quota share is
+   0.14 + (1 - 0.14*k) * weight / sum(weights), with weights sampled in [0.55,2).
+   The last group receives the integer remainder. Reserve at most 3.5% of the
+   selected land budget for secondary patches, or zero when none are sampled.
+4. Sample two to four separated asymmetric nuclei per group, using its actual
+   fields, spacing, extent and preferred axis. Join them by positive weighted
+   Dijkstra routes on actual Grid neighbors; broaden paths and differently sized
+   core patches before further growth. Reject over-budget initial assemblies.
+5. Grow all groups with one competitive priority queue, unequal quotas and
+   direction-dependent edge cost. Every unoccupied neighbor is eligible. Existing
+   land can be traversed and initial groups may touch or overlap; components merge
+   naturally. Group ownership is temporary accounting, never a geographic fence
+   or published ID. Connected global land remains the only final interpretation.
+6. Grow the small remaining island budget with soft mainland clearance and local
+   ocean capacity scores, using FIX01 principles. Adjacent ocean is eligible.
+   Recompute actual canonical components and independent-land reserve per patch.
+   Absorption reduces the independent share; zero independent islands is valid.
+   No compensating archipelago, ocean band, connection cut or water-pocket fill
+   is applied. The selected total land target stays fixed.
+7. Canonically label and check actual final components against coverage, primary
+   count, primary share and secondary count/share before constructing LandmassData.
+   An all-united candidate is rejected intact. At most sixteen complete attempts
+   resample from deterministic substreams; exhaustion throws a diagnostic and
+   CORE publishes nothing. Retry/rebuild reproduces the same sequence.
+
+The private ContinentalAssembly record retains nuclei only during candidate construction and
+phase diagnostics. Initial groups are not final continents: Small/0, for example,
+starts with four groups and returns three main connected components. No persistent
+group data, parallel generator, PRNG, topology, renderer or orchestrator is added.
+
+### Exact initial controls and numerical inputs
+
+ContinentsProfile is the source of truth for all adjustable controls; this first
+revision is experimental and is not a frozen compatibility profile.
+
+| Control | Default |
+| --- | --- |
+| Land / main count / main threshold | 40-45% / 2-4 / 10% of land |
+| Secondary count / total secondary share / reserved budget | 0-6 / at most 5% / sampled 0-3.5% |
+| Initial groups / nuclei per group / preferred regions per field | 2-4 / 2-4 / 2-4 |
+| Full bounded attempts | 16 |
+| Anchor samples / minimum graph spacing / spread weight | 768 / Rows * 0.60 / 4 |
+| Nucleus samples / minimum spacing / maximum reach | 512 / Rows * 0.06 / 1.2 * sqrt(groupBudget/3) |
+| Nucleus spread / distance penalty / axis preference | 1.1 / 0.3 / 0.9 |
+| Join radius / core radius and scale / initial budget ceiling | max(2, ceil(Rows*0.018)) / max(1, int(Rows*0.025*scale)), scale 0.6-1.5 / less than 60% of group quota |
+| Domain warp / broad, regional, coastal frequencies | 0.08 / 2, 7, 24 |
+| Broad, regional, coastal noise mix | 0.62, 0.30, 0.08 |
+| Cost | clamp(exp(-0.7*favor - 2.3*noise), 0.18, 6) |
+| Directional edge multiplier | 1 + 0.75*(1-abs(dot)) + 0.2*(1-dot) |
+| Region / M motion / compression / negative extension / shear | 0.55 / 0.25 / 0.65 / 0.45 / 0.20 |
+| Boundary / potential / projected flow / signed vertical | 0.25 / 0.30 / 0.25 / 0.45 |
+| Island remaining-slot scale | 0.6-1.4; final patch takes the exact remainder |
+| Island score noise / hash jitter / clearance / capacity | 2 / 0.15 / 1.35 / 0.65 |
+| Island shortlist / estimated radius / capacity | 32 / 1.7*sqrt(patchBudget/3) / 1.5*patchBudget |
+
+Direction uses actual nearest periodic Grid centers. For neighbor edges, dot is
+the projection on the group's unit heading divided by sqrt(3), the accepted
+unit-radius center spacing. Graph queries and horizontal period come from Grid.
+All deformation/circulation terms use observed zero-safe channel maxima; M motion
+uses the unchanged 8 cm/year reference from profile M, and boundary preference is
+1/(1+distance). Fields are dimensionless geography preferences, not elevation.
+
+LandmassNoise.SampleContinents composes the existing pure PeriodicTectonicNoise
+primitive with separate C2 controls and unchanged salt identities B537/C891 for
+warp and 301/702/A03 for broad/regional/coastal noise (hex). The original Pangea
+Sample method and all Pangea/FIX01 source remain intact. Small shared growth
+primitives serve C2 assembly, broadening and island growth; accepted private Pangea
+routines are not extracted or rewritten. There is no reflection in production.
+Cost/group/cell heap tuples and explicit CellId seed ties fix ordering; numeric
+compatibility outside the measured runtime/platform is not claimed frozen.
+
+### Validation and limits
+
+The [single roadmap](roadmap.md#wg-02-c2-experimental-continents-delivery) records
+actual checks, shape/performance measurements and visual-review scope. The
+[headless suite](../../../../tests/worldgen/landmass/readme.md#continents-checks)
+protects the real executor and all 34 accepted Pangea outputs.
+
+Broad warped fields, multiple nuclei, weighted routes and directional competition
+supply structural irregularity before fine coastal noise; twelve ablations
+measure actual influence. They do not prove geological realism or that every
+shape satisfies the owner's desired very high irregularity. Some results remain
+compact, reach polar edges, wrap the map or enclose water. Natural unions can
+collapse all groups and cause bounded retries; all rejected cases are retained
+in local evidence. A sampled matrix does not prove success for every Int64 seed.
+No elevation, depths, continents naming, active game, saves or C3 is implemented.
