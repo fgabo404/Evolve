@@ -1,4 +1,4 @@
-// Assembles partial tectonic nuclei into one broad connected continent and separate secondary islands.
+// Assembles partial tectonic nuclei into one broad continent with naturally growing secondary land.
 // Produces a checked immutable candidate; only WG-CORE can publish it or change generation progress.
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Grid.Geometry;
@@ -6,7 +6,7 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Landmass;
 
-public sealed class PangeaGenerator
+public sealed partial class PangeaGenerator
 {
     private readonly PangeaProfile profile;
 
@@ -92,37 +92,20 @@ public sealed class PangeaGenerator
         if (initial >= mainland || initial > grid.CellCount * profile.AssemblyBudgetFraction) return null;
         Grow(grid, mask, cost, mainland, null);
 
-        // Leave a complete ocean ring between the mainland and every secondary island. Eligibility
-        // uses actual neighbors, so the exclusion remains correct across the cylindrical seam.
-        var eligible = new bool[grid.CellCount];
-        for (int cell = 0; cell < eligible.Length; cell++)
+        // Read ahead two budget words to reproduce the approved island-only recovery streams.
+        // The first attempt replays these words before continuing the same CORE PRNG; no state access
+        // or new random algorithm is needed. Every retry keeps this exact continental mask and fields.
+        ulong first = random.NextUInt64(), second = random.NextUInt64();
+        for (int attempt = 0; attempt < MaximumIslandAttempts; attempt++)
         {
-            if (mask[cell]) continue;
-            eligible[cell] = true;
-            for (int d = 0; d < 6; d++)
-                if (grid.TryGetNeighbor(cell, (HexDirection)d, out int other) && mask[other])
-                { eligible[cell] = false; break; }
+            ulong recoverySeed = attempt == 1 ? first : second;
+            var stream = attempt == 0 ? random : new DeterministicStageRandom(recoverySeed);
+            ulong salt = attempt == 0 ? noiseSeed : noiseSeed ^ recoverySeed;
+            var result = GrowIslands(grid, mask, favor, noise, cost, total, stream, salt,
+                attempt == 0 ? new ulong[] { first, second } : []);
+            if (result is not null) return result;
         }
-        var islands = new bool[grid.CellCount];
-        int remaining = total - mainland;
-        // Ranking favors uplift/deformation and coherent periodic chains, with deterministic jitter.
-        int[] ranked = Enumerable.Range(0, grid.CellCount).Where(cell => eligible[cell])
-            .OrderByDescending(cell => favor[cell] + profile.IslandNoiseWeight * noise[cell] +
-                profile.IslandJitterWeight * PeriodicTectonicNoise.Hash(cell, 0, noiseSeed)).ThenBy(cell => cell).ToArray();
-        foreach (int seed in ranked)
-        {
-            if (remaining == 0) break;
-            if (islands[seed]) continue;
-            int budget = Math.Min(remaining, Math.Max(3, (int)(grid.CellCount * Between(random, profile.MinimumIslandFraction, profile.MaximumIslandFraction))));
-            var patch = new bool[grid.CellCount]; patch[seed] = true;
-            int grown = Grow(grid, patch, cost, budget, eligible);
-            for (int cell = 0; cell < patch.Length; cell++)
-                if (patch[cell] && !islands[cell]) { islands[cell] = true; eligible[cell] = false; remaining--; }
-            if (grown == 0) break;
-        }
-        if (remaining != 0) return null;
-        for (int cell = 0; cell < mask.Length; cell++) mask[cell] |= islands[cell];
-        return mask;
+        return null;
     }
 
     // Plate adjacency is read from real region ownership. A connected subset guides nucleus placement,
@@ -250,7 +233,7 @@ public sealed class PangeaGenerator
     }
 
     // Multi-source first-arrival growth preserves connectivity without an ellipse or a radial mask.
-    // An eligibility mask keeps secondary growth off the mainland's ocean separation ring.
+    // Island eligibility excludes occupied land only; adjacent ocean is never a growth barrier.
     private static int Grow(HexGridData grid, bool[] mask, double[] cost, int target, bool[]? eligible)
     {
         var distances = Enumerable.Repeat(double.PositiveInfinity, grid.CellCount).ToArray();

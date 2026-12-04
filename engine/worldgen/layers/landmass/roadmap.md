@@ -6,11 +6,11 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. WG-02-C1 experimental Pangea implemented at v0.0.60, pending calibration, independent audit and formal acceptance. No C2 or later increment started.
+**Status:** WG-02-A/B and MINOR-01/MINOR-02 corrections formally owner-accepted. C1's v0.0.60 independent verdict is APPROVED WITH OBSERVATIONS, without blockers. The owner visually approves FIX01's isolated experiment and authorizes its production integration at v0.0.62. FIX01 integration awaits architectural review, independent audit and formal acceptance. No C2 or later increment started.
 
-**Technical interlude:** LAB-WRAP-01, v0.0.61, is implemented pending review,
-independent audit and formal acceptance. C1 audit resumes after this interlude
-closes. It is not a new principal WG-02 increment or authorization for C2.
+**Technical interlude:** LAB-WRAP-01, v0.0.61, retains the historical delivery
+and limitations below. C1's subsequently supplied independent verdict and FIX01
+authorization are recorded at the end. Neither interlude authorizes C2.
 
 **General roadmap:** [World generation](../../roadmap.md)
 
@@ -530,3 +530,167 @@ The GPU harness remains ignored local tooling; permanent headless coverage is
 part of the existing Laboratory project. Actual logs are output/lab-wrap-01-*.log.
 The new native manual checklist is not reported as executed. No independent
 Auditor approval or owner acceptance is inferred; stop for review of this interlude.
+
+## WG-02-C1-FIX01: approved natural island strategy integration
+
+Baseline: v0.0.61 / `eeac9026939c9ba37a60ece11febc98431e27e22`.
+Delivery: v0.0.62, world-landmass. Commit:
+`fix(worldgen): eliminate artificial pangea coastal channels`.
+Its complete SHA is reported with delivery and retained in Git, without a
+self-referential hash in this file.
+
+### Diagnosis, audit and owner authorization
+
+The owner supplied the definitive independent C1 verdict: APPROVED WITH
+OBSERVATIONS, WITHOUT BLOCKERS, for v0.0.60 /
+`8afdbdd3fbea86749f3e962bb22ca5750ff3608a`. This verdict recommends formal
+acceptance; it is not substituted for owner acceptance. MINOR-03 (fallback
+nucleus separation/extent) is unchanged. Statistical seed coverage remains for
+WG-02-D; optional island unions and minimum-zoom graphics cost retain their
+previously documented limits.
+
+The subsequent isolated diagnostic confirmed that the former mainland-adjacency
+exclusion reserves a mandatory one-cell ocean band. Four original worlds contain
+11 affected islands and 287 channel-water cells. Removing only that restriction
+converted 254 cells to land but could violate the 97% dominant-component limit.
+The owner then authorized isolated soft space-aware birth, unrestricted growth,
+natural unions and dynamic independent-land reserve, keeping continental work
+identical. Its 34-case matrix passed the unchanged profile with channel counts
+1,439 -> 25 overall and 287 -> 4 in the original problem worlds; 34 contact/union
+operations occurred in fourteen worlds. These operations include new mainland
+extensions and absorption of earlier islands, not necessarily 34 distinct islands.
+
+The owner reviewed the side-by-side comparisons, expressed visual conformity and
+explicitly authorized production integration with exactly those parameters and
+results. That visual approval applies to the experiment; the v0.0.62 integration
+still awaits architectural review, independent audit and formal acceptance.
+Neither the prior verdict nor this authorization closes WG-02-C or starts C2.
+Historical delivery sections above retain their original evidence and scope.
+
+### Production implementation and exact compatibility
+
+Only the island portion of PangeaGenerator.Assemble changes. Its continental
+statement sequence, fields, nuclei, joins, cost, growth and MINOR-03 fallback
+remain intact. PangeaIslandGrowth.cs is a private partial implementation of the
+same generator, not another executor or public contract. The [module guide](readme.md#initial-adjustable-profile)
+records the exact soft scoring, budget, 32-candidate shortlist, 96-operation
+bound, three island retries and existing CORE-stream policy. No new calibration
+or output-altering optimization is introduced.
+
+Ocean adjacent to land is eligible. Local space and distance affect birth scores
+only; no mandatory ocean width, growth cut, water filling or morphological repair
+is imposed. Real seam-aware connected components determine independent land after
+each addition. Natural connections remain; an infeasible reserve rejects private
+scratch data. Each island retry retains exactly the same initial continent and
+fields. The original outer bounded attempts and checked immutable codec remain.
+Two replayed PRNG lookahead words reproduce the experiment's first budget stream
+and recovery seeds without reading CORE internals or modifying its PRNG.
+
+No CORE, Grid, Tectonics, frozen R/M/Influence/Mantle profile, LandmassData,
+Laboratory source, menu or normal game creation changes. No experimental runner,
+large binary result or image collection enters Git. The permanent Landmass suite
+uses only a small 34-row full-buffer hash/channel fixture. No reference buffer or
+tectonic manifest is regenerated.
+
+### Actual correctness and graphics evidence
+
+| Verification | Executed result |
+| --- | --- |
+| Production/prototype | 34/34 complete Int32 buffers equal, not only land/ocean membership or summary hashes. All per-island channel metrics agree with the approved experimental evidence. |
+| Continental prefix | 34/34 original initial bit masks, favor/noise/cost bytes, nuclei and pre-island PRNG states agree. A temporary instrumented copy of the exact production prefix captures fields outside production; its copied primitives invoke the same unchanged internal noise. Source comparison separately confirms the original continental block is unchanged. |
+| Recovery | Eight direct production/prototype island-only comparisons: retries two and three for each original problem world, including matching success/failure and complete masks. No production hooks added. |
+| Geographic profile | All 34 satisfy 40-45% land, 90-97% dominant land and 3-10% independent land. Land coverage 40.32-44.91%; dominant share 90.544820-96.999237%. Independent BFS checks canonical maximal land/ocean components and actual Grid topology. |
+| Landmass | 18/18 groups PASS, extending the original 15-world matrix to all 34; all full-buffer references, narrow-channel counts, deterministic rebuilds, immutable history, defensive copies, prerequisite ownership, nine ablations and atomic bounded failure/retry pass. |
+| Tectonics | 38/38 groups PASS; all 75 historical/integrated references and frozen profiles preserved. |
+| Grid | V01-V06 PASS: 145,000 cells, 1,160,000 independent geometry BFS comparisons, 1,160,000 Grid API BFS comparisons and 10/10 integration groups. |
+| Laboratory / menu | 35/35 and 16/16 PASS. |
+| Mantle binary auditor | 15/15 files, 60/60 bindings, 2,900,000 float words and 29 source fingerprints PASS; no regeneration. |
+| Solution | Nine projects built in Debug and Release with zero warnings/errors. Display metadata is derived from VERSION v0.0.62. |
+| Real graphics | 20/20 images of four problem worlds: land/ocean, components, coasts, coastal detail and selection/statistics. Actual EvolveWindow.Run, real native OpenGL, normal Laboratory session and three manual RunNextStage calls; every publication equals the approved prototype. Stable buffer names and publications across views, canonical selection, return to menu, production resource disposal and exit code zero. |
+
+Graphics used OpenGL 3.3 / NVIDIA GeForce RTX 3050 Laptop GPU / driver 592.00.
+A hidden native EvolveWindow rendered to an offscreen framebuffer for reproducible
+captures. These are actual production window/session/renderer images, not the
+experiment's diagnostic drawing or synthetic injection. They do not prove manual
+mouse/keyboard interaction, monitor DPI behavior or physical driver memory release.
+Representative whole-world and coastal-detail captures were visually inspected.
+No aesthetic acceptance of this final integration is inferred.
+
+Local ignored evidence is output/pangea-fix01-integration/: headless/ CSVs,
+comparison/ and comparison-isolated/ complete comparisons, prefix instrumentation,
+recovery checks and paired performance CSVs; native-evidence/ 20 PNGs, checks and
+SHA-256 index; source harnesses and individual regression/build logs. The accepted
+prototype evidence remains unchanged in output/pangea-fix01-experiment/ and the
+original diagnosis in output/pangea-channel-diagnostic/. These local tools are
+not production dependencies; permanent headless reproduction needs only Git files.
+
+### Costs, side effects and remaining limits
+
+The accepted isolated experiment measured 38-43% higher average generation time.
+That historical observation is preserved, not a hardware-independent threshold.
+A new paired baseline/production sample after concurrent regressions ended used
+.NET 10.0.13, Windows 10.0.26300 x64, Intel family 6/model 154/stepping 3,
+16 logical processors. One warm-up of both generator paths preceded measurement.
+Each case has one timed Generate call per path, excluding prerequisite generation,
+comparisons, metrics, images and replay; includes immutable candidate validation.
+Cumulative thread allocations are not peak or retained memory. The old algorithm
+is an ignored source snapshot with delegate bridges to unchanged internal noise
+and labeling; the production path uses direct calls. JIT, GC, ordering and host
+noise affect comparisons; this is not a repeated benchmark distribution.
+
+| Size / cases | Baseline mean ms | Integrated mean ms (range) | Baseline mean allocated bytes | Integrated mean allocated bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Small / 11 | 41.208 | 56.711 (32.855-101.139) | 11,183,944 | 12,202,189 |
+| Medium / 10 | 82.806 | 98.816 (78.539-115.160) | 24,970,482 | 26,105,361 |
+| Large / 13 | 164.464 | 200.385 (143.435-330.630) | 44,780,841 | 47,298,113 |
+
+This run's mean overhead is 37.62%, 19.33% and 21.84%, respectively; it does not
+replace or negate the earlier 38-43% experiment. An earlier integration sample
+ran alongside other checks and is retained separately, not mixed into this table.
+Permanent-suite measurements additionally include CORE publication/validation and
+report a different scope in headless/pangea-measurements.csv.
+
+Residual one-water-cell channel counts are 0, 0, 0 and 4 in the four original
+problem worlds; six of all 34 worlds retain 25 cells in total. Such straits are
+not automatically defects. Island areas, counts and locations may change;
+Small/8675309 rises from 40.875% to 44.125% land after twelve contact operations,
+retaining 96.997167% dominant land and three residual channel cells. Large/1 and
+Large/2 also increase total land within approved bounds. New connections can
+create peninsulas or enclosed ocean components; there is no water-pocket cleanup.
+Thirty-four seeds do not establish statistical or physical geological realism.
+MINOR-03, broader WG-02-D seed coverage and LAB-WRAP-01 minimum-zoom graphics cost
+remain outside this correction. C2 remains unstarted.
+
+### Reproducible validation
+
+From the root in PowerShell:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build -- --report .\output\fix01-audit
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- .\tests\worldgen\tectonics .\output\fix01-mantle-audit
+dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
+git diff --check
+```
+
+Use new report directories. Actual solution builds used --no-restore; regression
+commands used --no-build --no-restore except the first Landmass invocation, which
+rebuilt its changed project with --no-restore and exported headless/. The isolated
+verification tool ran twice, with full comparisons and separate timings; capture
+ran with a real native graphics context. Their ignored source projects and exact
+commands are retained beside the local evidence. An initial diagnostic restore
+was denied access to user NuGet.Config; rerunning with permitted access succeeded.
+No production or numerical workaround was used.
+
+Manual follow-up: LAB -> Pangea -> each of the four seeds/sizes -> create session ->
+Grid, Tectonics and Landmasses one at a time. Inspect all three Landmass views,
+original problem coasts, zoom/pan/periodic selection and statistics; switch views
+without regeneration, return to menu and close. Native input/DPI and owner final
+visual review are not represented as independently passed by the programmatic
+capture. Stop after publication for architectural review and independent audit;
+this record does not formally accept FIX01 or authorize WG-02-C2.

@@ -5,8 +5,11 @@ WG-02-A establishes the shared immutable contract and unavailable executor on
 Laboratory integration in that increment. WG-02-A is now formally owner-accepted;
 WG-02-B is also formally accepted. The owner formally accepts the v0.0.59
 MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
-experimental tectonic Pangea assembly; its calibration, audit and acceptance are
-pending. The binary contract is unchanged. [The single roadmap](roadmap.md) records delivery,
+experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
+OBSERVATIONS, without blockers; formal acceptance is distinct. The owner visually
+approves the FIX01 island experiment and authorizes its v0.0.62 production
+integration, pending correction audit and formal acceptance. The binary contract
+is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
 
@@ -118,7 +121,7 @@ roadmap scaffold remains in Git, without a second active plan.
 
 - LandmassLayer.cs: prerequisite checks, Pangea dispatch and explicit unavailable results for other types.
 - LandmassData.cs: checked candidate/view, compact layout, canonical components and queries.
-- pangea/: experimental PangeaGenerator and centralized adjustable PangeaProfile.
+- pangea/: PangeaGenerator, its private PangeaIslandGrowth partial implementation and PangeaProfile.
 - shared/: canonical component labeling and composition of the existing periodic noise primitive.
 - [Headless checks](../../../../tests/worldgen/landmass/readme.md): synthetic partitions and actual WG-CORE integration.
 - [General roadmap](../../roadmap.md) and [logical architecture](../../../../architecture.MD).
@@ -133,8 +136,9 @@ dotnet build .\Evolve.sln --configuration Release
 
 `PangeaGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)`
 returns the existing checked `LayerData<int>` candidate. It neither publishes
-nor changes context/progress. Algorithm label: `pangea-assembly-experimental-v1`;
-this is an experimental revision, not a frozen numerical compatibility profile.
+nor changes context/progress. FIX01 replaces only secondary-land assembly with
+the visually approved natural-growth strategy. Its 34 prototype outputs have
+compact regression hashes; this is not a new tectonic compatibility profile.
 
 1. Choose 4-6 connected tectonic regions using actual plate adjacency and the
    stage stream. Sample 3-6 distinct, separated partial nuclei inside those
@@ -147,18 +151,28 @@ this is an experimental revision, not a frozen numerical compatibility profile.
 3. Grow the connected assembly with a multi-source first-arrival frontier using
    positive tectonic/noise costs until its exact sampled land budget is reached.
    No circular/elliptical global mask or independent topology is used.
-4. Rank eligible secondary nuclei by the same tectonic field, periodic noise and
-   deterministic jitter; grow island patches to the remaining exact budget.
-   A real-neighbor ocean ring excludes mainland adjacency, including the seam.
+4. Rank unoccupied ocean cells by the same tectonic field, periodic noise,
+   deterministic jitter, soft mainland-clearance preference and available local
+   ocean space relative to planned patch size. Grow with unchanged weighted Grid
+   traversal. Occupied land alone is ineligible: there is no coastal exclusion
+   ring, minimum birth distance or restriction stopping a natural connection.
+   Temporary union-find tracks real components, including seam connections and
+   absorbed earlier islands. Raise the target land budget when a connection
+   requires more independent land, always within the original coverage/share
+   bounds. Never cut connections, remove continental land or fill water pockets.
 5. Label maximal land/ocean components canonically, call the unchanged checked
-   codec, and validate total coverage and dominant-component share. At most three
-   private attempts run. Exhaustion throws an explicit diagnostic; CORE records
+   codec, and validate total coverage and dominant-component share. Each of at
+   most three continental attempts allows three island-only attempts of at most
+   96 growth operations, keeping the same continental mask and fields within
+   those island retries. Exhaustion throws an explicit diagnostic; CORE records
    failure without publishing any scratch data. Retry/rebuild uses the same stream.
 
 ### Initial adjustable profile
 
-All tuning lives in PangeaProfile; the frozen R/M/Influence/Mantle profiles are
-read-only inputs. Source is authoritative for exact defaults and validation.
+Continental and existing scoring controls remain in the unchanged PangeaProfile.
+The exact approved FIX01 constants live in the private PangeaIslandGrowth partial
+implementation. Frozen R/M/Influence/Mantle profiles are read-only inputs.
+Source is authoritative for exact defaults and validation.
 
 | Control | Initial value |
 | --- | --- |
@@ -173,8 +187,14 @@ read-only inputs. Source is authoritative for exact defaults and validation.
 | Warp fraction; broad/regional/coastal frequencies | 0.045; 3 / 9 / 24 |
 | Broad/regional/coastal mix | 0.55 / 0.30 / 0.15 |
 | Growth cost | clamp(exp(-0.75 * favor - 2.6 * noise), 0.18, 6) |
-| Individual island budget | 0.0006-0.003 of all cells, at least three, capped to remainder |
+| Individual island budget | (0.0006-0.003 of all cells) * (1 - 0.5 * reservePressure), at least three, capped to remainder |
 | Island noise/jitter weights | 2 / 0.15 |
+| Soft clearance weight | 1.35 + reservePressure * 1.0 |
+| Soft clearance | distance / (distance + 1.7 * sqrt(plannedCells / 3)) |
+| Ocean capacity score | 0.65 * min(1, available / (1.5 * plannedCells)) |
+| Capacity scoring radius / candidate shortlist | ceil(1.7 * sqrt(plannedCells / 3)), at least one / 32 |
+| Capacity search limit | max(plannedCells, ceil(1.5 * plannedCells)); scoring only, never a growth boundary |
+| Island-only retries / growth operations per retry | 3 / 96 |
 | Region / motion / compression / extension / shear weights | 0.65 / 0.25 / 0.65 / 0.45 / 0.20 |
 | Boundary / potential / horizontal flow / vertical weights | 0.25 / 0.30 / 0.25 / 0.45 |
 | Bounded attempts | 3 |
@@ -201,6 +221,21 @@ CellId; island ranking also breaks ties by CellId. No ambient randomness,
 runtime hash ordering, parallel execution or world seed truncation participates.
 Minor modulo bias is retained as an explicit experimental selection policy.
 
+FIX01 preserves all random draws through mainland growth. A two-word lookahead
+from that same PRNG is replayed as the first two island budgets before continuing
+the original stream. Those two words also seed island-only retries two and three;
+their selection jitter salt is noiseSeed XOR recoverySeed. The first attempt's
+salt is the unchanged noiseSeed. This reproduces the prototype without reading
+CORE's private PRNG state, copying its algorithm or modifying its contract.
+
+For actual main-component size M and land count L, target limits are
+max(ceil(0.40N), ceil(M/0.97)) and min(floor(0.45N), floor(M/0.90)).
+Reserve pressure is clamp(max(0, ceil(M * (1/0.97 - 1)) - (L-M)) /
+max(1, maximumAllowed-L), 0, 1). The previous target may increase within these
+limits after unions. Infeasible reserve or bounded exhaustion rejects the private
+candidate. Final canonical validation remains under the existing codec and CORE
+publication remains atomic.
+
 ### Historical comparison and reuse
 
 Reviewed at `ef35e9f8865b02081c8f532a298a314e01091a8d` under
@@ -212,7 +247,7 @@ Reviewed at `ef35e9f8865b02081c8f532a298a314e01091a8d` under
 | Shared/PeriodicNoise | Reuse its already-adapted successor PeriodicTectonicNoise directly; add only Landmass-specific periodic domain warp and scale composition. No duplicate lattice/hash implementation. |
 | Shared/HexRegionUtilities | Adapt separated-nucleus sampling, bounded local island growth and explicit budgets. Replace old topology/random APIs with accepted Grid/CORE; canonical labels follow current LandmassData. |
 | PangaeaBaseFields and elevation/pocket filling | Do not import retained debug world fields, elevation or unconditional inland-water filling. Such filling would change the exact approved land budget. |
-| New work | Broad weighted assembly joins, all published dynamics scoring, island separation, final quota checks and canonical publication integration. |
+| New work | Broad weighted assembly joins, all published dynamics scoring, soft space-aware island birth, unrestricted growth, dynamic component budgets, final quota checks and canonical publication integration. |
 
 No historical session, geography codec, topology, mantle model or graphical
 framework is imported. This is an adaptation of compatible techniques, not a
@@ -225,6 +260,11 @@ results. Real output may touch polar boundaries, cross the seam or contain
 enclosed water components; no ice margin or hydrological classification is
 implemented. Broad joins do not guarantee a global minimum neck width after
 growth. Statistical realism and aesthetic quality remain calibration tasks;
-the fifteen declared cases are not exhaustive over Int64. Scratch arrays and
+the 34 FIX01 cases are not exhaustive over Int64. Scratch arrays and
 priority queues are temporary O(N) storage, with no persisted cell objects or
 neighbor cache. Reported thread allocations are cumulative, not peak memory.
+The approved isolated experiment observed 38-43% more generation time, relocated
+islands and raised coverage in three cases. Narrow natural straits remain: 25
+one-water-cell channel cells across the 34 cases, four in the original problem
+worlds. No claim of geological realism, statistical closure or elimination of
+every strait follows. MINOR-03 nucleus fallback remains unchanged and open.
