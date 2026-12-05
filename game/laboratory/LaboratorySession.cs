@@ -62,7 +62,7 @@ internal sealed class LaboratorySession
     }
     // Production Landmass capability follows the selected WorldType; injected test executors remain test-owned.
     public bool IsImplemented(GenerationStage stage) => available.TryGetValue(stage, out var layer) &&
-        (layer is not LandmassLayer || WorldType is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos);
+        (layer is not LandmassLayer || WorldType is WorldType.Pangea or WorldType.Continents);
 
     // Availability is a display projection; the context remains the sole writable source of stage progress.
     public string StageStatus(GenerationStage stage) => !IsImplemented(stage) ? "NO DISPONIBLE"

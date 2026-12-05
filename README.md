@@ -10,7 +10,7 @@ unimplemented; INICIAR and OPCIONES display unavailable notices.
 | Directory | Responsibility / current implementation |
 | --- | --- |
 | [definitions/](definitions/readme.md) | Shared definitions; immutable world settings, four world types and three map sizes. |
-| [engine/](engine/readme.md) | Headless generation and simulation rules. WG-CORE coordinates eight ordered stages; real Grid, Tectonics, Pangea, Continents and experimental Archipelagos executors are available. |
+| [engine/](engine/readme.md) | Headless generation and simulation rules. WG-CORE coordinates eight ordered stages; real Grid, Tectonics, Pangea and experimental Continents executors are available. |
 | [state/](state/readme.md) | Planned representation of the single active game; Laboratory drafts are not active worlds. |
 | [saves/](saves/readme.md) | Planned persistence with one replaceable snapshot per saved game. |
 | [game/](game/readme.md) | OpenTK presentation/input in one EvolveWindow; menu, rendering and Laboratory remain separate responsibilities. |
@@ -27,11 +27,11 @@ the implementation details. No branch integration is implied.
 WG-CORE is formally accepted. Grid exposes immutable, calculated spatial queries
 and its accepted compact descriptor. Tectonics executes frozen R, M, Influence
 and Mantle in one atomic schema-2/features-31 result, retaining schema-1 reading.
-Landmass has an immutable contract, owner-accepted Pangea/FIX01 and Continents, and an experimental
-tectonic Archipelagos generator. RealEarth remains unavailable. Elevation, Landforms, Hydrology, Climate and
+Landmass has an immutable contract and owner-accepted tectonic Pangea/FIX01
+and Continents generators. Archipelagos and RealEarth remain unavailable. Elevation, Landforms, Hydrology, Climate and
 Biomes remain unavailable. No complete playable world is generated.
 
-[Laboratory](game/laboratory/readme.md) manually runs Grid, Tectonics and Pangea/Continents/Archipelagos Landmasses through
+[Laboratory](game/laboratory/readme.md) manually runs Grid, Tectonics and Pangea/Continents Landmasses through
 the same orchestrator. It offers Grid plus eight real tectonic views with zoom,
 pan and cell inspection. Switching views never generates data. LAB-GRID-02/FIX01
 is owner-accepted. The owner declares E4-03 manual validation **7/7 PASS** and
@@ -40,8 +40,8 @@ independent technical checks. The owner subsequently formally accepted WG-01,
 E5 and GATE-01 following the definitive favorable audit, retaining documented
 limits. WG-02-A/B and their prerequisite/diagnostic corrections are formally
 owner-accepted. The three Landmass views, coverage statistics and cell labels
-inspect real published results from the available generators. The owner formally accepts
-LAB-WRAP-01, WG-02-C1 and FIX01 in the C2 authorization. The owner accepts C2 in the C3 authorization. C3 awaits architectural and visual review before independent audit. Normal creation through INICIAR
+inspect real published results from both generators. The owner formally accepts
+LAB-WRAP-01, WG-02-C1 and FIX01 in the C2 authorization. WG-02-C2 is formally owner-accepted. The first C3 implementation was visually rejected and reverted; C3 awaits a new design. Normal creation through INICIAR
 remains unavailable.
 
 ## Build, run and verify

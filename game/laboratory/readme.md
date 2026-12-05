@@ -12,7 +12,7 @@ WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
 MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
 authorization. The owner formally accepts real Pangea, FIX01 and LAB-WRAP-01
 in the C2 authorization. v0.0.63 adds experimental Continents through the same
-real LandmassLayer. The owner accepts C2 in the C3 authorization. v0.0.64 adds experimental Archipelagos to the same pipeline; architecture and visual review remain pending.
+real LandmassLayer, subsequently formally owner-accepted. The rejected C3 delivery was reverted to v0.0.63: only Pangea and Continents can generate Landmasses; Archipelagos awaits a new design.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -30,7 +30,7 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   framework cryptographic bytes without consuming deterministic stage streams.
 - CREAR SESION / N (or Enter while editing seed) creates a pending context only.
   A stage click / G calls RunNext exactly once for the next implemented stage:
-  Grid, then Tectonics, then Landmasses for Pangea, Continents or Archipelagos. RealEarth stops
+  Grid, then Tectonics, then Landmasses for Pangea or Continents. Other WorldTypes stop
   after Tectonics; the five later stages remain unavailable, not completed.
 - CONFIGURACION discards the temporary session/map, preserving editable settings.
   Escape closes a popup/edit first; back/Escape returns to the menu. Reopening
@@ -161,9 +161,9 @@ cached per result; rebuilds discard stale references.
 WG-02-B appends TIERRA Y OCEANOS, MASAS TERRESTRES and COSTAS after the nine
 existing Grid/Tectonics options. Landmass options are disabled until a complete
 published result passes the unchanged LandmassData reader. Normal production
-capabilities include the real LandmassLayer for WorldType.Pangea, WorldType.Continents and WorldType.Archipelagos. It consumes
+capabilities include the real LandmassLayer for WorldType.Pangea and WorldType.Continents. It consumes
 published Grid/Tectonics through CORE; no synthetic executor ships in Game.
-RealEarth retains NO DISPONIBLE for Landmasses.
+Archipelagos and RealEarth retain NO DISPONIBLE for Landmasses.
 Changing WorldType clears the old context and dependent visual references.
 
 When valid Landmass data exists, the same scrolling column gains its coverage
@@ -462,11 +462,3 @@ non-blocking observations remain visible in
 input/DPI/GPU lifecycle evidence and retained GPU buffer allocation. Acceptance
 does not claim those observations resolved; WG-00-D changes no Laboratory code.
 WG-CORE, accepted Grid algorithms, D01–D11 and WG-00-D/E remain unchanged.
-
-C3 uses the same production Laboratory presentation without new controls or
-screens. The only capability change is real WorldType.Archipelagos Landmasses.
-Its parameters, exact validation and local visual evidence are recorded in the
-[single Landmass roadmap](../../engine/worldgen/layers/landmass/roadmap.md#wg-02-c3-delivery-and-review-boundary).
-World creation through INICIAR and RealEarth remain unavailable. Native C3 captures
-are programmatic evidence; existing manual/native-input, DPI, GPU-memory and
-minimum-zoom performance limitations are not silently closed.

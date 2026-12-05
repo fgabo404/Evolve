@@ -181,7 +181,7 @@ internal static class LandmassContractChecks
         Reject<ArgumentOutOfRangeException>(() => data.GetCellId(new(0, grid.Rows)));
     }
 
-    // Remaining stages are test fixtures only; dispatch enables the authorized Pangea, Continents and Archipelagos generators.
+    // Remaining stages are test fixtures only; dispatch enables the authorized Pangea and Continents generators.
     private sealed class FixtureLayer(GenerationStage stage, Func<GenerationLayerInputs, LayerExecutionResult> execute) : IWorldGenerationLayer
     {
         public GenerationStage Stage => stage;
@@ -209,7 +209,7 @@ internal static class LandmassContractChecks
             Require(previous is not null, "Real prerequisite failed.");
             runner.RunUntil(context, GenerationStage.Landmasses);
             var progress = context.GetProgress();
-            if (type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
+            if (type is WorldType.Pangea or WorldType.Continents)
             {
                 Require(progress.GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Completed &&
                     context.GetLayerData(GenerationStage.Landmasses) is LayerData<int> &&
@@ -240,7 +240,7 @@ internal static class LandmassContractChecks
             Require(inputs.Random.NextUInt64() == expected.NextUInt64(), "Unavailable dispatch consumed or replaced the CORE stream.");
             return result;
         });
-        var runner = Runner(land, grid); var context = runner.CreateGeneration(Request(WorldType.RealEarth, seed: long.MinValue));
+        var runner = Runner(land, grid); var context = runner.CreateGeneration(Request(WorldType.Archipelagos, seed: long.MinValue));
         Require(context.GetProgress().NextStage == GenerationStage.Grid, "Prerequisites skipped.");
         runner.RunNext(context);
         Require(context.GetProgress().NextStage == GenerationStage.Tectonics, "Landmass ran before Tectonics.");

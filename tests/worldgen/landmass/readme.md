@@ -8,7 +8,7 @@ includes this single new project under Tests, for nine projects total.
 dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 ```
 
-All twenty-six named groups must pass for exit code zero (fourteen before C1, eighteen before C2). Failed assertions print
+All twenty-two named groups must pass for exit code zero (fourteen before C1, eighteen before C2). Failed assertions print
 their exception and return nonzero; this is a console runner, not dotnet test.
 
 | Group | Evidence |
@@ -20,7 +20,7 @@ their exception and return nonzero; this is a console runner, not dotnet test.
 | Immutability | Original-array mutation and extracted-copy mutation leave candidate/view unchanged; no mutable collection or public view setters. |
 | Invalid data | Corrupt header/revision/size/length/type/ownership, zero/overflow labels, disconnected reuse, adjacent split, gaps and reordered IDs in both namespaces, bounded overlong enumeration, nulls. |
 | Queries | Invalid CellIds and offsets rejected by real queries. |
-| Selectors | Real Pangea, Continents and Archipelagos publish through CORE; RealEarth retains unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
+| Selectors | Real Pangea and Continents publish through CORE; Archipelagos and RealEarth retain unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
 | Prerequisites | Real forward ordering, wrong-stage/null inputs rejected, own/future buffer access denied; unavailable layer leaves the CORE-derived stage random stream untouched. |
 | Invalid prerequisites | Injected malformed Grid descriptor/type/size and malformed Tectonics fail without Landmass output or prior-result replacement. |
 | Insufficient history | Original frozen Small/0 R and M buffers remain readable by Tectonics but are rejected by Landmass for all four WorldTypes. RunNext/RunAll/RunUntil fail atomically before generator selection; preceding references/bytes and pending downstream states remain intact. |
@@ -131,43 +131,3 @@ cylindrical shape. No geometric threshold or aesthetic acceptance is invented.
 The 34 Pangea/FIX01 hashes and channel metrics remain mandatory and unchanged.
 No experimental C2 full-buffer golden vectors or raw screenshots enter Git;
 calibration and independent audit follow architectural/visual review.
-
-## Archipelagos checks
-
-Four C3 groups bring the total to 26. The matrix evaluates ten signed seeds per
-approved size: 0, -1, Int64.MinValue, Int64.MaxValue, 1, 2, 17, 42, 8675309 and
--2026. It executes the real Grid/Tectonics/Landmass pipeline, independently checks
-canonical components, coasts/seam/poles, geographic quotas and island shapes,
-then rebuilds with identical full results and unchanged prerequisites/history.
-Read-only reflection traces actual production candidate construction, retaining
-all rejected trials; it does not implement a test-only generator or public mutator.
-Every successful trace must equal the complete published words.
-
-All nuclei must reference genuine compressional edges in their selected source
-segment and remain within the explicit offset bound. Independent BFS recomputes
-source envelopes; a distinct per-island BFS checks family coherence, excluding
-foreign-family land as a water bridge. Per-component shape measurements reuse
-the existing diagnostic metrics without changing Continents tests or algorithms.
-The new small continents-reference.csv records the 30 accepted C2 output hashes
-from v0.0.63 evidence; all 30 are regenerated and compared exactly. The original
-34 Pangea FIX01 references remain unchanged and continue to be asserted.
-
-Source-exhaustion, bounded recovery, retry and no-partial-publication checks use
-only test executors around real production code. Additional quota-validation and
-ten term-removal cases report actual changed cells or explicit bounded rejection,
-never fabricated comparison values. Experimental C3 outputs are not frozen.
-
-With --report <new-directory>, archipelagos-measurements.csv records one timed
-real RunNext per case after warmup, including all recovery and CORE publication.
-Independent checks, tracing, hashing and rebuild are outside the timed region.
-Thread allocations are cumulative; retained deltas after forced GC are not peak
-memory. archipelagos-attempts.json preserves source lineage, nuclei, complete/local
-rejections and component shapes; archipelagos-ablations.csv and profile/environment
-files describe numerical controls and the exact measurement environment. CPU
-contention and JIT/GC variation prevent hardware-independent speed claims.
-
-C3 also verifies same-pair physical-corner guide continuity and bounded nonconvergent
-gaps independently. MaxWitnessedGroupGap records a valid per-island BFS spanning
-connection upper bound, not the minimum possible spanning-tree bottleneck. The
-final defaults use stronger coastal/noise-cost weights 0.5/3, after a preserved
-0.1/1.2 comparison. No shape metric is treated as automatic aesthetic acceptance.

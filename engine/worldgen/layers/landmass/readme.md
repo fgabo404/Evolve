@@ -8,7 +8,7 @@ MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
 OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
 FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
-Continents, formally owner-accepted in the C3 authorization. v0.0.64 introduces experimental Archipelagos pending architectural and visual review. The binary contract
+Continents, subsequently formally owner-accepted. The first C3 implementation was visually rejected and reverted to v0.0.63; Archipelagos awaits a new design. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -33,13 +33,13 @@ does not remove Tectonics' legacy-reader compatibility or change its contracts.
 Normal current Tectonics publication contains schema 2/features 31.
 
 The existing WorldType switch invokes PangeaGenerator for Pangea and
-ContinentsGenerator for Continents and ArchipelagosGenerator for Archipelagos. RealEarth returns
+ContinentsGenerator for Continents. The other two branches return
 LayerExecutionResult.Failed, never synthetic geography. Request
 enums remain validated by definitions. Argument/stage errors are explicit;
 malformed prerequisites return failure diagnostics. WG-CORE alone owns execution,
 publication, progress, exceptions/retry, rebuild and invalidation. No orchestrator,
 context mutator, PRNG algorithm or simulation dependency is added. The supplied
-GenerationLayerInputs.Random is the only source of each generator's substream seeds;
+GenerationLayerInputs.Random is the only source of either generator's substream seeds;
 unavailable branches consume no random words.
 
 ## LandmassData immutable contract
@@ -386,61 +386,3 @@ compact, reach polar edges, wrap the map or enclose water. Natural unions can
 collapse all groups and cause bounded retries; all rejected cases are retained
 in local evidence. A sampled matrix does not prove success for every Int64 seed.
 No elevation, depths, continents naming, active game, saves or C3 is implemented.
-
-## Archipelagos C3 construction and validation
-
-C3 adds ArchipelagosGenerator/ArchipelagosProfile under archipelagos/, plus
-ArchipelagoConvergence for real boundary-curve extraction and source-distance
-fields. This additional file separates provenance/topology from candidate growth.
-The common schema, accepted generators, CORE and frozen tectonic profiles are
-unchanged. RealEarth remains unavailable. This is an experimental geographic
-model requiring architectural and visual review, not physical geological proof.
-
-Each nucleus stores a genuine compressional boundary index: negative SignedNormal,
-Convergence at least 0.1, and Convergent or Mixed interaction. Pure transform,
-divergent and quiet boundaries cannot supply nuclei. Edges on the same unordered
-plate pair connect only through shared physical hex corners. A curve may bridge
-at most four noneligible edges on that same actual boundary; these guide edges
-never seed land. Eligible edges must cover at least half of the retained guide
-curve, with length at least ceil(0.08 * Rows), minimum two. Selection balances
-length, mean convergence and cylindrical spread; insufficient sources fail.
-
-The selected four-to-eight curves are the source lineages of island families.
-Nuclei have a normal offset of at most floor(0.20 * Rows) hex steps. The offset may cross another regional plate edge; region IDs are not placement fences. Land must remain within
-ceil(0.30 * Rows) steps of a genuine source of its own island. These are explicit
-regional geometric belts, not kilometers or a physical subduction-width law.
-They allow island breadth and forearc/backarc displacement with the approved
-35-40% coverage; they remain subject to owner review. Earlier narrower belts and
-their unfavorable outputs are retained in the local diagnostic evidence.
-
-An attempt proposes 60-80 variable-budget births (intermediate nuclei, not
-final islands). The initial whole-patch union cap is 2.5% of the original land
-target, reserving room for later growth/mergers. Connected Dijkstra growth uses
-the local genuine source tangent, plate motion, normalized compression,
-extension, shear and all three Mantle channels, plus independent warped
-broad/regional/coastal noise. Clearance and source distance contribute finite positive costs. Expansion clearance excludes the growing island itself; exact shared BFS fields are cached only while the accepted mask is unchanged. Immediately adjacent ocean is never forbidden by a moat mask.
-
-Each birth receives at most 24 whole-candidate trials. Rejected patches are
-discarded intact, never cropped or cut. An unplaceable budget is deferred to expansion of sourced components. When count headroom falls to the minimum plus eight, remaining genuine-source births may be retried with smaller budgets, within the total 80-nucleus cap. A whole deferred birth is rejected if it consumes this reserve without adding an independent island; subsequent expansion can still join it naturally. No unrelated filler is created.
-At most 512 expansion trials add up to 0.2% of Grid cells each. Actual connected
-components constrain natural mergers; no provisional accepted patch can bypass
-the final 8% maximum or 20-island minimum. A complete attempt must meet the
-original target exactly. At most 24 complete attempts use CORE-derived substreams.
-Failure exhausts explicitly and publishes no candidate; no quota is relaxed.
-
-Final labels are canonical maximal components from the shared topology. Every
-island must contain a sourced nucleus. An island joining multiple source lineages
-belongs to its most numerous nucleus lineage, ties by selected-source index;
-its original sources remain valid for association checks. This prevents a single
-natural union from transitively renaming all neighboring chains as one group.
-A family must form one spatial graph through ocean gaps no longer than
-ceil(0.14 * Rows) cells. Foreign-family land cannot serve as a bridge. These
-families need not be separated by an artificial empty-water boundary. Validation
-requires four-to-eight represented coherent families, 20-60 final independent
-islands, no island over 8% of all land, and 35-40% actual land coverage.
-
-Profile controls centralize all quotas, source belts, recovery limits, costs and
-noise settings. Validation permits tightening quotas, never exceeding the owner
-envelope; non-finite values are rejected. Full defaults are exported by the
-permanent checks. No reference hashes freeze this experimental C3 algorithm.
-The [single roadmap](roadmap.md) records actual validation and limitations.
