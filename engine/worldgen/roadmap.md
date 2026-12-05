@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Experimental Continents C2 implemented, awaiting architectural review and visual calibration before independent audit.
+**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Continents C2 formally owner-accepted; experimental Archipelagos C3 awaits architectural and visual review before independent audit.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -36,7 +36,7 @@ created directly from that closure without a merge. B is now owner-accepted;
 the C preparation fixes were subsequently accepted, and the separate C1
 authorization initially permitted experimental Pangea only. The later C2
 authorization formally accepts Pangea/FIX01 and LAB-WRAP-01 and authorizes
-experimental Continents. No C3/C4 or later layer is authorized.
+experimental Continents. The subsequent C3 authorization formally accepts C2 and permits Archipelagos only. C4 and later layers remain unauthorized.
 
 ```mermaid
 flowchart TD

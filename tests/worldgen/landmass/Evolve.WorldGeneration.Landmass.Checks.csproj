@@ -7,6 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <None Update="pangea-fix01.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="continents-reference.csv" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <None Include="../tectonics/vectors/Small-0.words" Link="historical-r.words" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../tectonics/motion-vectors/Small-0.words" Link="historical-m.words" CopyToOutputDirectory="PreserveNewest" />
