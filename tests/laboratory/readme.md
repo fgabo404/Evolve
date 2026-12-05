@@ -61,7 +61,8 @@ rebuild/failure/retry/history and invalid-result suppression. WG-02-C1 updates
 normal capability coverage; C2 extends it to real Pangea and Continents, each
 run manually through the same orchestrator. Their
 three views preserve publication, and changing to an unsupported type clears
-data/capability. Archipelagos and RealEarth stay unavailable. Synthetic executors
+data/capability. v0.0.64 additionally checks real experimental Archipelagos at
+35-40% coverage through the same views; RealEarth stays unavailable. Synthetic executors
 exist only in this test assembly, with no Game reference to it.
 
 The graphical diagnostic under ignored output/wg02b-capture/ loads this exact

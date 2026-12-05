@@ -8,7 +8,7 @@ includes this single new project under Tests, for nine projects total.
 dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 ```
 
-All twenty-two named groups must pass for exit code zero (fourteen before C1, eighteen before C2). Failed assertions print
+All twenty-six named technical groups must pass for exit code zero (fourteen before C1, eighteen before C2, twenty-two before the new C3). Failed assertions print
 their exception and return nonzero; this is a console runner, not dotnet test.
 
 | Group | Evidence |
@@ -20,7 +20,7 @@ their exception and return nonzero; this is a console runner, not dotnet test.
 | Immutability | Original-array mutation and extracted-copy mutation leave candidate/view unchanged; no mutable collection or public view setters. |
 | Invalid data | Corrupt header/revision/size/length/type/ownership, zero/overflow labels, disconnected reuse, adjacent split, gaps and reordered IDs in both namespaces, bounded overlong enumeration, nulls. |
 | Queries | Invalid CellIds and offsets rejected by real queries. |
-| Selectors | Real Pangea and Continents publish through CORE; Archipelagos and RealEarth retain unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
+| Selectors | Real Pangea, Continents and experimental continuous-arc Archipelagos publish through CORE; RealEarth retains unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
 | Prerequisites | Real forward ordering, wrong-stage/null inputs rejected, own/future buffer access denied; unavailable layer leaves the CORE-derived stage random stream untouched. |
 | Invalid prerequisites | Injected malformed Grid descriptor/type/size and malformed Tectonics fail without Landmass output or prior-result replacement. |
 | Insufficient history | Original frozen Small/0 R and M buffers remain readable by Tectonics but are rejected by Landmass for all four WorldTypes. RunNext/RunAll/RunUntil fail atomically before generator selection; preceding references/bytes and pending downstream states remain intact. |
@@ -131,3 +131,44 @@ cylindrical shape. No geometric threshold or aesthetic acceptance is invented.
 The 34 Pangea/FIX01 hashes and channel metrics remain mandatory and unchanged.
 No experimental C2 full-buffer golden vectors or raw screenshots enter Git;
 calibration and independent audit follow architectural/visual review.
+
+## Continuous-field C3 checks
+
+ArchipelagosGenerationChecks adds four groups without replacing earlier checks.
+The matrix uses Small/Medium/Large and seeds 0, -1, Int64.MinValue, Int64.MaxValue,
+1, 2, 17, 42, 8675309 and -2026: thirty real Grid/Tectonics/Archipelagos worlds.
+Independent neighbor BFS checks maximal canonical components and both-sided coasts.
+Each case verifies replay, candidate/trace identity, complete metadata, extracted-copy
+ownership, immutable history and unchanged prerequisites after CORE rebuilding.
+Failure and retry tests use the real generator with no qualifying convergence.
+Profile checks reject invalid coverage, NaN/infinite arithmetic and unbounded controls.
+
+Structural diagnostics inspect actual private construction scratch read-only; no
+public test mutator or duplicate generation algorithm is introduced. Reports include
+ordered real boundary-edge adjacency, qualifying convergence counts, occupied
+longitudinal bins and longest runs, normalized transverse support, island principal
+axis versus tangent squared alignment, coast/hull/elongation metrics, largest ocean
+fraction and multi-source BFS maximum ocean interior radius. Planar PCA/cut ambiguity
+is reported; these metrics have no invented success thresholds. They do not confuse
+source proximity with structural coherence. Current results remain geographically
+unsatisfactory despite passing technical invariants.
+
+Ten controlled ablations remove motion, compression, extension, shear, Mantle
+potential/flow/vertical, curvature, deformation or longitudinal depression. They
+report changed densities and classifications (including zero classification
+changes), or a complete bounded coverage failure, never manufactured replacement
+islands. Timings wrap only actual CORE RunNext after a
+warm-up; allocations are current-thread managed bytes including CORE and timer
+instrumentation, not peak/retained memory. Diagnostic replay, BFS and reporting
+are outside that timed region. There is no hardware-independent threshold.
+
+```powershell
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release -- --report .\output\landmass-review
+```
+
+Use a new report destination. The four archipelagos reports are measurements.csv,
+structure.json, ablations.csv and profile.json, each prefixed archipelagos-.
+Pangea's unchanged 34-vector fixture remains enforced by the original checks.
+The delivery additionally compares all 30 Continents output hashes with preserved
+accepted C2 evidence. Source/field/final diagnostic plots and native Laboratory
+captures are local evidence, excluded from the commit.

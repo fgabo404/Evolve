@@ -7,6 +7,16 @@ namespace Evolve.Engine.WorldGeneration.Layers.Landmass;
 
 internal static class LandmassNoise
 {
+    // One periodic deformation/shore field is shared by whole arcs, never resampled per island.
+    internal static (double X, double Y, double Coast) ArcDeformation(HexGridData grid, int cell, ulong seed, ArchipelagosProfile profile)
+    {
+        var offset = grid.GetOffset(cell); double row = offset.Row + .5 * (offset.Column & 1);
+        double Noise(int frequency, ulong channel) => PeriodicTectonicNoise.Sample(offset.Column, row, grid.Columns, grid.Rows, frequency, seed ^ channel);
+        return (grid.Rows * profile.WarpFraction * Noise(profile.WarpFrequency, 0x1B39UL),
+            grid.Rows * profile.WarpFraction * Noise(profile.WarpFrequency, 0x71C5UL),
+            .65 * Noise(profile.CoastFrequency, 0xF451UL) + .35 * Noise(profile.CoastFrequency * 2, 0x91A7UL));
+    }
+
     // A separate entry preserves Pangea's exact evaluation order and existing diagnostic reflection bindings.
     internal static double SampleContinents(HexGridData grid, int cell, ulong seed, ContinentsProfile profile)
     {
