@@ -1,0 +1,32 @@
+[
+    {
+        "Size":  "Small",
+        "Count":  10,
+        "MeanMs":  118.97349999999999,
+        "MinMs":  70.453,
+        "MaxMs":  215.416,
+        "MeanBytes":  13921356.8,
+        "MinBytes":  8258968,
+        "MaxBytes":  25242864
+    },
+    {
+        "Size":  "Medium",
+        "Count":  10,
+        "MeanMs":  273.43,
+        "MinMs":  183.233,
+        "MaxMs":  522.769,
+        "MeanBytes":  31426308,
+        "MinBytes":  18170656,
+        "MaxBytes":  55691752
+    },
+    {
+        "Size":  "Large",
+        "Count":  10,
+        "MeanMs":  598.52050000000008,
+        "MinMs":  320.639,
+        "MaxMs":  1496.735,
+        "MeanBytes":  61900821.6,
+        "MinBytes":  32167272,
+        "MaxBytes":  154585736
+    }
+]

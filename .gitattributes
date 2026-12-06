@@ -1,0 +1,3 @@
+# Keep published evidence hashes stable across clean Windows and Unix checkouts.
+/output/** text eol=lf
+/output/**/*.png binary

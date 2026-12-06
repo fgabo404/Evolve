@@ -1,0 +1,110 @@
+[
+    {
+        "Size":  "Small",
+        "Seed":  "0",
+        "View":  "LandAndOcean",
+        "File":  "Small-0-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "995EC8E1F848A411D91F4EFFFF71E2492CBEC63E815083E90C4C695D89861BC8"
+    },
+    {
+        "Size":  "Small",
+        "Seed":  "0",
+        "View":  "Components",
+        "File":  "Small-0-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "B1DAAF6A0C113B4B43E9196EFA238262A2B64A1388BB70689D6843A4ECCFE50C"
+    },
+    {
+        "Size":  "Small",
+        "Seed":  "17",
+        "View":  "LandAndOcean",
+        "File":  "Small-17-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "1C1BF1B721637CDE83EFF67AB76BACAE11D569ECEA00737B9FAEDBA296D2FFBB"
+    },
+    {
+        "Size":  "Small",
+        "Seed":  "17",
+        "View":  "Components",
+        "File":  "Small-17-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "49B620CC9A80EF3241CD995D1E585DF3F19194F9BDFEE13DF80775022F376EEF"
+    },
+    {
+        "Size":  "Medium",
+        "Seed":  "0",
+        "View":  "LandAndOcean",
+        "File":  "Medium-0-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "DD445C500BE17C0DDDDF7B18B6B65EE5AD36EA9A9CDC819F37449C8BB70915A4"
+    },
+    {
+        "Size":  "Medium",
+        "Seed":  "0",
+        "View":  "Components",
+        "File":  "Medium-0-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "2E790BD98AEBF5858AE0EDB87270710CD56306E111B3366BB12116DD7A53B46B"
+    },
+    {
+        "Size":  "Medium",
+        "Seed":  "17",
+        "View":  "LandAndOcean",
+        "File":  "Medium-17-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "A2A5A6A1224911A458CA24B343657CA9F03A4834BDC75CE7D3E56E0BF04A84A0"
+    },
+    {
+        "Size":  "Medium",
+        "Seed":  "17",
+        "View":  "Components",
+        "File":  "Medium-17-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "3D63696684F32E9B0410E307326D4C6FDD4018EBFEA248823671274E95B802F7"
+    },
+    {
+        "Size":  "Large",
+        "Seed":  "0",
+        "View":  "LandAndOcean",
+        "File":  "Large-0-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "7024DD1CA2CFEF78EE24BCC9043374BEB1BAD3AD1EE2B34FF62DB9444B1F1D52"
+    },
+    {
+        "Size":  "Large",
+        "Seed":  "0",
+        "View":  "Components",
+        "File":  "Large-0-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "13C94C3A7B28C828A65E42FB86DD823046DA532BE212C0BCEFC3F14972B601F4"
+    },
+    {
+        "Size":  "Large",
+        "Seed":  "17",
+        "View":  "LandAndOcean",
+        "File":  "Large-17-LandAndOcean.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "7803394B463A9546B630F44655D610FC6DDF0B6BABA3B76793EC053788E7FE08"
+    },
+    {
+        "Size":  "Large",
+        "Seed":  "17",
+        "View":  "Components",
+        "File":  "Large-17-Components.png",
+        "ImmutablePublicationStable":  true,
+        "BufferNamesStable":  true,
+        "FramebufferSHA256":  "D8B60B049CB3454B157763AD3EAEC86FE3AEB888924DA999AD4EB977EC075F11"
+    }
+]

@@ -1,0 +1,2038 @@
+[
+  {
+    "Size": "Small",
+    "Seed": "0",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 0,
+        "LandCells": 8246,
+        "IslandCells": 0,
+        "Areas": [
+          4277,
+          2300,
+          1669
+        ],
+        "Nuclei": [
+          [
+            16943,
+            19958,
+            18348
+          ],
+          [
+            39,
+            4822,
+            4059,
+            421
+          ],
+          [
+            2318,
+            4936
+          ],
+          [
+            16854,
+            14043,
+            12442
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "13A24FFDA1296C482A114CC9707F4E415FDA0D64FB8608A2B304C6A9DE347058"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "-1",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 2,
+        "LandCells": 8428,
+        "IslandCells": 176,
+        "Areas": [
+          3845,
+          2285,
+          2122,
+          139,
+          37
+        ],
+        "Nuclei": [
+          [
+            3823,
+            9222,
+            3603
+          ],
+          [
+            19928,
+            14337,
+            16960
+          ],
+          [
+            19825,
+            14430
+          ],
+          [
+            1118,
+            4706
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "AFD32AF6F48DA1527DC08037EC97DFCDFB5C8CD586B4CBFFD269EF88CE977CEA"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "-9223372036854775808",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 2,
+        "LandCells": 8381,
+        "IslandCells": 189,
+        "Areas": [
+          3930,
+          2286,
+          1976,
+          104,
+          85
+        ],
+        "Nuclei": [
+          [
+            3474,
+            6669,
+            296,
+            77
+          ],
+          [
+            19150,
+            14737,
+            17332,
+            17142
+          ],
+          [
+            173,
+            343,
+            3758,
+            2564
+          ],
+          [
+            18855,
+            17084
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "SHA256": "909ACA24441104870E7B5312273C5582DED2D59111800784C0290C6D26AF5814"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "9223372036854775807",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 8448,
+        "IslandCells": 190,
+        "Areas": [
+          5283,
+          2975,
+          190
+        ],
+        "Nuclei": [
+          [
+            9910,
+            14335,
+            2906
+          ],
+          [
+            4997,
+            3232,
+            2387,
+            793
+          ],
+          [
+            18354,
+            14534,
+            15951
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "35B02D8B31B0CFE28AC7CF31EBFF04D0F6E06B0F277B95A107226C3097F5F777"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "1",
+    "Success": true,
+    "AcceptedAttempt": 2,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 8443,
+        "IslandCells": 180,
+        "Areas": [
+          8263,
+          140,
+          40
+        ],
+        "Nuclei": [
+          [
+            12743,
+            4944,
+            8761,
+            10103
+          ],
+          [
+            13643,
+            13609,
+            13824
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "D6FA96F31D442A273C8040C55D9B6EE89A0E636D728FB73D81ECCF70DDE7FF1E"
+      },
+      {
+        "Attempt": 2,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 0,
+        "LandCells": 8290,
+        "IslandCells": 0,
+        "Areas": [
+          4272,
+          4018
+        ],
+        "Nuclei": [
+          [
+            19870,
+            19839
+          ],
+          [
+            765,
+            5524
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "05945423D5427CCD3B15C0187C22CCDAE1BF52AE9B8C39B027C019808B20453C"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "2",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 0,
+        "LandCells": 8237,
+        "IslandCells": 0,
+        "Areas": [
+          5458,
+          2779
+        ],
+        "Nuclei": [
+          [
+            16185,
+            7386
+          ],
+          [
+            1480,
+            7086
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "95056C37C36451998CCC37F8902B513434C04D5A86D0B6713F637A3075A692CC"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "17",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 3,
+        "IslandComponents": 2,
+        "LandCells": 8229,
+        "IslandCells": 225,
+        "Areas": [
+          3211,
+          2826,
+          1967,
+          165,
+          60
+        ],
+        "Nuclei": [
+          [
+            14749,
+            8953,
+            14177,
+            14755
+          ],
+          [
+            13,
+            5038,
+            3418,
+            6213
+          ],
+          [
+            16848,
+            16470,
+            13457
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ]
+        ],
+        "SHA256": "FF1B885F475D30CA691F887F198E1FA8F01A16EA1733B7A436F23E846665213C"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "42",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 2,
+        "LandCells": 8688,
+        "IslandCells": 301,
+        "Areas": [
+          5270,
+          3117,
+          207,
+          94
+        ],
+        "Nuclei": [
+          [
+            2572,
+            3937,
+            390,
+            2363
+          ],
+          [
+            19671,
+            16707,
+            12670,
+            16079
+          ],
+          [
+            897,
+            5911
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "4C00A364D510E7BE9EFCB62CD0C268C56FB5B13633B70629EC815635F63576B2"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "8675309",
+    "Success": true,
+    "AcceptedAttempt": 3,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 3,
+        "LandCells": 8175,
+        "IslandCells": 78,
+        "Areas": [
+          8097,
+          45,
+          22,
+          11
+        ],
+        "Nuclei": [
+          [
+            15547,
+            18311
+          ],
+          [
+            1438,
+            7206,
+            279,
+            792
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "48274B14A0D34271C15543D34D6237C67616C5D038E1A7A3A8DF1656BAC2E7B1"
+      },
+      {
+        "Attempt": 2,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 8564,
+        "IslandCells": 96,
+        "Areas": [
+          8468,
+          51,
+          45
+        ],
+        "Nuclei": [
+          [
+            14452,
+            18275,
+            9668
+          ],
+          [
+            378,
+            5424,
+            2999
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "914C28BB2F0B00A0B81C65BB9FAB11E0CE7F10F2FBFFBF45A34C5569CE75EFAB"
+      },
+      {
+        "Attempt": 3,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 8387,
+        "IslandCells": 276,
+        "Areas": [
+          5545,
+          2566,
+          276
+        ],
+        "Nuclei": [
+          [
+            18378,
+            17144
+          ],
+          [
+            1278,
+            5455
+          ],
+          [
+            19682,
+            15910,
+            13879
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "F5211427C06AADA2D9A874BA784313E7BFDDD6FE51A48D34D6D78705A1B9B1E5"
+      }
+    ]
+  },
+  {
+    "Size": "Small",
+    "Seed": "-2026",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 3,
+        "IslandComponents": 1,
+        "LandCells": 8064,
+        "IslandCells": 52,
+        "Areas": [
+          3353,
+          2867,
+          1792,
+          52
+        ],
+        "Nuclei": [
+          [
+            14437,
+            12662,
+            15044
+          ],
+          [
+            469,
+            5871
+          ],
+          [
+            584,
+            5983
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "402C04196381756BAAC0A4B1BCFBB881B365B579F38ADCCF5E6152D3EB436F80"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "0",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 4,
+        "IslandComponents": 0,
+        "LandCells": 18553,
+        "IslandCells": 0,
+        "Areas": [
+          5175,
+          4838,
+          4784,
+          3756
+        ],
+        "Nuclei": [
+          [
+            6888,
+            243,
+            11947
+          ],
+          [
+            36698,
+            29158,
+            33363,
+            34340
+          ],
+          [
+            110,
+            6981
+          ],
+          [
+            44642,
+            34713,
+            35943
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            4
+          ]
+        ],
+        "SHA256": "69937375A5557C285BFF7ED5AAE939A654ACA6EFB0ACE6B771ED83D9FF0F89AC"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "-1",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 3,
+        "LandCells": 18963,
+        "IslandCells": 647,
+        "Areas": [
+          8401,
+          5141,
+          4774,
+          419,
+          144,
+          84
+        ],
+        "Nuclei": [
+          [
+            3184,
+            182,
+            1342
+          ],
+          [
+            44428,
+            38470,
+            39333
+          ],
+          [
+            37,
+            6957
+          ],
+          [
+            43690,
+            37129
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            6
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "SHA256": "D4D05BF1B2F9E39E51946E60AFADF0F14DB352DF8D6065482E467FE5341000AC"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "-9223372036854775808",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 4,
+        "IslandComponents": 1,
+        "LandCells": 18858,
+        "IslandCells": 426,
+        "Areas": [
+          5144,
+          4571,
+          4444,
+          4273,
+          426
+        ],
+        "Nuclei": [
+          [
+            7488,
+            1223,
+            2998,
+            11644
+          ],
+          [
+            43634,
+            32826,
+            37322,
+            34056
+          ],
+          [
+            2541,
+            3397,
+            1915,
+            11868
+          ],
+          [
+            42872,
+            35699
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            4
+          ],
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ],
+        "SHA256": "9C9A42F1E2F2984D01D246E0CD1340993B02E7AC3C3F2385EFCC18314341A847"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "9223372036854775807",
+    "Success": true,
+    "AcceptedAttempt": 2,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 3,
+        "MainComponents": 1,
+        "IslandComponents": 0,
+        "LandCells": 19007,
+        "IslandCells": 0,
+        "Areas": [
+          19007
+        ],
+        "Nuclei": [
+          [
+            13794,
+            304,
+            2957
+          ],
+          [
+            4357,
+            16089,
+            3509,
+            9473
+          ],
+          [
+            33169,
+            22054,
+            29588
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "34CE45AA32FFF9F13DE47727C5473C43849961795A2490EC9268859E3E4BD51E"
+      },
+      {
+        "Attempt": 2,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 0,
+        "LandCells": 18553,
+        "IslandCells": 0,
+        "Areas": [
+          9640,
+          4971,
+          3942
+        ],
+        "Nuclei": [
+          [
+            16819,
+            13795,
+            31218,
+            8747
+          ],
+          [
+            33771,
+            44561
+          ],
+          [
+            1054,
+            10057
+          ],
+          [
+            39675,
+            29189,
+            37279,
+            33032
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "81565173FFD79E8DA3BE890B789F6761F00876FF84A06AB2481C1BE1ECFE9500"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "1",
+    "Success": true,
+    "AcceptedAttempt": 3,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 18996,
+        "IslandCells": 555,
+        "Areas": [
+          18441,
+          350,
+          205
+        ],
+        "Nuclei": [
+          [
+            31560,
+            20755,
+            18939,
+            28558
+          ],
+          [
+            434,
+            10604,
+            6386
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "988FD077B13034699564113144D01BEA0F9BF61E7AD1F44C361FFAA15E3EB18A"
+      },
+      {
+        "Attempt": 2,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 0,
+        "LandCells": 18653,
+        "IslandCells": 0,
+        "Areas": [
+          18653
+        ],
+        "Nuclei": [
+          [
+            9900,
+            17039
+          ],
+          [
+            36793,
+            25137
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "BA2AD63FC03DB7AB5ED40315C384FA3F81C44FA1551083679C44AEB91C8496B4"
+      },
+      {
+        "Attempt": 3,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 19175,
+        "IslandCells": 197,
+        "Areas": [
+          9693,
+          9285,
+          197
+        ],
+        "Nuclei": [
+          [
+            32066,
+            37476,
+            24835
+          ],
+          [
+            1036,
+            14833,
+            7338
+          ],
+          [
+            34288,
+            43569,
+            25925
+          ],
+          [
+            11712,
+            23110,
+            17065,
+            10181
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "70E17A3CA6781267F44DA2728A3EA6526E196BCE6027A3DE09D5E7EBDD01241C"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "2",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 0,
+        "LandCells": 18533,
+        "IslandCells": 0,
+        "Areas": [
+          12280,
+          6253
+        ],
+        "Nuclei": [
+          [
+            32847,
+            43356
+          ],
+          [
+            39296,
+            42293
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "4FBEB050AB1EAA756802BCD1E6BFDD11B05F647F8513F516C7F8F4252C109FC3"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "17",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 2,
+        "LandCells": 18516,
+        "IslandCells": 507,
+        "Areas": [
+          10783,
+          7226,
+          274,
+          233
+        ],
+        "Nuclei": [
+          [
+            43070,
+            31665,
+            44518,
+            43641
+          ],
+          [
+            1760,
+            14651,
+            8691,
+            2006
+          ],
+          [
+            11804,
+            17536,
+            17764
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "A2A1EFE42E3929140AB590D130600CED1DDDBAF1A1F9B6DDB683434B1E9740F2"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "42",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 3,
+        "LandCells": 19548,
+        "IslandCells": 678,
+        "Areas": [
+          11857,
+          7013,
+          295,
+          211,
+          172
+        ],
+        "Nuclei": [
+          [
+            42331,
+            38446,
+            39577,
+            44467
+          ],
+          [
+            206,
+            12820,
+            861,
+            5312
+          ],
+          [
+            43380,
+            44533
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            5
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ],
+        "SHA256": "D684EDE32546FBFB438489838FCF6951074CA49B4557CE5A13B2F6CAC0C90035"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "8675309",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 18393,
+        "IslandCells": 177,
+        "Areas": [
+          12121,
+          6095,
+          177
+        ],
+        "Nuclei": [
+          [
+            4448,
+            13431
+          ],
+          [
+            44499,
+            33937,
+            36929,
+            40015
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            3
+          ]
+        ],
+        "SHA256": "DCD7AD4F4C135CEFE3DE6BAD9A9D2445572D16C70DFE443DCE4B01CF5456124F"
+      }
+    ]
+  },
+  {
+    "Size": "Medium",
+    "Seed": "-2026",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 18145,
+        "IslandCells": 118,
+        "Areas": [
+          13994,
+          4033,
+          118
+        ],
+        "Nuclei": [
+          [
+            30890,
+            19754,
+            30638
+          ],
+          [
+            17235,
+            24439
+          ],
+          [
+            2051,
+            15549
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "64D6589160CDB6FFBC7DD7E19BAA3CDC69AB95C6D7283B57BE06AFF4DF048C65"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "0",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 0,
+        "LandCells": 32982,
+        "IslandCells": 0,
+        "Areas": [
+          17800,
+          8504,
+          6678
+        ],
+        "Nuclei": [
+          [
+            19159,
+            1526,
+            780
+          ],
+          [
+            3360,
+            17418,
+            2615,
+            1381
+          ],
+          [
+            79408,
+            59013
+          ],
+          [
+            71989,
+            56365,
+            62392
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "SHA256": "2AAF7D3D375996A477411D6932416F804A1D5BAF327F1410B85A3DDC0607B42F"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "-1",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 1,
+        "LandCells": 33713,
+        "IslandCells": 1150,
+        "Areas": [
+          15523,
+          9140,
+          7900,
+          1150
+        ],
+        "Nuclei": [
+          [
+            28618,
+            14581,
+            38653
+          ],
+          [
+            79632,
+            56846,
+            79969
+          ],
+          [
+            1552,
+            20366
+          ],
+          [
+            8488,
+            22542
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "D325F0FC6A3F14F25FB9DA397A7CC4F3212DE19098ADC942912F4B434AB8AFFB"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "-9223372036854775808",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 4,
+        "IslandComponents": 1,
+        "LandCells": 33526,
+        "IslandCells": 758,
+        "Areas": [
+          9146,
+          8126,
+          7899,
+          7597,
+          758
+        ],
+        "Nuclei": [
+          [
+            21867,
+            44270,
+            31433,
+            39456
+          ],
+          [
+            12431,
+            25294,
+            6026,
+            21258
+          ],
+          [
+            79331,
+            70480,
+            66580,
+            59316
+          ],
+          [
+            66762,
+            51201
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            5
+          ],
+          [
+            4
+          ]
+        ],
+        "SHA256": "2439E664D0AD5FDE27C2F59C6C6C15971FC0DED2E87055ACD3B941FAEF4C19A2"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "9223372036854775807",
+    "Success": true,
+    "AcceptedAttempt": 2,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 3,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 33791,
+        "IslandCells": 641,
+        "Areas": [
+          33150,
+          388,
+          253
+        ],
+        "Nuclei": [
+          [
+            61204,
+            52361,
+            76473
+          ],
+          [
+            631,
+            5886,
+            27045,
+            4259
+          ],
+          [
+            11580,
+            763,
+            33564
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "B5846EA85C3396DF6BDD280429BC8C4A2A4CB3CDF58FDBCD3CAFA6681176388E"
+      },
+      {
+        "Attempt": 2,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 3,
+        "IslandComponents": 0,
+        "LandCells": 32983,
+        "IslandCells": 0,
+        "Areas": [
+          17742,
+          8233,
+          7008
+        ],
+        "Nuclei": [
+          [
+            59474,
+            53529,
+            77482,
+            55889
+          ],
+          [
+            66040,
+            78379
+          ],
+          [
+            13816,
+            27062
+          ],
+          [
+            398,
+            21591,
+            10772,
+            12428
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "95FF0F1F47BE4D16FD687E3A0DBA9E606A6EBBAE52B90AC337C53B7981EFB9DF"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "1",
+    "Success": true,
+    "AcceptedAttempt": 2,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 33771,
+        "IslandCells": 987,
+        "Areas": [
+          32784,
+          830,
+          157
+        ],
+        "Nuclei": [
+          [
+            22096,
+            38096,
+            35234,
+            43696
+          ],
+          [
+            70337,
+            62817,
+            71980
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "EB0F7B62F2A0EB95F0F05B8E01A433DEEDED427810502680DD9A199195253528"
+      },
+      {
+        "Attempt": 2,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 0,
+        "LandCells": 33160,
+        "IslandCells": 0,
+        "Areas": [
+          17085,
+          16075
+        ],
+        "Nuclei": [
+          [
+            11889,
+            17573
+          ],
+          [
+            71721,
+            48152
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "16831BD04C1B9ECF199D51726A9BA6F86823835CF13041CED039043294F4E35F"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "2",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 2,
+        "MainComponents": 2,
+        "IslandComponents": 0,
+        "LandCells": 32948,
+        "IslandCells": 0,
+        "Areas": [
+          21832,
+          11116
+        ],
+        "Nuclei": [
+          [
+            52854,
+            27610
+          ],
+          [
+            12645,
+            33460
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "4A557509E94321DD26E1045D4E18380B9ABD2944D837A2F4A578B50ECF850AD7"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "17",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 3,
+        "IslandComponents": 2,
+        "LandCells": 32918,
+        "IslandCells": 902,
+        "Areas": [
+          12847,
+          11304,
+          7865,
+          727,
+          175
+        ],
+        "Nuclei": [
+          [
+            62623,
+            43471,
+            57837,
+            48558
+          ],
+          [
+            14445,
+            30113,
+            43247,
+            22918
+          ],
+          [
+            255,
+            17031,
+            715
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            2
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "5DF9023E45E5159BE9CB6682878E7C263D6B62064613D311D8ECD7D96B3147E1"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "42",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 34751,
+        "IslandCells": 1206,
+        "Areas": [
+          21077,
+          12468,
+          1206
+        ],
+        "Nuclei": [
+          [
+            69806,
+            66135,
+            72172,
+            57058
+          ],
+          [
+            2401,
+            14832,
+            15985,
+            13176
+          ],
+          [
+            59246,
+            56909
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "D01F3ACEDF83A0863C07E3988C89013A675F0ACC96CEF2B72E37DE106579B6DB"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "8675309",
+    "Success": true,
+    "AcceptedAttempt": 5,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 32699,
+        "IslandCells": 315,
+        "Areas": [
+          32384,
+          160,
+          155
+        ],
+        "Nuclei": [
+          [
+            50039,
+            30481
+          ],
+          [
+            59488,
+            67588,
+            77139,
+            34363
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "BF677553E968C8428DA78692EC40F8BA58E5B864581C04482ABB7DBB5753921E"
+      },
+      {
+        "Attempt": 2,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 1,
+        "LandCells": 34254,
+        "IslandCells": 386,
+        "Areas": [
+          33868,
+          386
+        ],
+        "Nuclei": [
+          [
+            52037,
+            75661,
+            68769
+          ],
+          [
+            78271,
+            71784,
+            75127
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            2
+          ],
+          [
+            2
+          ]
+        ],
+        "SHA256": "BEE444BD46CA83E0E649CC38421B0A4CD9A3C2BDADEB4808A384092F6341ADF3"
+      },
+      {
+        "Attempt": 3,
+        "Success": false,
+        "InitialGroups": 3,
+        "MainComponents": 1,
+        "IslandComponents": 2,
+        "LandCells": 33546,
+        "IslandCells": 1106,
+        "Areas": [
+          32440,
+          592,
+          514
+        ],
+        "Nuclei": [
+          [
+            57888,
+            70729
+          ],
+          [
+            70901,
+            50528
+          ],
+          [
+            27369,
+            48945,
+            36971
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "13B22176C411402FA99E28D4250785853030186D4621FF71ABFAB2C2A3FE1F38"
+      },
+      {
+        "Attempt": 4,
+        "Success": false,
+        "InitialGroups": 2,
+        "MainComponents": 1,
+        "IslandComponents": 3,
+        "LandCells": 34872,
+        "IslandCells": 803,
+        "Areas": [
+          34069,
+          274,
+          268,
+          261
+        ],
+        "Nuclei": [
+          [
+            27924,
+            31223
+          ],
+          [
+            4554,
+            23805,
+            20953
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "95EA584F965AF90A6F9044FD0DF2A23DEF52526125BCB778655EEB3966E89451"
+      },
+      {
+        "Attempt": 5,
+        "Success": true,
+        "InitialGroups": 4,
+        "MainComponents": 2,
+        "IslandComponents": 1,
+        "LandCells": 34245,
+        "IslandCells": 630,
+        "Areas": [
+          18043,
+          15572,
+          630
+        ],
+        "Nuclei": [
+          [
+            66675,
+            67818
+          ],
+          [
+            71276,
+            52901
+          ],
+          [
+            2,
+            4465
+          ],
+          [
+            602,
+            12148,
+            11057,
+            1751
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            3
+          ],
+          [
+            3
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ],
+        "SHA256": "2548AF2165C6779719FD8BF23FC55DD814CEABB902730FFC2E750B43F359B75B"
+      }
+    ]
+  },
+  {
+    "Size": "Large",
+    "Seed": "-2026",
+    "Success": true,
+    "AcceptedAttempt": 1,
+    "Attempts": [
+      {
+        "Attempt": 1,
+        "Success": true,
+        "InitialGroups": 3,
+        "MainComponents": 3,
+        "IslandComponents": 1,
+        "LandCells": 32258,
+        "IslandCells": 210,
+        "Areas": [
+          13409,
+          11470,
+          7169,
+          210
+        ],
+        "Nuclei": [
+          [
+            21347,
+            18204,
+            1316
+          ],
+          [
+            27137,
+            44717
+          ],
+          [
+            76076,
+            49704
+          ]
+        ],
+        "FinalNucleusComponents": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "SHA256": "AAEDE76146D4723F4A53989C7BE9FA0B09049AD1EF312D4B34D11F1BBFB015D2"
+      }
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+Fixture,Size,View,GridBytes,FillBytes,ColorBytes,PublicationStable
+four-band-test-only,Small,LandAndOcean,1920000,2880000,1440000,true
+four-band-test-only,Small,Components,1920000,2880000,1440000,true
+four-band-test-only,Small,Coasts,1920000,2880000,1440000,true
+four-band-test-only,Medium,LandAndOcean,4320000,6480000,3240000,true
+four-band-test-only,Medium,Components,4320000,6480000,3240000,true
+four-band-test-only,Medium,Coasts,4320000,6480000,3240000,true
+four-band-test-only,Large,LandAndOcean,7680000,11520000,5760000,true
+four-band-test-only,Large,Components,7680000,11520000,5760000,true
+four-band-test-only,Large,Coasts,7680000,11520000,5760000,true

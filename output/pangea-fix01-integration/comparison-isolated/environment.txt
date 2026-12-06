@@ -1,0 +1,5 @@
+.NET 10.0.13
+Microsoft Windows 10.0.26300
+X64
+Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
+One paired generator measurement per case; first case warmed both; no peak-memory or threshold claim. Excludes prerequisites, metrics and replay. Baseline copy uses delegate bridges for unchanged internal noise/labeling. Production has direct calls.

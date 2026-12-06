@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
+    <Compile Include="../../engine/worldgen/layers/landmass/shared/LandmassConnectivity.cs" Link="shared/LandmassConnectivity.cs" />
+    <Compile Include="../../engine/worldgen/layers/tectonics/generation/PeriodicTectonicNoise.cs" Link="shared/PeriodicTectonicNoise.cs" />
+    <Compile Include="../../game/rendering/LegacyBitmapFont.cs" Link="diagnostics/LegacyBitmapFont.cs" />
+    <Compile Include="../../tests/worldgen/landmass/ContinentsShapeMeasurements.cs" Link="diagnostics/ContinentsShapeMeasurements.cs" />
+  </ItemGroup>
+</Project>

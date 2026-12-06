@@ -1,0 +1,10 @@
+Size,Case,Instances,DrawAndFinishMs
+Small,MinimumZoom,326,55.700
+Small,MaximumZoom,2,0.321
+Small,NormalZoom,2,0.402
+Medium,MinimumZoom,218,71.262
+Medium,MaximumZoom,2,0.518
+Medium,NormalZoom,2,0.559
+Large,MinimumZoom,164,112.882
+Large,MaximumZoom,2,0.864
+Large,NormalZoom,2,0.900

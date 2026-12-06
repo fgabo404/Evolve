@@ -1,0 +1,8 @@
+Version=v0.0.61
+GPU=NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2
+GL=3.3.0 NVIDIA 592.00
+Runtime=.NET 10.0.13
+NativeInputVerified=false
+DPI=offscreen framebuffer simulation
+Memory=whole diagnostic host after forced GC, includes reflection/report/runtime caches; not physical GPU release
+Timings=one warm draw then one CPU wall-clock Draw+glFinish, includes read-only Synchronize; not statistical performance acceptance

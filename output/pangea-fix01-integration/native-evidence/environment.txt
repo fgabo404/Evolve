@@ -1,0 +1,6 @@
+GPU=NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2
+GL=3.3.0 NVIDIA 592.00
+EvolveWindowEventLoop=true
+NativeOpenGL=true
+OffscreenFramebuffer=true
+ManualInputOrDpiAcceptance=false

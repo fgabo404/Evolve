@@ -1,0 +1,10 @@
+{
+  "ClearanceWeight": 1.35,
+  "SpaceWeight": 0.65,
+  "EstimatedRadiusMultiplier": 1.7,
+  "SpaceBudgetMultiplier": 1.5,
+  "CandidateShortlist": 32,
+  "MaximumOperations": 96,
+  "MaximumIslandAttempts": 3,
+  "ReserveClearanceBoost": 1
+}
