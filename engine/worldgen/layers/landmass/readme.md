@@ -8,7 +8,7 @@ MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
 OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
 FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
-Continents, subsequently formally owner-accepted. The first C3 implementation was visually rejected and reverted to v0.0.63. The v0.0.64 replacement uses continuous ordered arc fields and is available for evaluation, with unresolved geographic shortcomings and no visual acceptance. The binary contract
+Continents, subsequently formally owner-accepted. The first C3 implementation was visually rejected and reverted to v0.0.63; Archipelagos awaits a new design. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -33,13 +33,13 @@ does not remove Tectonics' legacy-reader compatibility or change its contracts.
 Normal current Tectonics publication contains schema 2/features 31.
 
 The existing WorldType switch invokes PangeaGenerator for Pangea and
-ContinentsGenerator for Continents, and the new ArchipelagosGenerator for
-Archipelagos. RealEarth returns LayerExecutionResult.Failed, never synthetic geography. Request
+ContinentsGenerator for Continents. The other two branches return
+LayerExecutionResult.Failed, never synthetic geography. Request
 enums remain validated by definitions. Argument/stage errors are explicit;
 malformed prerequisites return failure diagnostics. WG-CORE alone owns execution,
 publication, progress, exceptions/retry, rebuild and invalidation. No orchestrator,
 context mutator, PRNG algorithm or simulation dependency is added. The supplied
-GenerationLayerInputs.Random is the only source of the generators' substream seeds;
+GenerationLayerInputs.Random is the only source of either generator's substream seeds;
 unavailable branches consume no random words.
 
 ## LandmassData immutable contract
@@ -278,8 +278,7 @@ returns the same immutable LayerData<int> candidate as Pangea. Only the existing
 LandmassLayer switch selects it; only CORE publishes it. Complete R/M/Influence/
 Mantle and the request-matched Grid remain prerequisites. Laboratory changes
 only its real-generator capability guard and reuses all existing views/resources.
-At the C2 delivery, Archipelagos, RealEarth and later layers remained unavailable.
-The following continuous-field C3 record supersedes Archipelagos availability only.
+Archipelagos, RealEarth and later layers remain unavailable.
 
 ### Main-continent criterion
 
@@ -387,81 +386,3 @@ compact, reach polar edges, wrap the map or enclose water. Natural unions can
 collapse all groups and cause bounded retries; all rejected cases are retained
 in local evidence. A sampled matrix does not prove success for every Int64 seed.
 No elevation, depths, continents naming, active game, saves or C3 is implemented.
-
-## New C3: continuous tectonic arc fields (v0.0.64)
-
-This replacement starts from the clean revert 0fbf441aef125e0dc47b1b41e88b44cd9279c7f3.
-It does not recover the rejected island-growth generator. It reuses accepted
-Grid centers/neighbors, LandmassConnectivity, the existing periodic noise primitive,
-and the unchanged immutable LandmassData codec. It is an experimental delivery
-for architectural and owner visual evaluation, not an accepted geographic result.
-
-- ArchipelagosGenerator validates inputs, builds whole fields, selects a density
-  threshold, and returns the existing checked LayerData<int> candidate.
-- ArchipelagosProfile centralizes all controls. The 4-8 families, 20-60 islands
-  and 8% individual share are reported references, never recovery or acceptance gates.
-- TectonicArcField isolates the necessary ordered-geometry and integration work.
-  It reconstructs actual shared hex sides, groups by plate pair, and follows exact
-  shared polygon vertices. Integer corner keys derive from accepted Grid centers;
-  they are not a second cell topology. Each unit-length trail contains only real
-  boundary edges. Convergent/Mixed edges with convergence >= 0.15 are the sources.
-  Other real edges can connect the trajectory but do not originate formation.
-
-Selected trails are unwrapped with Grid's exact horizontal period. Closed trails
-use periodic convergence smoothing and tangents. Quadrature samples integrate
-anisotropic Gaussian kernels along the whole ordered trajectory; samples are not
-island nuclei. The transverse envelope falls off smoothly; a C1 taper from three
-to four normalized radii makes the finite support continuous, without a rigid
-land/ocean mask. Convergence controls amplitude; width varies with multiscale
-noise and local bending. Longitudinal and transverse noise create concentrations
-and depressions inside each common arc field. Signed signals are integrated per
-arc before positive-part squaring, then arc fields sum with natural overlaps.
-
-Periodic two-channel deformation warps evaluation coordinates. Real compression,
-extension, shear, Mantle potential/flow/vertical and plate motion bias the field;
-each channel is normalized by its own maximum magnitude (motion by maximum plate
-speed). A shared smooth coastal-depression factor is applied before thresholding.
-There are no island seed lists, patch growth, ocean exclusion barriers, filler
-islands or post-generation cuts. CORE supplies the only deterministic stream and
-owns all publication, retries, errors, progress and suffix rebuilding.
-
-Each attempt consumes two stage-stream words: one field seed and one coverage
-choice. Derived arc seeds use fixed arithmetic/channel salts, not another PRNG.
-A threshold selects a whole combined field at 35-40% land. Zero positive support
-or incompatible density ties reject the complete candidate. Recovery is bounded
-to three attempts and never enforces island count, grouping or size quotas.
-This is not a frozen numerical profile or a cross-runtime compatibility promise.
-
-### Current parameters
-
-All are defaults in ArchipelagosProfile; these are the tested experimental values:
-
-| Controls | Values |
-| --- | --- |
-| Land fraction / attempts / maximum trails | 0.35-0.40 / 3 / 32 |
-| Minimum convergence / contrast / convergent length divided by Rows | 0.15 / 0.65 / 0.04 |
-| Trail selection spread / intensity / length weights | 1 / 1 / 1 |
-| Sampling / convergence smoothing / tangent smoothing, relative to Rows | 0.01 / 0.025 / 0.025 |
-| Longitudinal / regional scales relative to Rows; regional mix | 0.18 / 0.12 / 0.6 |
-| Transverse frequency ratio / longitudinal contrast / formation bias | 3 / 4 / -0.15 |
-| Width divided by Rows / width variation / curvature-width weight | 0.08 / 0.65 / 0.3 |
-| Along-kernel sigma divided by Rows | 0.02 |
-| Deformation divided by Rows / frequency | 0.025 / 6 |
-| Coast frequency / weight / bias | 28 / 0.8 / 0.15 |
-| Compression / extension / shear weights | 0.25 / 0.15 / 0.1 |
-| Mantle potential / flow / vertical weights; motion weight | 0.2 / 0.15 / 0.3; 0.1 |
-
-### Geographic limitation
-
-The method preserves coverage and genuine tectonic field support but still forms
-continental-size connected unions and excessive tiny components. Broad overlapping
-arc fields required for 35-40% coverage reconnect concentrations; deeper negative
-depressions can instead leave insufficient positive area. Proximity to real sources
-and successful technical checks do not establish coherent Caribbean/Indonesia-like
-archipelagos. The requested absence of continental identity is not achieved.
-No numerical quota workaround is proposed. The final matrix reports arc progression,
-transverse support, tangent alignment, shape distributions and open-ocean metrics
-for architectural review; none constitutes owner aesthetic approval.
-
-See the single [roadmap](roadmap.md) for measured results, observations and acceptance
-status. C4/D, RealEarth and all subsequent geographic layers remain unimplemented.

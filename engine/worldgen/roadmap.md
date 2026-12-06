@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Continents C2 formally owner-accepted. The first Archipelagos C3 implementation was visually rejected and reverted. v0.0.64 implements a new continuous-arc replacement for evaluation; geographic shortcomings remain and owner visual acceptance is pending before independent audit. C4/D are not started.
+**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Continents C2 formally owner-accepted. The first Archipelagos C3 implementation was visually rejected and reverted; C3 awaits a new design.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal

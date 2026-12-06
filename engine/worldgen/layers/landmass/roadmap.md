@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. The first C3 Archipelagos implementation was visually rejected and reverted. A new continuous-arc replacement is implemented experimentally at v0.0.64; geographic shortcomings remain, pending architectural and owner visual review before independent audit. C3 is not accepted. C4/D are not started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. The first C3 Archipelagos implementation was visually rejected and reverted; C3 awaits a new design. C4/D are not started.
 
 **Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
 are formally accepted in the C2 authorization. Historical delivery evidence and
@@ -55,7 +55,7 @@ authorization formally accepts both corrections at baseline v0.0.59 /
 - [ ] **WG-02-C — Individual generation**
   - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [x] **C2 — Continents: formally owner-accepted.** Between two and four main landmasses.
-  - [ ] **C3 — Archipelagos:** new continuous-arc implementation delivered for evaluation, with geographic shortcomings; no visual acceptance or independent audit yet. The first implementation remains rejected and reverted.
+  - [ ] **C3 — Archipelagos:** first implementation visually rejected and reverted; new design pending.
   - [ ] **C4 — Extensibility for future world types.**
 - [ ] **WG-02-D — Validation and final closure.**
 
@@ -1036,205 +1036,22 @@ checkout. Hash comparison used tests/worldgen/landmass/pangea-fix01.csv and the
 preserved output/continents-c2/headless-verified/continents-measurements.csv.
 No new C3 generator, experimental variation or graphical capture was executed.
 
-## New WG-02-C3: continuous tectonic arc-field delivery
+## Second C3 rejection and compression-guided experiment
 
-Authorized base: v0.0.63 / 0fbf441aef125e0dc47b1b41e88b44cd9279c7f3,
-revert(worldgen): remove rejected archipelagos generator. This is a fresh method,
-not recovery/adaptation of the visually rejected generator. The owner explicitly
-authorizes one integrated implementation and visual evaluation at v0.0.64.
-Commit: feat(worldgen): generate archipelagos from continuous tectonic arc fields.
-The complete publication SHA is delivered externally and available in Git history.
-No merge, C4, D, RealEarth, elevation or pending-observation fix is included.
+The owner visually rejects continuous-field v0.0.64 /
+32805b85af40878918f2ff0987f0e447a35e161b: 132-249 land components,
+continental-size unions and weak compression sensitivity (two changed land/ocean
+classifications in the reported ablation, versus 1,338 for deformation).
+The normal revert restores the clean v0.0.63 production baseline. Its components,
+tests, integration and temporary evidence are removed; history remains in Git.
+Commit: revert(worldgen): remove rejected continuous archipelago fields.
+The explicit owner instruction restores v0.0.63 without a version increment.
 
-### Implementation and scope
-
-The three new production files are archipelagos/ArchipelagosGenerator.cs,
-archipelagos/ArchipelagosProfile.cs and archipelagos/TectonicArcField.cs. The last
-isolates necessary ordered-trajectory reconstruction/integration, not an island
-generator framework. Shared LandmassNoise gains only a separate periodic
-ArcDeformation entry; accepted Pangea/Continents bodies are unchanged.
-LandmassLayer dispatch and LaboratorySession capability guard enable real
-Archipelagos through existing CORE contracts and existing Laboratory views.
-LandmassData, Grid, Tectonics, CORE, frozen profiles and retained vectors are unchanged.
-
-Actual plate-pair boundary sides are followed through exact shared corner
-vertices derived from Grid geometry, with cylindrical unwrapping. Formation is
-sourced only by real convergent/Mixed edges. Nonconvergent real edges may connect
-a trail but have zero source intensity. Smoothed real convergence, ordered
-longitudinal position, transverse falloff, local tangent/bending, variable width,
-periodic multiscale deformation and real dynamics channels produce whole-arc
-fields. Quadrature nodes integrate trajectories; they are not independent island
-nuclei. Signed concentrations/depressions combine before positive formation;
-a smooth common coastal factor precedes the single global coverage threshold.
-No filler islands, patch growth, forced ocean barriers, post-generation cutting,
-or numerical island-count/maximum-share acceptance gates exist.
-
-The [module guide](readme.md) records every tested profile default and the exact
-construction responsibilities. The profile is experimental, not numerically
-frozen. Thirty cases use ten signed seeds across Small/Medium/Large. Every
-technical matrix case also independently checks maximal topology and repeats
-execution after CORE rebuild, preserving preceding and historical publications.
-Read-only reflection inspects the real private construction scratch and verifies
-its entire candidate equals the actual published result; no public mutator or
-second generation implementation is introduced.
-
-### Measured geographic outcome: objective not achieved
-
-| Size | Land coverage | Independent land components | Largest component / all land | Real source trails |
-| --- | --- | --- | --- | --- |
-| Small | 35.375-39.205% | 132-196 | 19.63-69.49% | 15-23 |
-| Medium | 35.964444-39.22% | 144-221 | 19.56-55.16% | 16-26 |
-| Large | 35.04375-39.99125% | 182-249 | 11.78-64.41% | 18-26 |
-
-The 20-60 islands and 8% size references are exceeded in all thirty cases.
-Source-trail counts are not a demonstrated count of coherent geographic families;
-no claim of 4-8 archipelago groups is made. These references remain soft; no
-artificial mechanism is added to force them. More importantly, the fundamental
-absence of continental identity is NOT achieved. No sampled world is declared
-globally satisfactory or owner-approved. Medium/0 has a smaller largest share
-than Small/-2026, but still exceeds the intended structure.
-
-The structural report measures 622 ordered source trails. Mean occupied
-longitudinal-bin fraction is 0.9200 and mean longest occupied run / bins is 0.8642;
-these are diagnostic bins, not proof of geological continuity. For 2,199 islands
-of at least eight cells, unweighted mean squared principal-axis/tangent alignment
-is 0.7516. Planar cuts are flagged as ambiguous when every column is occupied.
-Across worlds, 49.36-68.86% of land lies within two local kernel widths; average
-normalized transverse distance ranges 1.5070-2.0061. Thus source support and some
-orientation exist, but do not establish the requested geographic archipelagos.
-Largest ocean components contain 81.09-97.34% of water and maximum ocean-interior
-neighbor distances are 14-50 cells. Shape JSON includes per-island sizes,
-compactness, outline/hull ratios, elongation and coastal counts without invented
-acceptance thresholds or claims of physical realism.
-
-Broad overlapping fields needed for 35-40% coverage reconnect concentrations;
-near-zero thresholds and the shared coastal factor leave numerous tiny fragments.
-Deepening formation depressions in an earlier five-case study rejected all five
-complete candidates for insufficient positive coverage. Those failed outcomes,
-profiles and preliminary studies remain local; no quota-completing islands hide
-them. The early scratch-coordinate study had mismatched pre-recovery diagnostics
-and is not final evidence; verified reports explicitly bind scratch to publication.
-
-Ten controlled ablations retain complete outcomes. In Small/0, removing motion
-changes 7,513 density values but zero final classifications. Compression/extension/
-shear/potential/flow/vertical change 2/4/2/4/2/2 classifications respectively.
-Curvature removal produces a bounded coverage failure. Deformation removal
-changes 1,338 classifications; removing longitudinal depressions changes 7,471.
-These demonstrate field dependence and its limitations, not successful formation.
-
-### Time and managed allocations
-
-The verified suite runs its matrix serially after one Small/0 warm-up. Timing
-covers production CORE RunNext plus its validation/publication; diagnostics, BFS,
-replay and report serialization are outside the measurement. Current-thread
-allocation includes CORE and Stopwatch instrumentation, not retained or peak
-memory. Results are one observation per world, not universal thresholds:
-
-| Size (10 cases) | Mean / min-max milliseconds | Mean allocated bytes | Allocation min-max bytes | Total attempts |
-| --- | --- | --- | --- | --- |
-| Small | 215.893 / 177.216-345.877 | 20,899,630.4 | 17,526,784-31,453,584 | 12 |
-| Medium | 470.799 / 365.983-629.777 | 33,126,538.4 | 26,286,008-41,885,688 | 14 |
-| Large | 875.654 / 749.317-1,381.140 | 44,686,834.4 | 41,505,272-63,066,216 | 11 |
-
-Thirty successful outputs required 37 complete attempts, with seven coverage
-rejections and at most two attempts in the sampled worlds; the configured cap is
-three. Replay and the ten ablations are separate from this count. Environment:
-Windows 10.0.26300, X64, .NET SDK 10.0.402/runtime 10.0.13, processor identifier
-Intel64 Family 6 Model 154 Stepping 3 GenuineIntel, 16 logical processors exposed.
-WMI processor-name access was unavailable. No peak memory or hardware-independent
-performance claim is made. Exploratory/capture-host timings are not benchmark evidence.
-
-### Native evidence and visual limitations
-
-Ignored output/archipelagos-c3/native-gallery contains thirty actual OpenGL
-Laboratory captures: seeds 0/17 at each size, five existing views per world.
-The local host reuses accepted C2 capture infrastructure, runs the actual
-EvolveWindow event loop, generates Grid/Tectonics/Landmasses manually via the
-production session, and compares the full publication hash to the headless matrix.
-It checks canonical selection, zoom, unchanged publication/buffer identities on
-view changes, menu return and production renderer disposal at close. It does not
-inject geography. GPU: NVIDIA GeForce RTX 3050 Laptop GPU, OpenGL 3.3.0 NVIDIA 592.00.
-
-The five source/field/final comparisons in final-comparisons contain fifteen
-separate diagnostic plots using actual Grid geometry and the exact replayed
-candidate. They are NOT native UI captures; the formation-density display uses a
-logarithmic color scale for legibility and is not elevation. Four worlds overlap
-the native sample. Thirty native plus fifteen diagnostic images are final evidence;
-eleven unfavorable preliminary maps remain, with redundant exploratory PNGs removed.
-CSV/profile/failure evidence is retained. No evidence images or tools enter Git.
-
-The six native final land views and representative field/source/selection views
-were inspected. Continental unions and tiny fragments remain visible. Minimum-zoom
-Grid lines reduce readability in Large; existing INFO-01 is not resolved. Native
-mouse/keyboard, DPI, minimizing/restoring, physical GPU memory release and owner
-esthetic acceptance are not asserted by this programmatic offscreen check.
-
-### Acceptance and retained observations
-
-C3 remains open: implemented for evaluation with a documented geographic failure,
-not formally accepted. Architecture and owner visual review precede any independent
-audit request. MINOR-03, MINOR-04, INFO-01, INFO-02 and C2 INFO-04 remain pending
-with the exact dispositions recorded above. Pangea, FIX01 and Continents acceptance
-and fingerprints are unchanged. The mandatory final cleanup policy remains in
-force after WG-02-D acceptance. No following increment is started.
-### Executed verification
-
-| Verification | Actual result |
-| --- | --- |
-| Landmass | 26/26 technical groups PASS; 30 new field worlds and immutable rebuild/replay; all original C1/C2 checks retained. Geographic shortcomings above remain open. |
-| Accepted output preservation | 34/34 Pangea FIX01 and 30/30 Continents SHA-256 values match original retained references exactly. |
-| Tectonics / Laboratory / menu | 38/38, 35/35 and 16/16 PASS. |
-| Grid | V01-V06 PASS; 145,000 cells; 1,160,000 independent geometry BFS and 1,160,000 Grid API BFS comparisons; ten real integration groups retained. V07 performance is unchanged and was not rerun. |
-| Mantle binary audit | 15/15 original buffers, 60/60 bindings, 2,900,000 complete float words and 29 source fingerprints PASS; no regeneration. |
-| Solution Debug / Release | Nine projects, zero warnings/errors; Game informational version v0.0.64 in both. |
-| Native Laboratory | 30/30 captures/checks, six actual worlds; full hashes equal headless publications. Programmatic offscreen evidence, not manual owner acceptance. |
-| Protected source | CORE, Grid, Tectonics, LandmassData, Pangea, Continents, definitions, State/Saves and EvolveWindow identical to the clean baseline. |
-
-Reports, environment, exact commands, hashes and local capture/inspection source
-are in ignored output/archipelagos-c3/. Failed preliminary ablation assertions
-were investigated, not silently presented as passing runs: motion affects the
-field but not Small/0 membership, now explicitly measured. Earlier intermediate
-reports are not the verified final matrix. Final evidence uses verified/ and
-landmass-verified.log. Final serial generation timings precede the other heavy
-regression/capture processes.
-
-Commands actually executed from the repository root (use new report destinations
-for repetition and restore the solution first on a clean checkout):
-
-```powershell
-dotnet build .\Evolve.sln --configuration Release --no-restore
-dotnet build .\Evolve.sln --configuration Debug --no-restore
-dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build --no-restore -- --report .\output\archipelagos-c3\verified
-dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build --no-restore
-dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build --no-restore
-dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
-dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
-dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build --no-restore -- .\tests\worldgen\tectonics .\output\archipelagos-c3\mantle-audit
-git diff --check
-```
-
-Current changed-file inventory: root README.md/VERSION; LandmassLayer.cs,
-shared/LandmassNoise.cs, the three archipelagos/ source files and Landmass
-readme.md/roadmap.md; engine/worldgen/roadmap.md; LaboratorySession.cs and the
-Laboratory guide; LaboratoryCheckEntryPoint.cs, LaboratoryLandmassChecks.cs and
-their test guide; tests/readme.md; LandmassCheckEntryPoint.cs,
-LandmassContractChecks.cs, the new ArchipelagosGenerationChecks.cs and the
-Landmass test guide. No project, binary/vector/manifest, menu, renderer or window
-source changes are included. Publication remains only origin/world-landmass.
-Additional read-only field inspection confirms near-zero thresholds in five
-representative worlds: Small/0 threshold 3.796438590365157e-9 versus maximum
-density 0.1329763151695805; Large/0 threshold 1.4765975870320754e-9 versus
-0.302194597751317. Respectively 7,075 of 7,513 and 31,993 of 33,470 positive
-cells are admitted. Weak field tails can therefore join strong concentrations.
-A final joint exploratory profile (CoastBias=0.6, FormationBias=0.15,
-WidthFraction=0.065; all other controls unchanged) reduces five sampled worlds
-to 45-71 components but leaves largest shares of 38.83-77.85%. It is not adopted:
-changing three parameters together does not isolate causal contributions, and
-meeting island-count references more closely does not solve continental identity.
-Its CSV/profile/structure evidence remains in output/archipelagos-c3/positive-area/;
-no extra images were generated. No further calibration or alternative method is
-presented as approved.
-
-Final documentation validation: all 59 Markdown documents, 387 relative links
-and 52 heading links checked, with no missing paths/anchors. Whitespace checks
-pass. No claim of independent audit or owner acceptance is made.
+A new compression-guided connected-growth strategy is authorized only as an
+isolated local experiment. It must use published compression and real convergent
+sources, with noise secondary; no global density selection, filler islands,
+post-growth cuts or artificial ocean barriers. The owner-specified case is
+Small/-1560842622393740912. Results must be visually reviewed before any production
+integration or v0.0.64 publication. Archipelagos remains unavailable in production.
+C3 is not accepted; C4/D are not started. All pending observations and the final
+WG-02 cleanup policy remain unchanged. Pangea/FIX01 and Continents are preserved.
