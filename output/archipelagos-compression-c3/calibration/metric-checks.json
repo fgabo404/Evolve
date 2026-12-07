@@ -8,27 +8,35 @@
     "PeriodicSamplingMaximumError": 5.551115123125783E-16,
     "Coefficients": [
       {
-        "Profile": "moderate",
-        "DirectedEdges": 119200,
-        "DirectedSeamEdges": 398,
-        "Minimum": 0.33476269968451056,
-        "Maximum": 3.570973455661297,
-        "TransientCoefficientBytes": 960000
-      },
-      {
-        "Profile": "high",
-        "DirectedEdges": 119200,
-        "DirectedSeamEdges": 398,
-        "Minimum": 0.18836134892259143,
-        "Maximum": 5.0784235478757065,
-        "TransientCoefficientBytes": 960000
-      },
-      {
         "Profile": "very-high",
         "DirectedEdges": 119200,
         "DirectedSeamEdges": 398,
         "Minimum": 0.175,
         "Maximum": 7.238095918280219,
+        "TransientCoefficientBytes": 960000
+      },
+      {
+        "Profile": "variant-a",
+        "DirectedEdges": 119200,
+        "DirectedSeamEdges": 398,
+        "Minimum": 0.175,
+        "Maximum": 7.695941153786076,
+        "TransientCoefficientBytes": 960000
+      },
+      {
+        "Profile": "variant-b",
+        "DirectedEdges": 119200,
+        "DirectedSeamEdges": 398,
+        "Minimum": 0.175,
+        "Maximum": 7.931281814050628,
+        "TransientCoefficientBytes": 960000
+      },
+      {
+        "Profile": "variant-c",
+        "DirectedEdges": 119200,
+        "DirectedSeamEdges": 398,
+        "Minimum": 0.175,
+        "Maximum": 8.170814817828692,
         "TransientCoefficientBytes": 960000
       }
     ]
@@ -42,27 +50,35 @@
     "PeriodicSamplingMaximumError": 5.551115123125783E-16,
     "Coefficients": [
       {
-        "Profile": "moderate",
-        "DirectedEdges": 268800,
-        "DirectedSeamEdges": 598,
-        "Minimum": 0.33534025533187933,
-        "Maximum": 3.585215774858005,
-        "TransientCoefficientBytes": 2160000
-      },
-      {
-        "Profile": "high",
-        "DirectedEdges": 268800,
-        "DirectedSeamEdges": 598,
-        "Minimum": 0.17529349917171377,
-        "Maximum": 4.973237875679064,
-        "TransientCoefficientBytes": 2160000
-      },
-      {
         "Profile": "very-high",
         "DirectedEdges": 268800,
         "DirectedSeamEdges": 598,
         "Minimum": 0.175,
         "Maximum": 7.2213031006776625,
+        "TransientCoefficientBytes": 2160000
+      },
+      {
+        "Profile": "variant-a",
+        "DirectedEdges": 268800,
+        "DirectedSeamEdges": 598,
+        "Minimum": 0.175,
+        "Maximum": 7.692540961699406,
+        "TransientCoefficientBytes": 2160000
+      },
+      {
+        "Profile": "variant-b",
+        "DirectedEdges": 268800,
+        "DirectedSeamEdges": 598,
+        "Minimum": 0.175,
+        "Maximum": 7.93853876977502,
+        "TransientCoefficientBytes": 2160000
+      },
+      {
+        "Profile": "variant-c",
+        "DirectedEdges": 268800,
+        "DirectedSeamEdges": 598,
+        "Minimum": 0.175,
+        "Maximum": 8.191679934100897,
         "TransientCoefficientBytes": 2160000
       }
     ]
@@ -76,27 +92,35 @@
     "PeriodicSamplingMaximumError": 5.551115123125783E-16,
     "Coefficients": [
       {
-        "Profile": "moderate",
-        "DirectedEdges": 478400,
-        "DirectedSeamEdges": 798,
-        "Minimum": 0.3374401214298535,
-        "Maximum": 3.5368775419319367,
-        "TransientCoefficientBytes": 3840000
-      },
-      {
-        "Profile": "high",
-        "DirectedEdges": 478400,
-        "DirectedSeamEdges": 798,
-        "Minimum": 0.17610038800152447,
-        "Maximum": 5.207589478859869,
-        "TransientCoefficientBytes": 3840000
-      },
-      {
         "Profile": "very-high",
         "DirectedEdges": 478400,
         "DirectedSeamEdges": 798,
         "Minimum": 0.175,
         "Maximum": 7.514832468331037,
+        "TransientCoefficientBytes": 3840000
+      },
+      {
+        "Profile": "variant-a",
+        "DirectedEdges": 478400,
+        "DirectedSeamEdges": 798,
+        "Minimum": 0.175,
+        "Maximum": 8.047237852442418,
+        "TransientCoefficientBytes": 3840000
+      },
+      {
+        "Profile": "variant-b",
+        "DirectedEdges": 478400,
+        "DirectedSeamEdges": 798,
+        "Minimum": 0.175,
+        "Maximum": 8.320739908815384,
+        "TransientCoefficientBytes": 3840000
+      },
+      {
+        "Profile": "variant-c",
+        "DirectedEdges": 478400,
+        "DirectedSeamEdges": 798,
+        "Minimum": 0.175,
+        "Maximum": 8.602404961396674,
         "TransientCoefficientBytes": 3840000
       }
     ]

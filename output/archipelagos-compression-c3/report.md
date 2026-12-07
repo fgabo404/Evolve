@@ -1,179 +1,181 @@
-# Archipelagos: multiscale connected-growth fracturing
+# Archipelagos: fine fracturing intensity calibration
 
-Experimental delivery based on v0.0.63 / f106f0a62a3208afa763730b6f2da1358dbb914d.
-Coastal remains the reference/default. No intensity is selected or integrated;
-architectural/owner visual selection is pending. Production, accepted generators,
-CORE, Grid, Tectonics, LandmassData and VERSION are unchanged.
+Experimental work on world-landmass, v0.0.63, based on
+f0c50f9c0bab4faa441674a6928781378302ca76. Production, VERSION, accepted
+generators, CORE, Grid, Tectonics and LandmassData remain unchanged. No variant
+is selected, integrated or submitted for independent audit.
 
-## Metric investigation and method
+## Isolated parameters and evaluation
 
-A constant-cost six-neighbor front has hexagonal graph-distance level sets.
-The actual Grid ring oracle gives maximum/minimum Euclidean radius 1.15470,
-matching 2/sqrt(3), on all three sizes. This explains a polygonal tendency,
-not every coastline feature. Raising high-frequency noise alone does not change
-that underlying graph metric. [Metric evidence](calibration/metric-checks.json)
-also checks positive reciprocal edge costs, east/west seam reciprocity, periodic
-sampling and the real prospective-topology validator.
+Only DeformationStrength changes: reference Very-high 1.60; A 1.70 (+6.25%);
+B 1.75 (+9.375%); C 1.80 (+12.5%). These are parameter changes, not measured
+percentages of geographic fragmentation. [Exact profiles](calibration/profiles.json)
+and [definitions](archipelagos/CalibrationProfiles.cs) are reproducible.
+Coastal remains accessible for historical verification, not as a selected fine
+calibration candidate.
 
-[GrowthDeformation.cs](archipelagos/GrowthDeformation.cs) adapts costs for the
-existing hierarchical Dijkstra front. It does not warp rendered hexagons or move
-published cells. Primary nuclei, child hierarchy, compression coefficient 16,
-Coastal noise, seed/target draws, component cap and twelve-attempt ceiling remain.
+Other profile settings and generator/helper implementations are byte-identical to
+the base: compression cost 16, Coastal noise weight 2.5/fine mix .35, 20 parent
+groups, six children each, independent unequal budgets, natural mergers,
+component cap .10 of target land, coverage .35-.40 and twelve alternatives.
+No extra nuclei, ocean barriers, post-growth cuts or seed-specific fixes were
+introduced. Recovery was diagnosed, not changed.
 
-| Profile | Strength s | Coverage-valid worlds |
-| --- | --- | --- |
-| Coastal | 0, original code path | 15/15 |
-| Moderate | 0.65 | 15/15 |
-| High | 1.10 | 13/15 |
-| Very high | 1.60 | 14/15 |
+The existing coherent metric uses warp amplitude rows*.045*s with periodic
+frequencies 3/9; structural frequencies 5/13 with exp(2*s*field) clamped [.5,2.5];
+compression-gradient tangent with secondary frequency-7 angular variation;
+tensor eigenvalues exp(+/-.9*s); edge length clamped [.35,3.5]. Geometry/CellIds
+are untouched. Reciprocal coefficients are built once per generation and reused
+across budget alternatives (3,840,000 transient coefficient bytes on Large).
+Epoch searches and incremental clearance preserve the existing optimization.
 
-Warp displacement uses amplitude rows*0.045*s and periodic fields at base
-frequencies 3/9, weights 0.65/0.35. Intermediate structural costs use warped
-samples at 5/13, weights 0.65/0.35, with exp(2*s*field) clamped to [0.5,2.5].
-Directional tensors follow the tangent of the real compression gradient, rotated
-by 0.5*s times a frequency-7 field; flat gradients use a coherent frequency-4
-orientation. Tensor eigenvalues are exp(-0.9*s) and exp(0.9*s). The edge uses the
-endpoint-average tensor on the warped physical displacement, divided by sqrt(3)
-and clamped to [0.35,3.5], multiplied by the geometric mean structural cost.
-Exact salts, formulas and controls are in source and [profiles](calibration/profiles.json).
-Every edge stays finite and positive; no cell is made ineligible by deformation.
+First nine cases: all three sizes with seeds -1560842622393740912, 17 and -1.
+Then fifteen: the same sizes adding seeds 0 and 42. All 36 initial logical rows
+match their full-evaluation repeats exactly, excluding time/allocation samples.
 
-Coefficients are computed once per generation and reused across budgets; Large
-uses 3,840,000 transient coefficient bytes. Incremental clearance, search epochs,
-early component-cap rejection and CORE ownership remain. There is no new topology,
-PRNG, per-frame work, persistent geographic cache or quota-completion seed system.
+| Intensity | Initial valid | Full valid | Mean ms | Mean allocated MB | Mean attempts |
+| --- | --- | --- | --- | --- | --- |
+| 1.60 | 8/9 | 14/15 | 1003.53 | 68.59 | 2.47 |
+| 1.70 | 8/9 | 14/15 | 1102.19 | 74.92 | 3.13 |
+| 1.75 | 8/9 | 13/15 | 1343.09 | 89.26 | 4.00 |
+| 1.80 | 9/9 | 15/15 | 1098.84 | 71.88 | 2.67 |
 
-## Perforations and connectedness
+Complete outcomes, including failures: [metrics](calibration/metrics.csv),
+[structures/budget trials](calibration/structure.json), [summary](alternatives.csv)
+and [failed-candidate subset](unfavorable-trials.json). The latter is a convenience
+JSON subset; structure.json retains the original full-precision serialization.
 
-An initial unguarded pilot produced small enclosed ocean cells (including 2-16
-enclosures in displayed test cases) and was rejected. Its redundant images/builds
-are not retained. The final [prospective validator](archipelagos/ProspectiveOceanTopology.cs)
-checks a whole uncommitted proposal using local boundary arcs and temporary land
-connectivity. Distinct components may join naturally; a proposal leaving a new
-closed ocean cycle is rejected as a whole. A transient enclosure filled by cells
-already in that same proposal is allowed. No published land is cut, no ocean ring
-is reserved, and no extra cells fill holes after growth. Missing polar neighbors
-remain missing; polar-connected water pockets are distinguished from enclosed
-perforations. Independent complete ocean-component measurements find zero enclosed
-perforations in all 45 deformed candidates, including the rejected coverage cases.
-Interior/seam ring, complete ring-plus-center and natural-merger oracles passed.
-Coastal remains unchanged and retains its existing enclosed-water components.
-
-## All fifteen worlds and unfavorable outcomes
-
-Small/Medium/Large each use seeds -1560842622393740912, 0, 17, -1 and 42.
-All fifteen Coastal hashes match [the frozen reference](coastal-hashes.csv),
-and all 60 timed replays match their corresponding complete candidates.
-[Complete metrics](calibration/metrics.csv), [summary](alternatives.csv),
-[structures and budget trials](calibration/structure.json), and
-[failed candidates](unfavorable-trials.json) preserve all outcomes.
-
-Means over all fifteen cases per profile, INCLUDING rejected diagnostics:
-
-| Metric | Coastal | Moderate | High | Very high |
+| Diagnostic mean over all fifteen, INCLUDING failures | 1.60 | 1.70 | 1.75 | 1.80 |
 | --- | --- | --- | --- | --- |
-| Outline/hull ratio | 1.5095 | 1.5571 | 1.5859 | 1.6259 |
-| Compactness | 0.2551 | 0.2246 | 0.2086 | 0.1897 |
-| Hull deficit | 0.3041 | 0.3268 | 0.3461 | 0.3690 |
-| Thin-arm cell share | 0.00238 | 0.00497 | 0.00678 | 0.00879 |
-| Tiny components under 8 cells | 3.40 | 3.20 | 3.27 | 4.60 |
-| One-cell strait proxy | 115.73 | 123.13 | 148.80 | 147.47 |
-| Budget attempts | 1.67 | 2.13 | 3.53 | 2.47 |
-| Generator milliseconds | 600.71 | 794.74 | 1237.79 | 1001.23 |
-| Cumulative managed MB (decimal) | 43.63 | 54.89 | 85.41 | 68.50 |
+| Compactness | .189683 | .191234 | .187911 | .191581 |
+| Outline/hull ratio | 1.625882 | 1.630372 | 1.641046 | 1.631153 |
+| Hull deficit | .369027 | .368436 | .371655 | .361643 |
+| Thin-arm share | .008793 | .008390 | .008489 | .008873 |
+| Land components | 35.33 | 34.87 | 35.93 | 34.47 |
+| Components below eight cells | 4.60 | 4.40 | 3.93 | 4.00 |
+| Largest component / land | .107433 | .106846 | .107253 | .106892 |
+| One-cell strait proxy | 147.47 | 148.20 | 156.53 | 149.33 |
+| Compression enrichment | 2.645529 | 2.642037 | 2.646505 | 2.642637 |
+| Group purity | .515979 | .520539 | .512145 | .523605 |
+| Accepted contacts | 79.20 | 79.73 | 77.67 | 80.47 |
 
-Rejected: High Medium/42 = 34.988889%, High Large/-1 = 34.605%, and Very-high
-Large/-1 = 34.25625%. They exhaust twelve attempts and remain Failed/unpublished;
-red gallery panels show raw diagnostics, not accepted worlds. No retries, new
-seeds, budget relaxation or hidden repairs were added to conceal failures.
-Moderate is the only new intensity meeting coverage in every reference world.
-High/Very-high require further quality work before being viable for every case.
-Valid candidates retain 35-40% coverage and every candidate respects the original
-component-size cap. No extra algorithm is selected automatically.
+For the thirteen worlds valid at ALL four intensities, relative to 1.60:
+A compactness +0.67%, hull deficit +0.04%, thin arms -4.28%; B compactness
+-1.59%, hull deficit +1.46%, thin arms -4.25%; C compactness +0.81%, hull
+deficit -1.17%, thin arms +0.26%. This cohort excludes Medium/0 and Large/-1
+only for matched morphology comparison; complete tables retain their failures.
+No consistent approximately 10% improvement is demonstrated.
 
-Conditional compression ablations change more cells than deformation ablations
-in all fifteen worlds for each profile. Compression enrichment stays approximately
-2.44-2.77 across the new intensities. Ablations fix the selected budget alternative
-without re-search: compression removal suppresses local compression scoring/costs
-and gradient orientation but retains real convergent-source eligibility; deformation
-removal keeps Coastal noise and disables warp/tensor/structural costs. Their full
-coverage values, even invalid ones, remain in structure.json. This is model
-sensitivity, not an isolated physical causal percentage.
+## Failures and bounded-budget diagnosis
+
+| Case | Intensity | Coverage | Outcome |
+| --- | --- | --- | --- |
+| Medium/0 | 1.75 | 34.611111% | Failed, unpublished |
+| Large/-1 | 1.60 | 34.256250% | Failed, unpublished; unchanged reference |
+| Large/-1 | 1.70 | 34.213750% | Failed, unpublished |
+| Large/-1 | 1.75 | 34.692500% | Failed, unpublished |
+
+C reaches 35.147500% on Large/-1. This generic intensity result does not repair
+the frozen 1.60 recovery mechanism.
+
+[Original diagnosis](coverage-diagnostic.json): target 29,939 cells; result
+27,405; required minimum 28,000; deficit 595; unspent target budget 2,534.
+All 140 planned growths accepted some cells, but 28 accepted less than requested.
+All twelve alternatives fail (31.448750%-34.256250%). Best-trial largest
+component 2,990 respects cap 2,993. There are 21 prospective perforation
+rejections and 2,980 union rejections, not a causal decomposition.
+
+Source inspection confirms that rejected larger proposals try progressively
+smaller budgets; unused family budget carries into remaining planned children.
+After the last planned birth it can remain unspent: there is no final top-up
+phase. The cap, prospective topology validator and bounded birth search constrain
+completion. Counters do not isolate each constraint's contribution. No separate
+recovery experiment was run: diagnosis was authorized as an alternative to
+correction, preserving the reference results exactly.
 
 ## Interpretation and limitations
 
-Size quartiles use floor((n-1)*q). Outline/hull, compactness and hull deficit are
-area-weighted component descriptors with periodic-unwrapping/polar-edge limits.
-Elongation now includes each regular hexagon's own area moment 5/24, avoiding
-spurious near-infinite ratios from thin components treated as point masses;
-this metric correction does not change masks or accepted C2 measurement code.
-ThinArmShare counts degree-at-most-two land cells only in components of at least
-64 cells, divided by total land. ErodedCores is diagnostic erosion at
-round(0.015*rows), never an operation on generated geography. Fewer eroded cores
-may mean thin bodies disappear, not fewer branches. Ocean perforations exclude
-the largest ocean and polar-contact components. NarrowOceanCells counts water
-cells adjacent to two distinct land components; it is not a complete channel-width
-or distinct-strait count. More components, narrow cells or boundary length do not
-establish naturalness. Some coasts remain coarse and some gaps remain narrow.
+Technical recommendation: put 1.80 first in visual review because it alone meets
+coverage for all fifteen cases; retain 1.60 as the exact architectural comparator.
+This is not a final selection or integration recommendation. A and B are not
+ready for integration because they fail coverage. C is eligible for visual
+comparison, but fifteen passes do not establish broad seed robustness or the
+requested morphological improvement.
 
-The series shows lower compactness and more concavity/thin arms on average,
-with increased strait proxies and some tiny-fragment growth. It does not prove
-universally natural branching, deep-bay realism, all-width strait diversity or
-physical geological realism. Coverage differs and three masks are invalid;
-aggregate metrics cannot be used as a simple naturalness ranking. Visual selection
-belongs to the owner; no independent audit or integration is requested.
+Compression remains the structural guide; mean enrichment exceeds 2.64 in all
+four profiles. Conditional ablations remove compression or deformation with the
+same target and deterministic stream. Mean changed land/ocean cells respectively:
+1.60 = 14,941.67 / 7,674.67; 1.70 = 15,097.87 / 7,899.60;
+1.75 = 15,102 / 7,484.07; 1.80 = 15,307.20 / 7,683.
+Their coverage is in structure.json. These prove sensitivity, not a causal
+naturalness ranking; removing deformation also disables its prospective topology
+guard, as in the unchanged experimental implementation.
 
-Timing is one warmed generator-only sample per case/profile, excluding Grid,
-Tectonics, metric extraction and images, including all budget attempts, hashing
-and topology checks. Allocations are cumulative current-thread bytes, not retained,
-peak, GPU or native memory. Environment is in calibration/environment.json.
-Fixed order, OS load/JIT and only fifteen cases limit generalization. Historical
-optimization evidence remains in performance/ and Git; new costs are not compared
-against historical wall times on a different run.
+All sixty deformed masks have zero enclosed ocean perforations under the
+independent full-component measurement. The existing whole-proposal validator
+rejects new closed ocean cycles before publication, allowing natural mergers and
+a ring filled in the same proposal. No post-growth removal/fill occurs.
 
-## Reproduction and evidence retention
+Metrics are proxies: area-weighted compactness, outline/hull and hull deficit
+measure shape, not realism. Elongation includes each hexagon's area moment 5/24.
+Thin arms count cells with at most two land neighbors in components >=64 cells.
+Eroded cores use diagnostic erosion round(.015*rows), without changing geography.
+Tiny fragments are components <8 cells. Strait cells touch two distinct land
+components, not a full strait-width distribution. Ocean perforations exclude
+the largest ocean and polar-contact water. More islands do not imply naturalness.
+Per-island size distributions, concavities, contacts and unfavorable trials remain
+available. Metric definitions are unchanged. Visual/geological approval is pending.
 
-From repository root with .NET 10, choose a NEW destination:
+Timings are serial warmed generator-only samples per case/profile, including
+budget alternatives, hashing and topology checks, excluding Grid/Tectonics,
+measurement and PNG work. Cumulative current-thread managed bytes are not peak,
+retained, GPU or native memory. [Environment](calibration/environment.json):
+.NET 10.0.13, Windows 10.0.26300, X64, Intel family 6/model 154, 16 logical CPUs.
+Fixed order, JIT/load and fifteen cases limit generalization. Compare current
+samples only; historical wall times are different runs.
+
+## Reproduction, references and verification
+
+From repository root using .NET 10; choose NEW destinations:
 
 ```powershell
-dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\fracturing-review-new --images --ablations --metric-checks
+dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\archipelagos-compression-c3\review-workspace-check\initial --initial-nine --images --ablations
+dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\archipelagos-compression-c3\review-workspace-check\full --images --ablations --metric-checks
+dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\archipelagos-compression-c3\review-workspace-check\coastal --selected coastal
 Start-Process .\output\archipelagos-compression-c3\index.html
 ```
 
-Optional --case Small -1560842622393740912 or --selected moderate/high/very-high
-limits comparisons; --reference-only retains the earlier neutral optimization
-check. VerifyOptimization.ps1 still recovers the original hierarchy from Git
-6c492b70354d623f86d0bfdb5be0007ec48c616a temporarily. Coastal's exact baseline
-snapshot/report is available at f106f0a62a3208afa763730b6f2da1358dbb914d. No copy
-of the old generator is kept. Paths are relative and resources local.
+Optional --case Small -1560842622393740912 narrows the run; --reference-only
+checks the neutral historical profile. Run from the repository root for relative
+reference paths. VerifyOptimization.ps1 and performance/ retain prior optimization
+proof; original hierarchy source remains in Git 6c492b70354d623f86d0bfdb5be0007ec48c616a.
+All previous Coastal/moderate/high plots and results remain available at
+f0c50f9c0bab4faa441674a6928781378302ca76. No old generator copy is introduced.
 
-One active report/gallery, 75 necessary plots (15 inputs plus 60 alternatives),
-complete metrics/profiles/trials and compact metric checks are retained. Nine
-obsolete pre-Coastal neutral images were retired; all eighteen previously retained
-Coastal/input PNGs remain byte-identical. Pangea, Continents and Laboratory WG-02-D
-references, pending observations and all accepted production are preserved.
-Temporary pilots, builds and console logs are not published. This is experimental
-calibration only; VERSION stays v0.0.63 and WG-02-C4 is not started.
+- 60 deterministic candidate replays; 36 initial/full logical matches; fifteen
+  Very-high hashes and all non-performance CSV fields unchanged.
+- Fifteen Coastal hashes reproduced with --selected coastal alongside fifteen
+  additional Very-high matches. Reference CSVs were not regenerated.
+- Thirty existing Very-high/compression PNGs are byte-identical. Forty-five
+  preceding alternative PNGs are replaced by A/B/C: one gallery, 75 current plots.
+- All three Grid ring oracles, periodic sampling, positive reciprocal/seam
+  coefficients and whole-proposal topology fixtures pass at all four intensities.
+- Landmass 22/22; all 34 Pangea FIX01 and 30 Continents hashes match fresh reports.
+  Tectonics 38/38; Laboratory 35/35; menu 16/16; Grid V01-V06 with 1,160,000
+  geometry BFS and 1,160,000 API BFS comparisons pass.
+- Mantle auditor: 15 original buffers, 60 bindings, 2,900,000 complete words pass.
+- Evolve.sln Debug and Release: all nine projects, zero warnings/errors.
 
-## Executed verification
+Executed: dotnet build Evolve.sln --configuration Debug and Release, each with
+--no-restore; dotnet run --project for tests/worldgen/landmass,
+tests/worldgen/tectonics, tests/worldgen/grid, tests/laboratory and tests/menu
+checks in Release --no-build --no-restore. Landmass appended -- --report
+output/archipelagos-compression-c3/fine-workspace-check/regressions/landmass.
+The binary auditor used tests/worldgen/tectonics and the corresponding new
+fine-workspace-check/regressions/mantle destination. Initial/full experiment
+commands above used --no-restore/--no-build after compilation.
 
-- All 60 candidates replayed deterministically; all fifteen Coastal hashes and
-  the eighteen previously retained Coastal/compression PNGs match exactly.
-- All three Grid metric ring oracles, all deformation edge positivity/reciprocity
-  checks, periodic sampling and interior/seam topology fixtures passed.
-- Original/optimized/Coastal Git comparator: 24/24 unchanged hashes.
-- Landmass 22/22, Tectonics 38/38, Laboratory 35/35, menu 16/16, Grid V01-V06
-  (1,160,000 geometry BFS + 1,160,000 API comparisons) and Mantle binary audit
-  (15 buffers / 2,900,000 complete words) passed. Fresh reports match the exact
-  34 accepted Pangea and 30 Continents hashes. No references were regenerated.
-- Evolve.sln Debug and Release: nine projects, zero warnings/errors.
-- Scoped source/evidence review, relative project/gallery/document paths and
-  sensitive/local-machine-path scan passed. No native GUI approval is inferred.
-
-Regression commands: dotnet build Evolve.sln --configuration Debug / Release
-with --no-restore; dotnet run --project for the existing Landmass, Tectonics,
-Grid, Laboratory and menu checks in Release with --no-build --no-restore.
-Landmass used --report output/fracturing-workspace-check/regressions; the Mantle
-binary auditor used tests/worldgen/tectonics and the new ignored destination
-output/fracturing-workspace-check/mantle-audit. Temporary regression, pilot and
-benchmark files are retired after checking; retained evidence remains unchanged.
+Temporary builds, duplicate initial/Coastal data and regression outputs are
+retired after validation. Accepted Pangea/Continents/Laboratory evidence remains.
+CPU plots were inspected; native GUI/GPU and owner visual approval are not
+claimed. No recovery change, independent audit, C4 or integration is performed.

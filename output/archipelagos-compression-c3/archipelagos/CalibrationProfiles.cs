@@ -1,5 +1,5 @@
-// Defines three coherent deformation intensities against the unchanged Coastal reference.
-// Keeps the neutral historical profile accessible for earlier optimization checks.
+// Isolates fine intensity calibration against the frozen Very-high 1.60 reference.
+// Keeps Coastal and neutral profiles available only for historical verification.
 namespace Evolve.Experimental.Archipelagos;
 
 internal static class CalibrationProfiles
@@ -9,8 +9,9 @@ internal static class CalibrationProfiles
     {
         ["reference"] = new(),
         ["coastal"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35 },
-        ["moderate"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = .65 },
-        ["high"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.10 },
-        ["very-high"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.60 }
+        ["very-high"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.60 },
+        ["variant-a"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.70 },
+        ["variant-b"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.75 },
+        ["variant-c"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.80 }
     };
 }
