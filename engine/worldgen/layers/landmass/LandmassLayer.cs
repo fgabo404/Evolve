@@ -41,7 +41,7 @@ public sealed class LandmassLayer : IWorldGenerationLayer
         {
             WorldType.Pangea => LayerExecutionResult.Success(new PangeaGenerator().Generate(grid, tectonics, inputs.Random)),
             WorldType.Continents => LayerExecutionResult.Success(new ContinentsGenerator().Generate(grid, tectonics, inputs.Random)),
-            WorldType.Archipelagos => LayerExecutionResult.Failed("Landmass Archipelagos generator is not implemented."),
+            WorldType.Archipelagos => LayerExecutionResult.Success(new ArchipelagosGenerator().Generate(grid, tectonics, inputs.Random)),
             WorldType.RealEarth => LayerExecutionResult.Failed("Landmass RealEarth generator is not implemented."),
             _ => LayerExecutionResult.Failed("Unsupported Landmass world type.")
         };

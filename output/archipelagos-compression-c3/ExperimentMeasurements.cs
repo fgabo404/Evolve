@@ -5,6 +5,7 @@ using Evolve.Engine.WorldGeneration.Layers.Grid.Geometry;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;
 using Evolve.WorldGeneration.Landmass.Checks;
 using Evolve.Experimental.Archipelagos;
+using ArchipelagosGenerator = Evolve.Experimental.Archipelagos.ArchipelagosGenerator;
 internal sealed record ExperimentMeasurements(int Islands, double LargestShare, int MinimumCells, int P25Cells,
     int MedianCells, int P75Cells, int MaximumCells, int TinyUnder8, double CoastToHull, double Compactness,
     double? Elongation, double CompressionEnrichment, double GroupPurity, int MixedComponents,

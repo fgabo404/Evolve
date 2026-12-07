@@ -1,4 +1,132 @@
-# Archipelagos: fine fracturing intensity calibration
+# Archipelagos: production integration of approved variant C
+
+Delivery v0.0.64 on world-landmass, based on c1150750208df86f44814cff31471689a77edf08.
+The owner approves the geographic design at intensity 1.80 and the Architect
+reports a favorable assessment. Production integration is implemented, but
+**technical acceptance is blocked: 28/30 worlds meet coverage**. No profile
+recalibration, C4, branch merge or formal C3 acceptance is performed.
+
+## Current integration and equivalence
+
+Production contains only ArchipelagosGenerator, fixed ArchipelagosProfile,
+ArchipelagosGrowthDeformation and ArchipelagosOceanTopology under
+engine/worldgen/layers/landmass/archipelagos/. LandmassLayer dispatches the
+existing WorldType; CORE retains all execution/publication/progress authority.
+Laboratory enables the same executor and existing views without a new renderer.
+No production reference points to output/. Diagnostics, ablations, hashes,
+exporters and experimental alternatives remain outside production.
+
+The exact approved growth, three seed draws, hierarchy, random-word skipping,
+priority ordering, periodic noise, reciprocal edge factors, cap and topology
+checks are preserved. Removed code collected diagnostics and hashed trials only;
+it never chose cells. Fixed parameters: 20 primary nuclei, six children each,
+primary share .30, cap .10 of sampled target, compression weight 16, Coastal
+noise weight 2.5/fine mix .35/frequency 53, deformation 1.80, coverage .35-.40,
+12 budget alternatives, 32 birth alternatives and existing seven budget fractions.
+The centralized production profile retains all other approved values unchanged.
+
+The [full-buffer comparator](integration/ProductionComparisonEntryPoint.cs)
+executes the unchanged experimental implementation through reflection, with its
+approved C settings, alongside actual LandmassLayer publication. Its
+[thirty-case record](integration/results/comparison.csv) confirms:
+
+- All fifteen approved C reference hashes match.
+- All 28 published buffers are equal in every Int32 word, not just their masks/hash.
+- Two expanded cases fail identically in the prototype; production publishes neither.
+- All 34 Pangea FIX01 and 30 accepted Continents hashes remain unchanged.
+
+The fixed matrix uses all three sizes and seeds -1560842622393740912, 0, 17,
+-1, 42, Int64.MinValue, Int64.MaxValue, 1, 2 and 8675309. It is not adaptive.
+
+| Size | Valid / evaluated | Mean RunNext ms, all cases | Mean allocated MB | Mean alternatives |
+| --- | --- | --- | --- | --- |
+| Small | 8/10 | 969.83 | 46.25 | 4.4 |
+| Medium | 10/10 | 917.84 | 46.43 | 1.5 |
+| Large | 10/10 | 2640.90 | 131.99 | 3.2 |
+
+[Measurements](integration/results/measurements.csv) retain every success/failure.
+Small/Int64.MinValue stops at 6,996/20,000 cells (34.98%, four below minimum),
+prototype hash FC02219ED453C01C8F619FCE8A215B8CFB5D6E98E4A7DAAA272EF13D73115B62.
+Small/8675309 stops at 6,981/20,000 (34.905%, nineteen below minimum),
+prototype hash 868C66FFE0FF9652667603080A14D708E4307DC1877B9FBD77E5AA033D6062E3.
+Both exhaust twelve alternatives. Their unpublished best masks are diagnostic
+prototype results only; no invalid production buffer is returned. Deterministic
+retry preserves the same failure and prior Grid/Tectonics; later stages stay pending.
+No minimum relaxation, extra islands, post-growth repair or special seeds were added.
+
+Independent public-neighbor BFS verifies canonical land/ocean components and
+coasts across the seam. All 28 published worlds have zero enclosed non-polar
+ocean perforations and respect the approved component cap. Compression enrichment
+ranges 2.481071-2.725754. Island identity means the approved hierarchy/cap and
+owner-approved design; these metrics do not establish physical geological realism.
+Copied-array mutation, historical views and full replay after rebuilding pass.
+
+Costs are one RunNext sample per case after prerequisites and a Small/42
+Archipelagos warm-up, including CORE, candidate validation and timer allocation;
+excluding comparison, independent BFS, hashing, replay and rendering. Managed
+allocations are cumulative current-thread bytes, not peak/retained/native/GPU
+memory. [Environment](integration/results/environment.json): .NET 10.0.13,
+Windows 10.0.26300, X64, Intel family 6/model 154, 16 logical processors.
+The fixed order and thirty cases limit performance/statistical generalization;
+historical generator-only timings are not directly comparable.
+
+## Native Laboratory and regression evidence
+
+The [native reproducer](integration/native/ArchipelagosCaptureEntryPoint.cs)
+uses the actual EvolveWindow.Run lifecycle, real production contexts and an
+OpenGL FBO. Fifteen [captures](integration/native/captures/checks.json) cover
+Small/Medium/Large with the original owner seed, land/ocean, components, coasts,
+tectonics and scrolled selection/coverage. It verifies published reference
+hashes, unchanged publication/buffer identities on view changes, zoom/pan,
+canonical selection in repeated worlds, menu return and graphics disposal.
+NVIDIA RTX 3050 Laptop GPU, OpenGL 3.3 / NVIDIA 592.00; all 15 captures PASS.
+Representative PNGs were inspected. This is native programmatic evidence,
+not manual pointer/keyboard/DPI acceptance or proof of physical GPU memory release.
+Existing native/DPI/performance observations remain open.
+
+- Landmass: 23/24 groups, exit 1. All 22 preceding groups and the new invalid-input
+  group PASS. The expanded matrix group FAILS solely on the two stated coverage
+  cases, after recording all thirty worlds. This gate is deliberately not hidden.
+- Tectonics 38/38 PASS, including frozen R/M/Influence/Mantle, integrated schema and atomicity checks.
+- Laboratory 35/35, menu 16/16, Grid V01-V06 PASS (1,160,000 geometry BFS and
+  1,160,000 API BFS comparisons). Mantle audit PASS: fifteen original buffers,
+  sixty bindings and 2,900,000 complete words; no reference regeneration.
+- Evolve.sln Debug and Release: nine projects, zero warnings/errors. Game assembly
+  informational version is v0.0.64 in both configurations.
+
+## Reproduction and retention
+
+Run from repository root, choosing NEW report destinations:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release -- --report .\output\archipelagos-compression-c3\review-workspace-check\landmass
+dotnet run --project .\output\archipelagos-compression-c3\integration\ProductionComparison.csproj --configuration Release -- .\output\archipelagos-compression-c3\review-workspace-check\comparison
+dotnet run --project .\output\archipelagos-compression-c3\integration\native\ArchipelagosCapture.csproj --configuration Release -- .\output\archipelagos-compression-c3\review-workspace-check\native
+Start-Process .\output\archipelagos-compression-c3\index.html
+```
+
+The first runner currently returns 1 for the documented coverage gate. The
+comparator returns 0 for exact equivalence and correct failure atomicity, not
+for geographic acceptance. The native capture runner requires a desktop/OpenGL
+context. Existing Tectonics, Grid, Laboratory, menu and standalone Mantle audit
+commands remain in their respective readmes. Executed regression/build commands
+used Release --no-build --no-restore and builds --no-restore after restoration.
+The comparator/native projects were restored and built separately.
+
+The single Landmass roadmap records all observations and the owner-mandated
+final cleanup after WG-02-D audit, validation and formal acceptance. Do not
+remove output, phase-specific checks, reproducers or historical evidence yet.
+Current evidence remains available for architectural review and subsequent audit;
+coverage failures require explicit follow-up authorization. No automatic acceptance.
+
+## Historical fine calibration (v0.0.63)
+
+The following preserved report describes the calibration-only baseline before
+owner selection/integration. Its former pending-selection statements are historical.
+
+### Fine calibration record
 
 Experimental work on world-landmass, v0.0.63, based on
 f0c50f9c0bab4faa441674a6928781378302ca76. Production, VERSION, accepted

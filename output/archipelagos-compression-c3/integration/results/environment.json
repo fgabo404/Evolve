@@ -1,0 +1,12 @@
+{
+    "Runtime":  ".NET 10.0.13",
+    "OS":  "Microsoft Windows 10.0.26300",
+    "Architecture":  "X64",
+    "Processor":  "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "LogicalProcessors":  16,
+    "Warmup":  "One Small/42 real Archipelagos pipeline after existing contract/Pangea/Continents groups",
+    "IterationsPerCase":  1,
+    "Measurement":  "RunNext after prerequisites; current-thread cumulative bytes and Stopwatch; excludes BFS, hashing, replay and rendering",
+    "PeakMemoryMeasured":  false,
+    "NativeCapture":  "NVIDIA RTX 3050 Laptop GPU; OpenGL 3.3; NVIDIA 592.00"
+}

@@ -20,7 +20,7 @@ their exception and return nonzero; this is a console runner, not dotnet test.
 | Immutability | Original-array mutation and extracted-copy mutation leave candidate/view unchanged; no mutable collection or public view setters. |
 | Invalid data | Corrupt header/revision/size/length/type/ownership, zero/overflow labels, disconnected reuse, adjacent split, gaps and reordered IDs in both namespaces, bounded overlong enumeration, nulls. |
 | Queries | Invalid CellIds and offsets rejected by real queries. |
-| Selectors | Real Pangea and Continents publish through CORE; Archipelagos and RealEarth retain unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
+| Selectors | Real Pangea, Continents and Archipelagos publish through CORE; RealEarth retains unavailable diagnostics, no publication, no later-stage execution and no fake retry result. |
 | Prerequisites | Real forward ordering, wrong-stage/null inputs rejected, own/future buffer access denied; unavailable layer leaves the CORE-derived stage random stream untouched. |
 | Invalid prerequisites | Injected malformed Grid descriptor/type/size and malformed Tectonics fail without Landmass output or prior-result replacement. |
 | Insufficient history | Original frozen Small/0 R and M buffers remain readable by Tectonics but are rejected by Landmass for all four WorldTypes. RunNext/RunAll/RunUntil fail atomically before generator selection; preceding references/bytes and pending downstream states remain intact. |
@@ -131,3 +131,31 @@ cylindrical shape. No geometric threshold or aesthetic acceptance is invented.
 The 34 Pangea/FIX01 hashes and channel metrics remain mandatory and unchanged.
 No experimental C2 full-buffer golden vectors or raw screenshots enter Git;
 calibration and independent audit follow architectural/visual review.
+
+## Archipelagos production integration checks
+
+ArchipelagosGenerationChecks executes thirty fixed real worlds (ten per size):
+-1560842622393740912, 0, 17, -1, 42, Int64.MinValue, Int64.MaxValue, 1, 2 and
+8675309. archipelagos-c3.csv preserves the fifteen approved C/1.80 hashes copied
+from the accepted experimental results at c1150750208df86f44814cff31471689a77edf08.
+The matrix independently BFS-checks canonical components/coasts across the seam,
+coverage, target-relative component caps, enclosed non-polar oceans, compression
+enrichment, immutable copy/history and deterministic CORE rebuilding. Invalid
+input checks reject null/mismatched data before consuming the stage stream.
+
+Current result: 23/24 groups; all preceding 22 groups remain PASS. The expanded
+matrix group deliberately FAILS after recording all thirty worlds: Small/Int64.MinValue
+is 34.98% and Small/8675309 is 34.905%, both unpublished after twelve bounded
+alternatives. Retry is deterministic/atomic; Grid/Tectonics remain identical and
+Elevation remains Pending. This is a technical acceptance blocker, not a passing
+geographic test. No seed replacement, threshold relaxation or recalibration occurs.
+
+--report also writes archipelagos-measurements.csv, including failed cases and
+isolated RunNext timing/current-thread allocations. The temporary retained
+[prototype comparator](../../../output/archipelagos-compression-c3/integration/ProductionComparison.csproj)
+compares complete buffers outside production; the
+[integration report](../../../output/archipelagos-compression-c3/report.md)
+contains exact outcomes, native captures and reproduction commands. No output
+project is referenced by this headless check project or the production engine.
+Retain evidence until the owner-authorized final WG-02-D cleanup; unrelated
+permanent regression suites must be identified before deleting phase-specific tests.

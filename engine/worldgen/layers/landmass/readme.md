@@ -8,7 +8,7 @@ MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
 OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
 FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
-Continents, subsequently formally owner-accepted. The first C3 implementation was visually rejected and reverted to v0.0.63; Archipelagos awaits a new design. The binary contract
+Continents, subsequently formally owner-accepted. Earlier C3 implementations were visually rejected and reverted. The owner subsequently approved hierarchical compression-guided variant C/1.80. Its v0.0.64 production integration is under review; expanded-matrix coverage failures block technical acceptance. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -33,13 +33,13 @@ does not remove Tectonics' legacy-reader compatibility or change its contracts.
 Normal current Tectonics publication contains schema 2/features 31.
 
 The existing WorldType switch invokes PangeaGenerator for Pangea and
-ContinentsGenerator for Continents. The other two branches return
+ContinentsGenerator for Continents and ArchipelagosGenerator for Archipelagos. RealEarth returns
 LayerExecutionResult.Failed, never synthetic geography. Request
 enums remain validated by definitions. Argument/stage errors are explicit;
 malformed prerequisites return failure diagnostics. WG-CORE alone owns execution,
 publication, progress, exceptions/retry, rebuild and invalidation. No orchestrator,
 context mutator, PRNG algorithm or simulation dependency is added. The supplied
-GenerationLayerInputs.Random is the only source of either generator's substream seeds;
+GenerationLayerInputs.Random is the only source of each generator's substream seeds;
 unavailable branches consume no random words.
 
 ## LandmassData immutable contract
@@ -120,7 +120,7 @@ roadmap scaffold remains in Git, without a second active plan.
 
 ## Files and validation
 
-- LandmassLayer.cs: prerequisite checks, Pangea/Continents dispatch and explicit unavailable results for other types.
+- LandmassLayer.cs: prerequisite checks, Pangea/Continents/Archipelagos dispatch and explicit unavailable results for other types.
 - LandmassData.cs: checked candidate/view, compact layout, canonical components and queries.
 - pangea/: PangeaGenerator, its private PangeaIslandGrowth partial implementation and PangeaProfile.
 - continents/: independent experimental ContinentsGenerator and its centralized ContinentsProfile.
@@ -278,7 +278,7 @@ returns the same immutable LayerData<int> candidate as Pangea. Only the existing
 LandmassLayer switch selects it; only CORE publishes it. Complete R/M/Influence/
 Mantle and the request-matched Grid remain prerequisites. Laboratory changes
 only its real-generator capability guard and reuses all existing views/resources.
-Archipelagos, RealEarth and later layers remain unavailable.
+RealEarth and later layers remain unavailable; Archipelagos is now available with explicit bounded coverage failures.
 
 ### Main-continent criterion
 
@@ -386,3 +386,44 @@ compact, reach polar edges, wrap the map or enclose water. Natural unions can
 collapse all groups and cause bounded retries; all rejected cases are retained
 in local evidence. A sampled matrix does not prove success for every Int64 seed.
 No elevation, depths, continents naming, active game, saves or C3 is implemented.
+
+## Hierarchical compression-guided Archipelagos (WG-02-C3)
+
+The owner approves variant C/1.80's geographic design and authorizes v0.0.64
+production integration from c1150750208df86f44814cff31471689a77edf08. This is
+not formal C3 acceptance: expanded coverage tests currently fail on two seeds.
+
+`ArchipelagosGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)`
+returns the same checked `LayerData<int>` candidate. It uses the existing stage
+stream's noise/target/budget draws and twelve deterministic budget alternatives.
+A valid candidate alone returns; exhaustion throws with the best private coverage,
+so CORE marks Failed without partial publication or changing prerequisites.
+
+- `archipelagos/ArchipelagosGenerator.cs`: real compressed-source hierarchy,
+  connected positive-cost growth, unequal family budgets, controlled natural
+  mergers, incremental clearance and reusable epoch workspaces.
+- `archipelagos/ArchipelagosProfile.cs`: fixed owner-approved production settings;
+  20 parents, six children each, primary share .30, cap .10 of target land,
+  compression weight 16, Coastal noise 2.5/.35/53, deformation 1.80, 35-40%
+  coverage, twelve budget alternatives and 32 birth alternatives.
+- `archipelagos/ArchipelagosGrowthDeformation.cs`: the approved periodic warped
+  multiscale reciprocal metric; no alternate Grid or rendering deformation.
+- `archipelagos/ArchipelagosOceanTopology.cs`: whole uncommitted proposal
+  validation for new ocean cycles, allowing natural joins and same-proposal fill.
+
+No experimental exporters, alternative profiles, ablations, output dependencies,
+new public configuration knobs or shared-generator changes are introduced.
+Accepted Pangea, Continents, CORE, Grid, Tectonics and LandmassData are unchanged.
+RealEarth remains unavailable. Laboratory uses its existing views/inspection.
+
+All fifteen approved C outputs match complete prototype buffers and hashes.
+Expanded fixed matrix: Small 8/10, Medium 10/10, Large 10/10. Small/Int64.MinValue
+reaches 34.98%; Small/8675309 reaches 34.905%, both after twelve alternatives.
+The same failures occur in the approved prototype. They are not published or
+repaired artificially; technical acceptance is blocked pending explicit follow-up.
+All 28 published worlds pass independent canonical connectivity, coastline,
+component cap, enclosed-ocean, immutable history and deterministic rebuild checks.
+
+The [single roadmap](roadmap.md) and [retained integration evidence](../../../../output/archipelagos-compression-c3/report.md)
+distinguish geographic design approval, implementation, executed checks, coverage
+failures, native evidence and pending audit/acceptance. No C4/D work is implied.

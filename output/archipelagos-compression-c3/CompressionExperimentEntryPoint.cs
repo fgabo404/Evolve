@@ -11,6 +11,7 @@ using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 using Evolve.Experimental.Archipelagos;
+using ArchipelagosGenerator = Evolve.Experimental.Archipelagos.ArchipelagosGenerator;
 internal static class CompressionExperimentEntryPoint
 {
     private sealed class Unavailable(GenerationStage stage) : IWorldGenerationLayer

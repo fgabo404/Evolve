@@ -190,16 +190,16 @@ internal static class LaboratoryLandmassChecks
         {
             var session = new LaboratorySession(); session.SetWorldType(type);
             Require(session.CreateSession() && session.RunNextStage() && session.RunNextStage(), "Production setup failed.");
-            if (type is WorldType.Pangea or WorldType.Continents)
+            if (type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
             {
                 Require(session.IsImplemented(GenerationStage.Landmasses) && session.CanAdvance && session.RunNextStage() &&
-                    session.Landmass is not null && session.Landmass.LandCoveragePercentage >= 40 &&
+                    session.Landmass is not null && session.Landmass.LandCoveragePercentage >= (type == WorldType.Archipelagos ? 35 : 40) &&
                     session.CanSelectViewOption(9) && session.CanSelectViewOption(10) && session.CanSelectViewOption(11) &&
                     !session.CanAdvance, "Real Landmass capability or publication failed.");
                 var published = session.Context!.GetLayerData(GenerationStage.Landmasses);
                 for (int view = 9; view < 12; view++) Require(session.SelectViewOption(view), "Real Landmass view unavailable.");
                 Require(ReferenceEquals(published, session.Context.GetLayerData(GenerationStage.Landmasses)), "View switch regenerated Landmass.");
-                session.SetWorldType(WorldType.Archipelagos);
+                session.SetWorldType(WorldType.RealEarth);
                 Require(!session.IsImplemented(GenerationStage.Landmasses) && session.Landmass is null, "Changed WorldType retained capability/publication.");
                 continue;
             }

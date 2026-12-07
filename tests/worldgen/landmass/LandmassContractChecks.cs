@@ -181,7 +181,7 @@ internal static class LandmassContractChecks
         Reject<ArgumentOutOfRangeException>(() => data.GetCellId(new(0, grid.Rows)));
     }
 
-    // Remaining stages are test fixtures only; dispatch enables the authorized Pangea and Continents generators.
+    // Remaining stages are test fixtures only; dispatch enables the authorized Pangea, Continents and Archipelagos generators.
     private sealed class FixtureLayer(GenerationStage stage, Func<GenerationLayerInputs, LayerExecutionResult> execute) : IWorldGenerationLayer
     {
         public GenerationStage Stage => stage;
@@ -209,7 +209,7 @@ internal static class LandmassContractChecks
             Require(previous is not null, "Real prerequisite failed.");
             runner.RunUntil(context, GenerationStage.Landmasses);
             var progress = context.GetProgress();
-            if (type is WorldType.Pangea or WorldType.Continents)
+            if (type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
             {
                 Require(progress.GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Completed &&
                     context.GetLayerData(GenerationStage.Landmasses) is LayerData<int> &&

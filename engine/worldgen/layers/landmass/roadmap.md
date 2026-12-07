@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. The first C3 Archipelagos implementation was visually rejected and reverted; C3 awaits a new design. C4/D are not started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. The owner now approves variant C/1.80 for production integration at v0.0.64; technical acceptance is blocked by coverage failures in the expanded matrix. C4/D are not started.
 
 **Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
 are formally accepted in the C2 authorization. Historical delivery evidence and
@@ -55,7 +55,7 @@ authorization formally accepts both corrections at baseline v0.0.59 /
 - [ ] **WG-02-C — Individual generation**
   - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [x] **C2 — Continents: formally owner-accepted.** Between two and four main landmasses.
-  - [ ] **C3 — Archipelagos:** first implementation visually rejected and reverted; new design pending.
+  - [ ] **C3 — Archipelagos:** approved hierarchical compression-guided 1.80 implementation delivered; expanded coverage failures block technical acceptance, audit and formal C3 acceptance remain pending.
   - [ ] **C4 — Extensibility for future world types.**
 - [ ] **WG-02-D — Validation and final closure.**
 
@@ -89,7 +89,7 @@ item above does not mark the increment or layer formally closed.
 | WG-02-B | Three gated Laboratory views, statistics/bar, explicit cell labels and shared renderer integration | v0.0.58 / `10b43fe519007045acd88e8e2362cab056cb4084` | Original 28/28 Laboratory, regressions and synthetic GPU record retained; MINOR-02 follow-up below | Formally accepted in WG-02-C preparation authorization |
 | WG-02-C1 | Tectonic Pangea and FIX01 natural secondary growth | v0.0.60 and v0.0.62 / `607dd9917b4cbf68664c4c86d88d240bd5dadbca` (FIX01) | Original verdict APPROVED WITH OBSERVATIONS; historical developer evidence and limits below | Formally accepted, including FIX01, in C2 authorization |
 | WG-02-C2 | Multiple tectonic assembly and real Laboratory capability | v0.0.63 / `8e3836c46bcf9868bf85e1170e74e8ae34952ee4` | Historical delivery evidence retained; MINOR-04 and INFO-04 carried forward below | Formally accepted by owner in the original C3 authorization; acceptance retained after C3 rollback |
-| WG-02-C3 | First delivery rejected and reverted; new design pending | Rejected v0.0.64 / `cf9d13f360c0a9a0581e93d199e3548f5e73b0ba`; restored v0.0.63 | Owner visual rejection; concise diagnosis and rollback verification below | Rejected; no alternative implementation authorized |
+| WG-02-C3 (first attempt) | First delivery rejected and reverted; historical record | Rejected v0.0.64 / `cf9d13f360c0a9a0581e93d199e3548f5e73b0ba`; restored v0.0.63 | Owner visual rejection; concise diagnosis and rollback verification below | Rejected; no alternative implementation authorized |
 | WG-02-C4 | Not started | None | Not executed | Pending |
 | WG-02-D | Not started | None | Not executed | Pending |
 
@@ -1055,3 +1055,70 @@ Small/-1560842622393740912. Results must be visually reviewed before any product
 integration or v0.0.64 publication. Archipelagos remains unavailable in production.
 C3 is not accepted; C4/D are not started. All pending observations and the final
 WG-02 cleanup policy remain unchanged. Pangea/FIX01 and Continents are preserved.
+
+## WG-02-C3 approved hierarchical integration (v0.0.64)
+
+The owner explicitly approves the geographic design of fine-calibration variant
+C, intensity 1.80, with favorable architectural assessment. This ends aesthetic
+experimentation and authorizes integration from c1150750208df86f44814cff31471689a77edf08.
+It does not accept C3 technically or close this increment. Earlier rejected
+attempts and rollback records above remain historical, not current capability.
+
+Commit: `feat(worldgen): integrate compression-guided hierarchical archipelagos generator`.
+The complete delivery SHA is reported with publication and retained by Git.
+The production files are ArchipelagosGenerator.cs, ArchipelagosProfile.cs,
+ArchipelagosGrowthDeformation.cs and ArchipelagosOceanTopology.cs under
+archipelagos/. Existing LandmassLayer dispatch and Laboratory capability guards
+are extended; no renderer, codec, CORE, Grid, tectonic or accepted-generator
+algorithm changes. Test adaptations follow real capability changes.
+
+Parameters and numerical order are preserved: 20 parents, six children each,
+unequal budgets, compression 16, Coastal settings, deformation 1.80, 35-40%
+coverage, existing target-relative component cap, prospective ocean/union
+validation, twelve alternatives and existing optimization. Diagnostic collections,
+trial hashing, ablation switches and alternative profiles stay out of production.
+No new calibration, artificial top-up, post-growth cut or special seed behavior.
+
+| Verification | Actual result |
+| --- | --- |
+| Approved C equivalence | 15/15 hashes; complete published buffers equal to the independent experimental code. |
+| Expanded matrix | 28/30 valid: Small 8/10, Medium 10/10, Large 10/10. All 28 published buffers equal the prototype. |
+| Coverage blockers | Small/Int64.MinValue 34.98%, Small/8675309 34.905%; both exhaust twelve alternatives and fail equally in the prototype. No candidate is published. |
+| Landmass checks | 23/24, exit 1. All 22 preceding groups plus new invalid-input group PASS; the expanded matrix group FAILS on those two coverage cases. |
+| Geography/lifecycle | All 28 published worlds: independent canonical seam-aware BFS, coast queries, component cap, no enclosed non-polar oceans, immutable historical data and exact rebuild PASS. Failed retries preserve inputs and pending later stages. |
+| Accepted outputs | All 34 Pangea FIX01 and 30 Continents hashes preserved. |
+| Laboratory / menu / Grid | 35/35, 16/16 and V01-V06 PASS; both sets of 1,160,000 independent BFS comparisons preserved. |
+| Tectonics | 38/38 groups PASS, frozen profiles/buffers and integrated atomicity unchanged. |
+| Mantle binary audit | Fifteen original buffers, sixty bindings and 2,900,000 words PASS; no reference regeneration. |
+| Native Laboratory | 15/15 real OpenGL FBO captures across Small/Medium/Large; three Landmass views, inspection/coverage, zoom/pan, canonical repeated selection, stable publications/buffer names, menu return and programmatic graphics disposal PASS. |
+| Solution | Nine projects, Debug and Release, zero errors/warnings; actual Game informational metadata v0.0.64. |
+
+Technical acceptance is BLOCKED by the expanded coverage failures. The profile
+is unchanged; no automatic acceptance, new calibration or C4 authorization is
+inferred. Architectural review and subsequent independent audit remain pending.
+Native captures are programmatic, not owner/manual pointer/DPI approval or proof
+of driver physical-memory release. INFO-01 and prior native limitations remain.
+
+Generation costs (single warmed RunNext sample, all cases, cumulative thread
+bytes): Small 969.83 ms / 46.25 MB; Medium 917.84 ms / 46.43 MB; Large
+2640.90 ms / 131.99 MB. Includes CORE; excludes prerequisites, BFS, hashing,
+replay and rendering. Not peak/retained memory or hardware-independent criteria.
+The [single experiment/integration report](../../../../output/archipelagos-compression-c3/report.md)
+retains exact CSVs, full comparison source, environment, commands and native
+captures. No output evidence is retired before WG-02-D acceptance.
+
+MINOR-03, MINOR-04, INFO-01, INFO-02 and C2 INFO-04 remain pending exactly as
+recorded above. This integration does not resolve or reinterpret them.
+
+### Owner-mandated final cleanup after WG-02-D
+
+Only AFTER audit, validation and formal owner acceptance of WG-02-D: remove the
+entire active output/ tree, experimental projects, temporary/phase-specific
+checks, diagnostic/comparison/reproduction tools, captures, temporary metrics,
+buffers/reports/test results, builds, caches and regenerable files. Remove stale
+project/solution/document references and review related .gitignore/.gitattributes
+rules. Keep only production essentials and indispensable dependencies of other
+phases. Identify unrelated permanent tests before deleting anything (including
+CORE, Grid, frozen tectonic/profile references, Laboratory and menu regressions).
+Git retains history. This instruction is recorded now; no final cleanup occurs
+in C3, and it does not authorize advancing C4/D.

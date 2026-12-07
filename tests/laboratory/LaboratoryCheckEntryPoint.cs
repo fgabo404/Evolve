@@ -36,7 +36,7 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
     ("synthetic-only Landmass views preserve real values and shared mesh ordering", LaboratoryLandmassChecks.Views),
     ("Landmass statistics, coverage bar, labels and scrolling agree with data", LaboratoryLandmassChecks.StatisticsAndSelection),
     ("Landmass rebuild, failure, replacement and invalid publications clear visual references", LaboratoryLandmassChecks.Lifecycle),
-    ("Pangea and Continents enable real Landmass; other WorldTypes stay unavailable", LaboratoryLandmassChecks.ProductionCapabilities),
+    ("Pangea, Continents and Archipelagos enable real Landmass; other WorldTypes stay unavailable", LaboratoryLandmassChecks.ProductionCapabilities),
     ("invalid Landmass presentation preserves its diagnostic and CORE ownership", LaboratoryLandmassChecks.InvalidPublicationDiagnostic),
     ("cylindrical period and dynamic visible instances agree at all zooms/DPI", LaboratoryWrappingChecks.PeriodsAndInstances),
     ("continuous turns, normalized camera and periodic cursor zoom", LaboratoryWrappingChecks.Navigation),
@@ -313,12 +313,12 @@ static void ManualStages()
             session.GridStatus == GenerationStageStatus.Completed, "Manual Grid failed");
         Require(session.Context!.GetProgress().NextStage == GenerationStage.Tectonics && session.CanAdvance &&
             session.Tectonics is null, "Tectonics executed without a second request");
-        Require(session.RunNextStage() && session.Tectonics is not null && session.CanAdvance == (type is WorldType.Pangea or WorldType.Continents),
+        Require(session.RunNextStage() && session.Tectonics is not null && session.CanAdvance == (type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos),
             "Real Tectonics failed or flow advanced past capability");
         Require(session.StageStatus(GenerationStage.Grid) == "COMPLETADA", "Completed projection");
         foreach (var stage in Enum.GetValues<GenerationStage>().Skip(2))
         {
-            if (stage == GenerationStage.Landmasses && type is WorldType.Pangea or WorldType.Continents)
+            if (stage == GenerationStage.Landmasses && type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
             {
                 Require(session.IsImplemented(stage) && session.Context.GetLayerData(stage) is null &&
                     session.Context.GetProgress().GetStatus(stage) == GenerationStageStatus.Pending,

@@ -2,12 +2,12 @@
 
 The current experiment and compact WG-02-D references are published. Root ignore
 rules allow these eight folders; recursive exclusions reject builds, caches, logs,
-archives and raw dumps. Production remains v0.0.63. Final evidence cleanup follows
+archives and raw dumps. Production version is v0.0.64; Archipelagos integration remains under review with expanded coverage failures. Final evidence cleanup follows
 WG-02-D approval. Publication grants no experimental acceptance.
 
 | Folder | Retained purpose |
 | --- | --- |
-| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Coastal plus three multiscale fracturing intensities, 75 plots, one gallery/report, fifteen worlds and sixty comparisons including rejected diagnostics; historical hashes and Git reproducer preserved. Not accepted or integrated. |
+| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Owner-approved C/1.80 integration, thirty-world production/prototype comparisons (28 valid, two coverage failures), fifteen native captures and historical fine-calibration evidence in one gallery/report. Historical hashes/reproducers preserved; technical acceptance blocked. |
 | [continents-c2](continents-c2/readme.md) | Thirty accepted hashes, all attempt/recovery records, profile/performance/shape data, twelve native examples and twelve rejected-attempt images for WG-02-D. |
 | [pangea-fix01-integration](pangea-fix01-integration/readme.md) | Thirty-four production hashes, prefix comparisons, paired costs, four-world native subset and its small reproducer. |
 | [pangea-fix01-experiment](pangea-fix01-experiment/experiment-report.md) | Compact accepted experiment metrics and four native-host reference cases/comparisons. No obsolete generator source or world dumps. |

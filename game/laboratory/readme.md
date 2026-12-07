@@ -12,7 +12,7 @@ WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
 MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
 authorization. The owner formally accepts real Pangea, FIX01 and LAB-WRAP-01
 in the C2 authorization. v0.0.63 adds experimental Continents through the same
-real LandmassLayer, subsequently formally owner-accepted. The rejected C3 delivery was reverted to v0.0.63: only Pangea and Continents can generate Landmasses; Archipelagos awaits a new design.
+real LandmassLayer, subsequently formally owner-accepted. Earlier rejected C3 deliveries were reverted. The owner-approved hierarchical compression-guided Archipelagos 1.80 implementation is now enabled at v0.0.64; expanded coverage failures block its technical acceptance.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -163,7 +163,7 @@ existing Grid/Tectonics options. Landmass options are disabled until a complete
 published result passes the unchanged LandmassData reader. Normal production
 capabilities include the real LandmassLayer for WorldType.Pangea and WorldType.Continents. It consumes
 published Grid/Tectonics through CORE; no synthetic executor ships in Game.
-Archipelagos and RealEarth retain NO DISPONIBLE for Landmasses.
+Archipelagos now uses the real production generator and existing three Landmass views. RealEarth retains NO DISPONIBLE. Bounded coverage failures leave Landmass unpublished and display the existing failure state; no placeholder geography is shown.
 Changing WorldType clears the old context and dependent visual references.
 
 When valid Landmass data exists, the same scrolling column gains its coverage
