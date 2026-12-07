@@ -1,153 +1,199 @@
-# Hierarchical compression-guided Archipelagos
+# Compression-guided Archipelagos: calibration and optimization
 
-Experimental only, based on production v0.0.63. Accepted generators, profiles,
-publication contracts and Laboratory capabilities remain unchanged. Architectural
-and visual acceptance are pending; this is not an independent audit submission.
+Isolated experiment, production v0.0.63 unchanged. The owner gave preliminary
+conformity to the hierarchy at **6c492b70354d623f86d0bfdb5be0007ec48c616a**;
+this delivery selects a candidate for architectural/visual review, not integration
+or independent audit. That commit preserves the complete original source,
+profiles, metrics and images. Git history is the authoritative previous snapshot.
 
-## Mechanism and exact controls
+## Separate optimization from calibration
 
-The preceding compression-growth method budgets connected fronts separately but
-allows their unions to grow without a component-size limit. The same nine worlds
-end with 2-6 components, the largest owning 34.80-81.85% of land. Its executable
-baseline is [PreviousCompressionGrowth.cs](archipelagos/PreviousCompressionGrowth.cs),
-using [the previous profile](evaluation/profile.json). This preserves the preceding
-compression method, not the discarded continuous-density generator.
+The neutral profile reproduces all nine original and six additional complete
+outputs: [15 equivalence records](optimization-equivalence.csv) and
+[reference hashes](reference-hashes.csv). No geographic control changes are
+needed for these optimizations:
 
-The new method selects actual convergent compression parents along connected
-source regions. All primaries grow before medium/small offspring. Each family has
-an unequal budget and six associated children; unused budget passes to later
-children in that family. Birth alternatives follow bounded positive-compression
-paths from the parent's source corridor. Growth can traverse any ocean neighbor:
-no ocean ring, adjacency exclusion or post-growth cut is imposed. Before committing
-a whole connected proposal, disjoint-set accounting includes all adjacent
-components. An oversized union rejects that entire tentative proposal and tries
-another birth/budget. Accepted connections are never removed. No unrelated seeds
-are added to complete coverage.
+- Incrementally relax exact nearest-land distances instead of allocating and
+  recomputing a whole multi-source BFS before every birth.
+- Reuse compression, source placements and periodic costs across budget attempts.
+  Preserve the original random-word sequence and budget decisions.
+- Track touched components in reusable epoch arrays. Reject a whole prospective
+  island once its monotonic component-size lower bound exceeds the same cap;
+  this cannot turn a previously accepted proposal into a rejection.
+- Query accepted Grid neighbors directly instead of allocating neighbor arrays
+  in the union path. No neighbor cache or second topology is introduced.
 
-Exact controls: [profile](hierarchical/profile.json) and
-[source](archipelagos/ArchipelagosProfile.cs). Twenty parent contexts, six children
-per parent, primary share 0.30, small-child weight multiplier 0.20, component cap
-floor(0.10 * requested land), 32 birth alternatives; budget fractions 1, 1/2, 1/4,
-1/8, 1/16, 1/32, 1/64. Source extent 0.30 * rows; positive-compression birth drift
-0.25 * rows; convergence minimum 0.15; soft parent/child spread scales 0.35/0.14 *
-rows; compression exponent 2. Growth cost remains
-1 + 16*(1-sqrt(compression/maximum))^2 + 0.5*(1+noise), with periodic frequencies
-7/23 and weights 0.65/0.35. Budget weight is 0.2 + 3*unit^2.5.
-NucleiPerGroup is retained solely for baseline compatibility.
+[VerifyOptimization.ps1](VerifyOptimization.ps1) reconstructs the original class
+from the base Git commit in an ignored temporary project, compares complete
+outputs and measures original, optimized-neutral and selected implementations.
+It removes that temporary source/build directory. The older pre-hierarchy comparator and duplicate result trees await an explicit
+owner decision before retirement into Git history, following automatic review.
 
-At most twelve budget alternatives share the original coverage target, tectonic
-fields, parent locations and noise. Each trial records coverage/hash; the first
-valid whole candidate is submitted to the isolated CORE adapter. Exhaustion remains
-failure, not artificial fill. Original first two random draws still define the
-same noise field and coverage target.
+## Calibration choice and exact parameters
 
-## Paired results
+Twenty primary contexts, six children, 0.30 primary budget share and 0.20 small
+child weight remain. Coverage 35-40%, compression weight 16, original random
+seed/target draws, 10% requested-land component cap, twelve maximum budget
+alternatives, 32 birth hypotheses and all budget fractions remain unchanged.
+No ocean exclusion ring, post-growth cut or unrelated quota-fill seeds are added.
 
-O = seed -1560842622393740912. Largest share is of actual land, not world area.
-Full hashes, contact/rejection counts and paired costs:
-[comparison.csv](hierarchical/comparison.csv).
+| Selected control | Reference | Coastal |
+| --- | --- | --- |
+| Noise cost weight | 0.5 | 2.5 |
+| Fine octave mix | 0, disabled | 0.35 |
+| Fine octave frequency | disabled | 53 |
 
-| Size / seed | Land % old / new | Components old / new | Largest land share % old / new |
+The original periodic blend uses frequencies 7/23 with weights 0.65/0.35.
+Coastal blends 65% of that signal with 35% frequency-53 noise, using seed XOR
+0xC815. Existing broad/coastal seed policy is unchanged. Costs remain
+1 + 16*(1-sqrt(C/max(C)))^2 + noiseWeight*(1+noise). Compression remains the
+source/birth guide. It is not replaced by a density mask or new growth algorithm.
+Complete numerical controls and every evaluated alternative:
+[profiles.json](calibration/profiles.json), [profile source](archipelagos/ArchipelagosProfile.cs)
+and [named alternatives](archipelagos/CalibrationProfiles.cs).
+
+## Fifteen-world comparison
+
+Small/Medium/Large each use -1560842622393740912, 0, 17, -1 and 42. The first
+three seeds reproduce the nine reference cases; the last two add six unseen
+cases. [Sixty alternative records](alternatives.csv) preserve unfavorable results;
+[thirty final paired records](calibration/metrics.csv) reproduce neutral/coastal
+hashes independently. [Structure](calibration/structure.json) retains births,
+component-size distributions, budgets, checkpoints and all failed budget trials.
+[Unfavorable trials](unfavorable-trials.json) retains the exhausted alternatives.
+
+| Descriptive mean, 15 worlds | Reference | Coastal | Grouped | Varied |
+| --- | --- | --- | --- | --- |
+| Coverage-valid worlds | 14/15 | 15/15 | 13/15 | 15/15 |
+| Tiny components under 8 cells | 4.33 | 3.40 | 5.73 | 6.00 |
+| One-cell strait proxy | 121.13 | 115.73 | 139.13 | 112.67 |
+| Area-weighted family purity | 0.5281 | 0.5452 | 0.5675 | 0.5422 |
+| Area-weighted outline/hull ratio | 1.50996 | 1.50950 | 1.50796 | 1.50562 |
+| Budget alternatives consumed | 3.60 | 1.67 | 3.07 | 1.20 |
+
+Coastal is selected for coverage, less tiny fragmentation and modest grouping
+improvement. Varied is faster but makes more tiny fragments; Grouped improves
+family purity but fails Large/17 (34.5075%) and Large/-1 (34.82625%). Neutral
+reference fails Large/-1 at 34.66875%; Coastal reaches 36.46% without special-case
+seed logic. None of these unsuccessful candidates is published by the local CORE
+adapter. No extra geographic attempt is hidden behind a retry outside the bounded
+algorithm.
+
+Selected coverage is 35.055-38.000%; 21-44 components; largest share of actual
+land 10.17-11.03%. Mean land compression is 2.459-2.711 times the world mean.
+Fixed-budget conditional compression ablations change more land/ocean cells than
+noise ablations in all fifteen cases. Ablations preserve the chosen budget
+alternative and real convergent-source eligibility; they do not establish an
+isolated causal percentage or physical realism. All ablation coverage, including
+out-of-range results, is retained in structure.json.
+
+The mandatory Small/owner case changes 36.33% -> 35.055% land, 26 -> 34 components,
+The hierarchy reference largest share is 10.64% -> 11.03% of land.
+Its outline/hull ratio rises 1.4439 -> 1.5105, but tiny components increase 9 -> 14
+and the strait proxy increases 96 -> 122. This unfavorable local tradeoff remains
+visible. Largest shares must not be compared with the older pre-hierarchy method.
+
+## Measurement definitions and limitations
+
+Component-size quartiles use floor((n-1)*q) on sorted cell counts, including small
+components. Shapes reuse the existing diagnostic utility; its Main flag is not
+an Archipelagos acceptance rule. Outline/hull and compactness are area-weighted;
+periodic planar unwrapping and polar outline edges affect those descriptors.
+Family purity sums each final component's dominant contributing family's cells,
+divided by total land cells. It does not prove visually separate archipelagos.
+The strait proxy counts ocean hexagons adjacent to at least two distinct land
+components, with actual cylindrical neighbors; it is not a complete channel-width
+or navigability metric. OpenOceanShare is the ocean fraction at graph distance
+at least ceil(0.06*rows) from land; this is descriptive, not an acceptance threshold.
+
+Mean open-ocean share slightly declines 0.46057 -> 0.45678. Mean coastal
+irregularity is essentially unchanged; some worlds look smoother, some rougher.
+Therefore larger ocean gaps and universally more natural coasts are **not**
+demonstrated. Close straits, coarse coast segments, merged families and residual
+tiny fragments remain. Fifteen cases do not establish broad statistical safety
+or physical geological realism. Existing WG-02 observations remain open.
+
+## Performance and reproduction
+
+[Serial performance samples](performance/performance.csv) and
+[environment](performance/environment.json) separate original, optimized-neutral
+and selected scopes on Small/owner, Medium/0, Large/0 and Large/17. One full warm-up
+per implementation/case precedes two measurement batches. Timings exclude Grid,
+Tectonics, image export and metric collection, and include all budget attempts.
+Allocated bytes are cumulative current-thread allocations including bookkeeping
+and the Stopwatch; they are not peak/retained/native memory. Two batches do not
+provide a hardware-independent threshold or confidence interval.
+
+Measured means over the two controlled batches (milliseconds / cumulative bytes):
+
+| Case | Original | Optimized, identical geography | Coastal |
 | --- | --- | --- | --- |
-| Small / O | 38.690 / 36.330 | 4 / 26 | 56.66 / 10.64 |
-| Small / 0 | 39.070 / 35.680 | 5 / 29 | 63.77 / 10.94 |
-| Small / 17 | 36.560 / 35.970 | 3 / 23 | 77.00 / 10.16 |
-| Medium / O | 38.689 / 35.587 | 3 / 47 | 81.85 / 10.87 |
-| Medium / 0 | 39.069 / 35.071 | 4 / 38 | 73.27 / 11.14 |
-| Medium / 17 | 35.824 / 35.516 | 2 / 24 | 57.19 / 10.29 |
-| Large / O | 38.688 / 36.119 | 6 / 30 | 34.80 / 10.71 |
-| Large / 0 | 39.069 / 35.810 | 3 / 36 | 79.44 / 10.90 |
-| Large / 17 | 36.560 / 35.00125 | 5 / 40 | 57.24 / 10.43 |
+| Small / owner | 525.466 / 33,499,000 | 182.181 / 12,917,812 | 373.313 / 21,492,884 |
+| Medium / 0 | 9,114.136 / 502,984,672 | 2,610.358 / 141,012,768 | 1,128.017 / 64,171,292 |
+| Large / 0 | 4,269.453 / 244,081,928 | 1,172.614 / 74,673,344 | 638.015 / 42,660,276 |
+| Large / 17 | 24,214.349 / 1,326,204,536 | 6,167.141 / 355,449,932 | 1,720.869 / 104,715,640 |
 
-All nine old hashes match their references exactly. All nine new candidates meet
-35-40% coverage and the prospective component cap. There are 60-91 accepted
-proposals contacting existing land per world; these are not distinct final unions.
-[structure.json](hierarchical/structure.json) contains tiers, births, connected
-compression paths, group contributions, component sizes, mixed-parent components,
-trial outcomes and growth checkpoints. Twenty parent contexts do not prove twenty
-visually separate archipelagos. Some worlds retain 2-9 components under eight
-cells; Large cases have none. Fragmentation/group recognition requires review.
+Environment: .NET 10.0.13, Windows 10.0.26300, x64, Intel Family 6 Model 154,
+16 logical processors. OS load, JIT/tiering and thermal state are not controlled.
+Initial cold equivalence-run timings were discarded rather than presented as
+speedups. Optimized-neutral reduces allocations without changing geography;
+Coastal additionally changes geography and number of budget alternatives. Its
+Small/owner case remains slower than optimized-neutral and takes two alternatives.
 
-Land mean compression is 2.56-2.78 times the world mean. Removing local compression
-ranking/cost changes 5,444-24,508 cells; removing secondary noise changes
-1,965-7,807. Ablations retain the selected budget alternative without another
-search. Real convergent-source eligibility remains, so this conditional comparison
-does not isolate a causal tectonic percentage. Ablation coverage is recorded even
-when outside target.
-
-Unsuccessful variants remain in [trial-summary.csv](trial-summary.csv): strict
-caps, narrow birth banks and sequential family growth repeatedly left coverage
-below 35%, including outcomes around 19-34%. No quota-fill islands hid those
-shortfalls. Redundant pilot images/builds were retired; the historical summary
-does not promise executable reproduction of discarded source versions.
-
-Grouping comparison: the previous eight parent contexts leave 1-3 multi-parent
-components per world, each mixing up to 3-6 parents. The new twenty contexts leave
-10-13 multi-parent components, mixing up to 5-8 parents. Independent bounded
-positive-compression paths from parent to accepted birth reach 47-109 steps across
-the nine cases. These measurements establish association and permitted natural
-unions, not distinct visual groups: substantial family mixing remains. Every
-component's cell count is retained for the full size distribution; Shape.Main is
-the reused Continents diagnostic threshold, not an Archipelagos acceptance rule.
-
-## Cost and limitations
-
-Paired generator-only samples are warmed and serial on identical input fields.
-They include bookkeeping and all budget alternatives, excluding Tectonics/image
-export. Previous: 22.790-81.803 ms, 8,577,240-33,324,088 allocated bytes.
-New: 290.714-12,197.555 ms, 32,551,760-1,326,097,728 allocated bytes.
-Allocation is cumulative current-thread allocation, not simultaneous retained
-memory or process peak. No universal threshold/confidence interval is claimed.
-[Environment](hierarchical/environment.json): .NET 10.0.13, Windows 10.0.26300,
-x64, Intel Family 6 Model 154, 16 logical processors.
-
-Medium/0 needs seven alternatives, Large/0 two, Large/17 eleven. Large/17 ends at
-28,001 cells, only one above the 35% minimum. This remains coverage-sensitive and
-expensive; nine cases are not broad statistical acceptance. Twenty parent contexts
-exceed the earlier soft 4-8 grouping reference. A cap of 10% requested land permits
-10.16-11.14% actual land, above the earlier soft 8% reference. Straight/coarse coast
-segments, close straits and chunky bodies remain. No physical geological realism
-or aesthetic acceptance is claimed.
-
-## Reproduction and verification
-
-From the repository root, .NET 10, choose a NEW result directory:
+From the repository root, .NET 10 and Git history including the base commit:
 
 ```powershell
-dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\compression-review-new
+dotnet run --project .\output\archipelagos-compression-c3\CompressionExperiment.csproj --configuration Release -- .\output\archipelagos-review-new --images --ablations
+# To reproduce all four alternatives, use another new destination and --all-profiles.
+& .\output\archipelagos-compression-c3\VerifyOptimization.ps1 -Destination output/archipelagos-performance-new
 Start-Process .\output\archipelagos-compression-c3\index.html
 ```
 
-Optional single case: append `--case Large 17`. Dependencies are relative repository
-links; no font installation, native GPU or external package is needed. Builds
-recreate ignored bin/obj. The runner verifies old hashes, identical fields/targets,
-new replay hashes, immutable ownership, independent component caps, positive
-compression paths and CORE rebuild/replay. Only its isolated adapter can submit
-experimental results; production Archipelagos stays unavailable.
+Optional --case Small -1560842622393740912, --pilot, --reference-only and
+--selected <coastal|grouped|varied> limit diagnostics without changing production.
+Destinations must not already exist. Source/project links are relative. The
+benchmark recovers base code from Git only temporarily; no machine-specific path
+or external package is required. The gallery has 27 CPU diagnostic images for the
+nine reference worlds; six additional pairs remain in complete metrics/structures.
+There is one active experiment/gallery/report. Newly created bin/obj, logs and
+discarded pilot trees have been removed. Automatic review blocked retiring the
+57 earlier reference files (evaluation/, hierarchical/, PreviousCompressionGrowth.cs
+and trial-summary.csv). They remain intact pending the explicit owner decision;
+their baseline Git reference and nine hashes have already been verified. Original accepted
+Pangea, Continents and Laboratory WG-02-D evidence remains intact.
 
-The gallery retains 47 CPU diagnostic plots: 18 previous compression/geography,
-27 new nuclei/geography/overlays and two owner-case ablations. These are not native
-Laboratory screenshots. White crosses are accepted growth births; parents/tiers
-are in structure.json. Existing observations and broader WG-02-D statistics remain
-pending. VERSION stays v0.0.63 by explicit task authorization. No final integration.
+## Executed regression evidence and delivery status
 
-Executed regression commands (all from repository root):
+- Solution Debug and Release: all nine projects, zero warnings/errors.
+- Landmass 22/22; exact 34 Pangea FIX01 and 30 Continents hashes preserved.
+- Tectonics 38/38; Laboratory 35/35; menu 16/16.
+- Grid V01-V06 PASS, including both sets of 1,160,000 independent BFS comparisons.
+- Mantle audit 15/15 buffers, 60 bindings and 2,900,000 complete float words PASS.
+- Sixty profile/case alternatives; thirty neutral/coastal replay hashes matched.
+- Isolated candidate-tree copy: mandatory Small/owner case reproduced both profiles,
+  complete logical metrics and 3/3 exact PNG bytes. This was a copied candidate
+  tree over the base clone, not a claim of a new published commit.
+- Source header, relative-link and sensitive/machine-specific-path checks passed.
+- Protected production, accepted tests, solution and VERSION remain unchanged.
+- Final experimental project build passes after excluding temporary comparator
+  source folders; interrupted benchmarks cannot introduce duplicate entry points.
+
+Commands executed for regressions from the repository root:
 
 ```powershell
 dotnet build Evolve.sln --configuration Release --no-restore
 dotnet build Evolve.sln --configuration Debug --no-restore
-dotnet run --project tests/worldgen/landmass/Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build -- --report output/hierarchy-regression-validation
-dotnet run --project tests/worldgen/tectonics/Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
-dotnet run --project tests/worldgen/grid/Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
-dotnet run --project tests/laboratory/Evolve.Laboratory.Checks.csproj --configuration Release --no-build
-dotnet run --project tests/menu/Evolve.Menu.Checks.csproj --configuration Release --no-build
-dotnet run --project tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- tests/worldgen/tectonics output/hierarchy-mantle-validation
+dotnet run --project tests/worldgen/landmass/Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build --no-restore -- --report output/calibration-workspace-check/regressions
+dotnet run --project tests/worldgen/tectonics/Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project tests/worldgen/grid/Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project tests/laboratory/Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project tests/menu/Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build --no-restore -- tests/worldgen/tectonics output/calibration-workspace-check/mantle-audit
+git diff --check
 ```
 
-Results: both builds, nine projects, zero warnings/errors; Landmass 22/22,
-Tectonics 38/38, Laboratory 35/35, menu 16/16; Grid V01-V06 including both sets of
-1,160,000 BFS comparisons; Mantle 15/15 buffers and 2,900,000 complete float words.
-All 34 accepted Pangea and 30 Continents hashes matched fresh reports. Regression
-and audit report destinations are intentionally ignored and not published. Choose
-new destinations when repeating. No native GUI/driver validation was performed;
-this task changes only experimental/headless code and publication configuration.
+Temporary regression/audit outputs were checked then retired. Choose fresh
+destinations to repeat. No native GUI validation or acceptance is inferred.
+The owner subsequently requested GitHub publication of the experiment and output.
+This delivery retains the 57 prior reference files; their retirement remains a
+separate pending decision. No prior reference is deleted by this publication.

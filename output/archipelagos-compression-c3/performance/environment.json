@@ -1,0 +1,10 @@
+{
+  "Runtime": ".NET 10.0.13",
+  "OS": "Microsoft Windows 10.0.26300",
+  "Architecture": "X64",
+  "LogicalProcessors": 16,
+  "Processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "Warmup": "One full call per implementation/case",
+  "Batches": 2,
+  "Method": "Serial generator-only scopes; allocations include Stopwatch and bookkeeping; no GPU/peak memory claim"
+}

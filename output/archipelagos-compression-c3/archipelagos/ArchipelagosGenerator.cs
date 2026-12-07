@@ -23,9 +23,10 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         // Preserve every failed outcome's coverage/hash; never refill a failed mask with unrelated islands.
         var seeds = ReadSeeds(random, grid);
         var trials = new List<BudgetTrial>(); Outcome? best = null;
+        var prepared = Prepare(grid, tectonics, compressionEnabled, noiseEnabled, seeds.Noise);
         for (int alternative = 0; alternative < profile.BudgetAlternatives; alternative++)
         {
-            var candidate = Build(grid, tectonics, new DeterministicStageRandom(seeds.Budgets), compressionEnabled, noiseEnabled, alternative, seeds.Noise, seeds.Target);
+            var candidate = Build(grid, tectonics, new DeterministicStageRandom(seeds.Budgets), compressionEnabled, noiseEnabled, alternative, seeds.Noise, seeds.Target, prepared);
             double fraction = candidate.Actual / (double)grid.CellCount;
             string hash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Runtime.InteropServices.MemoryMarshal.AsBytes(candidate.Data.ToArray().AsSpan())));
             trials.Add(new(alternative, 100 * fraction, hash));
@@ -47,7 +48,11 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         int target = (int)Math.Round(grid.CellCount * (profile.MinimumLandFraction + unit * (profile.MaximumLandFraction - profile.MinimumLandFraction)));
         return (noise, random.NextUInt64(), target);
     }
-    private Outcome Build(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random, bool compressionEnabled, bool noiseEnabled, int alternative, ulong noiseSeed, int target)
+    // Fields and source placement do not depend on the budget alternative. Reuse them
+    // within one call only, preserving the original random draws and all growth decisions.
+    private sealed record Prepared(double[] Compression, double[] Normalized, Nucleus[] Nuclei,
+        Dictionary<int, int[]> GroupBanks, double[] Costs);
+    private Prepared Prepare(HexGridData grid, TectonicData tectonics, bool compressionEnabled, bool noiseEnabled, ulong noiseSeed)
     {
         var compression = Enumerable.Range(0, grid.CellCount).Select(cell => (double)tectonics.GetInfluence(cell).Compression).ToArray();
         double maximum = compression.Max();
@@ -64,8 +69,6 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         if (candidates.Length == 0) throw new InvalidOperationException("No actual convergent sources exist.");
         // Source-graph balls follow real boundary/compression continuity, not arbitrary planar circles.
         var nuclei = new List<Nucleus>(); var used = new HashSet<int>(); var groupBanks = new Dictionary<int, int[]>();
-        double Unit() => (random.NextUInt64() >> 11) * (1d / (1UL << 53));
-        for (int word = 0; word < alternative * (1 + profile.GroupTargets * (profile.HierarchicalChildren + 2)); word++) random.NextUInt64();
         for (int group = 0; group < profile.GroupTargets; group++)
         {
             int anchor = candidates.Where(cell => !used.Contains(cell)).OrderByDescending(cell =>
@@ -96,7 +99,7 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                 }).ThenBy(cell => cell).First();
                 if (index > 0 || used.Add(next))
                 {
-                    used.Add(next); local.Add(next); nuclei.Add(new(next, group, profile.MinimumBudgetWeight + profile.BudgetWeightRange * Math.Pow(Unit(), profile.BudgetWeightPower), anchor, index == 0 ? 0 : index <= 3 ? 1 : 2));
+                    used.Add(next); local.Add(next); nuclei.Add(new(next, group, 0, anchor, index == 0 ? 0 : index <= 3 ? 1 : 2));
                 }
                 pool.Remove(next);
             }
@@ -110,9 +113,23 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
             var offset = grid.GetOffset(cell); double row = offset.Row + .5 * (offset.Column & 1);
             double noise = .65 * PeriodicTectonicNoise.Sample(offset.Column, row, grid.Columns, grid.Rows, profile.BroadNoiseFrequency, noiseSeed) +
                 .35 * PeriodicTectonicNoise.Sample(offset.Column, row, grid.Columns, grid.Rows, profile.CoastalNoiseFrequency, noiseSeed ^ 0xD391UL);
+            // A separate periodic octave perturbs coast-scale costs without moving compression sources.
+            if (profile.FineNoiseMix > 0) noise = (1 - profile.FineNoiseMix) * noise + profile.FineNoiseMix *
+                PeriodicTectonicNoise.Sample(offset.Column, row, grid.Columns, grid.Rows, profile.FineNoiseFrequency, noiseSeed ^ 0xC815UL);
             costs[cell] = 1 + (compressionEnabled ? profile.CompressionCostWeight * Math.Pow(1 - normalized[cell], 2) : 0) +
                 (noiseEnabled ? profile.NoiseCostWeight * (1 + noise) : 0);
         }
+        return new(compression, normalized, nuclei.ToArray(), groupBanks, costs);
+    }
+    private Outcome Build(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random, bool compressionEnabled, bool noiseEnabled, int alternative, ulong noiseSeed, int target, Prepared? prepared = null)
+    {
+        prepared ??= Prepare(grid, tectonics, compressionEnabled, noiseEnabled, noiseSeed);
+        var compression = prepared.Compression; var normalized = prepared.Normalized;
+        var groupBanks = prepared.GroupBanks; var costs = prepared.Costs;
+        double Unit() => (random.NextUInt64() >> 11) * (1d / (1UL << 53));
+        for (int word = 0; word < alternative * (1 + profile.GroupTargets * (profile.HierarchicalChildren + 2)); word++) random.NextUInt64();
+        var nuclei = prepared.Nuclei.Select(item => item with
+        { Weight = profile.MinimumBudgetWeight + profile.BudgetWeightRange * Math.Pow(Unit(), profile.BudgetWeightPower) }).ToList();
         var land = new bool[grid.CellCount]; var owners = Enumerable.Repeat(-1, grid.CellCount).ToArray();
         var parent = Enumerable.Repeat(-1, grid.CellCount).ToArray(); var sizes = new int[grid.CellCount];
         int cap = (int)Math.Floor(target * profile.MaximumComponentTargetShare);
@@ -120,6 +137,10 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         int rejectedUnions = 0, acceptedUnions = 0, birthAttempts = 0, total = 0;
         var searchCosts = new double[grid.CellCount]; var searchEpoch = new int[grid.CellCount]; var patchEpoch = new int[grid.CellCount]; int epoch = 0;
         var proposal = new List<int>(); var frontier = new PriorityQueue<int, (double Cost, int Cell)>();
+        // Land only grows, so exact nearest-land distances can be relaxed incrementally.
+        // Failed proposals never enter this field; the result equals a fresh multi-source BFS.
+        var clearance = Enumerable.Repeat(-1, grid.CellCount).ToArray(); var clearanceQueue = new Queue<int>();
+        var touching = new List<int>(); var contactEpoch = new int[grid.CellCount]; int contactSize = 0;
         var families = nuclei.GroupBy(item => item.Group).ToArray();
         double[] familyWeights = families.Select(group => .6 + Math.Sqrt(normalized[group.First().Cell]) + .4 * Unit()).ToArray();
         int[] familyBudgets = familyWeights.Select(weight => (int)Math.Floor(target * weight / familyWeights.Sum())).ToArray();
@@ -148,20 +169,17 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                     }
                     birthBanks[group] = bank;
                 }
-                double[] weights = family.Select((item, i) => i == 0 ? 0 : item.Weight * (item.Tier == 1 ? 1 : .2)).ToArray();
+                double[] weights = family.Select((item, i) => i == 0 ? 0 : item.Weight * (item.Tier == 1 ? 1 : profile.SmallChildWeight)).ToArray();
                 double childWeight = weights.Sum();
                 weights[0] = childWeight * profile.PrimaryBudgetShare / (1 - profile.PrimaryBudgetShare);
                 if (childWeight == 0) weights[0] = 1;
 
                 int requested = Math.Min(cap, (int)Math.Round(remaining * weights[index] / weights.Skip(index).Sum()));
                 if (requested <= 0) continue;
-                var clearance = Enumerable.Repeat(-1, grid.CellCount).ToArray();
-                for (int cell = 0; cell < land.Length; cell++) if (land[cell]) { clearance[cell] = 0; queue.Enqueue(cell); }
-                while (queue.TryDequeue(out int cell)) for (int direction = 0; direction < 6; direction++) if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) && clearance[next] < 0) { clearance[next] = clearance[cell] + 1; queue.Enqueue(next); }
                 var ranked = bank.Where(cell => !land[cell]).Select(cell => (Cell: cell, Score:
                     Math.Pow(.05 + normalized[cell], profile.NucleusCompressionPower) *
                     Math.Pow(.01 + (total == 0 ? 1 : Math.Min(2, clearance[cell] / Math.Sqrt(requested))), 2) /
-                    (1 + grid.GetDistance(cell, family[index].Cell) / (grid.Rows * .2)))).ToArray();
+                    (1 + grid.GetDistance(cell, family[index].Cell) / (grid.Rows * profile.BirthPreferenceScale)))).ToArray();
                 var alternatives = new List<int>();
                 // Explore distinct birth hypotheses rather than retrying adjacent positions on one failed coast.
                 // This changes birth ranking only; growth still sees every ocean neighbor without an exclusion ring.
@@ -186,16 +204,19 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                     int budget = Math.Max(1, (int)Math.Round(requested * fraction));
                     foreach (int birth in births)
                     {
-                        birthAttempts++; var immediate = grid.GetNeighbors(birth).Where(cell => land[cell]).Select(Find).Distinct().ToArray();
-                        if (1 + immediate.Sum(root => sizes[root]) > cap) { rejectedUnions++; continue; }
+                        birthAttempts++;
                         var patch = Propose(birth, budget);
-                        var touching = Contacts(patch);
-                        int resultingSize = patch.Count + touching.Sum(root => sizes[root]);
-                        if (resultingSize > cap) { rejectedUnions++; continue; }
+                        if (patch.Count + contactSize > cap) { rejectedUnions++; continue; }
                         // Validate the WHOLE tentative island before accepting any cell. No coast ring is excluded;
                         // a later valid island may occupy or connect any of these still-ocean cells.
                         foreach (int cell in patch) { land[cell] = true; owners[cell] = group; parent[cell] = cell; sizes[cell] = 1; }
-                        foreach (int cell in patch) foreach (int next in grid.GetNeighbors(cell)) if (land[next]) Union(cell, next);
+                        foreach (int cell in patch) for (int direction = 0; direction < 6; direction++)
+                            if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) && land[next]) Union(cell, next);
+                        foreach (int cell in patch) { clearance[cell] = 0; clearanceQueue.Enqueue(cell); }
+                        while (clearanceQueue.TryDequeue(out int cell)) for (int direction = 0; direction < 6; direction++)
+                            if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) &&
+                                (clearance[next] < 0 || clearance[next] > clearance[cell] + 1))
+                            { clearance[next] = clearance[cell] + 1; clearanceQueue.Enqueue(next); }
                         if (touching.Count > 0) acceptedUnions++;
                         total += patch.Count; familyBudgets[familyIndex] -= patch.Count;
                         accepted.Add(new(birth, group, family[index].Weight, family[index].ParentAnchor, family[index].Tier));
@@ -214,13 +235,19 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         List<int> Propose(int source, int budget)
         {
             // Reuse one transient search workspace; candidate retries do not copy the world.
-            if (++epoch == int.MaxValue) { Array.Clear(searchEpoch); Array.Clear(patchEpoch); epoch = 1; }
-            proposal.Clear(); frontier.Clear(); searchCosts[source] = 0; searchEpoch[source] = epoch;
+            if (++epoch == int.MaxValue) { Array.Clear(searchEpoch); Array.Clear(patchEpoch); Array.Clear(contactEpoch); epoch = 1; }
+            proposal.Clear(); touching.Clear(); contactSize = 0; frontier.Clear(); searchCosts[source] = 0; searchEpoch[source] = epoch;
             frontier.Enqueue(source, (0, source));
             while (proposal.Count < budget && frontier.TryDequeue(out int cell, out var priority))
             {
                 if (land[cell] || patchEpoch[cell] == epoch || searchEpoch[cell] != epoch || priority.Cost != searchCosts[cell]) continue;
                 proposal.Add(cell); patchEpoch[cell] = epoch;
+                // A partial proposal plus contacted components is a monotonic lower bound.
+                // Rejecting it early cannot change which complete proposals would be accepted.
+                for (int direction = 0; direction < 6; direction++)
+                    if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int neighbor) && land[neighbor])
+                    { int root = Find(neighbor); if (contactEpoch[root] != epoch) { contactEpoch[root] = epoch; touching.Add(root); contactSize += sizes[root]; } }
+                if (proposal.Count + contactSize > cap) return proposal;
                 for (int direction = 0; direction < 6; direction++)
                 {
                     if (!grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) || land[next] || patchEpoch[next] == epoch) continue;
@@ -230,13 +257,6 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                 }
             }
             return proposal;
-        }
-        HashSet<int> Contacts(List<int> patch)
-        {
-            var roots = new HashSet<int>();
-            foreach (int cell in patch) for (int direction = 0; direction < 6; direction++)
-                if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) && land[next]) roots.Add(Find(next));
-            return roots;
         }
         int Find(int cell)
         {

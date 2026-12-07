@@ -21,6 +21,10 @@ internal sealed record ArchipelagosProfile
     public double NucleusCompressionPower { get; init; } = 2;
     public double CompressionCostWeight { get; init; } = 16;
     public double NoiseCostWeight { get; init; } = .5;
+    public double FineNoiseMix { get; init; }
+    public int FineNoiseFrequency { get; init; } = 53;
+    public double BirthPreferenceScale { get; init; } = .20;
+    public double SmallChildWeight { get; init; } = .20;
     public int BroadNoiseFrequency { get; init; } = 7;
     public int CoastalNoiseFrequency { get; init; } = 23;
     public double MinimumBudgetWeight { get; init; } = .2;

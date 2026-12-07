@@ -24,6 +24,7 @@ saves/
 !/output/archipelagos-compression-c3/**/*.csv
 !/output/archipelagos-compression-c3/**/*.png
 !/output/archipelagos-compression-c3/**/*.txt
+!/output/archipelagos-compression-c3/VerifyOptimization.ps1
 !/output/continents-c2/
 !/output/continents-c2/**/
 !/output/continents-c2/**/*.cs

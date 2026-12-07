@@ -7,7 +7,7 @@ WG-02-D approval. Publication grants no experimental acceptance.
 
 | Folder | Retained purpose |
 | --- | --- |
-| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Isolated hierarchy and previous comparator, profiles, 47 plots, one gallery/report, nine paired cases and compact unfavorable-trial summary. Not accepted or integrated. |
+| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Calibrated hierarchy, neutral reference hashes and Git reconstruction script, 27 plots, one gallery/report, fifteen paired worlds and sixty alternatives including failures. Not accepted or integrated. |
 | [continents-c2](continents-c2/readme.md) | Thirty accepted hashes, all attempt/recovery records, profile/performance/shape data, twelve native examples and twelve rejected-attempt images for WG-02-D. |
 | [pangea-fix01-integration](pangea-fix01-integration/readme.md) | Thirty-four production hashes, prefix comparisons, paired costs, four-world native subset and its small reproducer. |
 | [pangea-fix01-experiment](pangea-fix01-experiment/experiment-report.md) | Compact accepted experiment metrics and four native-host reference cases/comparisons. No obsolete generator source or world dumps. |
@@ -36,3 +36,8 @@ outside these eight folders stay ignored. Optional wg02b-capture uses synthetic
 test data: first run `dotnet build tests/laboratory/Evolve.Laboratory.Checks.csproj
 --configuration Release`, then run its project from the repository root. It resolves
 the fixture assembly through a relative path. No machine-specific path is required.
+Previous Archipelagos reference trees currently remain intact pending the owner's
+explicit decision after automatic review blocked their retirement. The active
+gallery uses 27 new comparisons; the inventory also lists those retained prior
+references. The owner subsequently requested publication with these references
+retained. Their cleanup remains deferred; no prior reference is deleted.
