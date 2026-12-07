@@ -26,8 +26,10 @@ needed for these optimizations:
 [VerifyOptimization.ps1](VerifyOptimization.ps1) reconstructs the original class
 from the base Git commit in an ignored temporary project, compares complete
 outputs and measures original, optimized-neutral and selected implementations.
-It removes that temporary source/build directory. The older pre-hierarchy comparator and duplicate result trees await an explicit
-owner decision before retirement into Git history, following automatic review.
+It removes that temporary source/build directory. Following explicit owner
+authorization, the older pre-hierarchy comparator and duplicate result trees are
+retired into Git history. The full base snapshot remains reproducible from the
+commit above, and current reference hashes/comparisons remain available.
 
 ## Calibration choice and exact parameters
 
@@ -155,14 +157,18 @@ Destinations must not already exist. Source/project links are relative. The
 benchmark recovers base code from Git only temporarily; no machine-specific path
 or external package is required. The gallery has 27 CPU diagnostic images for the
 nine reference worlds; six additional pairs remain in complete metrics/structures.
-There is one active experiment/gallery/report. Newly created bin/obj, logs and
-discarded pilot trees have been removed. Automatic review blocked retiring the
-57 earlier reference files (evaluation/, hierarchical/, PreviousCompressionGrowth.cs
-and trial-summary.csv). They remain intact pending the explicit owner decision;
-their baseline Git reference and nine hashes have already been verified. Original accepted
-Pangea, Continents and Laboratory WG-02-D evidence remains intact.
+There is one active experiment/gallery/report. The owner explicitly authorized
+retirement of evaluation/, hierarchical/, archipelagos/PreviousCompressionGrowth.cs
+and trial-summary.csv: exactly 57 files and 12,020,420 bytes. All nine previous
+reference hashes remain in current comparisons; the original source and evidence
+remain in Git. Accepted Pangea, Continents and Laboratory WG-02-D evidence stays
+intact. Coastal code, parameters and current numeric evidence are unchanged.
 
 ## Executed regression evidence and delivery status
+
+The regression results below belong to the calibration delivery at
+17d006bebb61a86ce18837fe76a12929d9406941. Cleanup-specific checks are recorded
+separately below; no unchanged production suite is claimed to have been rerun.
 
 - Solution Debug and Release: all nine projects, zero warnings/errors.
 - Landmass 22/22; exact 34 Pangea FIX01 and 30 Continents hashes preserved.
@@ -194,6 +200,34 @@ git diff --check
 
 Temporary regression/audit outputs were checked then retired. Choose fresh
 destinations to repeat. No native GUI validation or acceptance is inferred.
-The owner subsequently requested GitHub publication of the experiment and output.
-This delivery retains the 57 prior reference files; their retirement remains a
-separate pending decision. No prior reference is deleted by this publication.
+The calibration publication initially retained prior reference copies. The owner
+subsequently authorized their exact removal in the cleanup delivery; no other
+historical reference, current comparison or geographic algorithm is removed.
+
+## Authorized reference cleanup
+
+The owner explicitly authorized retiring exactly the four paths listed above,
+57 files and 12,020,420 bytes, while keeping v0.0.63. No Coastal algorithm,
+profile, current comparison, published image or accepted production was changed.
+The original snapshot remains in Git at 6c492b70354d623f86d0bfdb5be0007ec48c616a;
+reference-hashes.csv and current neutral/coastal comparisons preserve its hashes.
+
+Executed after deletion:
+
+```powershell
+dotnet run --project output/archipelagos-compression-c3/CompressionExperiment.csproj --configuration Release -- output/cleanup-workspace-check/reproduction --images --ablations
+& .\output\archipelagos-compression-c3\VerifyOptimization.ps1 -Destination output/cleanup-workspace-check/git-reproduction
+git diff --check
+```
+
+Full experiment replay passed: 30/30 complete hashes and all logical CSV metrics
+match retained comparisons, excluding elapsed time and allocations. Profiles and
+complete structural JSON match, and all 27 regenerated PNGs are byte-identical.
+Coastal publishes valid results in all fifteen cases. The known failed neutral
+Large/-1 remains unchanged, documented and unpublished. Relative project links,
+gallery links and the Git-based historical source are available after removal.
+Temporary verification outputs are not replacements for preserved evidence.
+
+The Git-reconstructed original/optimized/Coastal procedure also completed after
+removal: 24/24 hashes and coverage values match retained performance records.
+New timings and allocations were not substituted for historical measurements.

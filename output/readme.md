@@ -36,8 +36,8 @@ outside these eight folders stay ignored. Optional wg02b-capture uses synthetic
 test data: first run `dotnet build tests/laboratory/Evolve.Laboratory.Checks.csproj
 --configuration Release`, then run its project from the repository root. It resolves
 the fixture assembly through a relative path. No machine-specific path is required.
-Previous Archipelagos reference trees currently remain intact pending the owner's
-explicit decision after automatic review blocked their retirement. The active
-gallery uses 27 new comparisons; the inventory also lists those retained prior
-references. The owner subsequently requested publication with these references
-retained. Their cleanup remains deferred; no prior reference is deleted.
+Following explicit owner authorization, 57 redundant Archipelagos reference
+files (12,020,420 bytes) were retired. Their full history remains in Git at
+6c492b70354d623f86d0bfdb5be0007ec48c616a. Current reference hashes, thirty paired
+cases, sixty alternative records, reproduction commands and the active gallery's
+27 images are preserved. Coastal and all accepted production remain unchanged.
