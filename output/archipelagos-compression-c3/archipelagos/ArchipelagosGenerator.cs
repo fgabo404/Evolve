@@ -14,7 +14,7 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
     internal sealed record Growth(int Cell, int Group, int Requested, int Added, bool Absorbed);
     internal sealed record BudgetTrial(int Alternative, double LandPct, string SHA256);
     internal sealed record Checkpoint(int LandCells, double LandPct, int Components, double LargestShare);
-    internal sealed record Outcome(LayerData<int> Data, Nucleus[] Nuclei, Growth[] Growths, double[] Compression, int Target, int Actual, int[] GroupOwner, Checkpoint[] Checkpoints, int RejectedUnions, int AcceptedUnions, int BirthAttempts, int BudgetAlternative = 0, BudgetTrial[]? BudgetTrials = null);
+    internal sealed record Outcome(LayerData<int> Data, Nucleus[] Nuclei, Growth[] Growths, double[] Compression, int Target, int Actual, int[] GroupOwner, Checkpoint[] Checkpoints, int RejectedUnions, int AcceptedUnions, int BirthAttempts, int BudgetAlternative = 0, BudgetTrial[]? BudgetTrials = null, int RejectedPerforations = 0);
 
     // Ablations suppress only the local use of a field; the published tectonic buffer is never modified.
     internal Outcome Generate(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random, bool compressionEnabled = true, bool noiseEnabled = true)
@@ -51,7 +51,7 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
     // Fields and source placement do not depend on the budget alternative. Reuse them
     // within one call only, preserving the original random draws and all growth decisions.
     private sealed record Prepared(double[] Compression, double[] Normalized, Nucleus[] Nuclei,
-        Dictionary<int, int[]> GroupBanks, double[] Costs);
+        Dictionary<int, int[]> GroupBanks, double[] Costs, double[]? EdgeFactors);
     private Prepared Prepare(HexGridData grid, TectonicData tectonics, bool compressionEnabled, bool noiseEnabled, ulong noiseSeed)
     {
         var compression = Enumerable.Range(0, grid.CellCount).Select(cell => (double)tectonics.GetInfluence(cell).Compression).ToArray();
@@ -119,7 +119,8 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
             costs[cell] = 1 + (compressionEnabled ? profile.CompressionCostWeight * Math.Pow(1 - normalized[cell], 2) : 0) +
                 (noiseEnabled ? profile.NoiseCostWeight * (1 + noise) : 0);
         }
-        return new(compression, normalized, nuclei.ToArray(), groupBanks, costs);
+        var factors = profile.DeformationStrength > 0 ? GrowthDeformation.Create(grid, compression, profile.DeformationStrength, noiseSeed, compressionEnabled) : null;
+        return new(compression, normalized, nuclei.ToArray(), groupBanks, costs, factors);
     }
     private Outcome Build(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random, bool compressionEnabled, bool noiseEnabled, int alternative, ulong noiseSeed, int target, Prepared? prepared = null)
     {
@@ -141,6 +142,8 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
         // Failed proposals never enter this field; the result equals a fresh multi-source BFS.
         var clearance = Enumerable.Repeat(-1, grid.CellCount).ToArray(); var clearanceQueue = new Queue<int>();
         var touching = new List<int>(); var contactEpoch = new int[grid.CellCount]; int contactSize = 0;
+        var topology = profile.DeformationStrength > 0 ? new ProspectiveOceanTopology(grid, land, Find) : null;
+        int rejectedPerforations = 0;
         var families = nuclei.GroupBy(item => item.Group).ToArray();
         double[] familyWeights = families.Select(group => .6 + Math.Sqrt(normalized[group.First().Cell]) + .4 * Unit()).ToArray();
         int[] familyBudgets = familyWeights.Select(weight => (int)Math.Floor(target * weight / familyWeights.Sum())).ToArray();
@@ -207,6 +210,7 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                         birthAttempts++;
                         var patch = Propose(birth, budget);
                         if (patch.Count + contactSize > cap) { rejectedUnions++; continue; }
+                        if (topology is not null && topology.ClosesPerforation(patch)) { rejectedPerforations++; continue; }
                         // Validate the WHOLE tentative island before accepting any cell. No coast ring is excluded;
                         // a later valid island may occupy or connect any of these still-ocean cells.
                         foreach (int cell in patch) { land[cell] = true; owners[cell] = group; parent[cell] = cell; sizes[cell] = 1; }
@@ -228,7 +232,7 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
             }
         }
         var data = LandmassData.CreateCandidate(grid, LandmassConnectivity.Label(grid, land));
-        return new(data, accepted.ToArray(), growths.ToArray(), compression, target, total, owners, checkpoints.ToArray(), rejectedUnions, acceptedUnions, birthAttempts);
+        return new(data, accepted.ToArray(), growths.ToArray(), compression, target, total, owners, checkpoints.ToArray(), rejectedUnions, acceptedUnions, birthAttempts, RejectedPerforations: rejectedPerforations);
 
         // Reuses the same positive compression/noise costs and neighbor topology as the previous fronts.
         // A proposal contains connected NEW cells; existing land may be touched, but is never removed.
@@ -251,7 +255,9 @@ internal sealed class ArchipelagosGenerator(ArchipelagosProfile profile)
                 for (int direction = 0; direction < 6; direction++)
                 {
                     if (!grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) || land[next] || patchEpoch[next] == epoch) continue;
-                    double candidate = priority.Cost + (costs[cell] + costs[next]) / 2;
+                    double step = (costs[cell] + costs[next]) / 2;
+                    if (prepared.EdgeFactors is not null) step *= prepared.EdgeFactors[cell * 6 + direction];
+                    double candidate = priority.Cost + step;
                     if (searchEpoch[next] == epoch && searchCosts[next] <= candidate) continue;
                     searchEpoch[next] = epoch; searchCosts[next] = candidate; frontier.Enqueue(next, (candidate, next));
                 }

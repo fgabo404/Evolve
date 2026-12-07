@@ -1,208 +1,208 @@
 [
     {
-        "Size":  "Large",
-        "Seed":  "17",
-        "Profile":  "grouped",
-        "Actual":  27606,
-        "Target":  29248,
+        "Size":  "Medium",
+        "Seed":  "42",
+        "Profile":  "high",
+        "Target":  17536,
+        "Actual":  15745,
         "BudgetTrials":  [
                              {
                                  "Alternative":  0,
-                                 "LandPct":  34.033750000000005,
-                                 "SHA256":  "6E7CF583B488B669F87662C80F861A5D34D067A7AB9E2FD3E775465CEAB389CE"
+                                 "LandPct":  34.49333333333333,
+                                 "SHA256":  "BFAAB2B824EB93E12EF91B57C190C55C61DFD276E4CE089B0942FEC2044243E2"
                              },
                              {
                                  "Alternative":  1,
-                                 "LandPct":  33.56375,
-                                 "SHA256":  "652A1808937ED20D4CC486C86F2C5C17C5C28F9FD1609B1879E4E21F4B5693A8"
+                                 "LandPct":  33.85333333333334,
+                                 "SHA256":  "C2A1007F26FE4406EF9B98B199640AE52F3D6619177432CDD897D343615E96D1"
                              },
                              {
                                  "Alternative":  2,
-                                 "LandPct":  33.8275,
-                                 "SHA256":  "EE288BDAD9BCCEB0D0751819A7F45C5916CECC30953EBA9CDD72663AA5E91FD2"
+                                 "LandPct":  34.988888888888894,
+                                 "SHA256":  "76B22A8A44D7E2C41D3B1062DAB3C9E933CFA9B9700DFD8435EE6E0770DD8DCF"
                              },
                              {
                                  "Alternative":  3,
-                                 "LandPct":  33.965,
-                                 "SHA256":  "386D571C7E4788693F0EE8AABB7AAB94C121411EE27A89F4385B7EF196DFD71C"
+                                 "LandPct":  33.32888888888889,
+                                 "SHA256":  "F4883719C84F5AD2F84466E20C1FDC191E41A85FE3836D1A20B0F312C94B3996"
                              },
                              {
                                  "Alternative":  4,
-                                 "LandPct":  34.5075,
-                                 "SHA256":  "8C398497E2B3AD42DCC37EFA6C2E5E09756D42B5F9ABBBEC0E93FA0D64F8EB57"
+                                 "LandPct":  34.77333333333333,
+                                 "SHA256":  "37580824907FEEDDBB7BD333C82767414D2625EB933C89A4AC77310F3F43254A"
                              },
                              {
                                  "Alternative":  5,
-                                 "LandPct":  33.31625,
-                                 "SHA256":  "AD9D3DC34834973DB5C71ACC9E2D897AB87EFD0ABC992F09C355CE5F6A8195A5"
+                                 "LandPct":  34.03333333333333,
+                                 "SHA256":  "A7791447F60F268E75C7008B7FEBAB3FA24CDC331C0FA6CD8E463E02AB5F3216"
                              },
                              {
                                  "Alternative":  6,
-                                 "LandPct":  33.142500000000005,
-                                 "SHA256":  "D6DC908CA1B20C462986381E85ED3DF344C81B2C2987CC1B01B62B67A1720303"
+                                 "LandPct":  34.24888888888889,
+                                 "SHA256":  "DC19D20E7089FF38B6C05A53418D4B65D438ABB0D668A361E858E03A37750958"
                              },
                              {
                                  "Alternative":  7,
-                                 "LandPct":  33.339999999999996,
-                                 "SHA256":  "F637E0214752E0B5EBFEA71042563025F160D38A09BB38F71638264C7C1A6B9E"
+                                 "LandPct":  34.82888888888888,
+                                 "SHA256":  "7D2346B87950B0CC4A7E2047890EE64A18A2CF34F09743C7A6B917DE6ADD5592"
                              },
                              {
                                  "Alternative":  8,
-                                 "LandPct":  33.7975,
-                                 "SHA256":  "E05E9703258D33DF86BCFE524B9F0EC4FB83568E5A190C78F643A34C2ABC79D0"
+                                 "LandPct":  34.91111111111111,
+                                 "SHA256":  "EB25AA26438188AA85CBD9FB10170E86ACA7DCFCFAA1ACD1A7DB47194E30D2C9"
                              },
                              {
                                  "Alternative":  9,
-                                 "LandPct":  33.875,
-                                 "SHA256":  "71B8F0C9DE5C22EC5BB35C0C1E3E66C78CD005807B8326406F2E554A698547E0"
+                                 "LandPct":  34.38666666666666,
+                                 "SHA256":  "D14E736CA7BB64EB371B3C27C303FC88F11606C74F90D799A522D88934428209"
                              },
                              {
                                  "Alternative":  10,
-                                 "LandPct":  34.50125,
-                                 "SHA256":  "E1EAA68266BE85F7E9B55415E2A6A5996188BD04D96650DCC2D056A6EDD9B72B"
+                                 "LandPct":  34.355555555555554,
+                                 "SHA256":  "A0B86C164A1621B8881B6203A957B7A5F2AE686E78460119B2A4EE1A62358EDD"
                              },
                              {
                                  "Alternative":  11,
-                                 "LandPct":  34.112500000000004,
-                                 "SHA256":  "313E521A76BC4AC080B76F7CE4D3609939985150FDB7EEA18FC322F63E19113F"
+                                 "LandPct":  33.90888888888889,
+                                 "SHA256":  "9F02297A6D008E5BF8D992850195F3F69C95BB4017D213B50C9D99C1A5C07230"
                              }
                          ]
     },
     {
         "Size":  "Large",
         "Seed":  "-1",
-        "Profile":  "reference",
-        "Actual":  27735,
+        "Profile":  "high",
         "Target":  29939,
+        "Actual":  27684,
         "BudgetTrials":  [
                              {
                                  "Alternative":  0,
-                                 "LandPct":  33.7075,
-                                 "SHA256":  "5357674DFB3E354CB483FC1E97BB62044A9B06B52FAA5B10CFB85ED341849416"
+                                 "LandPct":  32.51375,
+                                 "SHA256":  "F8D4FE5D7C400A351A2DAF551CD6AB5662A38D3F489990794774F9FF0391618E"
                              },
                              {
                                  "Alternative":  1,
-                                 "LandPct":  34.417500000000004,
-                                 "SHA256":  "763DDAE7D13EE81CBFCFBEDF16D2CEA944751AF7756A546186EA6C959680B95F"
+                                 "LandPct":  33.35,
+                                 "SHA256":  "52D00913D79E6F80F4755AF0F92CADEAE13A9BEA8139B804A24AADD0ADB38F10"
                              },
                              {
                                  "Alternative":  2,
-                                 "LandPct":  34.06625,
-                                 "SHA256":  "217C454AF625693295B5DFCB0631C3FCEA3C8293830F38D7074F594C2368A43F"
+                                 "LandPct":  32.7125,
+                                 "SHA256":  "35B6F7FFF28ECB46A01047F5F67083A8F093A2FF3C74E031D31CC650FBFEDEF5"
                              },
                              {
                                  "Alternative":  3,
-                                 "LandPct":  33.635,
-                                 "SHA256":  "4E94D963269BB62A851EB9CABFB283868FD8F920FCAD445FD92A59158AFC8644"
+                                 "LandPct":  34.25375,
+                                 "SHA256":  "C1E9B19FE9607B648758C7C4743CC1D5B89F9FE390DABE8DBD7850D78BEE6891"
                              },
                              {
                                  "Alternative":  4,
-                                 "LandPct":  34.668749999999996,
-                                 "SHA256":  "97E952D83C01829F74D625397A8D255E6647DD31A2BDAA4725574ABA39DC1792"
+                                 "LandPct":  34.30375,
+                                 "SHA256":  "BB4E190600518B43D2D340A0DAB6D1A6BCC32522DF6C90DED0479712ABD08B30"
                              },
                              {
                                  "Alternative":  5,
-                                 "LandPct":  32.7975,
-                                 "SHA256":  "5799E5CC79E478BDCA0860DDF5CEA8D60068C2865647368DE73D18F68D3BBBF5"
+                                 "LandPct":  33.0025,
+                                 "SHA256":  "FDA5FB71E368A2A0B48F2460CC618707BE97620774964214C0E6AEB36AFCA191"
                              },
                              {
                                  "Alternative":  6,
-                                 "LandPct":  33.79375,
-                                 "SHA256":  "C3268EED8A2DC20A1A9558A0FEA355077670B0B1CE60FD2F1F6FFCBA736F701F"
+                                 "LandPct":  32.92875,
+                                 "SHA256":  "FD9CA6BBFCB7D8CDC317794DF221BDDC703F7C0C89274D646B35A626734B0EF3"
                              },
                              {
                                  "Alternative":  7,
-                                 "LandPct":  33.86125,
-                                 "SHA256":  "9EC69836302D55AADE3416DB5DD8E22A0BD06447D354AD8D85C0181F86164F91"
+                                 "LandPct":  34.52375,
+                                 "SHA256":  "16D8173CDDB24D8C4A2B3CC24B640CBD349319420DD4059CF10022A1A8558335"
                              },
                              {
                                  "Alternative":  8,
-                                 "LandPct":  33.34875,
-                                 "SHA256":  "465AC6928ED69B5FD40EA9DED2F7CDB865A3FF2E83F4FCC32FAD2930EC0403D0"
+                                 "LandPct":  34.605000000000004,
+                                 "SHA256":  "5BF9E34ADC3AF10FD17246925133B65631A3FD951715592481FE1B88A60E6360"
                              },
                              {
                                  "Alternative":  9,
-                                 "LandPct":  33.6025,
-                                 "SHA256":  "02824BECAABBF5A89078BF904EF9274262E77219D184BF68E017FFCD222B7160"
+                                 "LandPct":  33.300000000000004,
+                                 "SHA256":  "0506D2C1830267AA8900329DA1FCC11A1291CAC7111EEF8C7A9B483393400A0D"
                              },
                              {
                                  "Alternative":  10,
-                                 "LandPct":  34.49875,
-                                 "SHA256":  "792D15C4BBA1CDFE0AFC2FE2D9489960B1DF35578867D30E1679E088E09440CA"
+                                 "LandPct":  33.8675,
+                                 "SHA256":  "BA0D6490370B391A234118593FE30545DDDE0A73FFF5487A1AAA3080E49CFFE2"
                              },
                              {
                                  "Alternative":  11,
-                                 "LandPct":  32.53875,
-                                 "SHA256":  "1BA7F1D022CC374FACB19EDBDCD795D5C20A7E8BF78852EF9CD55222E75A8036"
+                                 "LandPct":  33.05625,
+                                 "SHA256":  "E18EDEA98252D962CFA9C66D0F0F946DB6F3EF72D9C70157A0D6C981F3418585"
                              }
                          ]
     },
     {
         "Size":  "Large",
         "Seed":  "-1",
-        "Profile":  "grouped",
-        "Actual":  27861,
+        "Profile":  "very-high",
         "Target":  29939,
+        "Actual":  27405,
         "BudgetTrials":  [
                              {
                                  "Alternative":  0,
-                                 "LandPct":  33.68375,
-                                 "SHA256":  "6BB8ED19DBC86CCA77388BA030369078854C5C003942DF384986110CFE17F589"
+                                 "LandPct":  31.638749999999998,
+                                 "SHA256":  "3D90A4026EBFDCF2366B109E02CAF635FF3CF9C683F156029565E0D4E911699B"
                              },
                              {
                                  "Alternative":  1,
-                                 "LandPct":  32.56,
-                                 "SHA256":  "8F7CF1CEE4680CB89DD1C85429C96A17C4F786BCC931DC0C51D0D6CDD13DF3D5"
+                                 "LandPct":  32.22625,
+                                 "SHA256":  "4F901E45ADD4FDEA2CF9ECA833B2B6BE139EA950B8DD2D59DE6204D9113D3E60"
                              },
                              {
                                  "Alternative":  2,
-                                 "LandPct":  33.02125,
-                                 "SHA256":  "C0D3DC504505C7171BD3013C843AFE058A4BCE9BB9EF89A3914B8C0B2B3A1E97"
+                                 "LandPct":  34.10125,
+                                 "SHA256":  "06483372110B7445A231653BDD6738DF362EF08FE1A23B62691E79A8032CD335"
                              },
                              {
                                  "Alternative":  3,
-                                 "LandPct":  34.826249999999995,
-                                 "SHA256":  "2A14235D605DB97149F323D6EFD14DF11DB8BD6D989E77D5A9B19858F49A451A"
+                                 "LandPct":  33.67875,
+                                 "SHA256":  "A9B23CB3E9EA3B3EB0863FE872757698F269F0D777E62617180860E6C1609A75"
                              },
                              {
                                  "Alternative":  4,
-                                 "LandPct":  33.6775,
-                                 "SHA256":  "29B2F9D24F03C502BEE432C5A92CE0E3C4E704D03DA11CE7E89684BE0F0EB249"
+                                 "LandPct":  33.2625,
+                                 "SHA256":  "AEB223947ACB5182895A017EB32A4B0751BD93916060B9DFF5C7711E50BCD254"
                              },
                              {
                                  "Alternative":  5,
-                                 "LandPct":  31.9075,
-                                 "SHA256":  "2BDE668C9A90A3F44857D91C349E9511530E585F93A304EA38C06AE1F7C8E248"
+                                 "LandPct":  31.448749999999997,
+                                 "SHA256":  "6A99C8E791ACB5435A394CC6B51247575C160DEB7EBEBC0B1900EA1A796676D1"
                              },
                              {
                                  "Alternative":  6,
-                                 "LandPct":  32.372499999999995,
-                                 "SHA256":  "526871C6A2AE65E7F33E8631E6CE2EED8E3DC2CE1D3F75DF49A26BF87D137102"
+                                 "LandPct":  32.6875,
+                                 "SHA256":  "957D76281AE520219887A5353FC6FDD8970A77EDF2F2EAF66E6AD2FB6ED92A86"
                              },
                              {
                                  "Alternative":  7,
-                                 "LandPct":  32.255,
-                                 "SHA256":  "9A99EC9A6D0213391B3A6EBC528CB1CFA050869BC088335AA3B925AEB0BCBAAA"
+                                 "LandPct":  33.6575,
+                                 "SHA256":  "94266291AE5A5A5F4AABAAA33DD735217AC8305640B92DF3529242B41EB3E8ED"
                              },
                              {
                                  "Alternative":  8,
-                                 "LandPct":  31.136249999999997,
-                                 "SHA256":  "A60E21E64E16C3E084D199A4B227EE4D66BCF8A726290435231FA7E8460F4782"
+                                 "LandPct":  34.150000000000006,
+                                 "SHA256":  "4A54B81D50085B03DD862F314E4FB44B637272B29E570B64990634EFD7DF2766"
                              },
                              {
                                  "Alternative":  9,
-                                 "LandPct":  34.82125,
-                                 "SHA256":  "131D26DEF97123B816973115F60895B5C3E7EEAAD997BA108FB1AA68D331EBB4"
+                                 "LandPct":  32.1475,
+                                 "SHA256":  "41AE88317730D20421BB9347A8E55972A90EA28F35FE4C964E0EB7C9B447DEAE"
                              },
                              {
                                  "Alternative":  10,
-                                 "LandPct":  33.668749999999996,
-                                 "SHA256":  "C3634D64F2514F7BF9BB6AF33DB1C78D352CCBB34F59159D650945FFD7448B21"
+                                 "LandPct":  33.36,
+                                 "SHA256":  "53DFA498B06C15FECE41E54187F6103393DFCE116CA9BADE01FDF9B9D1D4BD6B"
                              },
                              {
                                  "Alternative":  11,
-                                 "LandPct":  33.9125,
-                                 "SHA256":  "E0D8FAC760695D9D777806CBBC04D008184393228200D9960D9AC5F038C73CE3"
+                                 "LandPct":  34.25625,
+                                 "SHA256":  "65A5531207175E22DB4D335D06881A968C78593B20D6C829EFF06D446F7FBABF"
                              }
                          ]
     }

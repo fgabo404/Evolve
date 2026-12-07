@@ -1,5 +1,5 @@
-// Defines reproducible experimental alternatives relative to the hierarchy in commit 6c492b7.
-// Defaults remain the neutral reference so optimization equivalence can be tested separately.
+// Defines three coherent deformation intensities against the unchanged Coastal reference.
+// Keeps the neutral historical profile accessible for earlier optimization checks.
 namespace Evolve.Experimental.Archipelagos;
 
 internal static class CalibrationProfiles
@@ -9,23 +9,8 @@ internal static class CalibrationProfiles
     {
         ["reference"] = new(),
         ["coastal"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35 },
-        ["grouped"] = new()
-        {
-            NoiseCostWeight = 2,
-            FineNoiseMix = .30,
-            BirthDriftFraction = .18,
-            GroupGraphExtentFraction = .25,
-            PrimaryBudgetShare = .40,
-            BirthPreferenceScale = .14,
-            GroupSpreadScaleFraction = .30
-        },
-        ["varied"] = new()
-        {
-            NoiseCostWeight = 4,
-            FineNoiseMix = .45,
-            PrimaryBudgetShare = .22,
-            SmallChildWeight = .10,
-            BudgetWeightPower = 3.2
-        }
+        ["moderate"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = .65 },
+        ["high"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.10 },
+        ["very-high"] = new() { NoiseCostWeight = 2.5, FineNoiseMix = .35, DeformationStrength = 1.60 }
     };
 }

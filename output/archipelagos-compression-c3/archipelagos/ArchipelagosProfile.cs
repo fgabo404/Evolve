@@ -25,6 +25,7 @@ internal sealed record ArchipelagosProfile
     public int FineNoiseFrequency { get; init; } = 53;
     public double BirthPreferenceScale { get; init; } = .20;
     public double SmallChildWeight { get; init; } = .20;
+    public double DeformationStrength { get; init; }
     public int BroadNoiseFrequency { get; init; } = 7;
     public int CoastalNoiseFrequency { get; init; } = 23;
     public double MinimumBudgetWeight { get; init; } = .2;

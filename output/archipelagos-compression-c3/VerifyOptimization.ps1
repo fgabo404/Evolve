@@ -20,6 +20,8 @@ try {
 <Compile Include="../archipelagos/ArchipelagosGenerator.cs" Link="ArchipelagosGenerator.cs" />
 <Compile Include="../archipelagos/ArchipelagosProfile.cs" Link="ArchipelagosProfile.cs" />
 <Compile Include="../archipelagos/CalibrationProfiles.cs" Link="CalibrationProfiles.cs" />
+<Compile Include="../archipelagos/GrowthDeformation.cs" Link="GrowthDeformation.cs" />
+<Compile Include="../archipelagos/ProspectiveOceanTopology.cs" Link="ProspectiveOceanTopology.cs" />
 <Compile Include="../../../engine/worldgen/layers/landmass/shared/LandmassConnectivity.cs" Link="LandmassConnectivity.cs" />
 <Compile Include="../../../engine/worldgen/layers/tectonics/generation/PeriodicTectonicNoise.cs" Link="PeriodicTectonicNoise.cs" />
 </ItemGroup></Project>

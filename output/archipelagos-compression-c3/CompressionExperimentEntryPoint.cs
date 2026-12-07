@@ -31,18 +31,25 @@ internal static class CompressionExperimentEntryPoint
     }
     private static void Require(bool value, string message) { if (!value) throw new InvalidOperationException(message); }
     private static string Hash<T>(LayerData<T> data) where T : unmanaged => Convert.ToHexString(SHA256.HashData(MemoryMarshal.AsBytes(data.ToArray().AsSpan())));
-    private static void Main(string[] args)
+    private static int Main(string[] args)
+    {
+        try { Run(args); return 0; }
+        catch (Exception exception) { Console.Error.WriteLine(exception); return 1; }
+    }
+    private static void Run(string[] args)
     {
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture; CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
         Require(args.Length > 0, "Provide a new destination."); string destination = Path.GetFullPath(args[0]); Require(!Directory.Exists(destination), "Destination already exists."); Directory.CreateDirectory(destination);
         string selected = CalibrationProfiles.Selected; int choice = Array.IndexOf(args, "--selected"); if (choice >= 0) selected = args[choice + 1]; Require(CalibrationProfiles.All.ContainsKey(selected), "Unknown profile.");
-        string[] profiles = args.Contains("--all-profiles") ? CalibrationProfiles.All.Keys.ToArray() : args.Contains("--reference-only") ? ["reference"] : ["reference", selected];
+        string[] profiles = args.Contains("--reference-only") ? ["reference"] : choice >= 0 ? ["coastal", selected] : CalibrationProfiles.All.Keys.Where(name => name != "reference").ToArray();
         const long owner = -1560842622393740912;
         var cases = Enum.GetValues<MapSize>().SelectMany(size => new[] { owner, 0L, 17L, -1L, 42L }.Select(seed => (size, seed))).ToArray();
         if (args.Contains("--pilot")) cases = [(MapSize.Small, owner), (MapSize.Small, 0L), (MapSize.Medium, 0L), (MapSize.Large, 0L), (MapSize.Large, 17L)];
         int option = Array.IndexOf(args, "--case"); if (option >= 0) cases = [(Enum.Parse<MapSize>(args[option + 1]), long.Parse(args[option + 2]))];
         var references = File.ReadLines("output/archipelagos-compression-c3/reference-hashes.csv").Skip(1).Select(line => line.Split(',')).ToArray();
-        var rows = new List<string> { "Size,Seed,Profile,Published,LandPct,Islands,LargestShare,MinimumCells,P25Cells,MedianCells,P75Cells,MaximumCells,TinyUnder8,CoastToHull,Compactness,Elongation,CompressionEnrichment,GroupPurity,MixedComponents,NarrowOceanCells,OpenOceanShare,MaximumOceanDistance,BudgetTrials,AcceptedContacts,RejectedUnions,CompressionAblationChangedCells,NoiseAblationChangedCells,ElapsedMs,AllocatedBytes,SHA256" };
+        var coastalReferences = File.ReadLines("output/archipelagos-compression-c3/coastal-hashes.csv").Skip(1).Select(line => line.Split(',')).ToArray();
+        var rows = new List<string> { "Size,Seed,Profile,Published,LandPct,Islands,LargestShare,MinimumCells,P25Cells,MedianCells,P75Cells,MaximumCells,TinyUnder8,CoastToHull,Compactness,Elongation,CompressionEnrichment,GroupPurity,MixedComponents,NarrowOceanCells,OpenOceanShare,MaximumOceanDistance,BudgetTrials,AcceptedContacts,RejectedUnions,CompressionAblationChangedCells,DeformationAblationChangedCells,ElapsedMs,AllocatedBytes,SHA256,HullDeficit,ThinArmShare,ErodedCores,EnclosedOceanComponents,SmallEnclosedOceanComponents,RejectedPerforations" };
+        var metricChecks = new List<object>();
         var details = new List<object>(); var options = new JsonSerializerOptions { WriteIndented = true };
         File.WriteAllText(Path.Combine(destination, "profiles.json"), JsonSerializer.Serialize(CalibrationProfiles.All, options));
         foreach (var (size, seed) in cases)
@@ -52,15 +59,18 @@ internal static class CompressionExperimentEntryPoint
             var context = runner.CreateGeneration(new(seed, new(WorldType.Archipelagos, size))); runner.RunUntil(context, GenerationStage.Tectonics);
             var grid = new HexGridData(size); var prior = (LayerData<uint>)context.GetLayerData(GenerationStage.Tectonics)!; string inputHash = Hash(prior);
             var tectonics = TectonicData.FromLayerData(prior, grid); ulong stageSeed = DeterministicStageRandom.DeriveSeed(seed, GenerationStage.Landmasses);
+            if (seed == 0 && args.Contains("--metric-checks")) { metricChecks.Add(MetricDiagnostics.Measure(grid, tectonics)); File.WriteAllText(Path.Combine(destination, "metric-checks.json"), JsonSerializer.Serialize(metricChecks, options)); }
             foreach (string name in profiles.Distinct())
             {
                 var profile = CalibrationProfiles.All[name]; layer.Profile = profile; runner.RunNext(context);
                 var outcome = layer.Outcome!; var data = LandmassData.FromLayerData(outcome.Data, grid); string hash = Hash(outcome.Data);
                 bool published = context.GetLayerData(GenerationStage.Landmasses) is LayerData<int>; Require(published == (data.LandCoveragePercentage is >= 35 and <= 40), "Publication disagrees with coverage.");
                 if (name == "reference") { var known = references.SingleOrDefault(row => row[0] == size.ToString() && row[1] == seed.ToString()); if (known != null) Require(hash == known[^1], "Neutral optimization changed reference hash."); }
+                if (name == "coastal") { var known = coastalReferences.Single(row => row[0] == size.ToString() && row[1] == seed.ToString()); Require(hash == known[^1], "Coastal reference changed."); }
                 long before = GC.GetAllocatedBytesForCurrentThread(); var watch = Stopwatch.StartNew(); var repeat = new ArchipelagosGenerator(profile).Generate(grid, tectonics, new(stageSeed)); watch.Stop(); long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
                 Require(Hash(repeat.Data) == hash, "Timed replay changed result.");
                 var measures = ExperimentMeasurements.Measure(grid, data, outcome); Require(measures.MaximumCells <= Math.Floor(outcome.Target * profile.MaximumComponentTargetShare), "Component cap exceeded.");
+                if (profile.DeformationStrength > 0) Require(measures.EnclosedOceanComponents == 0, "Deformed growth closed an ocean perforation.");
                 Require(outcome.Nuclei.All(item => outcome.Compression[item.Cell] > 0), "Unassociated birth.");
                 // Independently verify a bounded positive-compression path from each real source parent.
                 var sources = new HashSet<int>(); for (int i = 0; i < tectonics.BoundaryCount; i++) { var edge = tectonics.GetBoundary(i); if (edge.Convergence >= profile.MinimumConvergence && edge.Kind is TectonicInteractionKind.Convergent or TectonicInteractionKind.Mixed) { sources.Add(edge.FirstCellId); sources.Add(edge.SecondCellId); } }
@@ -75,18 +85,18 @@ internal static class CompressionExperimentEntryPoint
                 if (args.Contains("--ablations"))
                 {
                     var generator = new ArchipelagosGenerator(profile); var noCompression = generator.FixedBudget(grid, tectonics, new(stageSeed), false, true, outcome.BudgetAlternative);
-                    var noNoise = generator.FixedBudget(grid, tectonics, new(stageSeed), true, false, outcome.BudgetAlternative);
+                    var noNoise = new ArchipelagosGenerator(profile with { DeformationStrength = 0 }).FixedBudget(grid, tectonics, new(stageSeed), true, true, outcome.BudgetAlternative);
                     int Difference(LayerData<int> other) => Enumerable.Range(0, grid.CellCount).Count(cell => (other[cell + 4] > 0) != data.IsLand(cell));
                     compressionChange = Difference(noCompression.Data); noiseChange = Difference(noNoise.Data);
-                    details.Add(new { Size = size.ToString(), Seed = seed.ToString(), Profile = name, Ablation = "conditional fixed-budget", NoCompressionLandPct = 100d * noCompression.Actual / grid.CellCount, NoNoiseLandPct = 100d * noNoise.Actual / grid.CellCount });
+                    details.Add(new { Size = size.ToString(), Seed = seed.ToString(), Profile = name, Ablation = "conditional fixed-budget", NoCompressionLandPct = 100d * noCompression.Actual / grid.CellCount, NoDeformationLandPct = 100d * noNoise.Actual / grid.CellCount });
                 }
-                string row = FormattableString.Invariant($"{size},{seed},{name},{published},{data.LandCoveragePercentage:F6},{measures.Islands},{measures.LargestShare:F9},{measures.MinimumCells},{measures.P25Cells},{measures.MedianCells},{measures.P75Cells},{measures.MaximumCells},{measures.TinyUnder8},{measures.CoastToHull:F6},{measures.Compactness:F6},{measures.Elongation:F6},{measures.CompressionEnrichment:F6},{measures.GroupPurity:F6},{measures.MixedComponents},{measures.NarrowOceanCells},{measures.OpenOceanShare:F6},{measures.MaximumOceanDistance},{outcome.BudgetTrials!.Length},{outcome.AcceptedUnions},{outcome.RejectedUnions},{compressionChange},{noiseChange},{watch.Elapsed.TotalMilliseconds:F3},{allocated},{hash}");
+                string row = FormattableString.Invariant($"{size},{seed},{name},{published},{data.LandCoveragePercentage:F6},{measures.Islands},{measures.LargestShare:F9},{measures.MinimumCells},{measures.P25Cells},{measures.MedianCells},{measures.P75Cells},{measures.MaximumCells},{measures.TinyUnder8},{measures.CoastToHull:F6},{measures.Compactness:F6},{measures.Elongation:F6},{measures.CompressionEnrichment:F6},{measures.GroupPurity:F6},{measures.MixedComponents},{measures.NarrowOceanCells},{measures.OpenOceanShare:F6},{measures.MaximumOceanDistance},{outcome.BudgetTrials!.Length},{outcome.AcceptedUnions},{outcome.RejectedUnions},{compressionChange},{noiseChange},{watch.Elapsed.TotalMilliseconds:F3},{allocated},{hash},{measures.HullDeficit:F6},{measures.ThinArmShare:F6},{measures.ErodedCores},{measures.EnclosedOceanComponents},{measures.SmallEnclosedOceanComponents},{outcome.RejectedPerforations}");
                 rows.Add(row); Console.WriteLine(row);
-                details.Add(new { Size = size.ToString(), Seed = seed.ToString(), Profile = name, Published = published, outcome.Target, outcome.Actual, outcome.Nuclei, outcome.Growths, outcome.BudgetTrials, outcome.Checkpoints, Measurements = measures });
-                if (args.Contains("--images") && (seed == owner || seed == 0 || seed == 17) && (name == "reference" || name == selected))
+                details.Add(new { Size = size.ToString(), Seed = seed.ToString(), Profile = name, Published = published, outcome.Target, outcome.Actual, outcome.Nuclei, outcome.Growths, outcome.BudgetTrials, outcome.Checkpoints, outcome.RejectedPerforations, Measurements = measures, Oceans = Enumerable.Range(0, grid.CellCount).Where(data.IsOcean).GroupBy(data.GetOceanId).Select(group => new { Cells = group.Count(), North = group.Any(cell => grid.GetOffset(cell).Row == 0), South = group.Any(cell => grid.GetOffset(cell).Row == grid.Rows - 1) }) });
+                if (args.Contains("--images"))
                 {
                     string prefix = $"{size}-{seed}"; double maximum = outcome.Compression.Max();
-                    if (name == "reference") DiagnosticMap.Save(Path.Combine(destination, prefix + "-compression.png"), grid, $"REAL COMPRESSION - {size} {seed}", "SAME PUBLISHED TECTONIC INPUT FOR ALL PROFILES", cell => DiagnosticMap.Heat(outcome.Compression[cell], 0, maximum));
+                    if (name == "coastal") DiagnosticMap.Save(Path.Combine(destination, prefix + "-compression.png"), grid, $"REAL COMPRESSION - {size} {seed}", "SAME PUBLISHED TECTONIC INPUT FOR ALL PROFILES", cell => DiagnosticMap.Heat(outcome.Compression[cell], 0, maximum));
                     DiagnosticMap.Save(Path.Combine(destination, prefix + "-" + name + ".png"), grid, $"{name.ToUpperInvariant()} - {size} {seed}", $"LAND {data.LandCoveragePercentage:F2}% - EXPERIMENT ONLY", cell => data.IsLand(cell) ? DiagnosticMap.Mainland : DiagnosticMap.Ocean);
                 }
                 var copy = outcome.Data.ToArray(); Array.Fill(copy, 0); Require(Hash(outcome.Data) == hash && Hash(prior) == inputHash, "Published input/result mutated.");

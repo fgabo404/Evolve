@@ -7,7 +7,7 @@ WG-02-D approval. Publication grants no experimental acceptance.
 
 | Folder | Retained purpose |
 | --- | --- |
-| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Calibrated hierarchy, neutral reference hashes and Git reconstruction script, 27 plots, one gallery/report, fifteen paired worlds and sixty alternatives including failures. Not accepted or integrated. |
+| [archipelagos-compression-c3](archipelagos-compression-c3/report.md) | Coastal plus three multiscale fracturing intensities, 75 plots, one gallery/report, fifteen worlds and sixty comparisons including rejected diagnostics; historical hashes and Git reproducer preserved. Not accepted or integrated. |
 | [continents-c2](continents-c2/readme.md) | Thirty accepted hashes, all attempt/recovery records, profile/performance/shape data, twelve native examples and twelve rejected-attempt images for WG-02-D. |
 | [pangea-fix01-integration](pangea-fix01-integration/readme.md) | Thirty-four production hashes, prefix comparisons, paired costs, four-world native subset and its small reproducer. |
 | [pangea-fix01-experiment](pangea-fix01-experiment/experiment-report.md) | Compact accepted experiment metrics and four native-host reference cases/comparisons. No obsolete generator source or world dumps. |
@@ -38,6 +38,8 @@ test data: first run `dotnet build tests/laboratory/Evolve.Laboratory.Checks.csp
 the fixture assembly through a relative path. No machine-specific path is required.
 Following explicit owner authorization, 57 redundant Archipelagos reference
 files (12,020,420 bytes) were retired. Their full history remains in Git at
-6c492b70354d623f86d0bfdb5be0007ec48c616a. Current reference hashes, thirty paired
-cases, sixty alternative records, reproduction commands and the active gallery's
-27 images are preserved. Coastal and all accepted production remain unchanged.
+6c492b70354d623f86d0bfdb5be0007ec48c616a. The earlier Coastal snapshot remains recoverable from that history. Current
+reference hashes, sixty fracturing comparisons, reproduction commands and the
+active gallery's 75 images are retained. Coastal and all accepted production
+remain unchanged. High/Very-high have explicitly rejected coverage cases; no
+intensity has been selected for production or formally accepted.
