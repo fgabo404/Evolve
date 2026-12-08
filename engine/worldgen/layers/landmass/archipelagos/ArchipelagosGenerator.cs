@@ -7,14 +7,14 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Landmass;
 
-public sealed class ArchipelagosGenerator
+public sealed partial class ArchipelagosGenerator
 {
     private readonly ArchipelagosProfile profile = new();
     private sealed record Nucleus(int Cell, int Group, double Weight, int Tier = 0);
     private sealed record Candidate(LayerData<int> Data, int Actual);
 
     // All budget alternatives reuse one deterministic field and remain private until coverage succeeds.
-    // Exhaustion throws without returning the best invalid mask; CORE alone records failure/publication.
+    // Only exhaustion enables bounded connected residual growth; CORE alone records failure/publication.
     public LayerData<int> Generate(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random)
     {
         ArgumentNullException.ThrowIfNull(grid);
@@ -24,16 +24,18 @@ public sealed class ArchipelagosGenerator
             throw new ArgumentException("Archipelagos requires matching complete tectonic dynamics.");
         var seeds = ReadSeeds(random, grid);
         var prepared = Prepare(grid, tectonics, seeds.Noise);
-        int best = 0;
+        Candidate? best = null;
         for (int alternative = 0; alternative < profile.BudgetAlternatives; alternative++)
         {
             var candidate = Build(grid, new DeterministicStageRandom(seeds.Budgets), alternative, seeds.Target, prepared);
             double fraction = candidate.Actual / (double)grid.CellCount;
             if (fraction >= profile.MinimumLandFraction && fraction <= profile.MaximumLandFraction) return candidate.Data;
-            best = Math.Max(best, candidate.Actual);
+            if (best is null || candidate.Actual > best.Actual) best = candidate;
         }
+        var recovered = RecoverResidual(grid, best!.Data, seeds.Target, prepared.Costs, prepared.EdgeFactors);
+        if (recovered is not null) return recovered;
         throw new InvalidOperationException(FormattableString.Invariant(
-            $"Archipelagos coverage failed after {profile.BudgetAlternatives} bounded budget alternatives: best {best}/{grid.CellCount} cells ({100d * best / grid.CellCount:G17}%)."));
+            $"Archipelagos coverage failed after {profile.BudgetAlternatives} bounded budget alternatives and bounded residual growth: best {best.Actual}/{grid.CellCount} cells ({100d * best.Actual / grid.CellCount:G17}%) before recovery."));
     }
 
     private (ulong Noise, ulong Budgets, int Target) ReadSeeds(DeterministicStageRandom random, HexGridData grid)

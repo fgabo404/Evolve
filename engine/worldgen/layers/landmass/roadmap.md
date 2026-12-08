@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. The owner now approves variant C/1.80 for production integration at v0.0.64; technical acceptance is blocked by coverage failures in the expanded matrix. C4/D are not started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. The owner approves variant C/1.80; v0.0.65 FIX01 restores 30/30 coverage and preserves all 28 prior successful hashes. Architectural review, independent audit and formal C3/FIX01 acceptance remain pending. C4/D are not started.
 
 **Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
 are formally accepted in the C2 authorization. Historical delivery evidence and
@@ -55,7 +55,7 @@ authorization formally accepts both corrections at baseline v0.0.59 /
 - [ ] **WG-02-C — Individual generation**
   - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [x] **C2 — Continents: formally owner-accepted.** Between two and four main landmasses.
-  - [ ] **C3 — Archipelagos:** approved hierarchical compression-guided 1.80 implementation delivered; expanded coverage failures block technical acceptance, audit and formal C3 acceptance remain pending.
+  - [ ] **C3 — Archipelagos:** approved 1.80 implementation and residual FIX01 delivered; 30/30 coverage, 28 preserved hashes; audit and formal owner acceptance remain pending.
   - [ ] **C4 — Extensibility for future world types.**
 - [ ] **WG-02-D — Validation and final closure.**
 
@@ -1122,3 +1122,55 @@ phases. Identify unrelated permanent tests before deleting anything (including
 CORE, Grid, frozen tectonic/profile references, Laboratory and menu regressions).
 Git retains history. This instruction is recorded now; no final cleanup occurs
 in C3, and it does not authorize advancing C4/D.
+
+## WG-02-C3-FIX01 residual recovery (v0.0.65)
+
+Owner authorization is limited to correcting the two v0.0.64 coverage failures,
+baseline 0abf9f4a5584c36eb50338ffe09444e0636111d5. The geographic 1.80 profile
+remains approved and unchanged; no new aesthetic calibration is performed.
+Commit: `fix(worldgen): recover residual archipelago land coverage`.
+The complete publication SHA is reported with delivery and retained in Git.
+
+ArchipelagosGenerator preserves all original early returns and keeps the best
+private candidate if all twelve alternatives fail. Only then does the private
+ArchipelagosResidualGrowth partial implementation evaluate actual coastal edges,
+ranked by the original compression/noise costs and approved deformation. One-cell
+connected proposals use the same component cap/union rule and existing prospective
+ocean validator; a pre-existing enclosed ocean rejects recovery rather than being
+filled. No new nuclei, random draws, cutting, exclusion barriers or parameter changes.
+The pass considers each ocean cell at most once and stops at the missing minimum
+budget. Failure discards private progress and preserves CORE atomicity.
+
+| Criterion | Executed FIX01 result |
+| --- | --- |
+| Small/Int64.MinValue | 6,996 -> 7,000 cells, exactly four connected additions, 35%. |
+| Small/8675309 | 6,981 -> 7,000 cells, exactly nineteen connected additions, 35%. |
+| Fixed thirty-world matrix | 30/30 valid; Small/Medium/Large 10/10 each. |
+| Original successful outputs | All 28 complete buffers/hash values unchanged, including fifteen approved C references. |
+| Recovery safety | Independent canonical topology/coasts, cap, enclosed-ocean exclusion, immutable historical results and deterministic rebuild pass. Saturated/insufficient fixtures discard recovery; CORE retry remains atomic. |
+| Landmass | 25/25 groups PASS, exit 0. The historical v0.0.64 23/24 result above is not rewritten. |
+| Accepted generators | All 34 Pangea FIX01 and 30 Continents hashes preserved. |
+| Grid / Laboratory / menu | V01-V06 with both sets of 1,160,000 BFS comparisons, 35/35 and 16/16 PASS. |
+| Mantle binary audit | Fifteen buffers, sixty bindings, 2,900,000 complete words PASS; no reference regeneration. |
+| Builds | Nine projects, Debug and Release; zero warnings/errors. |
+
+Isolated recovery (one warm-up, three measured samples, existing prepared fields
+and twelve attempts excluded): Int64.MinValue mean 9.766 ms, range 9.002-10.885,
+6.582 MB current-thread allocations; 8675309 mean 8.459 ms, range 8.135-9.053,
+6.584 MB. Includes timer/reflection/codec cost; not peak/retained memory or a
+hardware-independent guarantee. Normal successful cases never enter recovery.
+The unchanged thirty-case RunNext scopes and environment are recorded in the
+[existing report](../../../../output/archipelagos-compression-c3/report.md).
+
+Six real-data CPU snapshots (before/after/added-cell overlay per case) and exact
+CellIds/hashes are retained in the existing gallery; they are not claimed as new
+native Laboratory screenshots. No unfavorable experimental result is hidden:
+the original failed counts and hashes remain in comparison.csv, and deliberate
+recovery-exhaustion/perforation fixtures continue to return no candidate.
+
+The numeric FIX01 criterion is satisfied, pending architectural review,
+independent audit and formal owner acceptance. C3 is not automatically closed.
+MINOR-03, MINOR-04, INFO-01, INFO-02 and C2 INFO-04 retain their previous status.
+No C4, merge or final cleanup is started. The owner-mandated complete removal of
+output/ and phase-specific temporary projects/tests/results remains scheduled
+only after WG-02-D audit, validation and formal acceptance, as recorded above.

@@ -143,7 +143,7 @@ coverage, target-relative component caps, enclosed non-polar oceans, compression
 enrichment, immutable copy/history and deterministic CORE rebuilding. Invalid
 input checks reject null/mismatched data before consuming the stage stream.
 
-Current result: 23/24 groups; all preceding 22 groups remain PASS. The expanded
+Historical v0.0.64 result: 23/24 groups; all preceding 22 groups remain PASS. The expanded
 matrix group deliberately FAILS after recording all thirty worlds: Small/Int64.MinValue
 is 34.98% and Small/8675309 is 34.905%, both unpublished after twelve bounded
 alternatives. Retry is deterministic/atomic; Grid/Tectonics remain identical and
@@ -159,3 +159,26 @@ contains exact outcomes, native captures and reproduction commands. No output
 project is referenced by this headless check project or the production engine.
 Retain evidence until the owner-authorized final WG-02-D cleanup; unrelated
 permanent regression suites must be identified before deleting phase-specific tests.
+
+### FIX01 residual regression coverage
+
+Current v0.0.65: 25/25 groups PASS and thirty real Archipelagos worlds valid.
+archipelagos-c3-baseline.csv preserves all 28 successful v0.0.64 hashes; the
+fifteen approved references remain separately protected. The original two failed
+seeds now publish exactly 7,000 cells, adding four/nineteen connected cells.
+Existing matrix assertions still enforce coverage, canonical seam-aware topology,
+component caps, no enclosed oceans, immutable history and full deterministic replay.
+
+Synthetic stripes exercise the actual private RecoverResidual implementation via
+narrow reflection: saturated component budgets, insufficient total capacity with
+private progress discarded, valid exact-budget completion and deliberate enclosed
+ocean rejection. A test-only CORE executor verifies atomic failure followed by
+successful retry. No test-only public mutator, profile override or friend assembly
+is added; no synthetic data enters the production Laboratory.
+
+The existing --report command writes all thirty actual measurements. The existing
+prototype comparator additionally records 28 full-buffer equalities, six visual
+before/after snapshots and three isolated recovery-cost samples per corrected case.
+Use --failed-only there for the focused two-case reproduction. Evidence remains
+available until the owner-authorized cleanup after WG-02-D, without implying
+formal FIX01/C3 acceptance or resolving previous observations.

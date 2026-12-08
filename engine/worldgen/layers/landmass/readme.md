@@ -8,7 +8,7 @@ MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
 OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
 FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
-Continents, subsequently formally owner-accepted. Earlier C3 implementations were visually rejected and reverted. The owner subsequently approved hierarchical compression-guided variant C/1.80. Its v0.0.64 production integration is under review; expanded-matrix coverage failures block technical acceptance. The binary contract
+Continents, subsequently formally owner-accepted. Earlier C3 implementations were visually rejected and reverted. The owner subsequently approved hierarchical compression-guided variant C/1.80. Its production integration remains under review; v0.0.65 residual FIX01 restores 30/30 coverage and preserves 28 prior successful hashes, pending independent audit and owner acceptance. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -391,12 +391,12 @@ No elevation, depths, continents naming, active game, saves or C3 is implemented
 
 The owner approves variant C/1.80's geographic design and authorizes v0.0.64
 production integration from c1150750208df86f44814cff31471689a77edf08. This is
-not formal C3 acceptance: expanded coverage tests currently fail on two seeds.
+not formal C3 acceptance. The v0.0.64 matrix failed on two seeds; v0.0.65 FIX01 resolves that historical coverage gate as documented below.
 
 `ArchipelagosGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)`
 returns the same checked `LayerData<int>` candidate. It uses the existing stage
 stream's noise/target/budget draws and twelve deterministic budget alternatives.
-A valid candidate alone returns; exhaustion throws with the best private coverage,
+A valid candidate alone returns; v0.0.65 tries bounded residual coast growth only after all twelve alternatives fail. Exhaustion of both paths throws with the best original private coverage,
 so CORE marks Failed without partial publication or changing prerequisites.
 
 - `archipelagos/ArchipelagosGenerator.cs`: real compressed-source hierarchy,
@@ -417,7 +417,7 @@ Accepted Pangea, Continents, CORE, Grid, Tectonics and LandmassData are unchange
 RealEarth remains unavailable. Laboratory uses its existing views/inspection.
 
 All fifteen approved C outputs match complete prototype buffers and hashes.
-Expanded fixed matrix: Small 8/10, Medium 10/10, Large 10/10. Small/Int64.MinValue
+Historical v0.0.64 matrix: Small 8/10, Medium 10/10, Large 10/10. FIX01 supersedes this coverage gate below. Small/Int64.MinValue
 reaches 34.98%; Small/8675309 reaches 34.905%, both after twelve alternatives.
 The same failures occur in the approved prototype. They are not published or
 repaired artificially; technical acceptance is blocked pending explicit follow-up.
@@ -427,3 +427,22 @@ component cap, enclosed-ocean, immutable history and deterministic rebuild check
 The [single roadmap](roadmap.md) and [retained integration evidence](../../../../output/archipelagos-compression-c3/report.md)
 distinguish geographic design approval, implementation, executed checks, coverage
 failures, native evidence and pending audit/acceptance. No C4/D work is implied.
+
+### FIX01 residual recovery contract
+
+v0.0.65 adds private ArchipelagosResidualGrowth.cs after twelve failed original
+alternatives. It retains the best immutable source, reconstructs transient
+connectivity, rejects pre-existing enclosed oceans and evaluates connected coast
+extensions using the existing deformed step costs. Each ocean cell is considered
+once at most. Existing caps/unions and ArchipelagosOceanTopology validate each
+whole proposal; growth stops at ceil(.35*CellCount). No public API/profile value,
+codec, seed consumption or publication authority changes. Failure returns no
+candidate and discards all private progress.
+
+All thirty reference worlds now pass; both failed Small cases gain exactly four
+and nineteen cells. All 28 prior successful hashes remain unchanged. The new
+28-case test fixture was copied from v0.0.64, not regenerated from FIX01 output.
+Landmass 25/25 passes, including controlled cap/hole/exhaustion/atomicity fixtures.
+The sole roadmap and existing report record hashes, costs and six before/after
+CPU snapshots. Architectural review, independent audit and owner acceptance are
+pending; no geographic recalibration or closure of earlier observations occurs.

@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
+using System.Reflection;
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
@@ -16,15 +17,16 @@ internal static class ArchipelagosGenerationChecks
 {
     internal static readonly (string Name, Action Check)[] All =
     [
-        ("30 Archipelagos worlds, fifteen approved hashes, independent topology and immutable replay", Matrix),
+        ("30 Archipelagos worlds, 28 unchanged hashes, residual coverage and immutable replay", Matrix),
+        ("residual coast growth respects component caps, holes, exhaustion and CORE atomicity", ResidualContracts),
         ("Archipelagos rejects null and mismatched inputs without consuming the stage stream", InvalidInputs)
     ];
     private static readonly List<string> Rows = ["Size,Seed,Status,LandPct,Components,LargestShare,TinyUnder8,EnclosedOceans,CompressionEnrichment,ElapsedMs,AllocatedBytes,SHA256,Failure"];
     private static void Require(bool condition, string why) { if (!condition) throw new InvalidOperationException(why); }
     private sealed class Unavailable(GenerationStage stage) : IWorldGenerationLayer
     { public GenerationStage Stage => stage; public LayerExecutionResult Execute(GenerationLayerInputs inputs) => LayerExecutionResult.Failed("Later stage unavailable."); }
-    private static WorldGenerationOrchestrator Runner() => new(new WorldGenerationLayerRegistry(Enum.GetValues<GenerationStage>().Select(stage => stage switch
-    { GenerationStage.Grid => (IWorldGenerationLayer)new HexGridLayer(), GenerationStage.Tectonics => new TectonicPlatesLayer(), GenerationStage.Landmasses => new LandmassLayer(), _ => new Unavailable(stage) })));
+    private static WorldGenerationOrchestrator Runner(IWorldGenerationLayer? land = null) => new(new WorldGenerationLayerRegistry(Enum.GetValues<GenerationStage>().Select(stage => stage switch
+    { GenerationStage.Grid => (IWorldGenerationLayer)new HexGridLayer(), GenerationStage.Tectonics => new TectonicPlatesLayer(), GenerationStage.Landmasses => land ?? new LandmassLayer(), _ => new Unavailable(stage) })));
     private static GenerationContext Context(WorldGenerationOrchestrator runner, MapSize size, long seed)
     {
         var context = runner.CreateGeneration(new(seed, new(WorldType.Archipelagos, size)));
@@ -62,7 +64,9 @@ internal static class ArchipelagosGenerationChecks
     {
         var references = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "archipelagos-c3.csv")).Skip(1).Select(line => line.Split(',')).ToArray();
         Require(references.Length == 15, "Expected fifteen approved references.");
-        int matched = 0; var failures = new List<string>();
+        var baselines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "archipelagos-c3-baseline.csv")).Skip(1).Select(line => line.Split(',')).ToArray();
+        Require(baselines.Length == 28, "Expected 28 original successful buffers.");
+        int matched = 0, unchanged = 0; var failures = new List<string>();
         // Explicit, non-adaptive matrix: original fifteen followed by five additional seeds per size.
         long[] seeds = [-1560842622393740912, 0, 17, -1, 42, long.MinValue, long.MaxValue, 1, 2, 8675309];
         var warm = Runner(); var warmContext = Context(warm, MapSize.Small, 42); warm.RunNext(warmContext);
@@ -96,6 +100,8 @@ internal static class ArchipelagosGenerationChecks
             string hash = Hash(packed);
             var known = references.SingleOrDefault(row => row[0] == size.ToString() && row[1] == seed.ToString(CultureInfo.InvariantCulture));
             if (known is not null) { Require(hash == known[2], "Approved C/1.80 hash changed."); matched++; }
+            var original = baselines.SingleOrDefault(row => row[0] == size.ToString() && row[1] == seed.ToString(CultureInfo.InvariantCulture));
+            if (original is not null) { Require(hash == original[2], "An originally successful buffer changed."); unchanged++; }
             double totalCompression = Enumerable.Range(0, grid.CellCount).Sum(cell => (double)tectonics.GetInfluence(cell).Compression);
             double landCompression = Enumerable.Range(0, grid.CellCount).Where(data.IsLand).Sum(cell => (double)tectonics.GetInfluence(cell).Compression);
             double enrichment = landCompression / data.LandCellCount / (totalCompression / grid.CellCount);
@@ -110,7 +116,64 @@ internal static class ArchipelagosGenerationChecks
             Rows.Add(row); Console.WriteLine("ARCHIPELAGOS " + row);
         }
         Require(matched == 15, $"Only {matched}/15 approved results reproduced.");
+        Require(unchanged == 28, $"Only {unchanged}/28 original successful buffers reproduced.");
         Require(failures.Count == 0, $"Expanded matrix has {failures.Count}/30 coverage failures; technical acceptance is blocked. " + string.Join(" | ", failures));
+    }
+
+    // Reflection is restricted to this private pure recovery seam, avoiding public configuration/mutation hooks.
+    private static LayerData<int>? Recover(HexGridData grid, LayerData<int> source) =>
+        (LayerData<int>?)typeof(ArchipelagosGenerator).GetMethod("RecoverResidual", BindingFlags.NonPublic | BindingFlags.Instance)!
+            .Invoke(new ArchipelagosGenerator(), [grid, source, 7000, Enumerable.Repeat(1d, grid.CellCount).ToArray(), Enumerable.Repeat(1d, grid.CellCount * 6).ToArray()]);
+
+    private sealed class RecoveryFixture(Func<LayerData<int>?> recover) : IWorldGenerationLayer
+    {
+        public GenerationStage Stage => GenerationStage.Landmasses;
+        public LayerExecutionResult Execute(GenerationLayerInputs inputs) => recover() is { } data
+            ? LayerExecutionResult.Success(data) : LayerExecutionResult.Failed("Controlled residual budget exhausted.");
+    }
+
+    private static void ResidualContracts()
+    {
+        var grid = new HexGridData(MapSize.Small);
+        LayerData<int> Stripes(int bands, params int[] removed)
+        {
+            bool Land(int cell) { var offset = grid.GetOffset(cell); return offset.Column < bands * 20 && offset.Column % 20 < 7 && !removed.Contains(cell); }
+            var labels = new int[grid.CellCount]; var queue = new Queue<int>(); int lands = 0, oceans = 0;
+            for (int start = 0; start < grid.CellCount; start++)
+            {
+                if (labels[start] != 0) continue;
+                bool land = Land(start); int label = land ? ++lands : --oceans;
+                labels[start] = label; queue.Enqueue(start);
+                while (queue.TryDequeue(out int cell)) foreach (int next in grid.GetNeighbors(cell))
+                    if (labels[next] == 0 && Land(next) == land) { labels[next] = label; queue.Enqueue(next); }
+            }
+            return LandmassData.CreateCandidate(grid, labels);
+        }
+        int corner = grid.GetCellId(new(0, 0));
+        // Nine saturated bands permit no completion; one deficient band permits private progress but still exhausts.
+        foreach (var source in new[] { Stripes(9), Stripes(9, corner) })
+        {
+            string before = Hash(source);
+            Require(Recover(grid, source) is null && Hash(source) == before, "Residual exhaustion returned partial data or mutated its source.");
+        }
+        var completable = Stripes(10, corner); string originalHash = Hash(completable);
+        var complete = Recover(grid, completable)!; var completeView = LandmassData.FromLayerData(complete, grid);
+        Require(completeView.LandCellCount == 7000 && Components(grid, completeView).Land.Max() == 700 &&
+            complete.SequenceEqual(Recover(grid, completable)!) && Hash(completable) == originalHash,
+            "Residual completion exceeded the cap/budget, changed replay or source.");
+        // A deliberately enclosed ocean must be rejected, never filled to repair coverage.
+        var perforated = Stripes(10, corner, grid.GetCellId(new(3, 50)));
+        Require(Components(grid, LandmassData.FromLayerData(perforated, grid)).Enclosed == 1 && Recover(grid, perforated) is null,
+            "Residual growth accepted or filled an existing perforation.");
+        bool fail = true; var incomplete = Stripes(9, corner);
+        var runner = Runner(new RecoveryFixture(() => Recover(grid, fail ? incomplete : completable)));
+        var context = Context(runner, MapSize.Small, 0); var prior = context.GetLayerData(GenerationStage.Tectonics);
+        runner.RunAll(context);
+        Require(context.GetProgress().GetStatus(GenerationStage.Landmasses) == GenerationStageStatus.Failed &&
+            context.GetLayerData(GenerationStage.Landmasses) is null && ReferenceEquals(prior, context.GetLayerData(GenerationStage.Tectonics)) &&
+            context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Pending, "Incomplete residual growth escaped CORE atomicity.");
+        fail = false; runner.RunNext(context);
+        Require(complete.SequenceEqual((LayerData<int>)context.GetLayerData(GenerationStage.Landmasses)!) && ReferenceEquals(prior, context.GetLayerData(GenerationStage.Tectonics)), "Residual retry failed or changed prerequisites.");
     }
 
     private static void InvalidInputs()

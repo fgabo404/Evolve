@@ -12,7 +12,7 @@ WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
 MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
 authorization. The owner formally accepts real Pangea, FIX01 and LAB-WRAP-01
 in the C2 authorization. v0.0.63 adds experimental Continents through the same
-real LandmassLayer, subsequently formally owner-accepted. Earlier rejected C3 deliveries were reverted. The owner-approved hierarchical compression-guided Archipelagos 1.80 implementation is now enabled at v0.0.64; expanded coverage failures block its technical acceptance.
+real LandmassLayer, subsequently formally owner-accepted. Earlier rejected C3 deliveries were reverted. The owner-approved hierarchical compression-guided Archipelagos 1.80 implementation is now enabled at v0.0.64; v0.0.65 FIX01 resolves the two known coverage failures without UI changes; architectural review, audit and formal acceptance remain pending.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB

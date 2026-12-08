@@ -13,7 +13,7 @@ public static class DiagnosticMap
         Eligible = 0x59AEA7, Ring = 0xD97041, Current = 0xFFF06A;
 
     public static void Save(string path, HexGridData grid, string title, string legend, Func<int, uint> color,
-        int[]? focus = null, int[]? markers = null)
+        int[]? focus = null, int[]? markers = null, string? snapshotNote = null)
     {
         const int width = 1600, height = 1020;
         var pixels = new byte[width * height * 4];
@@ -55,7 +55,7 @@ public static class DiagnosticMap
                 for (int offset = -4; offset <= 4; offset++) { Put(px + offset, py, 0xFFFFFF); Put(px, py + offset, 0xFFFFFF); }
             }
         Text(title, 16, 15, 2); Text(legend, 16, 39, 2);
-        Text("DIAGNOSTIC SNAPSHOT - REAL GRID TOPOLOGY - X PERIODIC - NOT A PRODUCTION CHANGE", 16, 67, 2);
+        Text(snapshotNote ?? "DIAGNOSTIC SNAPSHOT - REAL GRID TOPOLOGY - X PERIODIC - NOT A PRODUCTION CHANGE", 16, 67, 2);
         Directory.CreateDirectory(Path.GetDirectoryName(path)!); Png(path, width, height, pixels);
 
         void Put(int x, int y, uint rgb)
