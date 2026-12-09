@@ -1174,3 +1174,58 @@ MINOR-03, MINOR-04, INFO-01, INFO-02 and C2 INFO-04 retain their previous status
 No C4, merge or final cleanup is started. The owner-mandated complete removal of
 output/ and phase-specific temporary projects/tests/results remains scheduled
 only after WG-02-D audit, validation and formal acceptance, as recorded above.
+
+## WG-02-C3 experimental structural fragmentation calibration
+
+Owner-authorized calibration only, baseline v0.0.65 / commit
+191b834a188d4f4be62e02ecb13a283c8c278307. Production and VERSION remain unchanged.
+Commit: `test(worldgen): evaluate structural archipelago fragmentation`.
+The complete publication SHA is provided at delivery and retained in Git.
+
+An isolated project inside the existing output/ experiment evaluates A (12% less
+metric anisotropy excess, coherent directional variation and longitudinal decay),
+B (A plus soft periodic arc segmentation) and C (B plus prospective physical
+component-moment cost and moderate budget redistribution). Deformation 1.80,
+compression 16, twenty primary roots and six planned children remain fixed.
+Real prerequisite data, exact original parent CellIds, component caps, ocean
+validation, deterministic streams and the bounded FIX01 recovery are preserved.
+No production layer, CORE, Grid, Tectonics, LandmassData, Laboratory or accepted
+Pangea/Continents source is modified; no new production WorldType is enabled.
+
+All four profiles pass the initial nine worlds, including both Small FIX01 cases
+and Large/-1 and /17, then all thirty reference worlds (120 valid publications).
+Conditional shape/budget controls add eighteen nine-world runs. Full deterministic
+replay, source/result defensive ownership, caps, absence of enclosed non-polar
+oceans and unchanged prerequisites after rebuild pass for every candidate.
+All 54 initial hashes remain identical in the final main/control reruns.
+
+Mean area-weighted major-island physical elongation is reference 2.372565,
+A 2.341927 (-1.29%), B 2.300289 (-3.05%) and C 2.351852 (-0.87%). The requested
+10-15% experimental reduction is not reached. Individual worlds worsen; B improves
+18/30 and worsens 12/30, and C is not consistently better despite extra complexity.
+No alternative is selected or recommended for immediate production integration.
+B is a preliminary visual-comparison candidate only. A Large/-1 requires 137
+residual cells; coverage is not relaxed or hidden. Complete metrics, failed-effect
+examples, exact constants, per-island data, contribution controls and timing scope
+are retained in the [single report](../../../../output/archipelagos-compression-c3/report.md)
+and [gallery](../../../../output/archipelagos-compression-c3/index.html).
+
+Current 45 comparison images are CPU diagnostics of real candidates, not new
+native Laboratory evidence. Physical covariance/diameter/quantile analytic checks
+pass; branch/strait measures are explicitly limited proxies. Numeric coverage does
+not establish aesthetic quality or real geological similarity to the Caribbean
+or Indonesia. Owner visual selection remains pending, without an independent
+audit request. Historical FIX01 and native evidence and calibration hashes remain
+available; only 75 superseded visual comparisons and regenerable current build/
+temporary products are retired under this calibration authorization. Historical
+experiments remain in Git. The final WG-02-D cleanup instruction still applies.
+
+Executed regressions pass: Landmass 25/25, Tectonics 38/38, Laboratory 35/35,
+menu 16/16, Grid V01-V06 (both 1,160,000 BFS suites) and the complete Mantle
+binary auditor. All 34 Pangea, 30 Continents and 30 production Archipelagos hashes
+are unchanged. Debug/Release build all nine projects without warnings/errors.
+A clean staged-file snapshot reproduces four candidate hashes and five images
+for one world, with all 236 inventory entries verified. Further timing and
+measurement limitations are recorded in the report. MINOR-03, MINOR-04,
+INFO-01, INFO-02 and C2 INFO-04 keep their existing pending status. This experiment
+does not resolve them, close C3, authorize C4 or merge any branch.

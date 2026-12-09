@@ -8,6 +8,7 @@
   <ItemGroup>
     <Compile Remove="**/*workspace-check*/**/*.cs" />
     <Compile Remove="integration/**/*.cs" />
+    <Compile Remove="structural/**/*.cs" />
     <ProjectReference Include="../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <Compile Include="../../engine/worldgen/layers/landmass/shared/LandmassConnectivity.cs" Link="shared/LandmassConnectivity.cs" />
     <Compile Include="../../engine/worldgen/layers/tectonics/generation/PeriodicTectonicNoise.cs" Link="shared/PeriodicTectonicNoise.cs" />
