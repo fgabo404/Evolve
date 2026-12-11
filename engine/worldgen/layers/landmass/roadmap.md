@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. The owner approves variant C/1.80; v0.0.65 FIX01 restores 30/30 coverage and preserves all 28 prior successful hashes. Architectural review, independent audit and formal C3/FIX01 acceptance remain pending. C4/D are not started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. In the C4 authorization, the owner formally accepts the final C3 implementation and residual FIX01 following the favorable independent verdict without blockers. Production retains v0.0.65's approved 1.80 design; the later structural alternatives A/B/C are discarded. C4 is a v0.0.66 documentation/validation consolidation, pending review, independent audit and formal acceptance. WG-02-D has not started.
 
 **Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
 are formally accepted in the C2 authorization. Historical delivery evidence and
@@ -55,8 +55,8 @@ authorization formally accepts both corrections at baseline v0.0.59 /
 - [ ] **WG-02-C — Individual generation**
   - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [x] **C2 — Continents: formally owner-accepted.** Between two and four main landmasses.
-  - [ ] **C3 — Archipelagos:** approved 1.80 implementation and residual FIX01 delivered; 30/30 coverage, 28 preserved hashes; audit and formal owner acceptance remain pending.
-  - [ ] **C4 — Extensibility for future world types.**
+  - [x] **C3 — Archipelagos: formally owner-accepted, including residual FIX01.** Production 1.80 retained; structural alternatives A/B/C discarded.
+  - [x] **C4 — Extensibility for future world types:** documentation and validation consolidation; formal acceptance pending.
 - [ ] **WG-02-D — Validation and final closure.**
 
 ## Permanent rules
@@ -90,7 +90,8 @@ item above does not mark the increment or layer formally closed.
 | WG-02-C1 | Tectonic Pangea and FIX01 natural secondary growth | v0.0.60 and v0.0.62 / `607dd9917b4cbf68664c4c86d88d240bd5dadbca` (FIX01) | Original verdict APPROVED WITH OBSERVATIONS; historical developer evidence and limits below | Formally accepted, including FIX01, in C2 authorization |
 | WG-02-C2 | Multiple tectonic assembly and real Laboratory capability | v0.0.63 / `8e3836c46bcf9868bf85e1170e74e8ae34952ee4` | Historical delivery evidence retained; MINOR-04 and INFO-04 carried forward below | Formally accepted by owner in the original C3 authorization; acceptance retained after C3 rollback |
 | WG-02-C3 (first attempt) | First delivery rejected and reverted; historical record | Rejected v0.0.64 / `cf9d13f360c0a9a0581e93d199e3548f5e73b0ba`; restored v0.0.63 | Owner visual rejection; concise diagnosis and rollback verification below | Rejected; no alternative implementation authorized |
-| WG-02-C4 | Not started | None | Not executed | Pending |
+| WG-02-C3 / FIX01 (final implementation) | Hierarchical compression-guided Archipelagos and bounded residual recovery; production 1.80 retained | v0.0.64 / `0abf9f4a5584c36eb50338ffe09444e0636111d5`; v0.0.65 / `191b834a188d4f4be62e02ecb13a283c8c278307` | Favorable independent verdict without blockers, reported by owner; MINOR-05 retained for D | Formally accepted in C4 authorization; later structural alternatives A/B/C discarded |
+| WG-02-C4 | Existing extension boundary documented and validated; no source refactor necessary | v0.0.66 / `docs(worldgen): consolidate landmass generator extensibility`; publication SHA delivered with commit | Executed evidence in the C4 record below; independent review/audit pending | Pending |
 | WG-02-D | Not started | None | Not executed | Pending |
 
 The documentary registration uses commit message
@@ -1229,3 +1230,144 @@ for one world, with all 236 inventory entries verified. Further timing and
 measurement limitations are recorded in the report. MINOR-03, MINOR-04,
 INFO-01, INFO-02 and C2 INFO-04 keep their existing pending status. This experiment
 does not resolve them, close C3, authorize C4 or merge any branch.
+
+## WG-02-C4: extensibility consolidation (v0.0.66)
+
+### Owner decisions and provenance
+
+In the C4 authorization, the owner formally accepts WG-02-C3 and C3-FIX01,
+following the favorable independent verdict without blockers. Retain production
+v0.0.65 at 191b834a188d4f4be62e02ecb13a283c8c278307, including deformation 1.80
+and the original bounded residual recovery. The structural-calibration A/B/C
+alternatives in c54188ee50a9a71dea34c512351485a954817f6c are discarded; they
+are not the earlier approved geographic variant C/1.80. Their measurements and
+unfavorable cases remain historical evidence, not new production settings.
+
+Only C4 is authorized here. Its implementation/verification is separate from
+its pending architectural review, independent audit and formal owner acceptance.
+WG-02-D remains unstarted, with no branch merge or final phase cleanup.
+
+### Architecture review and decision
+
+The approved architecture already provides a simple extension boundary:
+
+- LandmassLayer validates matching Grid and complete tectonic dynamics, selects
+  exactly one of three independent generator/profile pairs using WorldType and
+  returns a candidate. RealEarth has an explicit unavailable result; unknown enum
+  values are rejected by WorldGenerationSettings, with a defensive default left
+  in the layer. No substitute generator or fictional geography is used.
+- Generators consume the existing deterministic stage stream and immutable
+  prerequisites, returning the common LandmassData-compatible LayerData<int>.
+  None calls another generator. Shared labeling/noise/growth helpers are existing
+  mechanics; separate noise entries preserve each profile's evaluation order.
+- CORE alone validates execution order and controls publication, failures,
+  progress, retries, rebuilding and invalidation. No context mutator or new
+  orchestrator/registry is needed. Later consumers read LandmassData without
+  knowing the originating generator or changing the binary contract.
+- Laboratory's small capability predicate is an availability projection, not
+  a second generator dispatcher. Its three WorldTypes match the engine switch;
+  existing regressions cover all enum selections. The three shared Landmass
+  views read published data without generator-specific branches or regeneration.
+
+No demonstrated defect justifies changing these boundaries. A shared public
+capability registry, factory or generator-interface hierarchy would introduce
+infrastructure for a three-entry switch and couple presentation availability to
+execution selection. Retain the two explicit sites and document their coordinated
+update instead. Similar loops are not consolidated because geographic policies,
+random consumption and numerical iteration order must remain unchanged.
+
+Accordingly, this delivery modifies only VERSION (v0.0.66), this roadmap and
+the Landmass README. Source, projects, profiles, recovery paths, permanent tests,
+all enum identities and the binary codec are byte-for-byte unchanged in Git.
+The README now documents the definitive boundaries and minimal extension process:
+approve profile; implement independent generator; consume accepted inputs/stream;
+return a validated common candidate; extend the existing selector and Laboratory
+guard; verify contracts and reference preservation; obtain visual approval,
+independent audit and formal acceptance. RealEarth remains unimplemented.
+
+### Pending observations
+
+MINOR-05 is retained for WG-02-D, without resolving or expanding it. Verbatim
+Auditor wording supplied by the owner in the C4 authorization (Spanish preserved
+exactly as requested for provenance):
+
+> La comprobación topológica incremental no está complementada por una validación oceánica global antes de publicar cada candidato. No se ha demostrado ningún resultado inválido.
+
+The pending action is distinct from the common codec's canonical component
+validation and from independent sampled checks. This delivery adds no global
+ocean validator and does not infer universal validity from 94 reference outputs.
+MINOR-03, MINOR-04, INFO-01, INFO-02, C2 INFO-04 and all other earlier informative
+observations retain their existing scope and WG-02-D status; none is closed here.
+
+### Executable verification and delivery
+
+The following commands were executed for this delivery, separately from earlier
+acceptance evidence. All runners returned exit 0:
+
+| Verification | Executed C4 result |
+| --- | --- |
+| Approved full-buffer SHA-256 values | Pangea 34/34, Continents 30/30, Archipelagos 30/30; all 94 match existing references exactly, with no regeneration. |
+| Landmass | 25/25 groups PASS: real dispatch, unavailable RealEarth, unknown settings rejection, prerequisite/atomic failure, deterministic rebuild, immutable results and independent topology checks. |
+| Tectonics | 38/38 groups PASS, including frozen profiles, historical buffers and integrated failure/atomicity checks. |
+| Laboratory | 35/35 PASS; the three real generators enable all three common Landmass views, view changes preserve the publication, and RealEarth remains unavailable. |
+| Menu | 16/16 PASS. |
+| Grid | V01-V06 PASS, including 1,160,000 independent geometry BFS comparisons and 1,160,000 Grid API comparisons. No new V07 benchmark is claimed. |
+| Mantle binary auditor | 15/15 original buffers, 60/60 bindings, 2,900,000 complete words and 29 source fingerprints PASS. |
+| Evolve.sln | All nine projects build in Debug and Release with zero errors/warnings. Generated informational metadata is v0.0.66 in both configurations, derived from VERSION. |
+| Source/dependency review | No cross-generator invocation, second lifecycle controller or production dependency on experimental/test code; no source/project changes. The existing named Tectonics test-access attribute remains unchanged and is not a test assembly reference. |
+| Documentation and scope | All 21 relative links/anchors checked; git diff --check passes. Only the two authorized documents and VERSION change. All 236 published output files retain their inventory SHA-256 values; no evidence cleanup. |
+
+These are developer-executed technical results, not the independent Auditor's
+C4 verdict or formal owner acceptance. The matrix covers 94 known worlds, not
+every possible seed. Native rendering, GPU lifecycle and DPI are not revalidated
+by this documentation-only delivery. Earlier observations remain pending.
+
+From the repository root, choose new report destinations if reproducing:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release --no-build --no-restore -- --report .\output\wg02c4-validation\landmass
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build --no-restore -- .\tests\worldgen\tectonics .\output\wg02c4-validation\mantle
+git diff --check
+```
+
+Builds require the .NET 10 SDK and an existing restore when using --no-restore;
+on a new clone first run dotnet restore Evolve.sln. Reports are ignored local
+validation output, not replacement references. No experimental generator is
+executed to satisfy these checks. No new native/GPU/DPI validation is claimed.
+
+Compare fresh complete-buffer hashes against the existing approved references;
+do not overwrite any reference CSV. The last numeric item requires exact counts:
+
+```powershell
+$checks = @(
+    @('tests/worldgen/landmass/pangea-fix01.csv', 'output/wg02c4-validation/landmass/pangea-measurements.csv', 34),
+    @('output/continents-c2/headless-verified/continents-measurements.csv', 'output/wg02c4-validation/landmass/continents-measurements.csv', 30),
+    @('output/archipelagos-compression-c3/integration/results/measurements.csv', 'output/wg02c4-validation/landmass/archipelagos-measurements.csv', 30)
+)
+foreach ($check in $checks) {
+    $expected = @(Import-Csv $check[0] | ForEach-Object { '{0}/{1}/{2}' -f $_.Size, $_.Seed, $_.SHA256 } | Sort-Object)
+    $actual = @(Import-Csv $check[1] | ForEach-Object { '{0}/{1}/{2}' -f $_.Size, $_.Seed, $_.SHA256 } | Sort-Object)
+    if ($expected.Count -ne $check[2] -or $actual.Count -ne $check[2] -or @(Compare-Object $expected $actual).Count) {
+        throw "Approved reference mismatch: $($check[0])"
+    }
+    Write-Output "$($check[0]): $($actual.Count)/$($check[2]) exact SHA-256 matches"
+}
+```
+
+Commit: `docs(worldgen): consolidate landmass generator extensibility`.
+The complete publication SHA is delivered with the commit and retained in Git.
+Publication is solely to origin/world-landmass, pending independent review/audit
+and formal owner acceptance of C4; it does not start D or WG-03.
+
+The owner's mandatory final cleanup remains deferred until AFTER WG-02-D audit,
+validation and formal acceptance: first identify indispensable dependencies of
+other phases, then remove output/, experimental projects, phase-specific tests,
+diagnostic tools, captures, metrics, buffers, temporary results and regenerable
+files. Neither the discarded structural experiments nor other retained evidence
+are deleted during C4. This record preserves the instruction without executing it.

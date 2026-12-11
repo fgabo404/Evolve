@@ -8,14 +8,21 @@ MINOR-01/MINOR-02 corrections in the WG-02-C1 authorization. v0.0.60 introduces
 experimental tectonic Pangea assembly. Its independent verdict is APPROVED WITH
 OBSERVATIONS, without blockers. The owner formally accepts Pangea C1, its v0.0.62
 FIX01 and LAB-WRAP-01 in the C2 authorization. v0.0.63 implements experimental
-Continents, subsequently formally owner-accepted. Earlier C3 implementations were visually rejected and reverted. The owner subsequently approved hierarchical compression-guided variant C/1.80. Its production integration remains under review; v0.0.65 residual FIX01 restores 30/30 coverage and preserves 28 prior successful hashes, pending independent audit and owner acceptance. The binary contract
+Continents, subsequently formally owner-accepted. Earlier C3 implementations were
+visually rejected and reverted. In the WG-02-C4 authorization, the owner formally
+accepts C3 and residual FIX01 following the favorable independent verdict without
+blockers. Production remains the v0.0.65 hierarchical compression-guided 1.80
+implementation; the later structural alternatives A/B/C are discarded. v0.0.66
+consolidates documentation and validates extensibility without changing code.
+WG-02-C4 remains subject to review, independent audit and formal acceptance;
+WG-02-D has not started. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
 
 ## Responsibility and inputs
 
-Landmass will produce land/ocean regions, connected continental groups, islands
+Landmass produces land/ocean regions, connected continental groups, islands
 and coastal queries using the accepted Grid, Tectonics and existing WorldType.
 Pangea, two-to-four continents, archipelagos and future extensions have separate
 authorized increments. RealEarth remains an existing selection without an
@@ -123,7 +130,8 @@ roadmap scaffold remains in Git, without a second active plan.
 - LandmassLayer.cs: prerequisite checks, Pangea/Continents/Archipelagos dispatch and explicit unavailable results for other types.
 - LandmassData.cs: checked candidate/view, compact layout, canonical components and queries.
 - pangea/: PangeaGenerator, its private PangeaIslandGrowth partial implementation and PangeaProfile.
-- continents/: independent experimental ContinentsGenerator and its centralized ContinentsProfile.
+- continents/: independent ContinentsGenerator and its centralized ContinentsProfile.
+- archipelagos/: independent ArchipelagosGenerator, its fixed ArchipelagosProfile, deformation, ocean-topology and bounded residual-recovery partials.
 - shared/: canonical component labeling, separate noise entries preserving Pangea, and C2 weighted assembly/growth primitives.
 - [Headless checks](../../../../tests/worldgen/landmass/readme.md): synthetic partitions and actual WG-CORE integration.
 - [General roadmap](../../roadmap.md) and [logical architecture](../../../../architecture.MD).
@@ -389,9 +397,13 @@ No elevation, depths, continents naming, active game, saves or C3 is implemented
 
 ## Hierarchical compression-guided Archipelagos (WG-02-C3)
 
-The owner approves variant C/1.80's geographic design and authorizes v0.0.64
-production integration from c1150750208df86f44814cff31471689a77edf08. This is
-not formal C3 acceptance. The v0.0.64 matrix failed on two seeds; v0.0.65 FIX01 resolves that historical coverage gate as documented below.
+The owner originally approved variant C/1.80's geographic design and authorized
+v0.0.64 production integration from c1150750208df86f44814cff31471689a77edf08;
+that integration authorization alone was not formal acceptance. The v0.0.64
+matrix failed on two seeds; v0.0.65 FIX01 resolves that historical coverage gate
+as documented below. The later WG-02-C4 authorization formally accepts both C3
+and FIX01. The original approved variant C/1.80 must not be confused with the
+discarded structural-calibration alternative C from commit c54188ee50a9a71dea34c512351485a954817f6c.
 
 `ArchipelagosGenerator.Generate(HexGridData, TectonicData, DeterministicStageRandom)`
 returns the same checked `LayerData<int>` candidate. It uses the existing stage
@@ -420,13 +432,16 @@ All fifteen approved C outputs match complete prototype buffers and hashes.
 Historical v0.0.64 matrix: Small 8/10, Medium 10/10, Large 10/10. FIX01 supersedes this coverage gate below. Small/Int64.MinValue
 reaches 34.98%; Small/8675309 reaches 34.905%, both after twelve alternatives.
 The same failures occur in the approved prototype. They are not published or
-repaired artificially; technical acceptance is blocked pending explicit follow-up.
+repaired artificially; at that historical delivery, technical acceptance was blocked
+pending explicit follow-up. FIX01 and the later formal acceptance supersede that
+historical status without changing these original failed measurements.
 All 28 published worlds pass independent canonical connectivity, coastline,
 component cap, enclosed-ocean, immutable history and deterministic rebuild checks.
 
 The [single roadmap](roadmap.md) and [retained integration evidence](../../../../output/archipelagos-compression-c3/report.md)
-distinguish geographic design approval, implementation, executed checks, coverage
-failures, native evidence and pending audit/acceptance. No C4/D work is implied.
+distinguish geographic design approval, implementation, executed checks, historical
+coverage failures and native evidence. The original report retains its delivery-time
+scope; the current roadmap records subsequent acceptance and C4 separately.
 
 ### FIX01 residual recovery contract
 
@@ -444,5 +459,95 @@ and nineteen cells. All 28 prior successful hashes remain unchanged. The new
 28-case test fixture was copied from v0.0.64, not regenerated from FIX01 output.
 Landmass 25/25 passes, including controlled cap/hole/exhaustion/atomicity fixtures.
 The sole roadmap and existing report record hashes, costs and six before/after
-CPU snapshots. Architectural review, independent audit and owner acceptance are
-pending; no geographic recalibration or closure of earlier observations occurs.
+CPU snapshots. The owner subsequently accepts C3/FIX01 in the C4 authorization
+after the favorable independent verdict without blockers. No geographic
+recalibration or closure of earlier observations occurs.
+
+## Consolidated extension boundary (WG-02-C4)
+
+The existing implementation already satisfies the approved extension model;
+no source, profile, binary layout, project reference or permanent test changes
+are necessary. Each generator has its own profile and private growth/recovery
+decisions. None invokes another generator or depends on its profile. Shared
+labeling, periodic-noise entries and the existing continental growth helpers
+are reusable mechanics, not a second generator, selector or orchestrator.
+Do not extract more shared code solely because growth loops look similar:
+their geographic policies and deterministic draw/iteration orders differ.
+
+| Boundary | Existing responsibility | Future extension point |
+| --- | --- | --- |
+| WorldType in definitions | Stable Pangea=0, Continents=1, Archipelagos=2, RealEarth=3 identities; WorldGenerationSettings rejects unknown values | Use the approved identity; any new enum member requires separate approval, preserving existing numbers. |
+| LandmassLayer.Execute | Validate matching Grid and complete tectonic dynamics, then dispatch with the explicit WorldType switch | Add only the authorized real generator branch; retain explicit unsupported/unimplemented failures. |
+| Each generator/profile | Consume HexGridData, TectonicData and CORE's DeterministicStageRandom; build and geographically validate a private candidate | Independent implementation and approved profile; no fallback to another world type. |
+| LandmassData / LayerData<int> | Canonical components and immutable schema-1 candidate/view, independent of geography style | Reuse the existing codec and topology; do not encode generator-specific state in downstream contracts. |
+| WorldGenerationOrchestrator | Stage ordering, deterministic stream, failure handling, atomic publication, progress, retry and suffix rebuild | Register the existing LandmassLayer; do not add a per-world-type orchestrator. |
+| LaboratorySession.IsImplemented | Presentation capability guard for the three available WorldTypes; test-injected executors remain test-owned | Enable the new real capability explicitly after implementation; do not execute to probe availability. |
+| LandmassVisualGeometry / inspection | Read the same validated LandmassData for land/ocean, components and coasts | Reuse these views without generator-specific branches or regeneration. |
+
+The engine's three-branch dispatch and Laboratory's three-type guard are short,
+explicit checks with different responsibilities. Keeping both avoids exposing
+a UI capability registry from the engine or allowing Laboratory to choose an
+algorithm. The existing dispatch/capability regressions cover every WorldType;
+future support requires updating these two sites together. A dynamic registry,
+factory, interface hierarchy or shared public capability API would add machinery
+without removing a demonstrated defect, so C4 deliberately introduces none.
+
+The common generator signature remains:
+
+```csharp
+LayerData<int> Generate(HexGridData grid, TectonicData tectonics, DeterministicStageRandom random)
+```
+
+Only LandmassLayer wraps a valid candidate in LayerExecutionResult.Success;
+only CORE publishes it. Bounded generator exceptions or explicit unavailable
+results mark the active stage Failed without exposing scratch masks or altering
+completed prerequisites. RealEarth remains recognized but unimplemented, never
+a silent alias for Pangea, Continents or Archipelagos. Unknown values are rejected
+when constructing settings; the layer also retains its defensive default failure.
+
+A future later stage reads GenerationStage.Landmasses through its existing
+GenerationLayerInputs, then obtains LandmassData.FromLayerData(buffer, grid).
+It queries canonical CellIds/components, IsLand/IsOcean/IsCoastal and aggregate
+counts/coverage without inspecting WorldType or referring to generator classes.
+This describes the unchanged contract; no Elevation or other later layer is
+implemented by C4. The engine's only project reference is definitions; production
+has no compile or runtime dependency on tests/ or output/. Test projects use real production
+implementations, and synthetic fixtures remain test-only.
+
+### Adding an independently approved generator
+
+1. Define and obtain approval for its geographic profile and invariants. Use an
+   existing approved WorldType or obtain separate approval for a new identity.
+2. Add an independent generator/profile in the appropriate lowercase directory.
+   Introduce shared mechanics only where an actual reusable need is demonstrated.
+3. Consume accepted Grid and complete Tectonics from LandmassLayer's existing
+   inputs. Derive randomness only from the supplied stage stream; do not modify
+   another generator's calls, iteration order, parameters or recovery behavior.
+4. Build a complete private candidate using LandmassData.CreateCandidate and
+   the accepted Grid topology. Validate geographic rules before returning the
+   immutable LayerData<int>; never publish partial or substitute geography.
+5. Add its explicit WorldType branch to LandmassLayer. Keep CORE as sole owner
+   of lifecycle/publication; leave unsupported selectors explicitly unavailable.
+6. Enable its real capability in LaboratorySession.IsImplemented and reuse the
+   existing three views/inspection, camera and manual stage advancement.
+7. Extend headless checks for dispatch/capability agreement, unknown/unimplemented
+   rejection, deterministic output, canonical land/ocean connectivity, approved
+   coverage, atomic failure/retry/rebuild and immutable source/results. Preserve
+   all accepted generators' reference hashes without regenerating fixtures.
+8. Obtain owner visual approval, independent audit and formal owner acceptance;
+   record each separately in the single roadmap. Implementation is not acceptance.
+
+### Open observations and cleanup boundary
+
+MINOR-03 (Pangea fallback), MINOR-04 (Continents profile), MINOR-05 and all
+previous informative observations remain for WG-02-D. The owner's exact
+MINOR-05 wording and provenance are recorded in the roadmap; C4 does not add
+global ocean validation or reinterpret existing incremental topology checks.
+Passing sampled references does not prove absence of a defect on every seed.
+
+After WG-02-D audit, validation and formal owner acceptance, remove output/,
+experimental projects, phase-specific tests, diagnostic tools, captures,
+metrics, buffers, temporary results and regenerable products as instructed by
+the owner, first identifying indispensable dependencies of other phases.
+That final cleanup is not executed in C4. Frozen profiles, current algorithms,
+recovery paths and shared schema remain unchanged; no WG-02-D or WG-03 begins.
