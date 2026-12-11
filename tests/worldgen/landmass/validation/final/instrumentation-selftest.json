@@ -1,0 +1,22 @@
+{
+  "Fixture": "Test-only NucleusSamples=1; six selections; only plate 0 enabled",
+  "ExactOriginalResult": true,
+  "Fallbacks": 6,
+  "Observation": {
+    "Attempt": 0,
+    "Fallbacks": 6,
+    "MinimumSpacing": 0,
+    "MaximumExtent": 0,
+    "RequiredSpacing": 12,
+    "AllowedExtent": 0.9,
+    "CellIds": [
+      9295,
+      9295,
+      9295,
+      9295,
+      9295,
+      9295
+    ],
+    "Violates": true
+  }
+}

@@ -14,8 +14,10 @@ accepts C3 and residual FIX01 following the favorable independent verdict withou
 blockers. Production remains the v0.0.65 hierarchical compression-guided 1.80
 implementation; the later structural alternatives A/B/C are discarded. v0.0.66
 consolidates documentation and validates extensibility without changing code.
-WG-02-C4 remains subject to review, independent audit and formal acceptance;
-WG-02-D has not started. The binary contract
+The owner subsequently accepts C4 and its favorable independent audit in the D
+authorization, formally closing all of C. v0.0.67 performs WG-02-D validation and
+evaluates pending observations without automatically changing production. D and
+the whole layer remain subject to independent audit and formal acceptance. The binary contract
 is unchanged. [The single roadmap](roadmap.md) records delivery,
 independent audit and owner acceptance separately. Tectonics, E5 and GATE-01
 were formally owner-closed at [the preceding closure](../tectonics/e-roadmap.md).
@@ -551,3 +553,25 @@ metrics, buffers, temporary results and regenerable products as instructed by
 the owner, first identifying indispensable dependencies of other phases.
 That final cleanup is not executed in C4. Frozen profiles, current algorithms,
 recovery paths and shared schema remain unchanged; no WG-02-D or WG-03 begins.
+
+## WG-02-D final technical verification
+
+The subsequent D authorization accepts all of C, including C4 at
+cb0584f7d6624f629dc08cf0dd23dfa581a421ad. The current delivery preserves every
+production generator/profile, recovery path, Grid/Tectonics/CORE contract and
+binary layout. RealEarth remains unavailable. No new geographic criterion,
+calibration, aesthetic selection or speculative optimization is introduced.
+
+The existing headless project adds optional final-validation/observation modes
+with a predetermined shared seed list, actual CORE execution, independent public-
+neighbor topology checks and isolated observations of existing production methods.
+Generation timings exclude all diagnostic work. The
+[final verification report](../../../../tests/worldgen/landmass/validation/readme.md)
+records the 900 additional worlds, 94 approved reference hashes, failures,
+performance scope, observation recommendations and exact future cleanup inventory.
+It is evidence for this single roadmap, not another roadmap or formal acceptance.
+
+Pending observations are evaluated rather than silently closed. Any proposed
+production guard or policy change still needs Architect/owner authorization.
+No final cleanup is performed before favorable independent audit and formal
+owner acceptance of WG-02-D, and no WG-03 work or branch merge begins.

@@ -6,7 +6,7 @@
 
 **Registration baseline:** `v0.0.56` / `abfdf62a83d613e099046812c05c1f0df2135889`
 
-**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. In the C4 authorization, the owner formally accepts the final C3 implementation and residual FIX01 following the favorable independent verdict without blockers. Production retains v0.0.65's approved 1.80 design; the later structural alternatives A/B/C are discarded. C4 is a v0.0.66 documentation/validation consolidation, pending review, independent audit and formal acceptance. WG-02-D has not started.
+**Status:** WG-02-A/B, MINOR-01/MINOR-02 corrections, LAB-WRAP-01, C1 Pangea and FIX01 are formally owner-accepted. C2 Continents is formally owner-accepted at v0.0.63. Earlier C3 implementations were visually rejected and reverted. In the C4 authorization, the owner formally accepts the final C3 implementation and residual FIX01 following the favorable independent verdict without blockers. Production retains v0.0.65's approved 1.80 design; structural alternatives A/B/C remain discarded. The D authorization formally accepts C4 and its favorable independent audit without new observations or blockers, closing all of C. WG-02-D is authorized for v0.0.67 technical validation, pending independent audit and formal owner acceptance. WG-02 and its cleanup are not formally closed or executed.
 
 **Technical interlude:** LAB-WRAP-01, v0.0.61, and Pangea FIX01, v0.0.62,
 are formally accepted in the C2 authorization. Historical delivery evidence and
@@ -52,12 +52,12 @@ authorization formally accepts both corrections at baseline v0.0.59 /
   - Landmass and ocean visualization.
   - Hexagon inspection.
   - Preparation for testing each generator independently.
-- [ ] **WG-02-C — Individual generation**
+- [x] **WG-02-C — Individual generation: all four increments formally owner-accepted**
   - [x] **C1 — Pangea: formally owner-accepted, including FIX01.**
   - [x] **C2 — Continents: formally owner-accepted.** Between two and four main landmasses.
   - [x] **C3 — Archipelagos: formally owner-accepted, including residual FIX01.** Production 1.80 retained; structural alternatives A/B/C discarded.
-  - [x] **C4 — Extensibility for future world types:** documentation and validation consolidation; formal acceptance pending.
-- [ ] **WG-02-D — Validation and final closure.**
+  - [x] **C4 — Extensibility for future world types: formally owner-accepted in the D authorization.**
+- [ ] **WG-02-D — Validation and final closure:** v0.0.67 technical validation delivered (900/900 new worlds and 94/94 reference hashes); independent audit, observation disposition and formal acceptance pending.
 
 ## Permanent rules
 
@@ -91,8 +91,8 @@ item above does not mark the increment or layer formally closed.
 | WG-02-C2 | Multiple tectonic assembly and real Laboratory capability | v0.0.63 / `8e3836c46bcf9868bf85e1170e74e8ae34952ee4` | Historical delivery evidence retained; MINOR-04 and INFO-04 carried forward below | Formally accepted by owner in the original C3 authorization; acceptance retained after C3 rollback |
 | WG-02-C3 (first attempt) | First delivery rejected and reverted; historical record | Rejected v0.0.64 / `cf9d13f360c0a9a0581e93d199e3548f5e73b0ba`; restored v0.0.63 | Owner visual rejection; concise diagnosis and rollback verification below | Rejected; no alternative implementation authorized |
 | WG-02-C3 / FIX01 (final implementation) | Hierarchical compression-guided Archipelagos and bounded residual recovery; production 1.80 retained | v0.0.64 / `0abf9f4a5584c36eb50338ffe09444e0636111d5`; v0.0.65 / `191b834a188d4f4be62e02ecb13a283c8c278307` | Favorable independent verdict without blockers, reported by owner; MINOR-05 retained for D | Formally accepted in C4 authorization; later structural alternatives A/B/C discarded |
-| WG-02-C4 | Existing extension boundary documented and validated; no source refactor necessary | v0.0.66 / `docs(worldgen): consolidate landmass generator extensibility`; publication SHA delivered with commit | Executed evidence in the C4 record below; independent review/audit pending | Pending |
-| WG-02-D | Not started | None | Not executed | Pending |
+| WG-02-C4 | Existing extension boundary documented and validated; no source refactor necessary | v0.0.66 / `cb0584f7d6624f629dc08cf0dd23dfa581a421ad` | Favorable independent audit without new observations/blockers, reported by owner in D authorization; original C4 evidence below retained | Formally accepted in D authorization; all of C closed |
+| WG-02-D | Final validation, observation recommendations and exact deferred-cleanup inventory; no production algorithm changes | v0.0.67 / `test(worldgen): complete landmass final validation`; publication SHA delivered with commit | 900/900 new worlds, 94/94 reference hashes and all existing regressions PASS; independent audit pending | Pending; observation recommendations are not formal disposition, no final cleanup or layer closure |
 
 The documentary registration uses commit message
 `docs(worldgen): define landmass generation roadmap`. Its publication is not an
@@ -1371,3 +1371,110 @@ other phases, then remove output/, experimental projects, phase-specific tests,
 diagnostic tools, captures, metrics, buffers, temporary results and regenerable
 files. Neither the discarded structural experiments nor other retained evidence
 are deleted during C4. This record preserves the instruction without executing it.
+
+## WG-02-D final technical verification (v0.0.67)
+
+### Authorization and unchanged production boundary
+
+The owner formally accepts C4 and its favorable independent audit without new
+observations/blockers, closing C1-C4 and authorizing only D. Baseline:
+cb0584f7d6624f629dc08cf0dd23dfa581a421ad. Production geography remains the
+accepted v0.0.65 implementation; structural calibration A/B/C remains discarded.
+No generator/profile/recovery, CORE, Grid, Tectonics, LandmassData, enum identity,
+Laboratory behavior, project reference or numeric fixture is changed. No automatic
+correction, recalibration, new geographic criterion, WG-03 or merge is performed.
+
+### Actual population and invariant evidence
+
+The existing headless project adds optional final-validation, observation and
+retry-diagnostic modes. SHA-256 of a fixed domain and indices 000-099 defines
+one signed Int64 seed list, saved before execution and shared across all nine
+type/size combinations. No seed is selected, omitted or replaced by its outcome.
+The separate nine-case smoke run checks the diagnostic harness, not the population.
+
+The full serial run returns exit 0: **900/900 additional worlds valid**, exactly
+100 per Pangea/Continents/Archipelagos and Small/Medium/Large, plus **94/94 approved
+reference hashes unchanged** (34/30/30). The default regression suite independently
+reruns those references and again preserves every hash. No fixture is regenerated.
+There are zero generation failures and zero invalid published results in this
+sample. All 994 traced production replays match actual CORE output completely.
+
+Independent public-neighbor traversal checks canonical components, land/ocean
+complements, aggregate counts, actual seam/polar adjacency and every coast query.
+Quota checks use the actual default profiles, including Continents' 10% cutoff
+and Archipelagos' cap relative to the actual sampled target (not final land
+count). Rebuild preserves historical immutable results and Grid/Tectonics object
+references/hashes. Actual CORE rebuild/re-execution is additionally checked for
+the first new seed in every combination; controlled default regressions check
+exhaustion, partial-publication rejection, retry and exception atomicity.
+
+The [final verification report](../../../../tests/worldgen/landmass/validation/readme.md)
+indexes the exact seeds, all 994 rows/full-buffer hashes, private diagnostic
+attempts, full component distributions, runtime/OS/CPU, mean/median/P95/max
+timings, allocations, recovery frequencies and every recorded outcome. This
+report is evidence for this sole roadmap, not a new roadmap or audit verdict.
+
+### Observation recommendations, not automatic closures
+
+| Observation | Executed evidence | Recommendation submitted to Architect/owner |
+| --- | --- | --- |
+| MINOR-03 | 334 Pangea worlds, 335 nucleus-selection calls, 1,545 selected positions: zero fallback calls or separation/extent violations. A forced one-sample private fixture proves that the latent fallback can bypass spacing; it is not a published geography and its duplicates fail the existing distinctness guard. | Justified deferral for the current default; revalidate fallback before approving wider/low-sample profile use. A fallback-only guard does not execute in these observed worlds but may affect other seeds. No production correction is applied. |
+| MINOR-04 | Production default is .10; all 30+300 normal Continents results comply. Existing constructors also accept test-only .08/.12 without publishing such worlds. Normal settings do not expose profile overrides. | Recommend documented retention as an experimental API possibility, subject to explicit owner acceptance. Fixing constructor policy is a separate behavior change, not silently performed here. |
+| MINOR-05 | All 330 published Archipelagos results satisfy the independent global ocean convention, with zero complete-set checker disagreements. Six ring/fill fixtures agree; five winding-row fixtures produce conservative incremental rejections. All 120 supplemental global-valid bases agree; eight already-invalid bases are retained separately. No false acceptance is observed; no universal equivalence is claimed. | Recommend documented empirical acceptance of current outputs and a separate defense-in-depth guard decision. Reuse the existing residual precheck policy for a future final-candidate global guard if authorized; do not replace the incremental predicate or change geography automatically. |
+| INFO-01 | Historical native minimum-zoom evidence and current many-instance rendering policy remain; no new GPU/DPI/native-input proof is supplied. | Justified deferral to authorized native profiling with a target/frame budget; do not close for being informational. |
+| INFO-02 | The requested 900-world expansion is complete with the exact retained list and no hidden failures. Shared seeds correlate the nine combinations. | Recommend documented acceptance of the sampling work with explicit finite-population/runtime/physical-realism limits. |
+| INFO-03 (Pangea natural contacts/joins) | Accepted historical FIX01 records 34 operations in fourteen worlds; all 34 hashes are preserved. In the selected Continents retry population, 59 final results share components across original groups; this is not a complete-population merger rate or a chronological operation count. Current approved quotas/caps hold. | Recommend documented acceptance of allowed natural joins; no exclusion rings/barriers or changed profile. |
+| C2 INFO-04 | Continents retries in 36/100 Small, 30/100 Medium and 28/100 Large worlds. A separate detailed replay of 101 retry worlds preserves their hashes and records 147 rejected assemblies, all outside the main-component-count quota. | Recommend documented acceptance of bounded measured recovery, retaining a future performance decision. Conditional different-seed timing comparisons are not paired causal overhead. |
+| Performance/memory limits | Large Archipelagos reaches 12.291s and 492.765MB cumulative managed allocations; no peak/retained/physical-GPU-memory guarantee. Residual recovery is frequent, but bounded. | Record the practical synchronous-latency/allocation concern; changes require a separately approved requirement/budget, not speculative optimization. |
+
+The supplied exact MINOR-05 quote and earlier audit-specific scopes/statuses remain
+intact above. None of these recommendations is a formal owner disposition. The
+prepared-mask independent global flood fill averages 8.3383ms, P95 15.7423ms,
+maximum 26.6963ms and 4.2845MB mean allocations across 330 results. This excludes
+mask/codec/production-hook cost and is not a benchmark of an installed guard.
+Extending the existing residual policy could use already-validated component
+IDs, but no such implementation or full integration-cost claim is made here.
+
+### Performance, regressions and reproducibility
+
+Timing is one warmed serial actual RunNext per world, excluding prerequisite
+generation, probe/oracle/replay work and file output. Allocations are current-
+thread cumulative bytes; medians/P95 use Type-7 interpolation. .NET 10.0.13,
+Microsoft Windows 10.0.26300 X64, Intel family 6/model154, sixteen logical CPUs.
+No other regression suite overlaps that timed matrix. No hardware-independent
+performance threshold, arbitrary new geographic quota or aesthetic acceptance
+is invented. Full per-size tables and absolute worst seeds remain in the report.
+
+All later requested regression commands return exit 0: Landmass 25/25,
+Tectonics 38/38, Laboratory 35/35, menu 16/16, Grid V01-V06 with both sets of
+1,160,000 independent BFS comparisons, and the Mantle binary auditor (fifteen
+buffers, sixty bindings, 2,900,000 complete words, 29 numeric-source fingerprints).
+All nine projects build Debug/Release with zero errors/warnings; both generated
+Game informational versions are v0.0.67 from VERSION. No new native rendering,
+input, DPI or GPU-lifecycle validation is claimed. Executed commands, exact
+reproduction commands and the explicit limitations are indexed in the report.
+
+### Deferred cleanup inventory and delivery status
+
+The inventory script lists exact existing candidate files/folders and affected
+solution/project/document/ignore references without deleting or moving anything.
+It covers output/ completely, WG-02-specific check projects/fixtures/diagnostics
+and regenerable builds/caches. Keep all production source, other phases' tests,
+the 75 frozen tectonic buffers/manifests and current shared Laboratory regression
+coverage. The four generated inventory products are explicitly listed separately
+to avoid self-reference; refresh the snapshot before any later deletion.
+
+The inventory identifies the Landmass check-project GUID and all solution
+configuration/nesting references for later removal, plus active links/commands.
+.gitignore remains unchanged. A scoped validation-text LF rule is added to
+.gitattributes solely for clean-checkout evidence stability; review it alongside
+the existing output rules when the phase evidence is later removed.
+
+Commit: `test(worldgen): complete landmass final validation`, v0.0.67. Complete
+publication SHA is delivered with the commit and retained in Git; publish only
+to origin/world-landmass. Submit the evidence for independent audit. The empirical
+gates pass and no blocking invalid output was found; closure remains conditional
+on Architect/owner disposition of observations and formal acceptance after audit.
+WG-02-D/WG-02 is not formally closed by this delivery. The owner-mandated cleanup
+requires favorable audit and explicit formal D acceptance first; it is not
+executed, no other layer is implemented and no branch is merged.

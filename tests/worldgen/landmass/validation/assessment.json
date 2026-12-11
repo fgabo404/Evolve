@@ -1,0 +1,857 @@
+{
+    "MatrixCases":  994,
+    "NewCases":  900,
+    "ReferenceCases":  94,
+    "ApprovedReferencesValid":  94,
+    "AdditionalValid":  900,
+    "GenerationFailures":  [
+
+                           ],
+    "InvalidPublished":  [
+
+                         ],
+    "Minor03":  {
+                    "PangeaWorlds":  334,
+                    "SelectionCalls":  335,
+                    "NucleusPositions":  1545,
+                    "FallbackSelections":  0,
+                    "ConstraintViolationCalls":  0,
+                    "ForcedFixture":  {
+                                          "Fixture":  "Test-only NucleusSamples=1; six selections; only plate 0 enabled",
+                                          "ExactOriginalResult":  true,
+                                          "Fallbacks":  6,
+                                          "Observation":  {
+                                                              "Attempt":  0,
+                                                              "Fallbacks":  6,
+                                                              "MinimumSpacing":  0,
+                                                              "MaximumExtent":  0,
+                                                              "RequiredSpacing":  12,
+                                                              "AllowedExtent":  0.9,
+                                                              "CellIds":  [
+                                                                              9295,
+                                                                              9295,
+                                                                              9295,
+                                                                              9295,
+                                                                              9295,
+                                                                              9295
+                                                                          ],
+                                                              "Violates":  true
+                                                          }
+                                      }
+                },
+    "Minor04":  {
+                    "ObservedConstructors":  [
+                                                 {
+                                                     "MinimumContinentShare":  0.08,
+                                                     "AcceptedByExistingConstructor":  true,
+                                                     "ProductionDefault":  false
+                                                 },
+                                                 {
+                                                     "MinimumContinentShare":  0.1,
+                                                     "AcceptedByExistingConstructor":  true,
+                                                     "ProductionDefault":  true
+                                                 },
+                                                 {
+                                                     "MinimumContinentShare":  0.12,
+                                                     "AcceptedByExistingConstructor":  true,
+                                                     "ProductionDefault":  false
+                                                 }
+                                             ],
+                    "NormalGameUsesDefaultOnly":  true,
+                    "Source":  "Unchanged LandmassLayer constructs new ContinentsGenerator() with default .10; custom constructors are diagnostic fixtures, not production worlds"
+                },
+    "Minor05":  {
+                    "PublishedArchi":  330,
+                    "GlobalInvalid":  0,
+                    "CompleteSetDisagreements":  0,
+                    "GlobalOracleMs":  {
+                                           "Count":  330,
+                                           "Mean":  8.3383127272727275,
+                                           "Median":  7.42895,
+                                           "P95":  15.74226,
+                                           "Maximum":  26.6963
+                                       },
+                    "GlobalOracleBytes":  {
+                                              "Count":  330,
+                                              "Mean":  4284456.6787878787,
+                                              "Median":  4006684,
+                                              "P95":  7156744,
+                                              "Maximum":  7156888
+                                          },
+                    "StructuredFixtures":  11,
+                    "StructuredDisagreements":  5,
+                    "SupplementFixtures":  128,
+                    "ValidBaseFixtures":  120,
+                    "SupplementFalseAccepts":  0,
+                    "SupplementFalseRejects":  0,
+                    "Limitation":  "Complete-set tests and bounded synthetic proposals do not intercept every actual production growth proposal or prove universal equivalence"
+                },
+    "ContinentsConditionalCosts":  [
+                                       {
+                                           "Size":  "Small",
+                                           "Cases":  100,
+                                           "RetryWorlds":  36,
+                                           "FirstAttemptMs":  {
+                                                                  "Count":  64,
+                                                                  "Mean":  130.89287812500004,
+                                                                  "Median":  127.40975,
+                                                                  "P95":  171.26081499999998,
+                                                                  "Maximum":  189.397
+                                                              },
+                                           "RetriedMs":  {
+                                                             "Count":  36,
+                                                             "Mean":  243.2127055555556,
+                                                             "Median":  217.4133,
+                                                             "P95":  342.199825,
+                                                             "Maximum":  581.0447
+                                                         },
+                                           "RetriedMeanAllocatedBytes":  20731230.222222224
+                                       },
+                                       {
+                                           "Size":  "Medium",
+                                           "Cases":  100,
+                                           "RetryWorlds":  30,
+                                           "FirstAttemptMs":  {
+                                                                  "Count":  70,
+                                                                  "Mean":  308.62149142857146,
+                                                                  "Median":  306.9948,
+                                                                  "P95":  406.17014999999992,
+                                                                  "Maximum":  513.3529
+                                                              },
+                                           "RetriedMs":  {
+                                                             "Count":  30,
+                                                             "Mean":  583.58123666666665,
+                                                             "Median":  538.33455,
+                                                             "P95":  841.85298499999976,
+                                                             "Maximum":  1049.7922
+                                                         },
+                                           "RetriedMeanAllocatedBytes":  46533571.466666669
+                                       },
+                                       {
+                                           "Size":  "Large",
+                                           "Cases":  100,
+                                           "RetryWorlds":  28,
+                                           "FirstAttemptMs":  {
+                                                                  "Count":  72,
+                                                                  "Mean":  702.946775,
+                                                                  "Median":  711.11065,
+                                                                  "P95":  962.66275,
+                                                                  "Maximum":  1054.602
+                                                              },
+                                           "RetriedMs":  {
+                                                             "Count":  28,
+                                                             "Mean":  1270.8713642857144,
+                                                             "Median":  1259.4243000000001,
+                                                             "P95":  1855.2214699999997,
+                                                             "Maximum":  1944.0587
+                                                         },
+                                           "RetriedMeanAllocatedBytes":  84330330.571428567
+                                       }
+                                   ],
+    "ContinentsRejectionTraceWorlds":  101,
+    "RejectionReasonCounts":  {
+                                  "Main component count outside default approved bounds.":  147
+                              },
+    "JoinedComponentsInRetriedWorlds":  [
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "8675309",
+                                                "Reference":  true,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "9223372036854775807",
+                                                "Reference":  true,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "1",
+                                                "Reference":  true,
+                                                "SharedFinalComponents":  2,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "9223372036854775807",
+                                                "Reference":  true,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "8675309",
+                                                "Reference":  true,
+                                                "SharedFinalComponents":  2,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "1944040890429459516",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-4599591596786033829",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "341507629225651109",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "1950819718915911996",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-8949186923427295622",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-3250837509925433638",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-8053594120937438399",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "4654227180675641600",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "9217589229851282393",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-2756765245716777558",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-4829168534456869558",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "8990758937046177211",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "3496814557158567608",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-8438120600177685532",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-562005333734021470",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "7383015855237529314",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Small",
+                                                "Seed":  "-7993922655077399254",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-6010191514185884600",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-4618639322435523471",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-2150705837712438579",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-4599591596786033829",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "341507629225651109",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "439919964457219865",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "1950819718915911996",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-8949186923427295622",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "4849897460887746008",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-990764919080951010",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "4654227180675641600",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-5756666043943732084",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-2756765245716777558",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-8682335587204084002",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-4829168534456869558",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "8990758937046177211",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "4909942280743150357",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "-3368007146392210272",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Medium",
+                                                "Seed":  "144287079418339885",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "4608634993579992959",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  3
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-3226464631189004112",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "898300517182531374",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  2,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-2150705837712438579",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "3767078777472778788",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-3250837509925433638",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "4654227180675641600",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "9217589229851282393",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-1514399235818225068",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-2961132035132480556",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "3496814557158567608",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "907730270018531225",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "144287079418339885",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-200286433803850478",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "-562005333734021470",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "4430220471631792201",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "4411077813137952015",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            },
+                                            {
+                                                "Size":  "Large",
+                                                "Seed":  "7383015855237529314",
+                                                "Reference":  false,
+                                                "SharedFinalComponents":  1,
+                                                "MaximumInitialGroupsInOneComponent":  2
+                                            }
+                                        ],
+    "UnionScope":  "Final components containing nuclei from different original groups in the selected retry subpopulation, not a complete-population merger rate or chronological count of union operations",
+    "ArchipelagosRecovery":  [
+                                 {
+                                     "Size":  "Small",
+                                     "Cases":  100,
+                                     "BudgetRetryWorlds":  67,
+                                     "ResidualAttemptWorlds":  30,
+                                     "ResidualSuccessfulWorlds":  30,
+                                     "AddedCells":  5924
+                                 },
+                                 {
+                                     "Size":  "Medium",
+                                     "Cases":  100,
+                                     "BudgetRetryWorlds":  66,
+                                     "ResidualAttemptWorlds":  27,
+                                     "ResidualSuccessfulWorlds":  27,
+                                     "AddedCells":  7754
+                                 },
+                                 {
+                                     "Size":  "Large",
+                                     "Cases":  100,
+                                     "BudgetRetryWorlds":  52,
+                                     "ResidualAttemptWorlds":  24,
+                                     "ResidualSuccessfulWorlds":  24,
+                                     "AddedCells":  11308
+                                 }
+                             ],
+    "PangeaIslandRecovery":  [
+                                 {
+                                     "Size":  "Small",
+                                     "Worlds":  100,
+                                     "OuterRetryWorlds":  0,
+                                     "IslandRecoveryWorlds":  0,
+                                     "IslandRecoveryCalls":  0
+                                 },
+                                 {
+                                     "Size":  "Medium",
+                                     "Worlds":  100,
+                                     "OuterRetryWorlds":  1,
+                                     "IslandRecoveryWorlds":  2,
+                                     "IslandRecoveryCalls":  3
+                                 },
+                                 {
+                                     "Size":  "Large",
+                                     "Worlds":  100,
+                                     "OuterRetryWorlds":  0,
+                                     "IslandRecoveryWorlds":  1,
+                                     "IslandRecoveryCalls":  1
+                                 }
+                             ],
+    "WorstNewCases":  [
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "-2641665774045327149",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  12291.0192,
+                              "AllocatedBytes":  492765368,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  1477,
+                              "LandPct":  35,
+                              "Components":  17,
+                              "LargestCells":  2835,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  15.9108,
+                              "GlobalOceanBytes":  7156768,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "941DC9358D8508496CA42C7ABF42DE2812CAE51585B23CACAD64BB5B33D1371E",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "-56566426619954035",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  12081.8321,
+                              "AllocatedBytes":  477750240,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  1245,
+                              "LandPct":  35,
+                              "Components":  30,
+                              "LargestCells":  2830,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  15.3293,
+                              "GlobalOceanBytes":  7156616,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "4720DE042D745431D0F3DED471C1B30419E4370E3FC35CF2720D283991678042",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "-562005333734021470",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  11623.8033,
+                              "AllocatedBytes":  478525136,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  172,
+                              "LandPct":  35,
+                              "Components":  27,
+                              "LargestCells":  2801,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  16.0969,
+                              "GlobalOceanBytes":  7156744,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "F66102BFA5DD760D6264EE4A9158E6A7F7798C78D466BBE37673840B67A585D9",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "4430220471631792201",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  10893.6705,
+                              "AllocatedBytes":  469758008,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  196,
+                              "LandPct":  35,
+                              "Components":  37,
+                              "LargestCells":  2967,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  13.7842,
+                              "GlobalOceanBytes":  7156888,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "59E1C877C82D34E7F20B7F0AF0032E51C14F0D79CABCC6A380D37E2EDEBD5168",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "-3773604578473724897",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  10131.9144,
+                              "AllocatedBytes":  412227248,
+                              "Attempts":  11,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  0,
+                              "LandPct":  35.0125,
+                              "Components":  28,
+                              "LargestCells":  2833,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  11.8958,
+                              "GlobalOceanBytes":  7155408,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "A59347017D0A9CE1CE83066E04769055761AB158F4624A0C15580F2F3EC2EB7E",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "7893624216002371586",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  9928.7048,
+                              "AllocatedBytes":  452067192,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  984,
+                              "LandPct":  35,
+                              "Components":  32,
+                              "LargestCells":  3059,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  13.8416,
+                              "GlobalOceanBytes":  7156768,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "27EDAE5D0CA23C115596A4C416073F84761FAEFAF8B3552A986DBF6075A892A8",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "7836716746986781569",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  9853.5215,
+                              "AllocatedBytes":  449301128,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  283,
+                              "LandPct":  35,
+                              "Components":  40,
+                              "LargestCells":  2942,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  15.8923,
+                              "GlobalOceanBytes":  7156768,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "06E1956BB6B322E818EC562F24B6E1F388DA0FA29E4B3758A04A8DE220A3D227",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "4608634993579992959",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  9824.7246,
+                              "AllocatedBytes":  454376296,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  50,
+                              "LandPct":  35,
+                              "Components":  34,
+                              "LargestCells":  2958,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  11.7319,
+                              "GlobalOceanBytes":  7156744,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "A84CB257CA1DA647BBCCE8800685897B7366B05726E9A03503BC0CE57B6C7FDC",
+                              "Failure":  "",
+                              "Errors":  ""
+                          },
+                          {
+                              "Type":  "Archipelagos",
+                              "Size":  "Large",
+                              "Seed":  "-3653677025693069003",
+                              "Reference":  false,
+                              "Status":  "Completed",
+                              "Valid":  true,
+                              "Ms":  9666.6034,
+                              "AllocatedBytes":  450583112,
+                              "Attempts":  12,
+                              "Recovery":  true,
+                              "IslandRecoveryCalls":  0,
+                              "ResidualCells":  303,
+                              "LandPct":  35,
+                              "Components":  33,
+                              "LargestCells":  2872,
+                              "EnclosedOceans":  0,
+                              "GlobalOceanMs":  12.8056,
+                              "GlobalOceanBytes":  7156744,
+                              "IncrementalFullRejects":  false,
+                              "Fallbacks":  0,
+                              "NucleusViolations":  0,
+                              "SHA256":  "98AD4CAC5936CBA4A235C0280802A7EA21BEC5F64E05D25202D0A89D1DFA3620",
+                              "Failure":  "",
+                              "Errors":  ""
+                          }
+                      ],
+    "StatisticalLimit":  "One fixed list of 100 new seeds shared across nine combinations, not 900 independent random draws or proof over all Int64 seeds"
+}

@@ -8,8 +8,26 @@ includes this single new project under Tests, for nine projects total.
 dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release
 ```
 
-All twenty-two named groups must pass for exit code zero (fourteen before C1, eighteen before C2). Failed assertions print
+All twenty-five named groups must pass for exit code zero (fourteen before C1, eighteen before C2, twenty-two before C3). Failed assertions print
 their exception and return nonzero; this is a console runner, not dotnet test.
+
+WG-02-D adds optional modes documented in the [final verification report](validation/readme.md):
+
+```powershell
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release -- --final-validation .\output\wg02d-review\final
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release -- --final-observations .\output\wg02d-review\observations
+dotnet run --project .\tests\worldgen\landmass\Evolve.WorldGeneration.Landmass.Checks.csproj --configuration Release -- --final-rejections .\output\wg02d-review\final .\output\wg02d-review\rejections
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\worldgen\landmass\validation\SummarizeFinalValidation.ps1 -Evidence .\output\wg02d-review
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\worldgen\landmass\validation\PrepareCleanupInventory.ps1 -Destination .\output\wg02d-review
+```
+
+Choose new validation/observation destinations; the modes never overwrite approved
+reference fixtures. Exit 0 means the selected matrix passed, 3 means a complete
+matrix contains failed/invalid worlds, and 1 means an infrastructure/validation
+exception prevented completion. No unsuccessful seed is replaced. --smoke after
+the final-validation destination runs one predetermined new seed across all nine
+type/size combinations to test the harness, not the full 900-world expansion.
+The inventory script only lists future candidates/dependencies and deletes nothing.
 
 | Group | Evidence |
 | --- | --- |

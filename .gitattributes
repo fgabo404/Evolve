@@ -1,3 +1,6 @@
 # Keep published evidence hashes stable across clean Windows and Unix checkouts.
 /output/** text eol=lf
 /output/**/*.png binary
+
+# Preserve final Landmass audit evidence hashes across clean checkouts.
+/tests/worldgen/landmass/validation/** text eol=lf
