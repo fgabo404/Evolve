@@ -1,8 +1,0 @@
-{
-  "Runtime": ".NET 10.0.13",
-  "OS": "Microsoft Windows 10.0.26300",
-  "Architecture": "X64",
-  "CPU": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "Version": "v0.0.61",
-  "Measurement": "One warmed full attempt, excludes Tectonics preparation, correctness checks, metrics, images and replay; includes prefix/island work and immutable candidate validation. Cumulative thread allocations, not peak memory."
-}

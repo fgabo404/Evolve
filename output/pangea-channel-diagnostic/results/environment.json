@@ -1,9 +1,0 @@
-{
-  "Runtime": ".NET 10.0.13",
-  "OS": "Microsoft Windows 10.0.26300",
-  "Architecture": "X64",
-  "Processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "ProductionSHA": "eeac9026939c9ba37a60ece11febc98431e27e22",
-  "Version": "v0.0.61",
-  "Scope": "Local diagnostic only; no publication or production modification"
-}

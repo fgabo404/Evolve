@@ -148,7 +148,7 @@ Local CLEAN-06 evidence remains outside the repository:
   (`environment.json`, `buffers.csv`, `bindings.csv`).
 - Graphics: `C:/Users/fgabo/AppData/Local/Temp/Evolve-CLEAN06-Visual-fc57ce6266884e62a808238a2f70f91d/`
   (`comparison.csv`, `scenes/`, copied existing capture runner).
-- The original local baseline/report is `output/wg-clean04-before-extended/`
+- The original local baseline/report was `output/wg-clean04-before-extended/`
   and `output/wg-clean04-visual-comparison.json`, baseline
   `81b0ed859b06bdee6fb1d820c8190d0e7996a233` / v0.0.54.
 
@@ -398,7 +398,7 @@ remains v0.0.56, and WG-02-A remains unauthorized until their explicit closure.
 ### Final audit evidence package and pending manual N17
 
 The owner requests transport of the existing evidence for final independent
-audit. `output/Evolve-E5-GATE01-audit.zip` contains the updated source snapshot,
+audit. The historical local `output/Evolve-E5-GATE01-audit.zip` contained the updated source snapshot,
 all 75 original buffers/five manifests, frozen-profile and authorized source
 locks, twelve complete E5 memory traces, timing/environment CSV/JSON, CLEAN-06
 binary audit reports, baseline/current 46-scene graphics evidence, and N16/N17
@@ -597,3 +597,8 @@ cost and mantle floating-point budgets need later executable evidence.
 GATE-01 remains partially open: N01 owner-declared PASS; N02-N17 PENDING.
 No native/DPI/GPU or final Layer 01 acceptance claim is made. Stop after E1;
 no E2, Layer 02 or merge is authorized by this delivery.
+
+The local output material mentioned in historical records was retired by the
+owner-authorized WG-02 cleanup. Those paths are historical provenance, not
+current build or audit dependencies. Frozen buffers, manifests, source locks
+and the standalone Mantle auditor remain available in the repository.

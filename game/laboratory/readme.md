@@ -11,8 +11,8 @@ the definitive favorable independent audit, retaining documented limits.
 WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
 MINOR-01/MINOR-02 corrections are formally owner-accepted in the WG-02-C1
 authorization. The owner formally accepts real Pangea, FIX01 and LAB-WRAP-01
-in the C2 authorization. v0.0.63 adds experimental Continents through the same
-real LandmassLayer, subsequently formally owner-accepted. Earlier rejected C3 deliveries were reverted. The owner-approved hierarchical compression-guided Archipelagos 1.80 implementation is now enabled at v0.0.64; v0.0.65 FIX01 resolves the two known coverage failures without UI changes; architectural review, audit and formal acceptance remain pending.
+in the C2 authorization. v0.0.63 adds Continents through the same
+real LandmassLayer, subsequently formally owner-accepted. Earlier rejected C3 deliveries were reverted. The owner-approved hierarchical compression-guided Archipelagos 1.80 implementation is now enabled at v0.0.64; v0.0.65 FIX01 resolves the two known coverage failures without UI changes; C3/FIX01, C4 and D are subsequently formally owner-accepted after favorable independent audits. WG-02 is technically closed; administrative closure follows cleanup review.
 
 Only LAB opens this screen within EvolveWindow. INICIAR remains unavailable:
 it opens no configuration screen, runs no generator and preserves retained LAB
@@ -30,7 +30,7 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   framework cryptographic bytes without consuming deterministic stage streams.
 - CREAR SESION / N (or Enter while editing seed) creates a pending context only.
   A stage click / G calls RunNext exactly once for the next implemented stage:
-  Grid, then Tectonics, then Landmasses for Pangea or Continents. Other WorldTypes stop
+  Grid, then Tectonics, then Landmasses for Pangea, Continents or Archipelagos. RealEarth stops
   after Tectonics; the five later stages remain unavailable, not completed.
 - CONFIGURACION discards the temporary session/map, preserving editable settings.
   Escape closes a popup/edit first; back/Escape returns to the menu. Reopening
@@ -44,9 +44,8 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
 
 ## Continuous horizontal navigation (LAB-WRAP-01)
 
-v0.0.61 adds an authorized technical interlude on world-landmass; it does not
-accept or extend WG-02-C1. Its audit resumes after this interlude is formally
-closed. See the [existing roadmap](../../engine/worldgen/layers/landmass/roadmap.md#lab-wrap-01-technical-interlude).
+v0.0.61 adds an authorized technical interlude, formally owner-accepted in the C2
+authorization. See the [existing roadmap](../../engine/worldgen/layers/landmass/roadmap.md#lab-wrap-01-technical-interlude).
 
 Right drag/arrows can circle the world indefinitely in either horizontal
 direction. No new toggle or screen is added. The engine's
@@ -84,14 +83,11 @@ unchanged: no vertical images or new camera clamp is introduced.
 
 ### Executed graphics evidence and limitations
 
-Local ignored source/project: output/lab-wrap-01-capture/. Actual production
-sessions use Small/Medium/Large, Pangea seed 0 and the existing three manual
-RunNext calls; no synthetic executor participates. The 60 PNGs under
-output/lab-wrap-01-capture/final-evidence/ cover all twelve views, selected seam
-cells, both crossing directions, min/max zoom, wide 3072x900 viewports and 150%
-framebuffer-DPI simulation. checks.csv, timings.csv, memory.csv, environment.txt
-and SHA-256 index accompany them. Earlier ignored capture tools target their
-original delivery; use this interlude's diagnostic for current camera/rendering.
+Historical LAB-WRAP-01 developer evidence used real Small/Medium/Large Pangea
+sessions (seed 0, three manual RunNext calls), not synthetic executors. Its 60
+PNGs covered twelve views, seam selection, crossing, min/max zoom, wide viewports
+and simulated framebuffer DPI. The phase-specific capture tool and evidence were
+retired during authorized cleanup; see [the historical tree](https://github.com/fgabo404/Evolve/tree/7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42/output/lab-wrap-01-capture).
 
 Real OpenGL checks compare complete map framebuffers after east/west one-turn
 and million-turn translations (identical bytes for every view/size), test an
@@ -117,24 +113,19 @@ include reflection/report/runtime caches; production camera tests separately
 measure zero navigation allocations. Logical GPU storage reuse and stable
 observations do not prove physical driver-memory reclamation.
 
-Reproduce locally with a new destination after building Game Release:
-
-```powershell
-dotnet run --project .\output\lab-wrap-01-capture\Capture.csproj --configuration Release -- .\output\lab-wrap-01-visual-rerun
-```
-
-The diagnostic is local ignored tooling, not guaranteed in a fresh clone.
-Permanent headless coverage remains in tests/laboratory/. Actual mouse/keyboard
-feel, monitor DPI transitions and owner visual acceptance remain manual; offscreen
-DPI/resizing checks do not claim native event or monitor verification.
+The retired phase capture tool is not a current reproduction dependency.
+Permanent headless coverage remains in tests/laboratory/. To review the current
+application, build Game Release and run its normal entry point. Actual input,
+monitor DPI transitions and visual quality require native manual review;
+offscreen checks do not establish native event or monitor verification.
 
 Manual review: for all sizes, generate Grid/Tectonics/Pangea; pan through several
 east/west turns in every view, select the same seam cell in different images,
 zoom at the pointer across the seam, use min/max zoom, resize/move across DPI
 scales, minimize/restore, toggle B/V, switch views and return to menu. Confirm
 unchanged inspection/publications, no horizontal blank strip or camera jump,
-and unchanged nonperiodic polar edges. Independent audit and formal owner
-acceptance of LAB-WRAP-01 remain pending; WG-02-C2 is not started.
+and unchanged nonperiodic polar edges. LAB-WRAP-01 is formally owner-accepted; these historical checks retain their
+original measured scope and do not imply new native validation.
 
 ## Published views and cell values
 
@@ -189,7 +180,7 @@ SelectView fails after a completed CORE stage, RunNextStage returns false and
 preserves the specific diagnostic; it does not overwrite it with a completed
 notice or change CORE's authoritative state/publication.
 
-Local offscreen WG-02-B evidence is under output/wg02b-capture/evidence/:
+Historical [WG-02-B offscreen evidence](https://github.com/fgabo404/Evolve/tree/7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42/output/wg02b-capture) used:
 14 PNGs explicitly named SYNTHETIC, actual center-pixel checks for all three
 modes across Small/Medium/Large, unchanged GL handles/publications, statistics,
 selection, compact popup and return to Tectonics. Grid/Tectonics are real;
@@ -203,9 +194,9 @@ real HexGridLayer/TectonicPlatesLayer/LandmassLayer capabilities and supplies un
 for the remaining registry slots; those guards cannot produce fake results.
 CreateSession creates context only; explicit RunNextStage advances once.
 
-### Real Pangea validation
+### Real Landmass manual validation
 
-For each Small/Medium/Large size, select Pangea, enter seed 0, -1, Int64.MinValue,
+For each size and implemented WorldType, enter seed 0, -1, Int64.MinValue,
 Int64.MaxValue or 1, create a session, then explicitly generate Grid, Tectonics
 and Landmasses. Inspect TIERRA Y OCEANOS, MASAS TERRESTRES, COSTAS and the same
 world's tectonic plates; scroll the sidebar/cell card for counts and selection.
@@ -213,24 +204,14 @@ View switches must preserve publication, camera and selection without generation
 Confirm zoom/pan, fit, return to menu and unsupported WorldType gating. INICIAR
 still reports unavailable; no active game or save is created.
 
-Local developer evidence: output/wg02c1-capture/final-evidence/ contains all 75 real
-screenshots (five per each declared case), cases.csv, sha256.txt and environment.txt.
-Unlike the earlier WG-02-B images, these use the default production session,
-without test injection. Same six GL buffer names and published references are
-checked across views. Captures use one hidden OpenGL 3.3 context on NVIDIA RTX
-3050 Laptop / driver 592.00, not native user input. Source and project are local
-ignored diagnostics under output/wg02c1-capture/; they are not guaranteed in a
-fresh clone. After building Game Release, rerun locally with a new destination:
+Historical [Pangea developer captures](https://github.com/fgabo404/Evolve/tree/7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42/output/wg02c1-capture)
+contained 75 real screenshots and environment/hash records. These used normal
+production sessions on a hidden OpenGL context, not native input or independent
+visual reproduction. Their retired diagnostic is not part of the current build.
+See the [Landmass guide](../../engine/worldgen/layers/landmass/readme.md) for
+accepted generator policies and limitations. Cleanup creates no new graphical
+or physical GPU-memory release evidence.
 
-```powershell
-dotnet run --project .\output\wg02c1-capture\Capture.csproj --configuration Release -- .\output\wg02c1-visual-rerun
-```
-
-The contact sheet includes all fifteen land/ocean maps without selecting only
-favorable shapes. See the [Landmass guide](../../engine/worldgen/layers/landmass/readme.md)
-for assembly policy and experimental limitations. Existing native/DPI/GPU-memory
-evidence retains its original scope; no new driver-memory release or independent
-visual approval is inferred from these offscreen captures.
 GenerationProgress is the sole authoritative progress source.
 
 LaboratorySession shares private view-cleanup operations while preserving the

@@ -61,15 +61,16 @@ rebuild/failure/retry/history and invalid-result suppression. WG-02-C1 updates
 normal capability coverage; C2 extends it to real Pangea and Continents, each
 run manually through the same orchestrator. Their
 three views preserve publication, and changing to an unsupported type clears
-data/capability. Archipelagos and RealEarth stay unavailable. Synthetic executors
+data/capability. Archipelagos also uses the real accepted generator; RealEarth
+stays unavailable. Synthetic executors
 exist only in this test assembly, with no Game reference to it.
 
-The graphical diagnostic under ignored output/wg02b-capture/ loads this exact
-fixture assembly into an isolated test host and renders the actual Game classes.
-Its 14 SYNTHETIC PNGs and buffers.csv are developer test evidence, not geographic
-generation or native/independent approval. The existing twelve-choice popup
-regression replaces only the former nine-choice expectation; original tectonic
-mode identities and legacy fixtures remain unchanged.
+The historical WG-02-B graphical diagnostic used this fixture in an isolated
+host, not production synthetic geography. Its 14 SYNTHETIC images remain in
+[Git history](https://github.com/fgabo404/Evolve/tree/7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42/output/wg02b-capture).
+The tool was retired with owner authorization. LaboratoryLandmassChecks remains
+unchanged and has no dependency on that diagnostic or the removed phase runner.
+The twelve-choice popup regression preserves tectonic mode identities and fixtures.
 
 The selection and lifecycle checks also guard invariant G9/G17 text across
 cultures, view-cache cleanup during context replacement, retained overlay/field
@@ -100,7 +101,7 @@ The original Laboratory/FIX01 design is accepted. C+FIX01 were subsequently
 owner-accepted at v0.0.40. The owner now declares E4-03 manual validation
 **7/7 PASS** and formal E4 closure with observations. This is distinct from
 independent technical checks and from the headless suite's execution;
-E5 and GATE-01 remain pending. See the [current status](../../engine/worldgen/layers/tectonics/e-roadmap.md).
+E5 and GATE-01 were subsequently formally owner-closed. See the [current status](../../engine/worldgen/layers/tectonics/e-roadmap.md).
 
 ## Historical WG-01-C production inspection
 

@@ -1,9 +1,0 @@
-{
-  "Runtime": ".NET 10.0.13",
-  "OS": "Microsoft Windows 10.0.26300",
-  "Architecture": "X64",
-  "LogicalProcessors": 16,
-  "Processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
-  "Warmup": "One full call per implementation on Small/42",
-  "Scope": "Single serial RunNext; includes CORE, excludes prerequisites/metrics/replay/images; cumulative current-thread bytes, not peak memory"
-}

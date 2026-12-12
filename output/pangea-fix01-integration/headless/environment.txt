@@ -1,9 +1,0 @@
-Runtime=.NET 10.0.13
-OS=Microsoft Windows 10.0.26300
-Architecture=X64
-Processor=Intel64 Family 6 Model 154 Stepping 3, GenuineIntel
-LogicalProcessors=16
-Warmup=one Small seed 42 Grid/Tectonics/Pangea execution
-Measurement=one isolated Pangea RunNext per case after prerequisites; Stopwatch and thread allocations; forced-GC retained delta
-Harness=includes CORE publication and timer allocation, excludes independent BFS, hashing, fixture construction and replay
-No hardware-independent threshold or peak-memory claim

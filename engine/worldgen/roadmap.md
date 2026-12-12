@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01, E5 and GATE-01 formally owner-closed. WG-02-A/B, their corrections, LAB-WRAP-01, Pangea C1 and FIX01 formally owner-accepted. Continents C2 formally owner-accepted. Earlier Archipelagos attempts were visually rejected and reverted. The owner-approved hierarchical compression-guided variant C/1.80 is integrated; v0.0.65 residual FIX01 restores 30/30 coverage while preserving 28 prior successful buffers. Architectural review, audit and formal acceptance remain pending. C3 audit/acceptance and C4/D remain pending.
+**Status:** WG-CORE accepted; WG-01/E5/GATE-01 formally closed. WG-02 and all three Landmass generators technically closed and formally owner-accepted after favorable independent audits. Definitive cleanup authorized; administrative closure pending. WG-03 is not authorized.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -18,7 +18,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | WG-CORE (completed; roadmap retired) | Core | `world-core` | **WG-CORE complete and formally accepted; final audit APPROVED.** Orchestrator, GenerationContext, strict execution and invalidation |
 | [WG-00](layers/grid/roadmap.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/e-roadmap.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
-| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A/B, prerequisite/diagnostic fixes, Pangea/FIX01 and LAB-WRAP-01 accepted. Continents C2 implemented experimentally pending review/calibration; C3/C4 not started. |
+| [WG-02](layers/landmass/roadmap.md) | Landmass | `world-landmass` | A/B/C/D accepted; Pangea, Continents and Archipelagos available. Technical closure accepted; definitive cleanup precedes administrative closure. |
 | [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
 | [WG-04](layers/landforms/roadmap.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/roadmap.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
@@ -29,14 +29,14 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 
 **Sequencing:** approve and implement the common orchestration/context contract first; build layers 00 through 07 in dependency order. Laboratory functionality is an **incremental, cross-cutting workstream**, initially able to show grid results and expanded as each layer is delivered; it must never get its own generation algorithms. Final integration follows completion of the pipeline.
 
-WG-02-A's prerequisites were formally closed by the owner and published at
-`f6d5168db0a2179adb2c82d484cef3d1b1b80cba`. Its separately authorized
-[Landmass implementation](layers/landmass/roadmap.md) is on world-landmass,
-created directly from that closure without a merge. B is now owner-accepted;
-the C preparation fixes were subsequently accepted, and the separate C1
-authorization initially permitted experimental Pangea only. The later C2
-authorization formally accepts Pangea/FIX01 and LAB-WRAP-01 and authorizes
-experimental Continents. C2 was subsequently formally owner-accepted. The first C3 delivery was visually rejected and reverted to v0.0.63; a new C3 design is pending. No alternative generator, C4 or later layer is authorized.
+WG-02-A's prerequisites were formally closed by the owner at
+`f6d5168db0a2179adb2c82d484cef3d1b1b80cba`. The authorized world-landmass branch
+was created directly from that closure without a merge. The
+[single Landmass roadmap](layers/landmass/roadmap.md) records accepted increments,
+900/900 new valid worlds, 94/94 preserved reference hashes and final observation
+dispositions. Historical evidence is retained in Git after authorized removal
+of phase-specific tooling and output. No following layer or branch merge is
+authorized by technical closure or cleanup.
 
 ```mermaid
 flowchart TD
