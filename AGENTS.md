@@ -110,3 +110,18 @@ without remote verification.
 - Numeric assembly and file versions may be normalized for .NET compatibility;
   never use them as the display string or append a Git SHA to the display value.
 - Keep the displayed version synchronized with `VERSION` on every build.
+
+## Documentation and evidence lifecycle
+
+- Keep documentation concise, current and useful; avoid repeating existing material.
+- Prefer one README per module. Separate contracts/profiles only when complexity warrants it.
+- Maintain one general world-generation roadmap. Create a layer roadmap only for
+  expressly authorized development, and retire it after formal owner closure.
+- Keep historical reports and experiments in Git history rather than indefinitely
+  in the active tree. Do not relocate retired material into an archive directory.
+- Use output/ for temporary results; keep it ignored unless expressly authorized.
+- Remove temporary tests and phase-specific evidence after formal acceptance;
+  preserve permanent regressions, indispensable fixtures, cryptographic locks and
+  their dependencies. Check direct/indirect references before retiring evidence.
+- Do not create additional documentation without a concrete maintenance purpose.
+- Roadmap retirement and cleanup do not authorize the following development stage.

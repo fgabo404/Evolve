@@ -1,7 +1,7 @@
 # Layer 03 — Elevation
 
-**Status:** Documentation scaffold; implementation not started.  
-**Planned branch:** `world-elevation` (not created)  
+**Status:** Documentation scaffold; implementation not started.
+**Planned branch:** `world-elevation` (not created)
 **Prerequisite:** 02 — Landmasses
 
 ## Responsibility
@@ -14,7 +14,7 @@ Tectonics, land/ocean regions and approved elevation settings.
 
 ## Conceptual outputs
 
-Physical elevation and bathymetry in meters plus normalized 0–100 elevation data.
+Physical elevation/bathymetry and a separately approved normalized representation; the preliminary 0-100 proposal is not a finalized conversion contract.
 
 ## Boundary
 
@@ -26,6 +26,8 @@ Consistent land/sea heights; valid numerical ranges; agreed physical-to-normaliz
 
 These descriptions are preliminary: precise algorithms, data models, tests and success criteria must be approved during the stage-specific design.
 
-**Internal roadmap:** [roadmap.md](roadmap.md)  
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)  
+**General roadmap:** [World Generation Roadmap](../../roadmap.md)
 **Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)
+
+No particular roadmap is active. Create a detailed plan only after express
+owner authorization; this responsibility guide does not authorize implementation.

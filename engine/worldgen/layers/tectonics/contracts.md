@@ -1,18 +1,12 @@
-# WG-01-A — Tectonic Data and API Contracts
+# Tectonic binary and reader contracts
 
-**Status:** A/B formally accepted according to the owner's WG-01-C request;
-Ownership remains frozen at partition revision 2. C + FIX01 with approved M were
-formally accepted at v0.0.40; D's favorable audit has observations tracked in
-[audit-fix01.md](audit-fix01.md), with D acceptance/final closure still pending. The historical
-design below resolves to the [actual C contract](../../../../tests/worldgen/tectonics/validation/wg01d/readme.md#historical-c-delivery); the exact
-approved numerical policy is recorded in [motion-calibration.md](motion-calibration.md).
-**Baseline:** v0.0.36 / cdb00c3a6689d1e06fb25012b336b9a6a2da744d.
-**A delivery:** v0.0.37. **B delivery:** v0.0.38. [Design and validation matrix](readme.md).
+Normal production returns one atomic LayerData<uint> for GenerationStage.Tectonics,
+schema 2/features 31. Legacy schema 1/features 1 and 7 remain readable. Reserved
+legacy flags 15 and experimental partition tags are rejected, never reinterpreted.
+WG-CORE ownership/publication and all binary identities remain unchanged.
+[Frozen profiles](profiles.md) specify exact values, units and numerical order.
 
-**Separate E1 proposal:** [e-contracts.md](e-contracts.md) evaluates an explicit
-schema 2 for integrated deformation/mantle. It is pending approval and does not
-alter this active/historical contract or current production schema 1/features 7.
-The reserved Influence combination described below is not currently enabled.
+## Legacy schema 1
 
 ## 1. Verified CORE compatibility and representation decision
 
@@ -61,7 +55,7 @@ unused high bytes must be zero (new sizes still require separate authorization).
 | ---: | --- |
 | 0 | Magic 0x54454354 (numeric schema marker). |
 | 1 | Schema version 1. |
-| 2 | Feature bits: Ownership=1, Motion=2, Boundaries=4, Influence=8. Supported combinations: 1 (B), 7 (C), 15 (C with approved fields). Unknown combinations/bits rejected. |
+| 2 | Feature bits: Ownership=1, Motion=2, Boundaries=4, Influence=8. Supported legacy combinations: 1 (Ownership), 7 (Ownership/Motion/Boundaries). Reserved combination 15 is rejected; complete dynamics uses schema 2/features 31. Unknown combinations/bits rejected. |
 | 3 | Existing MapSize numeric value, validated against supplied Grid dimensions. No new size enum. |
 | 4 | N, equal to Grid.CellCount. |
 | 5 | PlateCount=14. |
@@ -72,21 +66,21 @@ unused high bytes must be zero (new sizes still require separate authorization).
 | 10 | BoundaryOffset=OwnerOffset+OwnerWordCount, even if boundary count is zero. |
 | 11 | BoundaryCount=B, zero without Boundaries. |
 | 12 | BoundaryStride=5 words. |
-| 13 | InfluenceOffset=BoundaryOffset+5*B when Influence present; otherwise zero. |
-| 14 | InfluenceStride=4 words when present; otherwise zero. |
-| 15 | TotalWordCount=BoundaryOffset+5*B+(Influence ? 4*N : 0), exactly buffer.Count. No trailing data. |
+| 13 | Zero in supported legacy schemas; Influence is absent. |
+| 14 | Zero in supported legacy schemas. |
+| 15 | TotalWordCount=BoundaryOffset+5*B, exactly buffer.Count. No trailing data. |
 | 16 | Frozen partition revision 2, tectonic-partition-r-v2. R parameters/hash/draw order are versioned together. Reject P0 revision 1 and CAL01 experiment tags. |
 | 17 | Positive motion/classification revision when Motion present; otherwise zero. |
-| 18 | Positive influence revision when Influence present; otherwise zero. |
+| 18 | Zero in supported legacy schemas. |
 | 19 | Activity threshold A as finite nonnegative float bits when Motion present; otherwise zero. |
 | 20 | Mixed ratio M as finite float bits, 0<M<=1 when Motion present; otherwise zero. |
-| 21 | Finite positive influence radius in graph steps as float bits when Influence present; otherwise zero. |
-| 22 | Finite positive cutoff multiplier as float bits when Influence present; otherwise zero. |
+| 21 | Zero in supported legacy schemas. |
+| 22 | Zero in supported legacy schemas. |
 | 23..31 | Reserved zero. |
 
 Revision numbers identify an immutable internal profile and interpretation, not
 just an incrementing counter disconnected from settings. R is now approved and
-frozen for B; motion/influence profiles remain pending in C. Header
+frozen for B; motion and integrated dynamics have their own frozen revisions. Header
 revisions/active thresholds make published interpretation explicit. A schema
 version change is required if future features cannot obey this exact layout.
 
@@ -123,7 +117,7 @@ Pairs are strictly lexicographically ordered. The full set equals exactly all
 unlike-owner Grid edges; no omitted interface, duplicate/reverse edge or polar
 wrap. Plate IDs, unit normal and convergence/divergence/shear are derived from
 the stored owners, Grid geometry and signed components by the typed reader.
-The class must equal the ordered formula in readme.md using stored components,
+The class must equal the ordered formula in profiles.md using stored components,
 A and M. Reverse endpoint fixtures must preserve relative-kinematics meaning.
 A decoder need not retain another edge set; validate completeness by a canonical
 Grid scan or bounded temporary validation scratch, not a persistent duplicate.
@@ -135,11 +129,11 @@ Words: uint DistanceToBoundary, float Compression, float Extension, float Shear
 a boundary cell. Defined as kinematic influence, not force/stress in pascals.
 Radius/cutoff and revision describe the approved propagation semantics.
 If not enabled, the entire section is absent and GetInfluence throws.
-Boundary-only C output is valid with flags 7; enabling flags 15 requires the
-separately reviewed C calibration/performance decision, not fabricated zeros.
+Boundary-only legacy output is valid with flags 7; flags 15 remain unsupported.
+The optional Influence layout was historical design only; schema 2 supplies the real fields.
 Final Layer 02/03 algorithms decide how these inputs influence geography.
 
-## 3. Proposed public surface (signatures, not implemented source)
+## 3. Immutable legacy access surface
 
 Namespace: Evolve.Engine.WorldGeneration.Layers.Tectonics.
 All records below are readonly value records with get-only fields/properties;
@@ -147,7 +141,7 @@ no collection or reference field. The view is managed, but is never the T in
 LayerData<T>. No new public context mutator, constructor of stage inputs,
 additional orchestrator or changes to CORE/Grid signatures.
 
-| Type | Proposed public members / contract |
+| Type | Public members / contract |
 | --- | --- |
 | TectonicPlatesLayer : IWorldGenerationLayer | GenerationStage Stage => Tectonics; LayerExecutionResult Execute(GenerationLayerInputs inputs). Stateless executor; no public tuning knobs. |
 | sealed TectonicData | static TectonicData FromLayerData(LayerData data, HexGridData grid); private constructor; validated immutable view. |
@@ -174,7 +168,8 @@ influences according to the active schema. Unknown algorithm revisions must
 reject interpretation rather than silently use another profile. View validation
 checks shape/ranges, connectivity, the complete edge set, projected components
 and classification, and optional boundary distance using multi-source BFS.
-It does not rerun partition randomness or the expensive influence envelope.
+Legacy decoding does not rerun partition randomness or an Influence envelope;
+the integrated trust boundary below validates the real full fields.
 Correct influence amplitudes depend on the validated builder and independent
 T09 oracle; finite nonnegative values alone do not prove that physical/model
 semantics are correct. No hidden generation is performed by a data accessor.
@@ -198,125 +193,181 @@ or Grid. New context lookups expose no invalidated data. Mutating a private
 source array after LayerData construction cannot alter its copied payload.
 No reader calls execution, modifies progress or consults a global cache.
 
-## 4. Proposed internal responsibilities and physical files
+## Integrated schema 2
 
-No files below are created by A. Add only when their authorized B/C behavior
-exists; no empty classes, new projects or general-purpose framework.
+## Word layout
 
-| Future path relative to tectonics/ | Gate | Responsibility / internal contract |
+All offsets and counts below are uint-word units. Floats use IEEE-754 binary32
+bits, existing doubles retain their low/high words. Preserve the existing
+canonical zero rule. Let N be the accepted Grid CellCount and B the exact number
+of canonical unlike-owner edges. All products and sums are checked in `long`
+before narrowing, indexing or allocating.
+
+| Section | Offset | Words |
 | --- | --- | --- |
-| TectonicPlatesLayer.cs | B | Validate inputs, call partition builder/validator, pack and return exactly one immutable candidate; no publication. |
-| TectonicData.cs | B, extend C | The sole schema codec, checked offsets, immutable validated view and readonly value record declarations; no public word-array accessor. |
-| TectonicGenerationProfile.cs | B, extend C | Internal immutable calibrated profile, algorithm revision and validation; internal constants only once approved. |
-| generation/TectonicPartitionGenerator.cs | B | Internal static TectonicDraft Generate(HexGridData grid, DeterministicStageRandom partitionRandom, DeterministicStageRandom noiseRandom, TectonicGenerationProfile profile). Returns ownership and 14 seed/cost/count records; no context reference. |
-| generation/PeriodicTectonicNoise.cs | B | Internal static double Sample(double column, double row, int columns, int rows, int frequency, ulong seed). Periodic value lattice/octaves; warp composition stays in partition generation. Fixed vectors and explicit numeric policy; no alternate geometry. |
-| motion/PlateMotionGenerator.cs | C | Internal static PlateMotion[] Generate(DeterministicStageRandom random, TectonicGenerationProfile profile). Exactly 14 finite motion values, no State or ambient RNG. |
-| boundaries/PlateBoundaryBuilder.cs | C | Internal static TectonicBoundary[] Build(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile). Requires actual motions; produces canonical sorted edges and projections. |
-| boundaries/TectonicInfluenceBuilder.cs | C, conditional | Internal static TectonicCellInfluence[] Build(HexGridData grid, TectonicDraft draft, TectonicGenerationProfile profile). Requires actual boundaries; enabled only after semantics/calibration/cost approval, with reusable scratch. |
-| readme.md, contracts.md, e-roadmap.md (consolidated A-D gates) | A onward | Responsibilities/design, precise publication contract and four increment gates. |
+| Header | 0 | 32 |
+| Fourteen plate records | 32 | 14 * 8 = 112 |
+| Packed owners | 144 | ceil(N / 4) |
+| Existing boundary records | 144 + ceil(N / 4) | 5B |
+| Influence | BoundaryOffset + 5B | 4N |
+| Mantle | InfluenceOffset + 4N | 4N |
+| Dynamics profile | MantleOffset + 4N | 12 |
 
-Internal sealed TectonicDraft is declared with the codec, not in a new project
-or general-purpose result abstraction. It contains typed private-execution
-buffers: byte[] Owners, TectonicPlate[] Plates (length 14), and nullable
-PlateMotion[] Motions, TectonicBoundary[] Boundaries, TectonicCellInfluence[]
-Influences. In B all three optional buffers are null; a null feature is distinct
-from generated empty/zero data. No object-typed field or public draft exposure.
+TotalWordCount = ProfileOffset + 12 exactly; no overlapping sections, gaps or
+trailing words. Existing plate, owner and boundary row encodings do not change.
+The new per-cell sections use **eight words / 32 bytes per cell**, in addition
+to packed ownership and sparse boundary records.
 
-The codec's internal static LayerData<uint> CreateCandidate(HexGridData grid,
-TectonicDraft draft, TectonicGenerationProfile profile) validates, packs exact
-feature sections and constructs the defensive-copy candidate. The layer sets
-optional buffers only after the corresponding C builder succeeds. Failed
-builders discard the entire private draft; no incremental CORE publication.
+Header words 0..22 retain their existing roles, with these schema-2 values:
+1 = schema 2; 2 = features 31; 13 = InfluenceOffset; 14 = InfluenceStride 4;
+15 = total words; 16 = R revision 2; 17 = M revision 1; 18 = Influence revision;
+21 = effective radius float bits; 22 = cutoff float bits. Words 19/20 retain
+the frozen M thresholds. Words 3..12 retain Grid, plate and boundary metadata.
 
-Draft arrays may be mutable **internally during execution** and passed between
-these helpers, never inside the published T or through public getters.
-Partition validation/packing lives with the layer/codec, not a new public
-validator service. Numeric random helpers stay internal in the generation
-implementation unless actual reuse justifies a separate file. No future file
-layout licenses implementing B/C in A.
+Only schema 2 assigns the following formerly reserved words:
 
-## 5. Memory model and performance risks
+| Header word | Meaning |
+| --- | --- |
+| 23 | MantleOffset |
+| 24 | MantleStride = 4 |
+| 25 | Mantle numeric revision |
+| 26 | ProfileOffset |
+| 27 | ProfileWordCount = 12 |
+| 28..31 | Reserved, zero |
 
-Let E be all undirected Grid edges and B the inter-plate subset (B <= E).
-Payload excludes CLR headers/alignment; measured allocations must distinguish
-private scratch, candidate, defensive copy, readers and historic references.
+Influence and mantle revisions must be positive, explicitly supported and tied
+to frozen profiles. Approved Influence and Mantle numeric revisions are both 1; see profiles.md.
 
-- Header plus plate table: 128+448=576 bytes.
-- Ownership: ceil(N/4)*4 bytes, exactly N for the three approved sizes.
-- Boundary rows: 20*B bytes; normals, duplicate PlateIds and derived magnitudes
-  are not stored per edge.
-- Optional influences: 16*N bytes, only when enabled.
-- B ownership-only payload: 576+N bytes; C: 576+N+20*B, plus 16*N if enabled.
+## Per-cell values and units
 
-| Size | N | Ownership-only payload | Safe C upper bound using B=E | With optional influences |
-| --- | ---: | ---: | ---: | ---: |
-| Small | 20,000 | 20,576 B | 1,212,576 B | 1,532,576 B |
-| Medium | 45,000 | 45,576 B | 2,733,576 B | 3,453,576 B |
-| Large | 80,000 | 80,576 B | 4,864,576 B | 6,144,576 B |
+Influence row: `[DistanceToBoundary, Compression, Extension, Shear]`.
+Distance is uint graph steps to the nearest endpoint of any boundary; endpoints
+have distance zero. It is not the radius of the strongest source. The three
+finite nonnegative floats are cm/year-equivalent kinematic diagnostics, not
+stress or terrain height. They may coexist and cannot exceed the maximum
+source amplitude in their respective channel. Gaussian radius and cutoff are
+global metadata; a redundant per-cell reach value is unnecessary.
 
-E uses accepted totals 59,600 / 134,400 / 239,200. These are conservative
-formula-based payload bounds, **not benchmark results or expected actual B**.
-Fourteen connected regions generally yield fewer edges than the bound; measure
-rather than promise a boundary count.
+Mantle row for approved model A:
+`[Potential, FlowX, FlowY, SignedVertical]`. All four are finite dimensionless
+diagnostics, not cm/year, temperature or pressure. Potential lies in [-1,1].
+Flow X points east and Y south in accepted flat-grid coordinates. Positive
+SignedVertical means upwelling, negative means downwelling. Accessors derive
+`Upwelling = max(0, SignedVertical)`, `Downwelling = max(0, -SignedVertical)`
+and vector magnitude without storing duplicate fields. This represents one net
+vertical value, not simultaneous subcell upward and downward flows.
 
-Six cached float noise fields would cost 24*N (1,920,000 bytes on Large);
-private owners cost N, queue entries/costs and visited/validation arrays add
-O(N+E) scratch. At most six expansions per claimed cell bounds queued candidates
-by a constant multiple of E, not 14 full per-plate world copies. Track actual
-frontier peak and allocations; do not import a persistent six-neighbor cache.
-Recomputing versus caching noise is a B measurement decision.
+Potential is authoritative for reconstructing paired edge fluxes; cached X/Y
+and vertical fields provide O(1) downstream queries. Their ideal component
+bound is 12 (degree at most six, potential difference at most two). This is a
+derived model bound, not a physical cap. The frozen profiles document the exact
+evaluation order and outward-rounded error budgets used for stored values and
+global residuals. No arbitrary epsilon is approved.
 
-LayerData makes an unavoidable defensive copy of the candidate words. At
-publication, source and destination payloads coexist, in addition to builder
-scratch. Reuse/release private scratch promptly; do not modify CORE to steal an
-array. View validation may need O(N) temporary connectivity scratch, not a
-second permanent ownership copy. Keeping historical finalized results alive
-intentionally retains old buffers; distinguish this from a leak.
+## Integrated twelve-word profile
 
-Stress propagation is the major C/D risk: per-source bounded BFS may approach
-O(S*(N+E)); no per-source all-pairs table. Preserve semantics or review a
-replacement as documented in readme.md. C/D must report runtime/environment,
-repeated timings, allocation, peak frontier/source visits and optional influence
-cost for all sizes without invented numerical acceptance thresholds.
+| Relative word | Encoding and constraint |
+| --- | --- |
+| 0 | uint MantleModelKind = 1, graph-potential model A |
+| 1 | uint broad periodic frequency, positive |
+| 2 | uint regional frequency, greater than broad frequency |
+| 3 | float boundary-potential weight, nonnegative |
+| 4 | float broad-potential weight, nonnegative |
+| 5 | float regional-potential weight, nonnegative; sum of weights positive |
+| 6 | float positive kinematic reference, cm/year-equivalent |
+| 7 | uint mantle seed-policy revision |
+| 8 | uint Influence radius-policy revision |
+| 9 | float positive radius fraction rho |
+| 10 | float positive minimum radius in graph steps |
+| 11 | Reserved zero |
 
-## 6. Gate conditions
+All floats must be finite. Header radius must agree with the canonical
+float computed from this profile and accepted Grid dimensions. Supported
+revisions must identify exact approved parameter values, not arbitrary tuning
+accepted merely because it is finite. Model kind 1, seed-policy revision 1 and radius-policy revision 1 are approved;
+the exact fixed parameter values are specified in profiles.md. Cutoff is header word 22.
+E1 audit MINOR-02 clarification: radius and cutoff must both be finite and
+strictly positive. Compute their product and its ceiling with checked
+representability before narrowing to an integer, then cap traversal at N-1.
+Reject nonfinite products or an unrepresentable integer reach with
+OverflowException; reject invalid inputs before allocating a table. No numeric
+cutoff interval is approved; historical limits must not become implicit defaults.
+Choosing mantle alternative B requires a separate profile/layout review before
+implementation; do not add a speculative generic solver parameter section.
 
-A is documentation only. Audit this schema, API, historical adaptation,
-validation matrix and open calibration list before accepting A. B may not
-begin until explicit acceptance/authorization; required profile values and
-compatibility vectors must be resolved before B publication. C adds only real
-approved motion/edge/optional influence features without altering B partition
-random streams. D verifies the full implementation; no branch merge is implied.
+## Immutable typed access
 
-The A delivery claimed no implementation/test execution. Current B evidence
-is recorded separately below; no C or GUI approval is implied.
+Implemented value-only accessors on `TectonicData`:
 
-## 7. Actual WG-01-B subset
+```text
+bool HasInfluence; bool HasMantle;
+uint InfluenceRevision; uint MantleRevision;
+TectonicCellInfluence GetInfluence(int cellId);
+MantleConvectionCell GetMantle(int cellId);
+```
 
-Implemented: TectonicPlatesLayer.Execute, TectonicData.FromLayerData, all B
-metadata properties, GetPlateId and GetPlate, and the readonly TectonicPlate.
-The only supported feature combination is 1 (Ownership); flags 7/15 and motion,
-boundary or influence values are rejected until their real C implementation.
-The corresponding C value types and query methods have not been added as
-empty placeholders. All motion/influence revisions remain zero by schema.
+`TectonicCellInfluence` is a readonly value containing uint boundary distance
+and three floats. `MantleConvectionCell` is a readonly value containing the four
+stored floats and derived scalar properties above. A readonly profile value
+exposes published revisions/parameters. Existing owner/plate/motion/boundary
+accessors retain their contracts. Validate CellId first; an otherwise valid
+query for an absent legacy feature throws `InvalidOperationException`.
 
-The B view retains only the immutable LayerData<uint>; Grid is required during
-validation but need not be retained until C queries require it. Reverse size
-validation uses the real HexGridData constructor over existing MapSize values,
-not a second hardcoded dimensions table. All 32 header words, exact payload
-length, zero feature/reserved words, revision/profile cost permutation, seeds,
-owner histogram and connectivity are checked before returning success/view.
+Retain the immutable LayerData buffer and Grid view; do not escape arrays,
+mutable spans, builders or context mutators. Do not regenerate partition,
+noise or mantle in accessors. LayerData's existing defensive copy remains the
+publication boundary; its constraints and ownership remain unchanged.
 
-TectonicDraft currently contains Owners, Plates and private calibration metrics.
-Nullable C buffers and motion/boundary builders are deferred. The codec and
-public reader share validation; no arrays escape and no geography is generated
-by a reader. Internal measurement counters do not enter the payload or change
-random draw order. The specifically named checks assembly has friend access
-for actual profile/noise vectors and phase metrics only; its tests never mutate
-CORE internals or require a public testing hook.
+## Validation and malformed data
 
-Profile R is frozen as tectonic-partition-r-v2, revision 2. Only Approved can
-be constructed internally; no experiment factory or profile selection exists.
-GetCost reads exact IEEE-754 float words from CAL01's complete R profile.
-See [calibration.md](calibration.md) for constants, production vectors, historical
-comparison and independent audit limitations. Schema 1 layout is unchanged.
+Reject wrong stage/type, unknown schema/features/revisions, request/Grid size
+mismatches, invalid section arithmetic, non-exact lengths, nonzero reserved
+words and unsupported profile values before using offsets. Preserve all
+current R/M ownership, connectivity, count, ordering and projection checks.
+Reject NaN/infinity, negative deformation, noncanonical zeros, invalid distances
+and mantle values inconsistent with the declared numeric policy.
+
+Recompute nearest-boundary distance through accepted Grid neighbors. Validate
+stored mantle fluxes against stored Potential in fixed canonical edge order;
+the production validator recomputes this O(N+E) calculation, but
+must not rerun partition/noise generation. The separate global circulation
+check uses E3's derived error budget. Range checks alone do not prove Gaussian
+propagation: E2 tests require an independent all-source reference, exact stored
+float comparisons and controlled seam/polar fixtures. The integrated checked decoding boundary performs full-field
+Gaussian recomputation against the frozen policy, comparing stored words. This can double propagation work for a new
+candidate; include it in benchmarks. Cache the validated immutable view, never
+rerun validation per accessor/frame. Any future trusted-builder shortcut needs
+an explicit proof/review of which boundary replaces this check; it is not part
+of the approved implementation.
+Any builder/validation exception fails the candidate before publication, leaving
+earlier Grid and historical immutable results intact under existing CORE rules.
+
+## Compatibility and memory
+
+Legacy schema-1 features 1 and 7 remain readable without rewriting buffers;
+reserved feature 15 does not become a supported legacy format. Preserve all
+fifteen original B and fifteen original M complete vectors. New integrated
+buffers necessarily differ in header, length and added sections. Regression
+tests must explicitly project their unchanged R/M prefix into canonical legacy
+headers/lengths and compare every old word, while keeping new schema-2 goldens
+separate. Do not replace P0, R, M or CAL01 historical evidence.
+
+Payload bytes = **624 + 33N + 20B** (accepted sizes have N divisible by four).
+The examples below are analytical, not measured E performance:
+
+| Size | N | Seed-0 B | Example bytes | Conservative B <= all Grid edges | Upper payload bytes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Small | 20,000 | 1,870 | 698,024 | 59,600 | 1,852,624 |
+| Medium | 45,000 | 2,818 | 1,541,984 | 134,400 | 4,173,624 |
+| Large | 80,000 | 3,944 | 2,719,504 | 239,200 | 7,424,624 |
+
+The immutable publication copy can temporarily coexist with its draft payload.
+Illustrative reusable Influence scratch: three source floats (12N bytes),
+output distance/channels (16N), visited/distance/queue ints (12N): 40N bytes.
+Illustrative mantle scratch: four float fields plus three double accumulators:
+40N bytes. Each is 3,200,000 bytes at Large, before object overhead, builders,
+noise, existing partition queues or the final packed copy. Scheduling/releasing
+private buffers can reduce overlap; these are not a measured peak-heap claim.
+No per-source N-sized retained arrays or duplicate published caches are needed.
+E5 measured live/retained memory, allocations and costs; no invented
+acceptance threshold or hardware-independent performance guarantee.

@@ -1,7 +1,7 @@
 # Evolve — WG-CORE Technical Contracts
 
-**Repository:** `fgabo404/Evolve`  
-**Integration branch:** `world`  
+**Repository:** `fgabo404/Evolve`
+**Integration branch:** `world`
 **Delivery branch:** `world-core`
 
 **Archive note:** CORE-01 through CORE-05 were accepted and integrated into
@@ -12,8 +12,8 @@ results below document the accepted baseline; they do not describe files
 currently present in the integration branches. The archived baseline remains
 recoverable from `world-core` at `ced15fc478363b2a8803db9fc8be8331d88d6a14`.
 
-**Status:** APPROVED TECHNICAL DESIGN — 2026-11-18; exact C# signatures resolved in CORE-01  
-**Approved behavioral foundation:** [WG-CORE architecture](core-architecture.md)  
+**Status:** APPROVED TECHNICAL DESIGN — 2026-11-18; exact C# signatures resolved in CORE-01
+**Approved behavioral foundation:** [WG-CORE behavioral architecture](readme.md#behavioral-architecture)
 **Delivery history:** Completed WG-CORE roadmap retired; retained in Git history (`world-core`)
 
 ## 1. Contract boundaries

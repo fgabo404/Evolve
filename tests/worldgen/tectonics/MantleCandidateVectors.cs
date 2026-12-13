@@ -239,7 +239,7 @@ internal static class MantleCandidateVectors
     {
         if(seed==1)return;
         MantleSpatialDesign.VerifyHistorical(size.ToString(),seed,"CONTROL",hash);
-        string path=Path.Combine(AppContext.BaseDirectory,"experiments","mantle-cal02","raw","metrics.csv");
+        string path=Path.Combine(AppContext.BaseDirectory,"regression-data","mantle-cal02","raw","metrics.csv");
         var rows=File.ReadLines(path).Skip(1).Select(line=>line.Split(',').Select(value=>value.Trim('"')).ToArray())
             .Where(row=>row[0]==size.ToString()&&row[1]==seed.ToString(System.Globalization.CultureInfo.InvariantCulture)&&row[2]=="CONTROL"&&row[3]=="1").ToArray();
         Require(rows.Length==1&&rows[0][7]==hash,"Complete CAL02 BALANCED hash differs.");

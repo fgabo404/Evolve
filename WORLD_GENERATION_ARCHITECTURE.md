@@ -1,9 +1,9 @@
 # Evolve — World Generation Architecture
 
-**Repository:** `fgabo404/Evolve`  
-**Working branch:** `world`  
-**Status:** WG-CORE accepted and integrated; geographic layer implementation remains pending owner authorization  
-**Design approved:** 2026-11-18  
+**Repository:** `fgabo404/Evolve`
+**Working branch:** `world`
+**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03 not authorized
+**Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
 ## 1. Purpose and scope
@@ -20,7 +20,7 @@ This document records the approved preliminary architecture and identifies unres
 2. A **`GenerationContext`** represents the world *under construction*. It holds settings, seed, intermediate layer data and completion state. It is not the active `WorldState` or a saved game.
 3. A **Laboratory** provides step-by-step execution and visualization of the *same pipeline*. It does not have a separate generator.
 4. **Strict prerequisites:** stage N cannot execute until its required preceding stages have completed successfully. In the Laboratory the user can execute **only the next pending stage**, not jump ahead.
-5. All game screens, including the future Laboratory, appear in the **existing single window**, not additional OpenTK windows.
+5. All game screens, including Laboratory, appear in the **existing single window**, not additional OpenTK windows.
 6. Files follow the existing repository boundaries: `definitions/`, `engine/`, `state/`, `game/` and `tests/`. Simulation rules never move into the UI.
 
 **Key distinction:** viewing a previously generated layer is allowed at any time; *executing* a later layer without its prerequisites is forbidden.
@@ -55,9 +55,9 @@ The pipeline order is the approved preliminary plan. Any later refinement of hyd
 | Stage | Main inputs | Expected output |
 | --- | --- | --- |
 | **00 — Grid** | Map size, topology, coordinate rules | Hex cells, identifiers, six-neighbor topology, geographic positions, horizontal wrap |
-| **01 — Tectonics** | Grid, tectonic settings, seed | Plate assignment, boundaries, relative movement and crust information |
+| **01 — Tectonics** | Grid, tectonic settings, seed | Plate assignment, boundaries, relative movement, Influence and Mantle; crust classification remains downstream |
 | **02 — Landmasses** | Grid, plates, selected world type | Land/ocean classification; major landmass groups, islands and coastlines |
-| **03 — Elevation** | Tectonics, land/ocean regions | Physical elevation/bathymetry and normalized elevation values |
+| **03 — Elevation** | Tectonics, land/ocean regions | Physical elevation/bathymetry and normalized values (future design; not implemented) |
 | **04 — Landforms** | Elevation, plate interactions | Mountain ranges, sierra systems, faults, valleys and other landform classifications |
 | **05 — Base hydrology** | Topography, drainage directions, landforms | Watersheds, preliminary drainage network, candidate rivers and lakes |
 | **06 — Climate** | Latitude, elevation, land/ocean, terrain and hydrologic context | Temperature, humidity, precipitation, winds and climatic distributions |
@@ -71,8 +71,8 @@ A stage cannot overwrite unrelated data without an agreed contract. Intermediate
 - World navigation and movement inspired by *Civilization V*: continuous horizontal navigation, including crossing the east/west seam.
 - The left and right edges connect; north and south retain polar boundaries rather than wrapping into each other.
 - Neighbor lookup, distance calculations, plate regions and continent connectivity must respect the horizontal seam.
-- The proposed map projection is a **2:1 equirectangular world representation** (360 degrees longitude by 180 degrees latitude). Its exact mapping to hex rows/columns, high-latitude distortion treatment and traversal rules need a dedicated design decision.
-- Three map sizes: **Small, Medium and Large**. Exact cell dimensions, resolutions and performance budgets remain undecided.
+- The proposed map projection is a **2:1 equirectangular world representation** (360 degrees longitude by 180 degrees latitude). Accepted Grid fixes flat-top cylindrical coordinates, regular shapes and bounded polar rows. Its permanent guide records D01-D11; this is not a spherical metric or equal-area projection.
+- Three approved map sizes: **Small 200x100, Medium 300x150, Large 400x200**. Regular flat-top geometry is preserved; 2:1 is a presentation target, not a hex stretching rule. Performance budgets remain unapproved.
 
 The grid is not merely a drawn overlay; it is the shared spatial substrate for every generation layer.
 
@@ -83,7 +83,7 @@ The grid is not merely a drawn overlay; it is the shared spatial substrate for e
 - Boundaries distinguish convergent, divergent and transform interactions.
 - Tectonics precede the definitive land/ocean distribution and must influence subsequent continental and relief generation.
 - Avoid treating each plate as entirely continental or entirely oceanic unless a later geological model justifies that simplification.
-- The exact partitioning algorithm, plate-size distribution and geological parameters remain to be designed.
+- The accepted R/M/Influence/Mantle profiles and binary contracts are maintained in the Tectonics guide. Crust classification remains outside this layer; a plate is not an entire continent.
 
 ### 4.3 World types and landmasses
 
@@ -94,7 +94,7 @@ The same orchestrated pipeline supports four world-generation configurations:
 3. **Archipelagos:** groups and chains of islands, islets, cays and related marine geography.
 4. **Real Earth:** an Earth-based global geographic distribution, preferably sourced from real geographic reference data rather than expecting procedural randomness to reproduce Earth exactly.
 
-World type constrains landmass topology and geographic distribution; it does not disable tectonic plausibility. Landmass connectivity checks must account for the east/west seam. Definitions of minimum feature size, island classification and coastline algorithms remain pending.
+World type constrains landmass topology and geographic distribution; it does not disable tectonic plausibility. Landmass connectivity checks must account for the east/west seam. Accepted Landmass profiles define current components, coast queries and type-specific quotas. Any wider feature classification requires a later approved contract.
 
 Reefs should not be finalized solely by this landmass stage: their ecological/marine conditions may require later environmental data.
 
@@ -116,7 +116,7 @@ Reefs should not be finalized solely by this landmass stage: their ecological/ma
 
 ## 5. Orchestrator responsibilities and progression rules
 
-**WG-CORE's formal behavioral design is approved.** See [WG-CORE: Orchestrator and Generation Context](engine/worldgen/core-architecture.md). The owner also approved the [technical design](engine/worldgen/core-contracts.md). The completed CORE roadmap was retired after WG-CORE acceptance and remains available in Git history. WG-CORE was integrated into `world` and `develop`; no geographic layer implementation is authorized yet.
+**WG-CORE's formal behavioral design is approved.** See [WG-CORE: Orchestrator and Generation Context](engine/worldgen/readme.md). The owner also approved the [technical design](engine/worldgen/core-contracts.md). The completed CORE roadmap was retired after WG-CORE acceptance and remains available in Git history. WG-CORE was integrated into `world` and `develop`; Grid, Tectonics, Landmass and Laboratory were separately authorized and are now accepted. Later layers remain unavailable.
 
 
 The `WorldGenerationOrchestrator`:
@@ -153,7 +153,7 @@ The `GenerationContext` is a temporary world draft with conceptual responsibilit
 - Inspectable outputs/checkpoints that allow the Laboratory to display an already executed stage.
 - A finalization boundary for producing a complete world for `state/`.
 
-Intermediate **generation checkpoints** are not the same thing as the saved-game snapshots defined in `architecture.MD`. Their storage, memory budget, deep-copy semantics and persistence are not yet decided. No player save system is implemented by this design.
+Intermediate **generation checkpoints** are not the same thing as the saved-game snapshots defined in `architecture.MD`. CORE now defines immutable unmanaged publication, defensive copying, stable snapshots and rebuild invalidation. Persistent generation checkpoints and related memory budgets remain unapproved. No player save system is implemented by this design.
 
 Partial worlds stay in the generation context and should not silently become a playable active world. Only a successfully completed world is eligible for integration with the active `WorldState`.
 
@@ -185,50 +185,35 @@ flowchart TD
 
 The Laboratory may use the same window's existing rendering infrastructure, but navigation, layer selection and rendering adapters must remain outside `engine/`.
 
-## 8. Proposed physical folder and file organization
+## 8. Current physical organization
 
-This is an **approved preliminary directory design**. Documentation directories and their internal Markdown guides and roadmaps are now authorized and created. The `.cs` entries below remain **future candidate files only**: no placeholder C# classes or new .NET projects have been created.
+The accepted structure follows module responsibilities. The eight existing
+projects are listed in README.md; these directories do not authorize new projects
+or placeholder classes. Landmass uses its definitive singular directory.
 
 ```text
 Evolve/
-├── architecture.MD
-├── WORLD_GENERATION_ARCHITECTURE.md
-├── VERSION
-├── definitions/
-│   └── worldgen/
-│       ├── WorldGenerationSettings.cs
-│       ├── WorldType.cs
-│       └── MapSize.cs
-├── engine/
-│   └── worldgen/
-│       ├── WorldGenerationOrchestrator.cs
-│       ├── GenerationContext.cs
-│       ├── GenerationStage.cs
-│       └── layers/
-│           ├── grid/
-│           ├── tectonics/
-│           ├── landmasses/
-│           ├── elevation/
-│           ├── landforms/
-│           ├── hydrology/
-│           ├── climate/
-│           └── biomes/
-├── state/
-│   └── world/
-│       └── WorldState.cs
+├── definitions/worldgen/
+├── engine/worldgen/
+│   ├── CORE contracts and lifecycle sources
+│   └── layers/
+│       ├── grid/
+│       ├── tectonics/
+│       ├── landmass/
+│       └── elevation, landforms, hydrology, climate, biomes (documentation only)
 ├── game/
-│   ├── EvolveWindow.cs
 │   ├── menu/
 │   ├── rendering/
 │   └── laboratory/
-│       ├── WorldLaboratoryScreen.cs
-│       └── LayerVisualization.cs
+├── state/ (planned active game)
+├── saves/ (planned persistence)
 └── tests/
     ├── menu/
+    ├── laboratory/
     └── worldgen/
+        ├── grid/
+        └── tectonics/ (permanent regression data and independent auditor)
 ```
-
-Existing files are omitted from this illustrative tree. Names are candidates until each module's contracts are designed.
 
 ### Module responsibilities
 
@@ -276,22 +261,28 @@ Every stage requires explicit invariants and tests before proceeding:
 
 Testing should work without creating an OpenTK window or GPU context where feasible.
 
-## 11. Open decisions — do not silently implement
+## 11. Resolved boundaries and open decisions
 
-The following points require separate discussion and owner approval:
+Approved dimensions/coordinates/topology are defined by the permanent Grid guide.
+R/M/Influence/Mantle are frozen; the three implemented Landmass profiles and
+connectivity/coverage rules are accepted. Exact CORE C# signatures, ownership,
+atomicity, random streams, rebuilding and finalization are implemented and recorded
+in engine/worldgen/core-contracts.md. Laboratory controls are implemented in the
+existing window. These decisions must not be reopened silently during cleanup.
 
-1. Exact grid dimensions and cell counts for **Small / Medium / Large**, and globe-to-hex projection rules.
-2. Hex coordinate system, physical scale, distances and handling of polar distortion.
-3. Plate-region generation algorithm, size distribution, crust model and movement parameters.
-4. Quantitative land/ocean coverage and connectivity criteria for all four world types.
-5. Sources, resolution, licensing and adaptation method for **Real Earth** geography.
-6. Exact meters-to-0–100 elevation mapping, bathymetry and overflow/clamping rules.
-7. Landform classification thresholds and connected-feature identification.
-8. How climate-dependent discharge and lakes are finalized without violating stage order.
-9. Climate time resolution, wind/moisture model and biome-classification rules.
-10. Intermediate result/checkpoint representation, memory/performance budgets and error recovery.
-11. WG-CORE's functional orchestration/context contract is approved in `engine/worldgen/core-architecture.md`; exact C# signatures, .NET assembly boundaries and Laboratory presentation controls still require design.
-12. Detailed stage-by-stage implementation tasks and acceptance tests; the general outline and per-layer roadmap placeholders are recorded under `engine/worldgen/`.
+Separate discussion and owner authorization remain necessary for:
+
+1. Future spherical/physical-scale interpretations beyond the accepted cylindrical Grid.
+2. Crust classification and later physical/geological interpretation of diagnostics.
+3. RealEarth data sources, licensing, resolution and adaptation.
+4. Physical-to-normalized elevation/bathymetry conversion and overflow/clamping;
+   the preliminary 0-100 representation does not fix that conversion.
+5. Landform classifications and connected-feature rules.
+6. Climate-dependent discharge/lakes without hidden backward stage execution.
+7. Climate temporal/wind/moisture models and biome classification.
+8. Persistent generation checkpoints, future scheduling and approved performance budgets.
+9. Detailed future layer plans and acceptance criteria: WG-03 has no authorized
+   particular roadmap or implementation. Retired preliminary placeholders are not plans.
 
 ## 12. Development governance and next design steps
 
@@ -305,4 +296,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Geographic layers and Laboratory integration have not been authorized to start.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; no WG-03 development or branch merge is authorized.

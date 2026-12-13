@@ -1,7 +1,7 @@
 # Layer 07 — Biomes
 
-**Status:** Documentation scaffold; implementation not started.  
-**Planned branch:** `world-biomes` (not created)  
+**Status:** Documentation scaffold; implementation not started.
+**Planned branch:** `world-biomes` (not created)
 **Prerequisite:** 06 — Climate
 
 ## Responsibility
@@ -26,6 +26,8 @@ Valid biome coverage; compliance with environmental constraints and distribution
 
 These descriptions are preliminary: precise algorithms, data models, tests and success criteria must be approved during the stage-specific design.
 
-**Internal roadmap:** [roadmap.md](roadmap.md)  
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)  
+**General roadmap:** [World Generation Roadmap](../../roadmap.md)
 **Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)
+
+No particular roadmap is active. Create a detailed plan only after express
+owner authorization; this responsibility guide does not authorize implementation.

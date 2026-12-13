@@ -1,7 +1,7 @@
 # Layer 05 — Base Hydrology
 
-**Status:** Documentation scaffold; implementation not started.  
-**Planned branch:** `world-hydrology` (not created)  
+**Status:** Documentation scaffold; implementation not started.
+**Planned branch:** `world-hydrology` (not created)
 **Prerequisite:** 04 — Terrestrial Landforms
 
 ## Responsibility
@@ -26,6 +26,8 @@ Coherent drainage topology and basins; no unjustified uphill flow; agreed outlet
 
 These descriptions are preliminary: precise algorithms, data models, tests and success criteria must be approved during the stage-specific design.
 
-**Internal roadmap:** [roadmap.md](roadmap.md)  
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)  
+**General roadmap:** [World Generation Roadmap](../../roadmap.md)
 **Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)
+
+No particular roadmap is active. Create a detailed plan only after express
+owner authorization; this responsibility guide does not authorize implementation.

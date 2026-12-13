@@ -2,8 +2,7 @@
 
 Pangea, Continents and Archipelagos are formally owner-accepted after favorable
 independent audits. WG-02-D and WG-02's technical closure are accepted. The
-[single roadmap](roadmap.md) preserves historical results, observation dispositions
-and the pending administrative closure. RealEarth remains unavailable.
+[general roadmap](../../roadmap.md) records final closure and historical evidence. RealEarth remains unavailable.
 
 ## Execution and extension boundary
 
@@ -152,3 +151,26 @@ LaboratoryLandmassChecks and other surviving regressions remain; see
 [tests](../../../../tests/readme.md). Historical 900/900 new worlds and 94/94
 reference hashes (994 total) belong to WG-02-D, not a current executable suite.
 Their evidence remains in [Git](https://github.com/fgabo404/Evolve/tree/7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42).
+
+
+## Final closure and observation dispositions
+
+The owner definitively accepts administrative WG-02 closure and authorizes
+retiring its roadmap. WG-02-D verified 900/900 new valid worlds and 94/94
+unchanged geographic references (994 total); favorable independent audits and
+formal owner acceptance are historical evidence, not new cleanup executions.
+Validation: 7a7d8d3fabab56a6ffd86896646eb3d30e3fbf42; cleanup:
+4f37e702e06c166e9474c1d76060719fbc81644f. No phase runner is recreated.
+
+| Observation | Final owner disposition / future boundary |
+| --- | --- |
+| MINOR-03 | Deferred, nonblocking: Pangea alternate SelectNuclei path does not revalidate minimum separation/maximum extent. Revisit before widening experimental profiles. |
+| MINOR-04 | Accept experimental ContinentsProfile.MinimumContinentShare flexibility; production remains exactly 10%. No production change. |
+| MINOR-05 | Accept empirical Archipelagos results; defer additional global ocean defense. Incremental validation is not claimed universally equivalent to a global check. |
+| INFO-01 | Defer native GPU profiling of extreme zoom-out costs; remains future work, not a WG-02 blocker. |
+| INFO-02 | Closed: satisfactory expanded statistical seed coverage in D. |
+| INFO-03 | Closed: owner accepts natural island growth unions compatible with the approved profile. |
+| INFO-04 (Continents) | Closed documentarily: recovery cost characterized in D; distinct from historical Tectonics INFO-04. |
+| INFO-05 | Accepted nonblocking limitation: synchronous Archipelagos latency; future optimization requires separate authorization. |
+
+Deferred items remain nonblocking future work. No WG-03 work or branch merge is authorized.

@@ -1,8 +1,12 @@
 # Layer 00 — Hex Grid
 
-**Status:** WG-00-A/FIX01, WG-00-B and WG-00-C formally accepted; WG-00-D implemented at v0.0.35, pending independent technical audit and formal owner acceptance.\
+**Status:** implemented/accepted Grid baseline, maintained by permanent regressions; completed layer roadmap retired with explicit owner authorization.
 **Working branch:** `world-grid`\
 **Prerequisite:** World settings and seed only (first layer)
+
+The delivery-specific evidence below retains its original scope. Its past pending
+statements do not override the later owner-authorized completed-roadmap retirement;
+no additional independent verdict or native reproduction is invented.
 
 ## Responsibility
 
@@ -246,7 +250,7 @@ Compiled ProductVersion matched VERSION (v0.0.35); git diff --check passed.
 
 ## WG-00-D performance methodology
 
-Full raw evidence: [performance-results.txt](../../../../tests/worldgen/grid/performance-results.txt).
+Full raw evidence: [historical raw performance results](https://github.com/fgabo404/Evolve/blob/4f37e702e06c166e9474c1d76060719fbc81644f/tests/worldgen/grid/performance-results.txt).
 Recorded 2026-11-20, .NET 10.0.13, Windows 10.0.26200, X64, 16 logical CPUs;
 processor identifier Intel64 Family 6 Model 154 Stepping 3, GenuineIntel.
 Workstation GC, Release, tiered compilation explicitly disabled for this run;
@@ -330,14 +334,65 @@ dotnet build .\game\Evolve.Game.csproj --configuration Release
 git diff --check
 ```
 
-The measured command additionally piped performance stdout through Tee-Object
-to tests/worldgen/grid/performance-results.txt; the archived file is UTF-8.
+The historical measurement command recorded UTF-8 performance stdout; its raw
+log is retained in Git at the link above, not in the active test tree.
 The Auditor's previously reported native .NET 10 execution limitation remains;
 developer execution here is separate evidence. The two non-blocking LAB
 observations (native input/DPI/GPU lifecycle evidence and retained GPU buffers)
 remain in [Laboratory documentation](../../../../game/laboratory/readme.md#non-blocking-observations-retained-after-acceptance).
 No WG-00-E work, UI change, normal creation or merge is included.
 
-**Internal roadmap:** [roadmap.md](roadmap.md)  
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)  
+**General roadmap:** [World Generation Roadmap](../../roadmap.md)
 **Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)
+
+
+## Permanent design decisions
+
+## 2. Design traceability: D01–D11
+
+| ID | Owner decision / constraint | Implementation gate | Verification |
+| --- | --- | --- | --- |
+| D01 | Regular flat-top hexagons, no geometric distortion | A | V03, V04 |
+| D02 | Canonical column/row Offset addresses; derived Axial coordinates | A | V02, V03 |
+| D03 | Cylindrical horizontal topology: east/west wrap, bounded north/south; no spherical polar joins | A | V04, V05 |
+| D04 | Rectangular Offset matrix with equal row count for every column and stepped physical polar outline | A, B | V01, V04 |
+| D05 | Deterministic center longitude/latitude as normalized cylindrical references, not geodesic/spherical distances | A, B | V03 |
+| D06 | Preserve regular grid geometry; target a 2:1 *presentation frame* without stretching or changing cell counts | A, B (geometry only) | V03; UI work deferred |
+| D07 | Small 200×100, Medium 300×150, Large 400×200; only these three official sizes | B | V01, V07 |
+| D08 | Stable row-major CellId, compact immutable spatial result, computed queries, later-stage data separately indexed | B, C | V02, V06, V07 |
+| D09 | Seven headless validation groups V01–V07 | D | All |
+| D10 | Formalize flat-top invariants, odd-column shift, periodic neighbors and shortest-path distances; prove or independently validate assumptions | A, D | V03–V05 |
+| D11 | Reuse *adapted* legacy grid mathematics/tests where compatible; modern WG-CORE remains authoritative | A–D | Code review and regression tests |
+
+These accepted constraints remain mandatory; later work does not authorize geometry changes.
+
+## 3. Fixed grid configuration and mathematical invariants
+
+| Size | Columns (C) | Rows (R) | Cell count | CellId range | Expected undirected adjacency edges |
+| --- | ---: | ---: | ---: | --- | ---: |
+| Small | 200 | 100 | 20,000 | 0–19,999 | 59,600 |
+| Medium | 300 | 150 | 45,000 | 0–44,999 | 134,400 |
+| Large | 400 | 200 | 80,000 | 0–79,999 | 239,200 |
+
+- Offset ranges: `0 <= column < C`, `0 <= row < R`. CellId is `row * C + column`; inverse uses integer quotient and remainder. CellId is stable **within a grid configuration**, not a cross-world global identifier.
+- Orientation: regular flat-top hexagons, with odd columns shifted downward by half the vertical row spacing. Axial conversion proposal: `q = column`, `r = row - floor(column / 2)` (mathematical floor for signed coordinates); exact inverse must be checked.
+- Center spacing for radius/side length `s`: horizontal `3s/2`, vertical `sqrt(3)s`; preserve uniform shape and size.
+- All C values are even. The periodic axial translation is `(q,r) ~ (q + k*C, r - k*C/2)` for integer `k`. Canonical normalization must retain the correct Offset row across the seam.
+- Exactly six neighbors for interior rows. With the stated odd-column-down convention: north/south boundary cells have either three or five neighbors, alternating with column parity. No north/south wrap, self-neighbor, duplicate neighbor, or invalid identifier.
+- Expected counts for all supported sizes: `C` cells with three neighbors, `C` with five, `C*(R-2)` with six. Undirected edges equal `3*C*R - 2*C`. Prove these counts against explicit neighbor enumeration.
+- Normalized longitude proposal: `-180 + 360*(column + 0.5)/C`, with a half-open periodic interval `[-180,180)`.
+- Normalized latitude proposal: `90 - 180*(row + (column mod 2)/2 + 0.5)/(R+0.5)`; centers remain strictly inside (-90,90). These values represent a cylinder's abstract latitude/longitude references, not physical distances or cell areas on a sphere.
+- The regular grid's geometric envelope is approximately 1.73:1 at the approved sizes. The 2:1 viewport is a later presentation requirement, not a Grid transform; no artificial columns, padding cells, distortion, or changes to C/R.
+- The cylindrical shortest distance must equal the minimum graph path using valid cell neighbors. Candidate computation minimizes the axial hex distance across periodic target images; verify its correctness at polar boundaries and the seam against independent breadth-first search (BFS) before accepting a bounded-image optimization.
+- All geometry and topology depend only on approved grid configuration, not seed or world type. A Grid implementation must not consume random values needlessly.
+
+These equations preserve the design baseline. WG-00-A including FIX01 is now
+formally accepted; WG-00-B reuses its implemented conventions without changes.
+
+The later owner-authorized general consolidation retires the completed Grid
+roadmap. Its prior local D/E statuses and differing historical descriptions remain
+recoverable at 4f37e702e06c166e9474c1d76060719fbc81644f; no missing audit identifier
+or independent native .NET 10 reproduction is invented. The Auditor's historical
+.NET 10 execution limitation remains distinct from developer native checks.
+The current test executable retains all V01-V06 assertions and separate V07
+performance mode. Geometry/topology/dimensions/APIs are unchanged.

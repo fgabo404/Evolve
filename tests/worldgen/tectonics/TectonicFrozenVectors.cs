@@ -78,7 +78,7 @@ internal static class TectonicFrozenVectors
                     "Frozen metadata vector mismatch");
         }
 
-        string historyDirectory = Path.Combine(AppContext.BaseDirectory, "experiments", "cal01");
+        string historyDirectory = Path.Combine(AppContext.BaseDirectory, "regression-data", "cal01");
         using (var profiles = JsonDocument.Parse(File.ReadAllText(Path.Combine(historyDirectory, "profiles.json"))))
         {
             var approved = profiles.RootElement.EnumerateArray().Single(row => row.GetProperty("Id").GetString() == "R");

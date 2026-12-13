@@ -5,7 +5,7 @@ WG-00-D authorization. The E4-02 extension (v0.0.51) provides eight real tectoni
 views. The owner declares E4-03 manual validation **7/7 PASS** and formal
 WG-01-E4 closure with observations, as communicated in WG-CLEAN-01-FIX01.
 This is owner-reported manual validation, distinct from independent technical
-checks. [E4-02 evidence](e4-02.md) retains the historical developer checks and
+checks. [historical E4-02 evidence](https://github.com/fgabo404/Evolve/blob/4f37e702e06c166e9474c1d76060719fbc81644f/game/laboratory/e4-02.md) retains the historical developer checks and
 offscreen images. WG-01, E5 and GATE-01 were later formally owner-closed after
 the definitive favorable independent audit, retaining documented limits.
 WG-02-B prepares three Landmass views and is formally owner-accepted. Follow-up
@@ -45,7 +45,7 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
 ## Continuous horizontal navigation (LAB-WRAP-01)
 
 v0.0.61 adds an authorized technical interlude, formally owner-accepted in the C2
-authorization. See the [existing roadmap](../../engine/worldgen/layers/landmass/roadmap.md#lab-wrap-01-technical-interlude).
+authorization. See the [permanent Landmass guide](../../engine/worldgen/layers/landmass/readme.md).
 
 Right drag/arrows can circle the world indefinitely in either horizontal
 direction. No new toggle or screen is added. The engine's
@@ -261,7 +261,7 @@ The E4-02 developer record reports 24/24 Laboratory, 38/38 Tectonics,
 16/16 menu, complete Grid regressions and clean Release builds. These historical
 results are not new CLEAN-01 execution. Headless Laboratory checks exercise
 actual production configuration/session/layout/camera/presentation logic.
-[Actual offscreen captures](../../tests/laboratory/validation/e4-02/readme.md)
+[Actual offscreen captures](https://github.com/fgabo404/Evolve/blob/4f37e702e06c166e9474c1d76060719fbc81644f/tests/laboratory/validation/e4-02/readme.md)
 cover eight modes and all sizes; they do not prove native-event delivery,
 DPI transitions, normal close or physical GPU reclamation.
 
@@ -297,7 +297,8 @@ Record screenshots, client/framebuffer sizes, DPI, OS/GPU/driver and pass/fail:
    and real resource deletion. Record Large responsiveness without inventing
    universal FPS or memory thresholds.
 
-INFO-02/MEM-01 remain open; PERF-01 is pending E5. E5 and GATE-01 are not closed.
+WG-01/E5/GATE-01 were subsequently formally closed; INFO-02 is closed and
+MEM-01/PERF-01 are closed with the measured limits documented below.
 The Auditor's .NET 10 native-execution limitation remains distinct from developer
 builds, headless checks and offscreen GPU evidence.
 
@@ -316,130 +317,102 @@ builds, headless checks and offscreen GPU evidence.
 WG-00-D only records these observations; it changes no Laboratory code or UI.
 
 
-## Laboratory delivery history
+## Accepted native gate provenance and resource limits
 
-Historical record consolidated from [the baseline document](https://github.com/fgabo404/Evolve/blob/b0efc80612ab327764549b09277e9b8784d2bbde/game/laboratory/roadmap.md). Its delivery dates, measurements and pending decisions describe that increment, not new CLEAN-01 execution or acceptance. Later authorizations are recorded in the current roadmap.
+WG-01/E5/GATE-01 are formally closed; the following historical evidence preserves
+its actual provenance, not new native input or physical memory claims. Retired
+capture tools/logs are recoverable from Git; they are not clone dependencies.
 
+| ID | Native status | Evidence available / responsible person's pending action |
+| --- | --- | --- |
+| N01 | PASS — owner declaration | Existing Pangea/Small/0 manual session declaration; no new native claim. |
+| N02 | PASS — owner declaration | Manual Grid then Tectonics, one stage per action; not rerun. |
+| N03 | PASS — owner declaration | Native N/G, repeated/held-key behavior; not rerun. |
+| N04 | PASS — owner declaration | Visible fourteen-region/three-size inspection; not rerun. |
+| N05 | PASS — owner declaration | Native B/V, view changes and persistent Grid; not rerun. |
+| N06 | PASS — owner declaration | Interior/seam/polar selection and sidebar values; not rerun. |
+| N07 | PASS — owner declaration | Wheel/right-drag/arrows/F and alignment; not rerun. |
+| N08 | PASS — owner declaration | View changes and menu/LAB return without regeneration; not rerun. |
+| N09 | PASS — owner declaration | Unavailable INICIAR before/after LAB; not rerun. |
+| N10 | PASS — owner declaration | Resolution/control alignment checklist; no unprovided exact monitor metadata inferred. |
+| N11 | PASS — owner declaration | DPI/monitor checklist; no unprovided physical setup or per-scale capture inferred. |
+| N12 | PASS — owner declaration | Maximize/restore/resize with pending input; not rerun. |
+| N13 | PASS — owner declaration | Minimize/restore Large; not rerun. |
+| N14 | PASS — owner declaration | Focus loss during presses/dragging; not rerun. |
+| N15 | PASS — owner declaration | Normal owner window/driver execution; not independently rerun. |
+| N16 | PARTIAL — technical diagnostic | Current Large-to-Small logical buffer policy measured below. Retained dormant allocations are explicit; physical driver reclamation remains unverified. |
+| N17 | PARTIAL — technical diagnostic | Four isolated real EvolveWindow programmatic exits returned normally, with logical GL deletion and process termination verified. Native click/WM_CLOSE dispatch and physical GPU reclamation remain unverified. |
 
-### E4-02 - Published integrated tectonic views
+**N16: storage.** A real Large/seed-0 Grid and integrated Tectonics result were
+rendered in MantleFlow to populate all relevant buffers. GL.GetBufferParameter
+reported these logical buffer-store sizes in bytes:
 
-Owner authorization at v0.0.50 / 3cdb01802dcb8039ce81007db8e6734d8303d839
-permits the eight Tectonics views and E4-01 MINOR-01 diagnostics. Implemented
-at v0.0.51, pending architectural review, independent audit and owner acceptance.
-[E4-02 report](e4-02.md) records values/scales, lifecycle, CPU/GPU evidence and
-limits. Original delivery gates below remain historical; no native/acceptance
-gate is closed by this entry. E4-03, E5 and GATE-01 closure are unauthorized.
-INFO-02/MEM-01 remain open; PERF-01 remains for E5. No new generation algorithms,
-active State or Saves are introduced.
+| State | Grid lines | Plate fill | Boundaries | Arrows | Selection | Field colors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Large flow | 7,680,000 | 11,520,000 | 63,184 | 46,464 | 0 | 5,760,000 |
+| Clear session | 7,680,000 | 11,520,000 | 63,184 | 46,464 | 0 | 5,760,000 |
+| Small Grid only | 1,920,000 | 11,520,000 | 63,184 | 46,464 | 0 | 5,760,000 |
+| Small plates | 1,920,000 | 2,880,000 | 29,984 | 672 | 0 | 5,760,000 |
+| Small flow | 1,920,000 | 2,880,000 | 29,984 | 38,400 | 0 | 1,440,000 |
 
-**Repository:** `fgabo404/Evolve`
-**Working branch:** `world-grid`
-**Authority:** explicit project-owner request for LAB-GRID-01.
-**Engine baseline:** `v0.0.31`, `4f0049dba50f68b426c99bb7bafb749648c16d42`.
-**Delivery version:** `v0.0.32`.
-**LAB-GRID-01 status:** initial implementation delivered but not visually accepted; its visual design is superseded by corrective LAB-GRID-02 below.
+ClearSession suppresses drawing (Grid vertexCount is zero) while retaining
+allocated stores. Small Grid replaces only its line store; inactive tectonic
+stores remain allocated with boundary/arrow draw counts zero. Small Tectonics
+replaces geometry; the dormant Large color store remains until Small's colored
+field is selected. That transition then replaces the color store. This is an
+observed retention/replacement policy, not immediate deallocation or proof of
+a leak. The selection buffer was unused in this targeted scenario. No algorithm
+or buffer policy was changed to obtain different measurements.
 
-### Independent scope
+**N17: lifecycle.** Four distinct diagnostic child processes hosted the actual
+EvolveWindow. Two invoked the existing SALIR activation method programmatically
+from menu/LAB; two called GameWindow.Close from menu/LAB. The LAB cases generated
+Small Grid/Tectonics solely to populate owned GPU resources. Each Run returned,
+the actual production OnUnload executed, renderer ownership fields were cleared,
+and its stored GL handles were reset. Seven buffers (six Grid/field/overlay
+stores plus the pixel renderer), six vertex arrays and one program were checked.
 
-This separately authorized visual delivery neither advances nor closes
-[WG-00](../../engine/worldgen/layers/grid/roadmap.md). D01–D11, accepted
-WG-00-A/B/C and WG-CORE contracts remain unchanged. WG-00-D/E, other geographic
-layers, saves and active WorldState integration are excluded.
-The existing EvolveWindow presents menu and LAB; no second window or generator.
+The shader was still current when deletion was requested: GL delete status
+confirmed the pending deletion. Diagnostic UseProgram(0), BindVertexArray(0),
+BindBuffer(0) and Finish released diagnostic/current bindings, after which
+GL.IsBuffer/IsVertexArray/IsProgram rejected all saved names, with no GL error.
+This proves deletion of logical GL objects under those diagnostic conditions;
+it does not claim that the driver physically reclaimed the bytes immediately.
 
-### Delivery gates
+| Path | Diagnostic PID | Exit code | Process absent after wait | Native input |
+| --- | ---: | ---: | --- | --- |
+| Menu SALIR activation | 30304 | 0 | Yes | Not executed |
+| LAB SALIR activation | 32744 | 0 | Yes | Not executed |
+| Menu Close() | 25872 | 0 | Yes | Not executed |
+| LAB Close() | 17504 | 0 | Yes | Not executed |
 
-- [x] Inspect approved architecture, Grid and WG-CORE contracts.
-- [x] Connect LAB and return to the menu within the existing window.
-- [x] Configure existing size/type enums and a validated signed 64-bit seed.
-- [x] Create contexts via CreateGeneration and execute only Grid via RunNext.
-- [x] Inspect actual GenerationProgress and LayerData<HexGridDescriptor>.
-- [x] Guard unavailable stages without producing candidate geography.
-- [x] Cache regular outlines, use uniform zoom/pan, initial fit and canonical
-      selection with engine IDs and geographic information.
-- [x] Run production-model headless checks, menu/Grid regressions and Release builds.
-- [ ] Complete manual visual/native-event/GPU-lifetime validation.
-- [ ] Obtain independent audit and formal owner acceptance.
+These processes execute production window code inside a diagnostic host; they
+are not a claim that the user's existing Evolve.Game.exe was closed or that a
+native title-bar close/WM_CLOSE was delivered. The storage diagnostic also
+completed its own normal unload/exit successfully. No Kill was needed for these
+successful checks.
 
-### Evidence and remaining limits
+**Physical memory limit.** nvidia-smi is available and identifies NVIDIA RTX
+3050 Laptop / driver 592.00, 4,096 MiB total. Its per-process used_gpu_memory
+returns N/A on this environment, including Evolve. RenderDoc/Nsight diagnostic
+commands were not found on PATH. Windows wpr.exe is present, but GPUView/WPA/
+xperf were not found on PATH and the standard Windows Performance Toolkit
+directory is absent. Recorder availability alone does not provide an analyzed
+per-process memory trace. Global used/free memory includes the desktop,
+other applications and the user's existing game, so it cannot establish this
+diagnostic's retained/freed bytes. No physical release, exact GPU peak or leak
+absence is inferred from global counters, logical deletion or process exit.
+For new native review, run Game normally, record exact build/version/PID and
+GPU/driver/resolution/DPI. Test SALIR from menu, native X from menu, LAB-to-menu
+then SALIR, and native X directly from LAB. Record termination and exit code;
+do not force termination into PASS or close unrelated game processes. N01-N15
+were already owner-declared PASS; this procedure is not a claim of rerunning them.
+Use a capable per-process graphics resource/memory profiler before asserting
+physical GPU reclamation. Logical GL deletion/process exit alone is insufficient.
 
-Developer evidence: 11/11 LAB checks, 16/16 menu checks and the complete
-A/FIX01/B/C Grid suite passed, including 10/10 integration checks and 2,320,000
-BFS assertions. Engine and Game Release builds reported zero warnings/errors.
-See [readme.md](readme.md) for commands, file responsibilities, capability-guard
-registration, rendering tradeoffs and the pending manual checklist.
-
-No visual run, runtime shader approval, framerate budget, native DPI/focus
-approval or actual graphics-resource-release observation is claimed.
-Rendering work remains separate from pending WG-00 query-performance work.
-This roadmap authorizes no follow-on delivery or branch merge.
-
-### LAB-GRID-02 — Corrective redesign and world creation
-
-**Authority:** explicit owner request and supplied principal reference image;
-latest owner clarification keeps Evolve's original blue colors and uses the
-reference for structure.
-**Baseline:** `v0.0.32`, `db1900966bf49f22aa1c91131ef3cb4d2519d2d8`.
-**Delivery:** `v0.0.33`.
-**Historical status:** Laboratory design visually approved by the owner; the
-INICIAR scope below is superseded by LAB-GRID-02-FIX01.
-
-LAB-GRID-01 was not visually accepted. This correction replaces its full-width
-toolbar with a scrollable compact left sidebar and large right canvas. LAB and
-INICIAR reuse the same configuration, dropdowns, stage cards, map renderer,
-camera and cell-information components. Accepted mathematical/core sources,
-D01–D11, State and Saves remain unchanged. No WG-00-D/E or merge is authorized.
-
-- [x] Shared enum-backed dropdowns, validated seed editing and explicit randomization.
-- [x] Connect both LAB and INICIAR using tested production navigation.
-- [x] LAB manual context creation and next eligible capability execution.
-- [x] INICIAR automatic progression via the same core RunNext path, stopping at
-      unavailable capability or failure, with a clearly partial map.
-- [x] Show all eight canonical stages and distinguish actual completion/failure
-      from unavailability; inspect only real completed Grid output.
-- [x] Return to configuration/menu without finalization, playable-world claims,
-      State promotion or persistence.
-- [x] Preserve uniform-scale cached Grid visualization and add empty-map guidance.
-- [x] Headless shared-screen/configuration/capability/layout tests and all menu/
-      Grid regressions; clean Engine/Game Release builds.
-- [ ] Compare native UI against the reference across sizes and DPI settings.
-- [ ] Independently audit, resolve authorized observations and obtain owner acceptance.
-
-Developer evidence: 18/18 shared-screen checks, 16/16 menu checks and the complete
-A/FIX01/B/C Grid suite passed, including 10/10 integration checks and 2,320,000
-BFS assertions. Both Release builds reported zero warnings/errors.
-The corrected DPI test setup uses logical client sizes and physical framebuffer
-dimensions consistently. See [readme.md](readme.md) for exact commands, UI/core
-boundaries, remaining performance limits and requested manual verification.
-LAB-GRID-02 does not retroactively approve LAB-GRID-01 or advance other increments.
-
-### LAB-GRID-02-FIX01 — Laboratory-only interface
-
-**Authority:** owner approval of the Laboratory appearance and explicit scope
-correction: INICIAR must remain unavailable.
-**Baseline:** `v0.0.33`, `ceaa289018b1a56eafe3417a0d64e6b4fb3c5b70`.
-**Delivery:** `v0.0.34`.
-**Status:** formally accepted by the owner, as confirmed in the WG-00-D authorization.
-
-This correction supersedes only the earlier normal-creation scope. The approved
-LAB presentation, layout, configuration, map and manual controls remain intact.
-The normal-creation mode and automatic creation entry point are removed; reusable
-configuration and presentation components remain available. LAB creates a pending
-session and explicitly advances through RunNext once per manual request.
-
-- [x] Restore INICIAR's original notice without opening or generating anything.
-- [x] Preserve generated LAB data when INICIAR is activated after returning.
-- [x] Preserve manual LAB controls and remove automatic normal creation.
-- [x] Add production-model regression coverage and run Release checks/builds.
-- [x] Owner confirmed formal acceptance of LAB-GRID-02 including FIX01 before WG-00-D.
-
-Developer evidence: 18/18 Laboratory checks, 16/16 menu checks and the complete
-A/FIX01/B/C Grid suite, including 10/10 integration checks and 2,320,000 BFS
-assertions; Engine and Game Release builds with zero warnings/errors.
-No new native visual/input/GPU verification is claimed. The owner's visual
-approval and formal acceptance are separate from headless execution. The two
-non-blocking observations remain visible in
-[readme.md](readme.md#non-blocking-observations-retained-after-acceptance): native
-input/DPI/GPU lifecycle evidence and retained GPU buffer allocation. Acceptance
-does not claim those observations resolved; WG-00-D changes no Laboratory code.
-WG-CORE, accepted Grid algorithms, D01–D11 and WG-00-D/E remain unchanged.
+Integrated views preserve invariant G9/G17 values; compression/extension/shear
+are cm/year-equivalent diagnostics and Mantle is dimensionless. Glyph lengths
+represent real magnitude, no interpolation/artificial fields; view switching
+never calls generation. Motion/flow share a buffer; scalar modes draw no vectors.
+The MINOR-01 phase diagnostic fix was formally accepted with E4: nineteen private
+failure boundaries retain phase-specific causes without weakening CORE atomicity.
