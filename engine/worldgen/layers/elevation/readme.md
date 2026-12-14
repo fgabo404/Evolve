@@ -1,33 +1,35 @@
 # Layer 03 — Elevation
 
-**Status:** Documentation scaffold; implementation not started.
-**Planned branch:** `world-elevation` (not created)
+**Status:** WG-03-00 preparation; implementation not started.
+**Working branch:** `world-elevation`
 **Prerequisite:** 02 — Landmasses
 
-## Responsibility
+## Responsibility and approved boundaries
 
-Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses.
+Generate deterministic, geologically plausible terrestrial relief using the
+immutable Grid, Tectonics (including Influence and Mantle) and Landmass results.
+The canonical elevation is 0 for ocean and 1–99 for land. No bathymetry,
+negative values or independent meter field is included. Landmass remains the
+authority for geography; no coastline or component may be changed.
 
-## Conceptual inputs
+A common engine is planned for Pangea, Continents and Archipelagos, with
+type-specific profiles only where justified. RealEarth remains unavailable.
+Use existing tectonic fields without recalculation or profile changes.
+The four planned contributions are Continental Base, Tectonic Relief,
+Mantle Adjustment and Terrain Detail. The exact algorithms and numerical
+composition remain subject to approval.
 
-Tectonics, land/ocean regions and approved elevation settings.
+CORE alone publishes validated immutable data and manages progress, failures,
+retries and invalidation. Laboratory uses the same production engine; no
+separate UI generator. Landform classification, hydrology, climate and biomes
+remain downstream.
 
-## Conceptual outputs
+## Validation
 
-Physical elevation/bathymetry and a separately approved normalized representation; the preliminary 0-100 proposal is not a finalized conversion contract.
+Verify canonical ranges, land/ocean identity, deterministic replay, seam-aware
+spatial behavior, geological plausibility, performance and preservation of
+earlier results. Exact storage, schema and acceptance thresholds remain open.
 
-## Boundary
-
-The layer must operate on the shared `GenerationContext`, not through its own separate generator or OpenGL rendering pipeline. It cannot execute ahead of its prerequisite. Rebuilding this layer invalidates all dependent downstream layer results.
-
-## Proposed validation focus
-
-Consistent land/sea heights; valid numerical ranges; agreed physical-to-normalized conversion.
-
-These descriptions are preliminary: precise algorithms, data models, tests and success criteria must be approved during the stage-specific design.
-
-**General roadmap:** [World Generation Roadmap](../../roadmap.md)
-**Architecture:** [World Generation Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)
-
-No particular roadmap is active. Create a detailed plan only after express
-owner authorization; this responsibility guide does not authorize implementation.
+- [Active layer roadmap](roadmap.md)
+- [General roadmap](../../roadmap.md)
+- [Architecture](../../../../WORLD_GENERATION_ARCHITECTURE.md)

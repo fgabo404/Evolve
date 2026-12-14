@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03 not authorized
+**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03-00 preparation authorized; implementation not started
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -57,7 +57,7 @@ The pipeline order is the approved preliminary plan. Any later refinement of hyd
 | **00 — Grid** | Map size, topology, coordinate rules | Hex cells, identifiers, six-neighbor topology, geographic positions, horizontal wrap |
 | **01 — Tectonics** | Grid, tectonic settings, seed | Plate assignment, boundaries, relative movement, Influence and Mantle; crust classification remains downstream |
 | **02 — Landmasses** | Grid, plates, selected world type | Land/ocean classification; major landmass groups, islands and coastlines |
-| **03 — Elevation** | Tectonics, land/ocean regions | Physical elevation/bathymetry and normalized values (future design; not implemented) |
+| **03 — Elevation** | Grid, Tectonics, Landmass | Canonical normalized height: ocean 0, land 1–99 (not implemented) |
 | **04 — Landforms** | Elevation, plate interactions | Mountain ranges, sierra systems, faults, valleys and other landform classifications |
 | **05 — Base hydrology** | Topography, drainage directions, landforms | Watersheds, preliminary drainage network, candidate rivers and lakes |
 | **06 — Climate** | Latitude, elevation, land/ocean, terrain and hydrologic context | Temperature, humidity, precipitation, winds and climatic distributions |
@@ -100,10 +100,10 @@ Reefs should not be finalized solely by this landmass stage: their ecological/ma
 
 ### 4.4 Elevation and terrestrial landforms
 
-- Keep a **physical elevation** value in meters for each cell, including negative values for submarine depth where applicable.
-- Provide a separate **normalized elevation** representation from 0 to 100 for agreed classifications and visualization.
-- Use tectonic interactions, landmass configuration and regional terrain processes to shape mountains, lowlands and ocean-floor structure.
-- The mapping between meters and 0–100 is **not yet approved**. In particular, a linear 0–3,000 m to 0–100 mapping gives 2,500 m a normalized value of about 83.3, **not 50**. A 2,500 m → 50 mapping would correspond to a 5,000 m maximum if linear. Avoid silently choosing one.
+- Store one canonical normalized elevation per cell: 0 for ocean and 1–99 for land. No bathymetry, negative elevations or independent physical-height field is included in WG-03.
+- Landmass remains authoritative for land/ocean identity; Elevation must not alter coastlines or components.
+- Use existing tectonic and mantle fields, landmass configuration and regional terrain processes in a common generator for Pangea, Continents and Archipelagos. RealEarth remains unavailable.
+- Any derived physical interpretation needed by later layers requires separate approval. See the [Elevation guide](engine/worldgen/layers/elevation/readme.md) and its active roadmap.
 - The landforms stage identifies coherent named/classified features such as cordilleras, sierras, faults and valleys from the established geology and terrain; it must not arbitrarily place features without reference to those inputs.
 
 ### 4.5 Hydrology, climate and biome dependencies
@@ -251,7 +251,7 @@ Every stage requires explicit invariants and tests before proceeding:
 - **Grid:** unique cells, valid six-neighbor topology, correct horizontal seam and polar boundaries.
 - **Plates:** every cell has a plate assignment; contiguous regions and boundary relationships meet the eventual plate contract.
 - **Landmasses:** requested world type is satisfied; Pangea has one connected principal landmass and Continents has 2–4 principal masses, using seam-aware connectivity.
-- **Elevation:** physical and normalized values respect the chosen conversion and maintain valid land/sea classifications.
+- **Elevation:** canonical heights preserve land/sea classification, ocean 0 and land 1–99; deterministic, geologically coherent and seam-aware results.
 - **Landforms:** geographic features are consistent with terrain and tectonic evidence.
 - **Hydrology:** drainage topology and basin connectivity are internally coherent; no unjustified uphill flows.
 - **Climate:** values are reproducible and respond plausibly to latitude, elevation, geography and moisture sources.
@@ -275,14 +275,12 @@ Separate discussion and owner authorization remain necessary for:
 1. Future spherical/physical-scale interpretations beyond the accepted cylindrical Grid.
 2. Crust classification and later physical/geological interpretation of diagnostics.
 3. RealEarth data sources, licensing, resolution and adaptation.
-4. Physical-to-normalized elevation/bathymetry conversion and overflow/clamping;
-   the preliminary 0-100 representation does not fix that conversion.
+4. Exact Elevation numerical contract, composition, rounding, saturation policy and any later derived physical interpretation.
 5. Landform classifications and connected-feature rules.
 6. Climate-dependent discharge/lakes without hidden backward stage execution.
 7. Climate temporal/wind/moisture models and biome classification.
 8. Persistent generation checkpoints, future scheduling and approved performance budgets.
-9. Detailed future layer plans and acceptance criteria: WG-03 has no authorized
-   particular roadmap or implementation. Retired preliminary placeholders are not plans.
+9. Detailed WG-03 implementation increments and acceptance criteria require separate approval under its active roadmap; subsequent layers remain unauthorized.
 
 ## 12. Development governance and next design steps
 
@@ -296,4 +294,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; no WG-03 development or branch merge is authorized.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; WG-03-00 preparation is authorized on `world-elevation` from the synchronized `develop` baseline. No WG-03 implementation increment or branch merge is authorized yet.

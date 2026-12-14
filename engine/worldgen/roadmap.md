@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01/E5/GATE-01 formally closed. WG-02 and all three Landmass generators technically closed and formally owner-accepted after favorable independent audits. Definitive cleanup and administrative closure formally accepted; general consolidation authorized. WG-03 is not authorized.
+**Status:** WG-CORE accepted; WG-01/E5/GATE-01 formally closed. WG-02 and all three Landmass generators technically closed and formally owner-accepted after favorable independent audits. Definitive cleanup and administrative closure formally accepted; general consolidation authorized. WG-03-00 preparation authorized; WG-03-A through G remain gated.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -19,7 +19,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | [WG-00](layers/grid/readme.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/readme.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
 | [WG-02](layers/landmass/readme.md) | Landmass | `world-landmass` | A/B/C/D accepted; Pangea, Continents and Archipelagos available. Technically and administratively closed by the owner; three generators accepted; deferred observations remain visible. |
-| [WG-03](layers/elevation/readme.md) | Elevation | `world-elevation` | Build plausible terrain and ocean-floor heights influenced by plate boundaries and landmasses. |
+| [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | Generate canonical 0–99 heights from Grid, Tectonics and Landmass; WG-03-00 preparation only. |
 | [WG-04](layers/landforms/readme.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/readme.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
 | [WG-06](layers/climate/readme.md) | Climate | `world-climate` | Derive plausible climate distributions from geography, altitude, maritime influence and atmospheric factors. |
@@ -57,7 +57,7 @@ flowchart TD
 
 - Maintain this one general roadmap. Create a particular layer roadmap only after explicit development authorization; retire it after formal owner closure. Completed Grid/Tectonics/Landmass and unauthorized preliminary future roadmaps are retired; permanent guides preserve contracts, decisions and deferred observations.
 - Every layer is developed in a **dedicated Git branch** from the current `world` integration baseline, after preceding approved work has been integrated.
-- Branch creation requires explicit owner authorization. WG-02-A creates world-landmass directly from the published world-tectonics closure; the remaining planned names do not authorize branch creation. Names use `world-grid`, etc., rather than `world/grid`: a ref named `world` already exists, so a Git branch name beginning with `world/` would conflict.
+- Branch creation requires explicit owner authorization. WG-02-A created world-landmass directly from the published world-tectonics closure. WG-03-00 authorizes `world-elevation` from synchronized `develop` at v0.0.69; remaining planned names do not authorize branch creation. Names use `world-grid`, etc., rather than `world/grid`: a ref named `world` already exists, so a Git branch name beginning with `world/` would conflict.
 - The core increments have been implemented on `world-core`. The Laboratory workstream retains a proposed dedicated branch; its implementation order and increments need separate approval.
 - Only owner-approved work may be committed; accepted work is then integrated into `world` and later `develop` through explicitly approved integration actions.
 - The general roadmap documents progress; no layer advances before its immediate predecessor is valid and successfully completed in the **same** generation context.
@@ -91,7 +91,4 @@ INFO-01 native graphics profiling is deferred; INFO-02/03/04 are closed;
 INFO-05 synchronous Archipelagos latency is accepted as a nonblocking limitation.
 Exact dispositions and generator contracts remain in the Landmass guide.
 
-The owner explicitly authorizes this general cleanup and retirement, not new
-geography. WG-03 has no authorized detailed roadmap or implementation. Elevation,
-Landforms, Hydrology, Climate and Biomes retain only responsibility/dependency
-guides until separately designed and approved. No merge is implied.
+WG-03-00 is authorized for branch preparation, documentation and directory planning only. The [active Elevation roadmap](layers/elevation/roadmap.md) defines gated increments A–G. No algorithm implementation or merge is implied. Landforms, Hydrology, Climate and Biomes retain responsibility/dependency guides until separately designed and approved.
