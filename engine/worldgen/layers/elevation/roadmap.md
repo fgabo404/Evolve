@@ -2,21 +2,21 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world-elevation`
-**Base:** `develop`, v0.0.69
-**Base commit:** `chore(project): consolidate documentation and remove obsolete artifacts`
-**Base SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
-**Status:** WG-03-00 authorized; A–G require separate owner authorization.
+**Roadmap registration base:** `develop`, v0.0.69
+**Registration commit:** `chore(project): consolidate documentation and remove obsolete artifacts`
+**Registration SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
+**Status:** WG-03-A authorized and implemented for review; B-G require separate owner authorization.
 
 ## Progress tracker
 
-> **Current gate:** WG-03-00 delivered and remotely verified; awaiting formal owner acceptance.
-> **Next:** WG-03-A — Architecture & Contracts (not yet authorized).
+> **Current gate:** WG-03-A delivered; architectural review, independent audit and formal implementation acceptance pending.
+> **Next:** WG-03-B — Continental Base (not authorized).
 >
-> Delivery progress: **1/8 (12.5%)** · `█░░░░░░░`
+> Delivery progress: **2/8 (25%)** · `██░░░░░░`
 > Formal acceptance: **0/8**
 
 - [x] **WG-03-00 — Preparation & Structure** — delivered; acceptance pending
-- [ ] **WG-03-A — Architecture & Contracts** — next, awaiting authorization
+- [x] **WG-03-A — Architecture & Contracts** — implemented; review/audit/acceptance pending
 - [ ] **WG-03-B — Continental Base** — pending
 - [ ] **WG-03-C — Tectonic Relief** — pending
 - [ ] **WG-03-D — Mantle Adjustment** — pending
@@ -106,5 +106,51 @@ After WG-03-G acceptance, integrate `world-elevation` → `world` →
 
 ## Current gate
 
-WG-03-00 documentation and directory plan only. Stop for owner review before
-WG-03-A. Increment root VERSION with every authorized project commit.
+WG-03-A contract foundation only. Stop for architectural review, independent
+audit and explicit implementation acceptance before WG-03-B. Increment VERSION
+with every authorized project commit.
+
+## WG-03-A delivery
+
+Base v0.0.71 / 3619815f82b581db84ee5ec32eaa12521140cd31; delivery v0.0.72.
+Commit message: `feat(worldgen): establish elevation architecture and contracts`.
+The owner's explicit A design/implementation authorization supersedes the former
+"A not authorized" gate. No missing prior formal-acceptance metadata is invented:
+checked delivery boxes and the acceptance count remain separate records.
+
+- Implemented: immutable LayerData<byte> header/view, exact input validation,
+  unavailable ElevationLayer, isolated four-process stream factory and inactive
+  topographic presentation helper; see the permanent Elevation README.
+- Added: one headless Elevation project to the solution, without packages/OpenTK.
+- Not implemented: terrain contributions, geographic profiles, live Elevation
+  selector/rendering, RealEarth, following layers or another orchestrator.
+- Architectural review of implementation: pending.
+- Independent technical audit: pending.
+- Formal owner acceptance of WG-03-A implementation: pending.
+
+A01-A13 run as individually named headless groups; A14/A15 are separate mandatory
+regression/build commands. Executed results are recorded after validation, not
+inferred from the approved design. No temporary fixtures/reference files are
+regenerated. All earlier frozen sources and fixtures remain protected.
+
+### Executed WG-03-A validation
+
+- A01-A13: 13/13 named headless groups PASS, including Small/Medium/Large,
+  synthetic contract cases for all three implemented WorldTypes, actual upstream
+  Pangea integration, legacy rejection, retry/history and periodic presentation.
+- A14: Tectonics 38/38, Laboratory 35/35, menu 16/16, complete Grid V01-V06
+  (1,160,000 geometry BFS + 1,160,000 Grid API comparisons) PASS. Independent-code
+  Mantle binary utility: 15/15 buffers, 60/60 bindings, 2,900,000 float words and
+  29 source fingerprints PASS. These are developer executions, not a new
+  independent audit verdict or owner acceptance.
+- A15: nine-project solution Debug and Release builds PASS with zero warnings
+  and errors; the final Elevation Release runner also passes after targeted
+  gradient/RealEarth coverage additions. Initial test syntax error was corrected
+  before these successful runs. Restore used the unchanged user NuGet setup.
+- Preservation: all 175 captured prior source/fixture hashes match the base;
+  no CORE/Grid/Tectonics/Landmass algorithm, frozen profile, fixture, prior
+  Laboratory/menu source or project was modified. No reference export occurred.
+- No GPU/native/visual acceptance is claimed: A12 exercises actual presentation
+  functions and existing camera/picker headlessly with test-only synthetic heights.
+  No geographic generation, numeric calibration or performance benchmark applies
+  to this contract-only delivery. B-G remain unauthorized.

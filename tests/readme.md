@@ -8,6 +8,7 @@ Release, not dotnet test. A failed assertion returns a nonzero exit code.
 | --- | --- |
 | [Menu](#menu-permanent-coverage) | Sixteen linked production interaction/layout checks, no OpenTK. |
 | [Laboratory](#laboratory-permanent-coverage) | Configuration, routing, manual stage execution, view/selection/camera logic; no GPU. |
+| [Elevation](../engine/worldgen/layers/elevation/readme.md) | A01-A13 immutable byte contract, prerequisites, CORE lifecycle, domains and synthetic presentation; no terrain generation. |
 | [Grid](../engine/worldgen/layers/grid/readme.md) | Geometry, immutable API, CORE integration, independent BFS and performance. |
 | [Tectonics](worldgen/tectonics/readme.md) | R/M/Influence/Mantle, complete references, malformed data and atomic integration. |
 | [Independent Mantle auditor](worldgen/tectonics/audit/readme.md) | Framework-only complete binary verification and transport. |
@@ -162,6 +163,7 @@ From the repository root with .NET 10:
 dotnet restore .\Evolve.sln
 dotnet build .\Evolve.sln --configuration Debug --no-restore
 dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build --no-restore
 dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build --no-restore
 dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build --no-restore
 dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build --no-restore

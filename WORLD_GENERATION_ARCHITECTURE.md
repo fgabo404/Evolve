@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03-00 preparation authorized; implementation not started
+**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03-A contract foundation implemented for review; geographic generation not implemented
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -294,4 +294,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; WG-03-00 preparation is authorized on `world-elevation` from the synchronized `develop` baseline. No WG-03 implementation increment or branch merge is authorized yet.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; WG-03-00 preparation is authorized on `world-elevation` from the synchronized `develop` baseline. WG-03-A contract infrastructure is implemented for review; production elevation generation, WG-03-B and branch merges remain unauthorized.

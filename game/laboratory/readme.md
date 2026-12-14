@@ -416,3 +416,13 @@ represent real magnitude, no interpolation/artificial fields; view switching
 never calls generation. Motion/flow share a buffer; scalar modes draw no vectors.
 The MINOR-01 phase diagnostic fix was formally accepted with E4: nineteen private
 failure boundaries retain phase-specific causes without weakening CORE atomicity.
+
+## Elevation contract preparation (WG-03-A)
+
+ElevationVisualGeometry supplies fixed 0-99 colors and inspection from checked
+ElevationData. Headless synthetic tests exercise this source and the existing
+periodic camera/picker. It is not registered in the live selector or renderer;
+normal Laboratory still exposes the same Grid/Tectonics/Landmass views only.
+Elevation generation remains unavailable, including with complete prerequisites.
+No fake terrain, extra camera/mesh/window or native GPU verification is introduced.
+Live integration needs a complete authorized production result in a later increment.

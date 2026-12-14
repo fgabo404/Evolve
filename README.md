@@ -6,7 +6,7 @@ Grid, integrated Tectonics and Pangea/Continents/Archipelagos Landmass generatio
 are accepted. WG-02 is technically and administratively closed. RealEarth and
 later layers remain unavailable. INICIAR/OPCIONES show unavailable notices;
 normal playable-world creation, simulation, active-state promotion and saves
-remain unimplemented. No WG-03 work or branch merge is authorized.
+remain unimplemented. WG-03-A contracts are implemented for review; geographic Elevation generation remains unavailable. WG-03-B and branch merges are not authorized.
 
 ## Architecture and source ownership
 
@@ -47,7 +47,7 @@ The [VERSION](VERSION) file is the only game-version source. Builds derive exact
 AssemblyInformationalVersion (including v and patch zeros); numeric assembly
 versions may normalize and are not the displayed version.
 
-## Eight-project solution
+## Nine-project solution
 
 | Solution folder | Project |
 | --- | --- |
@@ -59,6 +59,7 @@ versions may normalize and are not the displayed version.
 | Tests | tests/worldgen/grid/Evolve.WorldGeneration.Grid.Checks.csproj |
 | Tests | tests/worldgen/tectonics/Evolve.WorldGeneration.Tectonics.Checks.csproj |
 | Tests | tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj |
+| Tests | tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj |
 
 Solution folders do not move files or change dependencies. Debug/Release keep
 project Any CPU configurations, including the solution x64/x86 aliases. Open the
