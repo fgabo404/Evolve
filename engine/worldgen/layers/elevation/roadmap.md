@@ -7,6 +7,29 @@
 **Base SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
 **Status:** WG-03-00 authorized; A–G require separate owner authorization.
 
+## Progress tracker
+
+> **Current gate:** WG-03-00 delivered and remotely verified; awaiting formal owner acceptance.
+> **Next:** WG-03-A — Architecture & Contracts (not yet authorized).
+>
+> Delivery progress: **1/8 (12.5%)** · `█░░░░░░░`
+> Formal acceptance: **0/8**
+
+- [x] **WG-03-00 — Preparation & Structure** — delivered; acceptance pending
+- [ ] **WG-03-A — Architecture & Contracts** — next, awaiting authorization
+- [ ] **WG-03-B — Continental Base** — pending
+- [ ] **WG-03-C — Tectonic Relief** — pending
+- [ ] **WG-03-D — Mantle Adjustment** — pending
+- [ ] **WG-03-E — Terrain Detail & Integration** — pending
+- [ ] **WG-03-F — Calibration & Final Validation** — pending
+- [ ] **WG-03-G — Cleanup & Consolidation** — pending
+
+A checked item means delivery completed, not automatic owner acceptance.
+Update this tracker with each authorized delivery and acceptance; do not
+advance stages automatically. Final integration remains separately gated.
+
+---
+
 ## Goal and constraints
 
 Build one deterministic, Earth-inspired elevation engine for Pangea,
