@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
-**Status:** WG-03-A contract implementation delivered for architectural review,
-independent audit and owner acceptance. Production generation is unavailable.
-**Branch:** world-elevation. **Delivery:** v0.0.72.
-**Base:** v0.0.71 / 3619815f82b581db84ee5ec32eaa12521140cd31.
+**Status:** WG-03-00/A formally accepted; WG-03-B1 geometric analysis delivered
+for review. Production elevation generation remains unavailable.
+**Branch:** world-elevation. **Delivery:** v0.0.73.
+**Base:** v0.0.72 / af985495e8b40af047b8365884007c4c4bfff486.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -19,6 +19,7 @@ noise is implemented here. No geographic coefficients/profile are frozen.
 | ElevationData.cs | Checked immutable byte candidate/view, metadata and canonical CellId queries. |
 | ElevationLayer.cs | Validate actual prior results, then return an explicit unavailable failure without candidate/random consumption. |
 | ElevationGenerator.cs | Define stable independent process streams only; there is no Generate terrain method. |
+| generation/ContinentalGeometry.cs | Internal multiorigin coastal distances and immutable statistics over existing Landmass components; no elevation assignment. |
 | game/laboratory/ElevationVisualGeometry.cs | Fixed-scale colors and selected-cell text from validated immutable data; not registered in the live selector. |
 | tests/worldgen/elevation/ | Headless production-contract tests; synthetic heights and fault executors are test-only. |
 
@@ -161,5 +162,90 @@ dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation
 ```
 
 [Roadmap and review gates](roadmap.md) distinguish implementation, architecture
-review, independent audit and formal acceptance. Stop after WG-03-A; WG-03-B
-requires a new explicit authorization.
+review, independent audit and formal acceptance. B1 alone is authorized; stop
+after its delivery. B2/B3 and later stages require explicit authorization.
+
+## Continental geometry: WG-03-B1
+
+`ContinentalGeometry` is internal to the Engine's Elevation generation namespace.
+It is working data for B2, not a CORE publication, new stage or binary schema.
+`Calculate(HexGridData grid, LandmassData landmass)` requires matching immutable
+dimensions, and returns a privately owned distance array and component summaries.
+It does not retain inputs, duplicate coordinates/labels, alter Landmass, assign
+heights or consume any random stream (including ELVBASE1).
+
+All terrestrial cells adjacent to actual ocean are simultaneous BFS sources with
+distance 0. Propagation uses `Grid.TryGetNeighbor` over six directions and only
+enters unvisited land of the same canonical LandmassId. Missing polar neighbors
+are ignored; east/west seam neighbors are real edges. Ocean is always -1.
+After traversal, an unreached land cell rejects the entire calculation with an
+ArgumentException identifying its coastless LandmassId; distances are never
+invented. All-ocean input is valid with zero components; all-land input rejects.
+
+One source scan, one BFS and linear statistic passes cost O(N + E), with O(N)
+working/retained memory. A scratch int queue holds at most the land-cell count;
+each land cell enters once. Summaries use long distance sums and double means
+and shares. Histogram lengths sum to at most the land-cell count. No per-cell
+object, separate coast mask, adjacency cache, normalized distance array or
+context-retained diagnostic buffer is created.
+
+| Internal query | Contract |
+| --- | --- |
+| CellCount, Rows, ComponentCount | Get-only dimensions and canonical land-component count. |
+| GetCoastalDistance(CellId) | Exact minimum terrestrial hex steps to its own component's coastal land; ocean -1. |
+| GetRelativeCoastalDistance(CellId) | Land distance / grid.Rows; ocean -1. Resolution-relative, not kilometers. No normalization by component maximum. |
+| GetComponent(LandmassId) | Existing 1-based canonical land ID; no relabeling or new continent/island classification. |
+| Component | Get-only LandmassId, CellCount, MapShare, LandShare, CoastalCellCount, MaximumCoastalDistance, MeanCoastalDistance and DistanceFrequencies. |
+
+Shares are fractions in [0,1], with denominators all map cells and all land cells
+respectively. Histogram index is exact distance and its value is cell count;
+index 0 is CoastalCellCount. The privately owned histogram has a read-only
+wrapper; no backing arrays are exposed. Null inputs throw ArgumentNullException,
+dimension mismatches/coastless components ArgumentException and invalid cell or
+component IDs ArgumentOutOfRangeException. The existing Elevation check assembly
+alone receives an additional named friend grant through the Engine project, so
+tests exercise the actual internal type without exposing it publicly or changing
+CORE source/behavior. Tests do not use that grant to mutate context state.
+
+### Required tectonic authority in WG-03-C
+
+Major mountain belts must be primarily associated with convergent plate joins.
+Their location, orientation, intensity and extent must use actual Boundary,
+Compression and Influence results. Tectonic activity is the principal authority
+for major cordilleras; coastal distance is not a substitute mountain-placement
+rule. This is a requirement for C, not implementation or authorization in B1.
+
+### B1 reproducible verification and diagnostics
+
+The existing runner retains A01-A13 and adds B1-01 through B1-11 individually,
+plus one shared B1-12/13/14 matrix group (25 executable groups total). Controlled
+single-cell, narrow, irregular, separated, polar, seam, all-ocean and coastless
+fixtures use an independently coded odd-column offset graph. Per-cell reference
+searches check controlled distances; independent priority-queue Dijkstra checks
+every cell of all 27 real Pangea/Continents/Archipelagos worlds (three sizes,
+seeds 0, 1, -1). Statistics, exact replay, prior buffer identities/hashes and
+production unavailability are checked; no new fixture or reference export occurs.
+B1-15 is the separate existing regression/build commands in
+[tests/readme.md](../../../../tests/readme.md#run-all-surviving-suites).
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build --no-restore -- --diagnostics .\output\elevation-b1
+```
+
+The optional flag creates ignored worlds.csv and 27 SVG coastal-distance maps
+from the same production geometry. Per-cell tooltips show canonical IDs, exact
+steps and relative distances. Colors only illustrate depth; they are not heights,
+terrain calibration, a live Laboratory view or visual acceptance evidence.
+CSV includes complete-distance SHA-256 and upstream publication digests. The
+Grid digest encodes its single size descriptor as UTF-8; integer payload digests
+encode their complete native bytes on this little-endian host. Diagnostic and
+oracle work is outside the measured interval. No flag means no diagnostic files.
+
+Each world reports one warm geometry call's wall time and thread-managed allocated
+bytes, after a controlled geometry warm-up. This is indicative evidence, not a
+benchmark threshold, peak process/GPU memory or exclusive-host measurement;
+other regression processes ran concurrently. Distance storage alone is 4N bytes
+(80,000 / 180,000 / 320,000). The scratch queue and small summaries account for
+additional allocations. See the roadmap for actual results and limitations.

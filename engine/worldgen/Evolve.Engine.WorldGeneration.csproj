@@ -7,5 +7,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../../definitions/worldgen/Evolve.Definitions.WorldGeneration.csproj" />
+    <InternalsVisibleTo Include="Evolve.WorldGeneration.Elevation.Checks" />
   </ItemGroup>
 </Project>
