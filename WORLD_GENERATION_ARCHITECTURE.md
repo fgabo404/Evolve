@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass implemented/accepted; WG-02 administratively closed; WG-03-A contract foundation implemented for review; geographic generation not implemented
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B1 accepted; B2 private regional base delivered for review. Complete Elevation remains unavailable.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -103,6 +103,7 @@ Reefs should not be finalized solely by this landmass stage: their ecological/ma
 - Store one canonical normalized elevation per cell: 0 for ocean and 1–99 for land. No bathymetry, negative elevations or independent physical-height field is included in WG-03.
 - Landmass remains authoritative for land/ocean identity; Elevation must not alter coastlines or components.
 - Use existing tectonic and mantle fields, landmass configuration and regional terrain processes in a common generator for Pangea, Continents and Archipelagos. RealEarth remains unavailable.
+- Major cordilleras must be primarily associated with convergent plate joins; WG-03-C must use actual Boundary, Compression, Influence and Distance for their position, orientation, intensity and extent. B2's regional base does not replace that authority.
 - Any derived physical interpretation needed by later layers requires separate approval. See the [Elevation guide](engine/worldgen/layers/elevation/readme.md) and its active roadmap.
 - The landforms stage identifies coherent named/classified features such as cordilleras, sierras, faults and valleys from the established geology and terrain; it must not arbitrarily place features without reference to those inputs.
 
@@ -294,4 +295,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed; WG-03-00 preparation is authorized on `world-elevation` from the synchronized `develop` baseline. WG-03-A contract infrastructure is implemented for review; production elevation generation, WG-03-B and branch merges remain unauthorized.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B1 are owner-accepted on `world-elevation`; B2's common regional base and provisional WorldType profiles are delivered for review. Complete Elevation publication, B3, later increments and branch merges remain gated.

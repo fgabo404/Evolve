@@ -1,16 +1,16 @@
 # Layer 03: Elevation
 
-**Status:** WG-03-00/A formally accepted; WG-03-B1 geometric analysis delivered
-for review. Production elevation generation remains unavailable.
-**Branch:** world-elevation. **Delivery:** v0.0.73.
-**Base:** v0.0.72 / af985495e8b40af047b8365884007c4c4bfff486.
+**Status:** WG-03-00/A/B1 formally accepted; WG-03-B2 regional base delivered
+for review. Complete production Elevation remains unavailable.
+**Branch:** world-elevation. **Delivery:** v0.0.74.
+**Base:** v0.0.73 / fb6473ca8f3ab3723eaeedd02f5ed97206f073f6.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
 Continents and Archipelagos share one future engine; RealEarth stays unavailable.
-Future geographic calculations use double, followed by separately approved
-quantization. No Continental Base, tectonic relief, mantle adjustment or terrain
-noise is implemented here. No geographic coefficients/profile are frozen.
+Regional Continental Base uses double without final quantization. Tectonic
+Relief, Mantle Adjustment and Terrain Detail are not implemented. B2 coefficients
+are provisional for B3 evaluation; no geographic profile is frozen.
 
 ## Files and authority
 
@@ -20,13 +20,14 @@ noise is implemented here. No geographic coefficients/profile are frozen.
 | ElevationLayer.cs | Validate actual prior results, then return an explicit unavailable failure without candidate/random consumption. |
 | ElevationGenerator.cs | Define stable independent process streams only; there is no Generate terrain method. |
 | generation/ContinentalGeometry.cs | Internal multiorigin coastal distances and immutable statistics over existing Landmass components; no elevation assignment. |
+| ElevationProfile.cs | Immutable provisional coefficients for the three implemented WorldTypes. |
+| generation/ContinentalBase.cs | Shared private regional base; reuses geometry and pure periodic noise, drawing only from ELVBASE1. |
 | game/laboratory/ElevationVisualGeometry.cs | Fixed-scale colors and selected-cell text from validated immutable data; not registered in the live selector. |
 | tests/worldgen/elevation/ | Headless production-contract tests; synthetic heights and fault executors are test-only. |
 
-No ElevationProfile or empty generation classes/directories are created: they
-have no approved numerical responsibility yet. Future private contributions
-are Continental Base, Tectonic Relief, Mantle Adjustment and Terrain Detail,
-not additional CORE stages. Existing CORE remains the sole lifecycle authority.
+Continental Base, Tectonic Relief, Mantle Adjustment and Terrain Detail are private
+contributions, not additional CORE stages. Empty future classes are not created.
+Existing CORE remains the sole lifecycle authority.
 
 ## Binary contract: schema 1
 
@@ -162,13 +163,13 @@ dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation
 ```
 
 [Roadmap and review gates](roadmap.md) distinguish implementation, architecture
-review, independent audit and formal acceptance. B1 alone is authorized; stop
-after its delivery. B2/B3 and later stages require explicit authorization.
+review, independent audit and formal acceptance. B1 is accepted; B2 alone is
+authorized for this delivery. B3 and later stages require explicit authorization.
 
 ## Continental geometry: WG-03-B1
 
 `ContinentalGeometry` is internal to the Engine's Elevation generation namespace.
-It is working data for B2, not a CORE publication, new stage or binary schema.
+It is working data reused by B2, not a CORE publication, new stage or binary schema.
 `Calculate(HexGridData grid, LandmassData landmass)` requires matching immutable
 dimensions, and returns a privately owned distance array and component summaries.
 It does not retain inputs, duplicate coordinates/labels, alter Landmass, assign
@@ -199,8 +200,9 @@ context-retained diagnostic buffer is created.
 
 Shares are fractions in [0,1], with denominators all map cells and all land cells
 respectively. Histogram index is exact distance and its value is cell count;
-index 0 is CoastalCellCount. The privately owned histogram has a read-only
-wrapper; no backing arrays are exposed. Null inputs throw ArgumentNullException,
+index 0 is CoastalCellCount. Component clones the supplied histogram before
+wrapping it as read-only; neither callers nor retained input aliases can change
+it (B1 MINOR-01 correction in B2). No backing arrays are exposed. Null inputs throw ArgumentNullException,
 dimension mismatches/coastless components ArgumentException and invalid cell or
 component IDs ArgumentOutOfRangeException. The existing Elevation check assembly
 alone receives an additional named friend grant through the Engine project, so
@@ -211,7 +213,7 @@ CORE source/behavior. Tests do not use that grant to mutate context state.
 
 Major mountain belts must be primarily associated with convergent plate joins.
 Their location, orientation, intensity and extent must use actual Boundary,
-Compression and Influence results. Tectonic activity is the principal authority
+Compression, Influence and Distance results. Tectonic activity is the principal authority
 for major cordilleras; coastal distance is not a substitute mountain-placement
 rule. This is a requirement for C, not implementation or authorization in B1.
 
@@ -249,3 +251,123 @@ benchmark threshold, peak process/GPU memory or exclusive-host measurement;
 other regression processes ran concurrently. Distance storage alone is 4N bytes
 (80,000 / 180,000 / 320,000). The scratch queue and small summaries account for
 additional allocations. See the roadmap for actual results and limitations.
+
+## Regional Continental Base: WG-03-B2
+
+`ContinentalBase.Create(request, grid, landmass)` is an internal working-data
+factory. It checks request size/type, computes ContinentalGeometry from that
+exact Landmass view, selects the immutable ElevationProfile by existing WorldType
+and draws exactly two words from the existing ELVBASE1 factory. They seed the
+primary and secondary fields. No other stream is consumed; component count,
+size and iteration order do not change the two-word seed policy. RealEarth
+throws NotSupportedException. Null/dimension/coastless input errors retain B1's
+checked behavior. No complete candidate is produced or published by this factory.
+
+For terrestrial CellId c in component k:
+
+```text
+d = exact coastal distance(c) / grid.Rows
+a = sqrt(component(k).MapShare)
+C = -CoastalAmplitude * exp(-d / CoastalDecayScale)
+G = ComponentAmplitude * (2*a / (a + ComponentScale) - 1)
+R = PrimaryAmplitude * primary(u,v) + SecondaryAmplitude * secondary(u,v)
+B(c) = clamp(InitialLevel + C + G + R, 1, 40)
+B(ocean) = 0
+u = (column + 2/3) / Columns
+v = (row + 0.5*(column & 1) + 0.5) / (Rows + 0.5)
+```
+
+u/v are double-precision analytical Grid center coordinates divided by the
+actual cylindrical period/map height; half-column vertical shifts are retained.
+X is normalized modulo one world, while Y stays bounded and open at its poles.
+They are geometric resolution coordinates, not kilometers. Both fields directly
+reuse unchanged PeriodicTectonicNoise.Sample(u,v,1,1,frequency,seed), including
+its three octaves with amplitudes 1, 1/2, 1/4 (divided by 1.75) and cubic smooth
+interpolation. No copied lattice implementation or per-cell random noise exists.
+
+C is negative, smooth and bounded, relaxing toward zero inland. G is one bounded
+area-based offset per component and contains no second coast-distance term.
+Its MapShare denominator is the entire map, rather than the largest component
+or the component's own maximum depth. R remains position-dependent at identical
+coastal distances, allowing low interiors and elevated coastal regions. There
+is no per-world extrema normalization, terrain classification, or distance-only
+central mound rule. Ocean identity and component labels remain Landmass-owned.
+
+### Provisional profiles and units
+
+| Coefficient | Pangea | Continents | Archipelagos | Meaning |
+| --- | ---: | ---: | ---: | --- |
+| InitialLevel | 18 | 17 | 14 | Initial normalized terrestrial level. |
+| CoastalAmplitude | 3 | 4.5 | 6 | Maximum coastal reduction in base-height units. |
+| CoastalDecayScale | 0.035 | 0.030 | 0.020 | E-folding distance / Grid.Rows. |
+| ComponentAmplitude | 3 | 3 | 2 | Bound on the signed area conditioning offset. |
+| ComponentScale | 0.18 | 0.12 | 0.04 | sqrt(MapShare) at which that offset crosses zero. |
+| PrimaryFrequency | 2 | 3 | 5 | Initial lattice cycles per normalized map dimension. |
+| SecondaryFrequency | 5 | 8 | 12 | Initial lattice cycles for the smaller regional field. |
+| PrimaryAmplitude | 18 | 17 | 15 | Primary field weight in base-height units. |
+| SecondaryAmplitude | 7 | 7 | 6 | Smaller regional-field weight in base-height units. |
+
+Pangea starts with wider fields and weaker coast conditioning for broad interior
+lows/highs. Continents uses intermediate scales and component-area conditioning;
+spatial fields distinguish even equally sized masses. Archipelagos uses compact
+regions and stronger relative coast conditioning, with a smaller component
+offset. All types share the algorithm and provisional interval [1,40]. That
+interval leaves numerical headroom for later contributions and imposes no
+island-size cap on future tectonic relief. The intervals in the B2 design are
+conceptual references, not final landform classes or rigid location quotas.
+
+Clamping is continuous but can produce flat lower/upper shelves. Counts at both
+bounds are reported; B3 must assess their morphology rather than silently tune
+them in this delivery. These coefficients and their geography are not frozen.
+No tectonic force, Mantle adjustment, erosion or Terrain Detail is applied.
+
+### Internal API, memory and verification
+
+The result exposes get-only Geometry, Profile and CellCount, GetBaseHeight(CellId),
+GetRegionalFields(CellId), and SampleRegionalFields(u,v) for continuous diagnostic
+probes. Heights are private doubles; ocean returns exactly zero. Accessors return
+values, never arrays or writable views. Invalid cell/coordinate queries reject.
+The factory retains one height array and the existing geometric distance/statistic
+object, not copies of upstream publications. Normalized field values are pure
+samples recomputed through the same method for diagnostics, avoiding two extra
+retained world arrays. No diagnostic buffer is stored in GenerationContext.
+Runtime is O(N + E) with fixed six-octave regional sampling per land cell and
+O(N) memory. The N doubles plus N integer distances alone occupy 12N bytes;
+summaries/histograms add small retained storage and BFS scratch adds allocations.
+
+The existing check project retains all A/B1 groups and adds B2-01 through B2-12
+and a shared B2-13/14 real matrix group: 38 executable groups total. B2-01
+retains/mutates the constructor's original histogram array; B2-03 checks the
+exact first two domain words against the unchanged noise primitive. Controlled
+cases verify seam values/derivatives, open poles, exact replay, source ownership,
+profile differences, shared normalized sampling across all sizes, finite bounds,
+and low interiors below coastal highs. The 27 actual upstream worlds cover all
+three WorldTypes/sizes and seeds 0,1,-1, with full double replay and preserved
+publication identities/hashes. B2-15 is the permanent regression/build command set.
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet build .\Evolve.sln --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build --no-restore -- --regional-diagnostics .\output\elevation-b2
+Start-Process .\output\elevation-b2\index.html
+```
+
+The optional B2 flag exports 108 compact CPU PNGs and one relative-link gallery:
+coastal distance, primary field, secondary field and base for every world. It
+uses existing Grid centers/presentation corners, with fixed scales of 0–0.5
+relative coastal distance, -1–1 for each signed field and ocean 0/land 1–40 for
+base. No observed maximum/minimum controls the colors. These are diagnostics,
+not GPU captures, live Laboratory views, final Elevation or permanent fixtures.
+
+worlds.csv records minima/maxima, population SD, linearly interpolated P05/P25/
+P50/P75/P95, Pearson coastal correlation (blank when undefined), both clamp counts,
+undirected neighbor/seam differences for all cells and land-only pairs, field
+neighbor differences, time, allocated bytes and SHA-256 of all four complete
+arrays plus the three prior publications. components.csv records statistics for
+each canonical land ID; histograms.csv has unit bins [1,2) through [39,40) and
+the endpoint bin {40}. Hashes use exact native bytes on the little-endian host;
+the Grid descriptor digest uses its enum name encoded in UTF-8. Diagnostics and
+replay are excluded from the timed Create interval, which includes geometry.
+Warm-up/timing and memory limits remain ARCH-04's informative observation;
+they are not peak memory or definitive performance budgets. See the roadmap
+for actual measurements, saturation and observations awaiting B3 evaluation.

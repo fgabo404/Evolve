@@ -107,7 +107,7 @@ internal sealed class ContinentalGeometry
         return components[landmassId - 1];
     }
 
-    // The privately owned histogram is wrapped once; callers cannot mutate it or acquire its backing array.
+    // Copy at the construction boundary as well as wrapping; a retained caller array cannot change the histogram.
     internal sealed class Component
     {
         public int LandmassId { get; }
@@ -127,7 +127,7 @@ internal sealed class ContinentalGeometry
             LandShare = landShare;
             MaximumCoastalDistance = maximum;
             MeanCoastalDistance = mean;
-            DistanceFrequencies = Array.AsReadOnly(frequencies);
+            DistanceFrequencies = Array.AsReadOnly((int[])frequencies.Clone());
         }
     }
 }

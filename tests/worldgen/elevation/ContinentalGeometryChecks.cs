@@ -32,7 +32,7 @@ internal static class ContinentalGeometryChecks
     }
 
     // Assign canonical labels only when constructing controlled fixtures, never when analyzing production data.
-    private static LandmassData Partition(HexGridData grid, Func<int, int, bool> mask)
+    internal static LandmassData Partition(HexGridData grid, Func<int, int, bool> mask)
     {
         var labels = new int[grid.CellCount]; int land = 0, ocean = 0;
         for (int start = 0; start < labels.Length; start++)
