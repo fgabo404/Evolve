@@ -9,6 +9,7 @@ namespace Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 internal sealed class ContinentalBase
 {
     private readonly HexGridData grid;
+    private readonly GenerationRequest request;
     private readonly double[] heights;
     private readonly LandmassData landmass;
     private readonly double[] componentOffsets;
@@ -18,10 +19,11 @@ internal sealed class ContinentalBase
     public ElevationProfile Profile { get; }
     public int CellCount => heights.Length;
 
-    private ContinentalBase(HexGridData grid, LandmassData landmass, ContinentalGeometry geometry, ElevationProfile profile,
+    private ContinentalBase(GenerationRequest request, HexGridData grid, LandmassData landmass, ContinentalGeometry geometry, ElevationProfile profile,
         ulong primarySeed, ulong secondarySeed)
     {
         this.grid = grid;
+        this.request = request;
         this.landmass = landmass;
         componentOffsets = new double[geometry.ComponentCount];
         Geometry = geometry;
@@ -53,7 +55,7 @@ internal sealed class ContinentalBase
             throw new ArgumentException("Continental Base request and Landmass sizes differ.");
         var geometry = ContinentalGeometry.Calculate(grid, landmass);
         var random = ElevationGenerator.CreateProcessRandom(request, ElevationProcess.ContinentalBase);
-        var result = new ContinentalBase(grid, landmass, geometry, profile, random.NextUInt64(), random.NextUInt64());
+        var result = new ContinentalBase(request, grid, landmass, geometry, profile, random.NextUInt64(), random.NextUInt64());
         for (int id = 1; id <= geometry.ComponentCount; id++)
         {
             double scale = Math.Sqrt(geometry.GetComponent(id).MapShare);
@@ -74,6 +76,10 @@ internal sealed class ContinentalBase
         if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
         return heights[cellId];
     }
+
+    // Later private contributions must compose with this exact immutable input cohort, not another world's base.
+    internal bool UsesInputs(GenerationRequest candidate, HexGridData candidateGrid, LandmassData candidateLandmass) =>
+        ReferenceEquals(request, candidate) && ReferenceEquals(grid, candidateGrid) && ReferenceEquals(landmass, candidateLandmass);
 
     // Recompute the same private composition for pre-clamp diagnostics without retaining another height array.
     // The immutable Landmass reference and small component offsets cannot change after construction.

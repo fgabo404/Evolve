@@ -1,15 +1,16 @@
 // Runs headless Elevation architecture checks over production contracts and test-only candidate executors.
-// Reports historical A/B1-B4 regressions and B5 selected BALANCED checks without final Elevation publication.
+// Reports historical base regressions and provisional C1 relief without final Elevation publication.
 namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class ElevationCheckEntryPoint
 {
     private static int Main(string[] args)
     {
+        bool reliefOnly = args.Length == 1 && args[0] == "--tectonic-relief-controls";
         bool consolidationOnly = args.Length == 1 && args[0] == "--consolidation-controls";
         bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
         if (args.Length == 1 && args[0] == "--calibration-controls") ContinentalBaseCalibrationChecks.ControlsOnly = true;
-        else if (args.Length == 2 && args[0] is "--diagnostics" or "--regional-diagnostics" or "--continental-calibration")
+        else if (args.Length == 2 && args[0] is "--diagnostics" or "--regional-diagnostics" or "--continental-calibration" or "--tectonic-relief-diagnostics")
         {
             // Diagnostic exports stay under ignored output; run this command from the repository root.
             string target = Path.GetFullPath(args[1]);
@@ -18,11 +19,17 @@ internal static class ElevationCheckEntryPoint
                 throw new ArgumentException("Diagnostic exports require a subdirectory of repository output/.");
             if (args[0] == "--diagnostics") ContinentalGeometryChecks.DiagnosticDirectory = target;
             else if (args[0] == "--regional-diagnostics") ContinentalBaseChecks.DiagnosticDirectory = target;
+            else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly) throw new ArgumentException("Use no arguments; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("C1-01 signed forcing, mixed channels and scale", TectonicReliefChecks.SignedKernel),
+            ("C1-02 channel geometry, seam, poles and immutable sources", TectonicReliefChecks.GeometryAndTopology),
+            ("C1-03 connected elongated compression belt", TectonicReliefChecks.ConnectedBelt),
+            ("C1-04 axial periodic noise and ELVTECT1", TectonicReliefChecks.PeriodicNoiseAndDomains),
+            ("C1-05 real 27-world matrix and preservation", TectonicReliefChecks.Matrix),
             ("B5-01/B5-02 exact selected coefficients and historical separation", ContinentalBaseConsolidationChecks.Profiles),
             ("B5-04/B5-06/B5-07 productive domain, geography and diagnostic samples", ContinentalBaseConsolidationChecks.DomainsAndSamples),
             ("A01 immutable storage and defensive ownership", ElevationContractChecks.Immutable),
@@ -85,13 +92,14 @@ internal static class ElevationCheckEntryPoint
             checks = checks.Where(c => c.Name.StartsWith("B5-", StringComparison.Ordinal) || c.Name.StartsWith("B2-07", StringComparison.Ordinal)).ToArray();
             Console.WriteLine("Consolidation controls only; historical matrices and other groups are excluded.");
         }
+        if (reliefOnly) checks = checks.Where(c => c.Name.StartsWith("C1-", StringComparison.Ordinal) && !c.Name.StartsWith("C1-05", StringComparison.Ordinal)).ToArray();
         int failures = 0;
         foreach (var (name, check) in checks)
         {
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

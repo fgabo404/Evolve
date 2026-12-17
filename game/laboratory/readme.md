@@ -468,11 +468,11 @@ Base, inspect land/ocean cells, zoom/pan across the seam, change among retained
 views, return/reopen LAB, resize and change configuration. Confirm that the five
 experimental views/profile selector are absent, the camera is retained on ordinary
 transitions, stale data disappear on rebuild and Elevation stays unavailable.
-Performance remains indicative until WG-03-F. B5 and WG-03-B are not formally closed.
+Performance remains indicative until WG-03-F. B5 and WG-03-B are formally closed by the owner in the C1 authorization; C1 adds no Laboratory view.
 
 B5 developer evidence: Laboratory 37/37; Elevation 50/50 plus final 3/3 controls,
 90/90 productive BALANCED references, all 189 B2 and 270 B3 hashes unchanged.
 Grid, Tectonics 38/38, menu 16/16, Mantle audit and nine-project Debug/Release
 builds pass. Native window routing passes in all nine type/size pairs. The
-[reproduction section](../../engine/worldgen/layers/elevation/roadmap.md#b5-reproduction)
+[reproduction section](../../engine/worldgen/layers/elevation/roadmap.md#validation-and-reproduction)
 contains commands; the original B3 cause remains undetermined and documented.

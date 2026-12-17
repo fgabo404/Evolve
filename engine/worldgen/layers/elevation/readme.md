@@ -1,15 +1,15 @@
 # Layer 03: Elevation
 
-**Status:** WG-03-00/A/B1/B2 formally accepted; B3 calibration evaluation delivered
-for review and owner profile selection. Complete production Elevation remains unavailable.
-**Branch:** world-elevation. **Delivery:** v0.0.76.
-**B4 base:** v0.0.75 / 993f0a94fbe377a0e3e449614889a93a2f039a2d.
+**Status:** 00/A and all of B formally owner-accepted/closed. C1 implements private
+Tectonic Relief, pending review/audit/acceptance; C2/C3 are not authorized.
+**Branch:** world-elevation. **Delivery:** v0.0.78.
+**Accepted base:** v0.0.77 / ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
 Continents and Archipelagos share one future engine; RealEarth stays unavailable.
 Regional Continental Base uses double without final quantization. Tectonic
-Relief, Mantle Adjustment and Terrain Detail are not implemented. The owner selected
+Relief is implemented privately in C1; Mantle Adjustment and Terrain Detail are not implemented. The owner selected
 BALANCED for Continental Base without further recalibration. Earlier B1-B4 sections
 retain delivery-time evidence; the B5 section records current profiles and UI.
 
@@ -22,7 +22,9 @@ retain delivery-time evidence; the B5 section records current profiles and UI.
 | ElevationGenerator.cs | Define stable independent process streams only; there is no Generate terrain method. |
 | generation/ContinentalGeometry.cs | Internal multiorigin coastal distances and immutable statistics over existing Landmass components; no elevation assignment. |
 | ElevationProfile.cs | Owner-selected immutable BALANCED defaults for the three implemented WorldTypes. |
-| generation/ContinentalBase.cs | Shared private regional base; reuses geometry and pure periodic noise, drawing only from ELVBASE1. |
+| generation/ContinentalBase.cs | Shared BALANCED base, ELVBASE1 and immutable cohort binding; mathematical coefficients/composition unchanged in C1. |
+| generation/TectonicGeometry.cs | New per-channel nearest active-edge guidance for morphology; not a replacement Influence/distance field. |
+| generation/TectonicRelief.cs | Shared private signed contribution, provisional type widths and ELVTECT1 morphology. |
 | game/laboratory/ElevationVisualGeometry.cs | Fixed-scale colors and selected-cell text from validated immutable data; not registered in the live selector. |
 | tests/worldgen/elevation/ | Headless contracts, independent composition oracle, calibration profiles/metrics/reports; synthetic heights and faults are test-only. |
 
@@ -532,8 +534,159 @@ dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation
 dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --laboratory-equivalence
 ```
 
-B5 remains pending architectural review, independent audit and owner acceptance.
+B5 and complete B are formally accepted/closed by the owner in the C1 authorization.
 The [roadmap](roadmap.md) preserves B3/B4 history, B5 results and observation details.
-The transient Laboratory failure has no established cause; its original combined
+The transient Laboratory failure remains an owner-accepted residual limitation without an established cause; its original combined
 assertion and available logs remain intact. Performance is indicative pending
 WG-03-F, and reserved-set temporal traceability remains limited.
+
+## C1 private tectonic relief
+
+C1 is implemented pending review/audit/acceptance. The owner formally closes B,
+accepts MINOR-B3-01 as residual and closes MINOR-B4-01. No interactive Laboratory
+view is added; C2 Laboratory/calibration and C3 consolidation remain unauthorized.
+
+### Inputs and new guidance
+
+The factory consumes immutable views from one CORE cohort: GenerationRequest,
+HexGridData, complete schema-2 TectonicData, LandmassData and the selected BALANCED
+ContinentalBase. Motion is consumed through existing published boundary normal/
+tangent projections, not recomputed from velocities. Compression/Extension/Shear
+are the published maximum-Gaussian diagnostic cm/year fields, not pressure or
+summed forces. DistanceToBoundary is existing graph distance to any inter-plate
+boundary, including Quiet edges. These semantics are preserved.
+
+The published format does not identify each Gaussian channel's winning source
+or provide crust/subduction sides. TectonicGeometry therefore computes new nearest
+active-edge orientation/proximity guides, independently for the three channels.
+All non-Quiet edges with a positive matching projection can guide that channel;
+Mixed/transpressive edges may guide multiple channels. This does not recalculate
+Influence amplitudes, general Boundary Distance, motion or classification.
+
+One canonical private edge snapshot and three (edge index, graph distance) arrays
+are built by bounded multi-source BFS with real Grid neighbors. Reach is the
+published ceil(Radius * Cutoff); there is no polar wrap. Canonical edge order and
+seed/neighbor order make ties deterministic. Nearest geometric source is an
+orientation approximation, not a claim to recover the unknown maximum-amplitude
+source. Symmetric profiles apply to both sides; no invented subduction metadata.
+
+### Exact provisional model
+
+All heights/contributions are double normalized units, not meters. Define
+S(x)=x/(x+8), G(d,w)=exp(-(d/w)^2). The fixed speed scale 8 uses the existing
+motion/field diagnostic cm/year units; it is a new provisional height-response
+policy, not a physical conversion or a world-maximum normalization.
+
+| Width fraction of Grid.Rows | Pangea | Continents | Archipelagos |
+| --- | ---: | ---: | ---: |
+| Core | 0.012 | 0.010 | 0.008 |
+| Foothills / rift shoulders | 0.030 | 0.025 | 0.018 |
+| Regional | 0.055 | 0.045 | 0.035 |
+
+Minimum widths are 0.75 / 1.5 / 2 graph steps. They do not activate for the approved
+sizes. No landmass area or island-size height cap is used. All three types share
+amplitudes: uplift 42, rift depth 10, shoulder 3, secondary shear 2. These coefficients
+are initial C1 values, explicitly provisional until authorized C2 calibration.
+
+ELVTECT1 consumes exactly two words. Reuse unchanged PeriodicTectonicNoise at
+frequencies 3 and 11, including its three octaves. Normalize actual Grid centers
+by exact period/map height. With n the published normal, tangent t=(-n.Y,n.X),
+sample the broad field symmetrically at the center and at +/-0.015*Rows*sqrt(3)
+world units along t: b=0.5*N3(center)+0.25*(N3(plus)+N3(minus)). Let r=N11(center).
+The symmetric sum is invariant to reversing the normal. X is periodic; Y stays
+open, including the small tangent sample footprint beyond a pole.
+
+For each channel's active-edge distance d, use d'=d*(1+0.22*b+0.12*r),
+L=1+0.20*b+0.10*r. Use the published any-boundary distance D for
+P=G(D, regionalWidth). Let c=S(Compression), e=S(Extension), s=S(Shear):
+
+```text
+U = 42 * L * P * (0.65*c*G(d',core)
+                 + 0.25*sqrt(c)*G(d',foothills)
+                 + 0.10*sqrt(sqrt(c))*G(d',regional))
+V = 10 * e * L * G(d',core)
+F = 3 * sqrt(e) * (d'/foothills)^2 * exp(1-(d'/foothills)^2)
+T = 2 * s * r * G(d',foothills)
+RawRelief = U at compression guide + (F-V) at extension guide + T at shear guide
+AppliedRelief = 0 for ocean; max(RawRelief, 1-ContinentalBase) for land
+H provisional = ContinentalBase + AppliedRelief
+```
+
+A missing active guide contributes zero. The three compression weights sum to one;
+no source projection is added again on top of its published Influence. Rift and
+shear use their own projections exactly once, including overlap. Pure shear
+cannot generate a major ridge by itself. If all deformation is zero, procedural
+noise produces exactly zero relief. Width/amplitude modulation changes morphology
+without moving a mountain to an unrelated region. Cores follow connected active
+boundary cells, with broader foothills/regional response and optional rift flanks.
+
+The land floor protects the existing land/ocean mask and the base remains unchanged.
+Raw relief is retained for inspection in the same array; applied/combined values
+are queried without an additional world copy. There is no upper final clamp,
+quantization, per-world rescaling or partial ElevationData publication. Actual
+M-field amplitudes and these initial coefficients leave space for later processes;
+there is no claim that the final relief composition is calibrated.
+
+### Validation, evidence and limits
+
+TectonicReliefChecks calls the actual production kernel and geometry. Controlled
+cases cover zero forcing, exact uplift/rift values, mixed-channel additivity,
+weak pure-transform deformation, monotonic compression, scale, connected belts,
+seam/open poles, copied sources and periodic/axial noise. The 27 real CORE worlds
+cover all types/sizes and seeds 0,1,-1, with exact replay, stream isolation,
+BALANCED/upstream hashes, coherent input binding and no partial publication.
+Legacy schema-1 dynamics and historical BASELINE composition are rejected.
+Existing B checks additionally retain all 90 BALANCED, 270 B3 and 189 B2 references.
+
+Diagnostics use fixed Base 1-40, Compression/Extension 0-16 diagnostic cm/year,
+Relief -12..45 and Combined 1-85 scales, never world maxima. Ocean heights are zero;
+field images show published deformation over ocean too. Region counts at >=5
+uplift / <=-1 depression are descriptive. CSV reports positive/negative/zero counts,
+raw/applied extrema, provisional quantiles, region counts/largest sizes, distances,
+field correlations, seam/interior differences, floor activation, times/allocations
+and hashes. A zero correlation is also the reporting convention for zero variance.
+None is an invented morphology acceptance threshold.
+
+The initial geometry can still reveal hexagonal facets and continuous bands near
+uniformly moving plate joins. Compact support is limited by frozen Influence;
+nearest-source ties can change local orientation at junctions. No geological age,
+crust asymmetry, erosion or fine terrain is synthesized. Statistical correlation
+and connected-band tests do not establish aesthetic or physical realism. These
+limits and provisional parameters are for C2 review, not a claim of final calibration.
+C1 creates no Laboratory view or GPU/native-input evidence.
+
+```powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --tectonic-relief-controls
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --tectonic-relief-diagnostics .\output\elevation-c1
+```
+
+The first command runs four controlled groups only. The second runs the full suite
+and exports five CPU maps for each real world under ignored output/elevation-c1/.
+See the [compact roadmap](roadmap.md) for actual results, acceptance and observations.
+
+### Initial C1 measurements
+
+Three seeds per row; single measured Create after the initial warm-up, under
+concurrent regression load on .NET 10.0.13 / Windows x64 (SDK 10.0.402). Exact CPU
+identification is in the local gallery environment. Managed bytes cover internal
+arrays/scratch, not peak retained memory. No threshold or final calibration follows.
+
+| WorldType / size | Mean ms | Mean allocated bytes | Applied relief range | Max provisional height |
+| --- | ---: | ---: | --- | ---: |
+| Pangea / Small | 21.193 | 924856 | -5.935 .. 30.829 | 52.377 |
+| Pangea / Medium | 39.449 | 1933168 | -6.724 .. 31.016 | 54.610 |
+| Pangea / Large | 70.389 | 3296160 | -5.561 .. 30.048 | 52.058 |
+| Continents / Small | 23.755 | 924768 | -5.159 .. 29.453 | 51.669 |
+| Continents / Medium | 37.603 | 1932992 | -6.038 .. 29.561 | 51.742 |
+| Continents / Large | 95.622 | 3296248 | -5.528 .. 29.558 | 48.635 |
+| Archipelagos / Small | 23.144 | 924856 | -5.677 .. 30.829 | 52.243 |
+| Archipelagos / Medium | 75.165 | 1933168 | -6.146 .. 31.791 | 50.151 |
+| Archipelagos / Large | 113.534 | 3296160 | -6.296 .. 31.071 | 49.562 |
+
+Across 27 worlds: 518,315 land-cell occurrences; 345,148 positive, 11,519 negative
+and 161,648 zero applied contributions. Raw/applied extrema span -6.723955604 to
+31.790937302; combined land heights span 1 to 54.609585885. The land floor acts
+on 21 occurrences. Compression/positive-relief Pearson correlations span
+0.879249 to 0.963465; Extension/depression correlations span 0.113597 to 0.537405.
+Overlap, positive shoulders, shear and the floor prevent a one-to-one sign map.
+These descriptive findings do not prove realistic cordilleras or calibrated rifts.
