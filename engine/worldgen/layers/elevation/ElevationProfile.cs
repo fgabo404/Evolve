@@ -55,4 +55,11 @@ internal sealed class ElevationProfile
         WorldType.RealEarth => throw new NotSupportedException("Continental Base for RealEarth is not implemented."),
         _ => throw new ArgumentOutOfRangeException(nameof(type))
     };
+
+    // Calibration supplies explicit immutable coefficients without changing productive selection or global defaults.
+    internal static ElevationProfile CreateExperimental(WorldType type, double initial, double coastal,
+        double coastScale, double component, double componentScale, int primaryFrequency,
+        int secondaryFrequency, double primaryAmplitude, double secondaryAmplitude) =>
+        new(type, initial, coastal, coastScale, component, componentScale, primaryFrequency,
+            secondaryFrequency, primaryAmplitude, secondaryAmplitude);
 }

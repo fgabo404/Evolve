@@ -10,16 +10,20 @@ internal sealed class ContinentalBase
 {
     private readonly HexGridData grid;
     private readonly double[] heights;
+    private readonly LandmassData landmass;
+    private readonly double[] componentOffsets;
     private readonly ulong primarySeed;
     private readonly ulong secondarySeed;
     public ContinentalGeometry Geometry { get; }
     public ElevationProfile Profile { get; }
     public int CellCount => heights.Length;
 
-    private ContinentalBase(HexGridData grid, ContinentalGeometry geometry, ElevationProfile profile,
+    private ContinentalBase(HexGridData grid, LandmassData landmass, ContinentalGeometry geometry, ElevationProfile profile,
         ulong primarySeed, ulong secondarySeed)
     {
         this.grid = grid;
+        this.landmass = landmass;
+        componentOffsets = new double[geometry.ComponentCount];
         Geometry = geometry;
         Profile = profile;
         this.primarySeed = primarySeed;
@@ -32,28 +36,33 @@ internal sealed class ContinentalBase
     public static ContinentalBase Create(GenerationRequest request, HexGridData grid, LandmassData landmass)
     {
         ArgumentNullException.ThrowIfNull(request);
+        return Create(request, grid, landmass, ElevationProfile.ForWorldType(request.Settings.WorldType));
+    }
+
+    // Both production and isolated calibration execute this one path; no alternative owns context publication.
+    internal static ContinentalBase Create(GenerationRequest request, HexGridData grid, LandmassData landmass,
+        ElevationProfile profile)
+    {
+        ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(landmass);
-        var profile = ElevationProfile.ForWorldType(request.Settings.WorldType);
+        ArgumentNullException.ThrowIfNull(profile);
+        if (profile.WorldType != request.Settings.WorldType)
+            throw new ArgumentException("Continental Base profile and request world types differ.");
         if (landmass.Size != request.Settings.MapSize)
             throw new ArgumentException("Continental Base request and Landmass sizes differ.");
         var geometry = ContinentalGeometry.Calculate(grid, landmass);
         var random = ElevationGenerator.CreateProcessRandom(request, ElevationProcess.ContinentalBase);
-        var result = new ContinentalBase(grid, geometry, profile, random.NextUInt64(), random.NextUInt64());
-        var componentOffsets = new double[geometry.ComponentCount];
+        var result = new ContinentalBase(grid, landmass, geometry, profile, random.NextUInt64(), random.NextUInt64());
         for (int id = 1; id <= geometry.ComponentCount; id++)
         {
             double scale = Math.Sqrt(geometry.GetComponent(id).MapShare);
-            componentOffsets[id - 1] = profile.ComponentAmplitude * (2 * scale / (scale + profile.ComponentScale) - 1);
+            result.componentOffsets[id - 1] = profile.ComponentAmplitude * (2 * scale / (scale + profile.ComponentScale) - 1);
         }
         for (int cell = 0; cell < grid.CellCount; cell++)
         {
             if (landmass.IsOcean(cell)) continue;
-            var (primary, secondary) = result.GetRegionalFields(cell);
-            double coastal = -profile.CoastalAmplitude * Math.Exp(-geometry.GetRelativeCoastalDistance(cell) / profile.CoastalDecayScale);
-            double regional = profile.PrimaryAmplitude * primary + profile.SecondaryAmplitude * secondary;
-            // Geometry conditions the component level by area only; it does not repeat the coast-distance curve.
-            double raw = profile.InitialLevel + coastal + componentOffsets[landmass.GetLandmassId(cell) - 1] + regional;
+            double raw = result.GetRawBaseHeight(cell);
             if (!double.IsFinite(raw)) throw new InvalidOperationException("Continental Base produced a non-finite land height.");
             result.heights[cell] = Math.Clamp(raw, ElevationProfile.MinimumBaseHeight, ElevationProfile.MaximumBaseHeight);
         }
@@ -64,6 +73,18 @@ internal sealed class ContinentalBase
     {
         if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
         return heights[cellId];
+    }
+
+    // Recompute the same private composition for pre-clamp diagnostics without retaining another height array.
+    // The immutable Landmass reference and small component offsets cannot change after construction.
+    internal double GetRawBaseHeight(int cellId)
+    {
+        if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
+        if (landmass.IsOcean(cellId)) return 0;
+        var (primary, secondary) = GetRegionalFields(cellId);
+        double coastal = -Profile.CoastalAmplitude * Math.Exp(-Geometry.GetRelativeCoastalDistance(cellId) / Profile.CoastalDecayScale);
+        double regional = Profile.PrimaryAmplitude * primary + Profile.SecondaryAmplitude * secondary;
+        return Profile.InitialLevel + coastal + componentOffsets[landmass.GetLandmassId(cellId) - 1] + regional;
     }
 
     // Normalize actual center positions by the cylindrical period and bounded map height, including half-row offsets.

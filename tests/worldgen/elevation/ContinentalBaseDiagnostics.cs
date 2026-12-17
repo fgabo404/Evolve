@@ -114,7 +114,7 @@ internal sealed class ContinentalBaseDiagnostics : IDisposable
     }
 
     // Rasterize the approved presentation corners; colors encode production samples, never a second terrain algorithm.
-    private static int[] BuildRaster(HexGridData grid, out int width, out int height)
+    internal static int[] BuildRaster(HexGridData grid, out int width, out int height)
     {
         const float radius = 2;
         width = 3 * grid.Columns + 1; height = (int)Math.Ceiling(FlatHexGeometry.MapHeight(grid.Rows, radius));
@@ -151,7 +151,8 @@ internal sealed class ContinentalBaseDiagnostics : IDisposable
     }
 
     // Minimal framework-only RGB PNG writer keeps diagnostic evidence compact without graphics packages.
-    private static void WritePng(string path, int width, int height, int[] raster, double[] samples, string field)
+    internal static void WritePng(string path, int width, int height, int[] raster, double[] samples, string field,
+        Func<double, (byte R, byte G, byte B)>? palette = null)
     {
         using var stream = File.Create(path); stream.Write(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 });
         var header = new byte[13]; BinaryPrimitives.WriteInt32BigEndian(header, width); BinaryPrimitives.WriteInt32BigEndian(header.AsSpan(4), height); header[8] = 8; header[9] = 2;
@@ -164,7 +165,8 @@ internal sealed class ContinentalBaseDiagnostics : IDisposable
             {
                 for (int x = 0; x < width; x++)
                 {
-                    int id = raster[y * width + x]; var color = id < 0 ? ((byte)15, (byte)25, (byte)38) : Color(samples[id], field);
+                    int id = raster[y * width + x]; var color = id < 0 ? ((byte)15, (byte)25, (byte)38) :
+                        palette is null ? Color(samples[id], field) : palette(samples[id]);
                     row[1 + 3 * x] = color.Item1; row[2 + 3 * x] = color.Item2; row[3 + 3 * x] = color.Item3;
                 }
                 zlib.Write(row);

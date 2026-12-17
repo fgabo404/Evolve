@@ -6,9 +6,9 @@ Grid, integrated Tectonics and Pangea/Continents/Archipelagos Landmass generatio
 are accepted. WG-02 is technically and administratively closed. RealEarth and
 later layers remain unavailable. INICIAR/OPCIONES show unavailable notices;
 normal playable-world creation, simulation, active-state promotion and saves
-remain unimplemented. WG-03-00/A/B1 are accepted; B2 implements a private regional
-elevation base for review. Complete Elevation remains unavailable; B3, later
-increments and branch merges require separate authorization.
+remain unimplemented. WG-03-00/A/B1/B2 are accepted; B3 evaluates regional-base
+calibration alternatives for review. Productive coefficients remain unchanged;
+profile selection, complete Elevation, WG-03-C and merges remain gated.
 
 ## Architecture and source ownership
 

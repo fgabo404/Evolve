@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B1 accepted; B2 private regional base delivered for review. Complete Elevation remains unavailable.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B1/B2 accepted; B3 calibration evaluated for review/owner selection, without new productive defaults. Complete Elevation remains unavailable.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -295,4 +295,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B1 are owner-accepted on `world-elevation`; B2's common regional base and provisional WorldType profiles are delivered for review. Complete Elevation publication, B3, later increments and branch merges remain gated.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B1/B2 are owner-accepted on `world-elevation`; B3 evaluates unselected calibration alternatives using the same regional base. Productive profile selection, B acceptance, complete Elevation, WG-03-C and branch merges remain gated.

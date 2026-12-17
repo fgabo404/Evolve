@@ -5,22 +5,22 @@
 **Roadmap registration base:** `develop`, v0.0.69
 **Registration commit:** `chore(project): consolidate documentation and remove obsolete artifacts`
 **Registration SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
-**Status:** WG-03-00/A/B1 formally owner-accepted; B2 authorized and delivered for review. B3 and C-G remain gated.
+**Status:** WG-03-00/A/B1/B2 formally owner-accepted; B3 evaluation delivered for review and owner profile selection. Productive coefficients remain unchanged; C-G remain gated.
 
 ## Progress tracker
 
-> **Current gate:** WG-03-B2 delivered; architectural review, independent audit and formal acceptance pending.
-> **Next:** WG-03-B3 — Calibration & Validation (not authorized).
+> **Current gate:** WG-03-B3 evaluation delivered; architectural review, independent audit, owner selection and acceptance pending.
+> **Next:** productive profile selection/B closure by the owner; WG-03-C is not authorized.
 >
 > Delivery progress: **2/8 (25%)** · `██░░░░░░`
-> Formal acceptance: **2/8**. B substage delivery: **2/3**; substage acceptance: **1/3**. B remains incomplete.
+> Formal acceptance: **2/8**. B substage evaluation delivery: **3/3**; substage acceptance: **2/3**. B remains open pending selection/acceptance.
 
 - [x] **WG-03-00 — Preparation & Structure** — formally owner-accepted
 - [x] **WG-03-A — Architecture & Contracts** — formally owner-accepted after favorable architecture review and independent APPROVED WITH OBSERVATIONS, no blockers
-- [ ] **WG-03-B — Continental Base** — incomplete; B1 accepted, B2 delivered
+- [ ] **WG-03-B — Continental Base** — B1/B2 accepted; B3 evaluated, profile selection/closure pending
   - [x] **WG-03-B1 — Continental Geometry** — formally owner-accepted after independent APPROVED WITH OBSERVATIONS, no blockers
-  - [x] **WG-03-B2 — Regional Base Generation** — implemented; review/audit/acceptance pending
-  - [ ] **WG-03-B3 — Calibration & Validation** — not authorized
+  - [x] **WG-03-B2 — Regional Base Generation** — formally owner-accepted after APPROVED WITH OBSERVATIONS, no blockers
+  - [x] **WG-03-B3 — Calibration & Validation** — evaluation delivered; review/audit/owner selection/acceptance pending
 - [ ] **WG-03-C — Tectonic Relief** — pending
 - [ ] **WG-03-D — Mantle Adjustment** — pending
 - [ ] **WG-03-E — Terrain Detail & Integration** — pending
@@ -117,9 +117,9 @@ After WG-03-G acceptance, integrate `world-elevation` → `world` →
 
 ## Current gate
 
-WG-03-00/A/B1 are formally owner-accepted. B2's regional base is private working
-data, delivered for review without enabling complete Elevation or a Laboratory
-view. Stop before B3. Increment VERSION with authorized project commits.
+WG-03-00/A/B1/B2 are formally owner-accepted. B3 evaluates unselected alternatives
+through the shared regional base; complete Elevation and its live view remain
+unavailable. Do not select new productive coefficients or begin C automatically.
 
 ## WG-03-A delivery
 
@@ -319,8 +319,9 @@ The correction awaits B2 review/audit rather than declaring new acceptance.
 
 Base v0.0.73 / fb6473ca8f3ab3723eaeedd02f5ed97206f073f6; delivery v0.0.74.
 Commit: `feat(worldgen): implement regional continental elevation base`.
-B2 architecture review, independent audit and formal owner acceptance are pending.
-B remains incomplete; B3 and following increments are not authorized.
+B2 architecture review, independent audit and owner acceptance were pending at
+delivery. The later B3 instruction formally accepts B2 and authorizes evaluation
+only; the record below supersedes B3's former gate without selecting new defaults.
 
 Implemented: one internal ContinentalBase engine with immutable, explicit Pangea/
 Continents/Archipelagos ElevationProfile selections. It combines the initial
@@ -470,5 +471,308 @@ Landforms is implemented, and complete Elevation remains unavailable in Lab/CORE
 Exact repeat was verified on the installed .NET 10 environment; cross-runtime/
 platform bit equivalence has not been demonstrated. Numerical profile freezing,
 geographic calibration and visual acceptance remain future authorized work.
-Stop after B2 publication for architectural review, independent audit and owner
-acceptance. Do not begin B3 or merge branches.
+The B2 delivery stopped for review/audit/owner acceptance. The subsequent B3
+authorization supersedes that stop for evaluation only; branch merging remains gated.
+
+## WG-03-B2 acceptance and B3 audit follow-up
+
+The owner formally accepts B2 at v0.0.74 /
+20222c41e74876eb9aeb612394054d42257cf539 after APPROVED WITH OBSERVATIONS,
+without blockers. The B3 instruction records these observations (English
+translations of the owner's supplied Auditor text):
+
+- MINOR-02: tests check ranges, finiteness, determinism, domains, geometry and
+  replay, but do not independently reconstruct the complete L0 + C + G + R
+  formula to compare the final result.
+- INFO-02: 1,464 Archipelagos cells reach the minimum of 1 according to reported
+  evidence. Evaluate percentages, component distribution, connected saturated
+  regions and pre-clamp values in B3.
+- INFO-03: provisional coefficients; do not freeze yet.
+- INFO-04: visual and morphological validation pending B3.
+- INFO-05: favorable but indicative performance; no maximum memory or definitive
+  budgets are established.
+- INFO-06: B2-11 proves coast distance alone does not determine height, but does
+  not prove sufficient interior plains or regional morphological quality.
+
+MINOR-01 from B1 remains resolved with its retained alias regression.
+MINOR-02 is technically addressed by the independent oracle below, pending
+independent audit of this delivery. INFO-02/06 have new quantitative/visual
+evidence, not automatic morphological acceptance. INFO-03/04/05 remain explicit
+selection/validation/measurement boundaries.
+
+## WG-03-B3 evaluation delivery
+
+Base v0.0.74 / 20222c41e74876eb9aeb612394054d42257cf539; delivery v0.0.75.
+Commit: `test(worldgen): evaluate continental elevation base calibration`.
+B3 review, independent audit and formal owner profile selection/acceptance are
+pending. No new productive coefficients are selected, no profiles are frozen,
+WG-03-B remains open, WG-03-C is unauthorized and no branch merge is performed.
+
+### Oracle and preservation contract
+
+The test-only oracle independently reconstructs the offset graph, Dijkstra
+coastal distances and component-area counts. It independently derives both
+ELVBASE1 words and evaluates lattice hashes/octaves/cubic bilinear weights,
+without calling productive noise or composition for expected results. L0, C,
+G and both regional terms are independently reconstructed; actual field samples,
+distances, areas, raw sum and bounded height are checked against those references.
+G uses a different equivalent factorization. Every cell of all 270 evaluations
+is checked, including ocean field samples. Scalar tolerances are 4e-13 for
+fields and 2e-11 for normalized heights, conservatively covering equivalent
+double arithmetic order/center normalization. Complete actual replay additionally
+compares exact double bits. These are numerical tolerances, not morphology criteria.
+
+Thirteen controlled omissions/sign/coefficient/scale mutations and lower/upper
+clamp controls are detected, without editing published productive source.
+Synthetic exact-boundary controls distinguish raw equality from recutting.
+Initial diagnostic tuple typing and a mutation assertion requiring a difference
+strictly above one unit were corrected before the final passing run; the
+mutant comparison now uses the same justified numeric tolerance.
+
+The accepted ForWorldType dispatch and its three coefficient sets are unchanged.
+An internal immutable-profile factory and explicit-profile Create overload route
+all alternatives through the same composition. A read-only raw accessor uses
+that same composition, retaining the immutable Landmass reference and small
+component offsets rather than another N-element raw buffer. Nothing publishes
+partial Elevation. The small new b2-baseline-lock.json holds the 27 accepted B2
+cases/189 field-source digests with commit provenance; this cryptographic
+regression lock is necessary to protect B2, not a frozen alternative or a
+regenerated historical buffer.
+
+### Candidates fixed before held-out evaluation
+
+Coefficients below are InitialLevel; coast amplitude/decay scale; component
+amplitude/sqrt(MapShare) scale; primary frequency/amplitude; secondary
+frequency/amplitude. Frequencies seed the unchanged three-octave sampler.
+
+| Type | Candidate | L0 | C amplitude / scale | G amplitude / scale | Primary frequency / amplitude | Secondary frequency / amplitude |
+| --- | --- | ---: | --- | --- | --- | --- |
+| Pangea | BASELINE | 18 | 3 / 0.035 | 3 / 0.18 | 2 / 18 | 5 / 7 |
+| Pangea | BALANCED | 17 | 2.5 / 0.035 | 2.5 / 0.18 | 2 / 16 | 5 / 5.5 |
+| Pangea | REGIONAL | 17 | 2.75 / 0.035 | 2.5 / 0.18 | 1 / 17 | 4 / 6 |
+| Continents | BASELINE | 17 | 4.5 / 0.03 | 3 / 0.12 | 3 / 17 | 8 / 7 |
+| Continents | BALANCED | 17 | 3.5 / 0.03 | 2.5 / 0.12 | 3 / 15 | 8 / 5 |
+| Continents | REGIONAL | 17 | 4 / 0.03 | 2.5 / 0.12 | 2 / 17 | 6 / 5.5 |
+| Archipelagos | BASELINE | 14 | 6 / 0.02 | 2 / 0.04 | 5 / 15 | 12 / 6 |
+| Archipelagos | BALANCED | 15.5 | 4.5 / 0.02 | 1.5 / 0.04 | 5 / 13 | 12 / 4.5 |
+| Archipelagos | REGIONAL | 15 | 5 / 0.02 | 1.5 / 0.04 | 4 / 15 | 9 / 4.5 |
+
+BALANCED lowers secondary/amplitude effects and slightly relaxes coast/area
+conditioning; Archipelagos also raises its initial level. It tests smoother
+transitions and fewer artificial lower shelves. REGIONAL lowers frequencies
+and secondary amplitude to test wider coherent regions, accepting possible
+loss of regional diversity or low-tail changes. BASELINE is exactly B2.
+No candidate, noise primitive, domain identity or random-word count is changed
+after examining the reserved worlds.
+
+The 27 real training worlds (0,1,-1) run first, yielding 81 evaluations. Only
+then do the 63 reserved worlds (2,42,12345,-42,2026,long.MinValue,long.MaxValue)
+run, yielding 189 evaluations. Mathematical synthetic controls use extreme seeds
+for arithmetic correctness only, not geographic fitting. All three candidates
+reuse the same immutable upstream cohort within each real world.
+
+protocol.json is written before the first evaluation and checked unchanged at
+both checkpoints. This run's protocol SHA-256 is
+EBBA20DEAA369152F7E512321C5CE0D62EC7482EFAB76250869F93CE5888E03A.
+It fixes candidates, seeds, environment and exploratory criteria. No adaptive
+tuning, reserved-set refit, alternate seed substitution or hidden recovery is used.
+
+### Exploratory morphology and comparison rules
+
+Local relief is the exact max-minus-min in a land-path ball with radius
+round(0.02 Rows): 2,3,4 steps. Repeated graph min/max propagation computes this
+in O(radius*edges), verified against independent explicit BFS balls. Range<=2
+marks low local variation. Coastal low-relief uses distance/Rows<=0.02 and
+height<=10; interior low-relief uses distance/Rows>=0.05 and height<=20.
+A preliminary plateau indicator requires height>=25 plus low local variation.
+Relative lower-envelope position is the bottom quarter of a neighborhood with
+range>=2; it is not a drainage-basin or Landforms classifier.
+
+These exploratory conjunctions/criteria were fixed before reserved execution:
+compare fewer clipped cells/connected shelves, neighbor P95, connected low-relief
+extent, interior coverage, component diversity and seam differences, reporting
+tradeoffs rather than automatic winners. Coastal bands are exact coast zero,
+then (0,.01],(.01,.025],(.025,.05],(.05,.1],(.1,.2],(.2,infinity).
+A dome proxy multiplies positive coast-height Pearson r by the ascending
+fraction of nonempty band means; this proxy alone cannot prove or exclude a dome.
+Small components and coasts truncate support, so low relief is not necessarily
+an extensive plain. No geographic sufficiency threshold, meter interpretation,
+visual acceptance or final Landforms classification is invented.
+
+### Actual statistical/morphological comparison
+
+.NET 10.0.13 / Windows 10.0.26300 x64, Intel64 Family 6 Model 154 Stepping 3.
+The full 270 evaluations cover 13,050,000 canonical cell visits and all 90
+upstream worlds. All are technically valid; this does not mean morphologically
+accepted. There are no upper-clipped cells and no exact-boundary uncut cells in
+this real matrix; synthetic controls cover those cases.
+
+The following rows aggregate each type/candidate/split across all three sizes.
+Clip percent is weighted by all terrestrial cells; other displayed values are
+medians across worlds. Interior percentage uses eligible interior-band cells
+as denominator; plateau/flat shares use all land. Full minima/maxima/SD/P01/
+P05/P25/P50/P75/P95/P99, histograms, components, raw extrema, bands, neighbor/seam
+distributions, differences and hashes remain in the reproducible CSVs.
+
+| Type | Candidate | Split (worlds) | Lower clipped / land % | Low relief | Interior indicator | Plateau indicator | Neighbor P95 | Between-component SD | Dome proxy |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pangea | BASELINE | training (9) | 0 / 0.0000% | 72.43% | 44.94% | 5.63% | 0.5087 | 0.994 | 0.000 |
+| Pangea | BALANCED | training (9) | 0 / 0.0000% | 83.50% | 59.43% | 1.42% | 0.4269 | 0.852 | 0.000 |
+| Pangea | REGIONAL | training (9) | 305 / 0.1672% | 93.05% | 75.54% | 0.00% | 0.3717 | 1.385 | 0.058 |
+| Continents | BASELINE | training (9) | 0 / 0.0000% | 41.24% | 27.86% | 1.47% | 0.8408 | 1.277 | 0.179 |
+| Continents | BALANCED | training (9) | 0 / 0.0000% | 57.45% | 38.91% | 0.32% | 0.6642 | 1.084 | 0.167 |
+| Continents | REGIONAL | training (9) | 0 / 0.0000% | 59.09% | 44.95% | 2.21% | 0.6808 | 1.528 | 0.305 |
+| Archipelagos | BASELINE | training (9) | 1464 / 0.9480% | 5.06% | 20.51% | 0.01% | 1.8665 | 2.866 | 0.415 |
+| Archipelagos | BALANCED | training (9) | 9 / 0.0058% | 10.68% | 32.87% | 0.04% | 1.4310 | 2.481 | 0.377 |
+| Archipelagos | REGIONAL | training (9) | 204 / 0.1321% | 11.68% | 50.43% | 0.02% | 1.5027 | 2.520 | 0.344 |
+| Pangea | BASELINE | reserved (21) | 21 / 0.0049% | 70.56% | 54.99% | 1.38% | 0.4796 | 0.952 | 0.064 |
+| Pangea | BALANCED | reserved (21) | 0 / 0.0000% | 83.02% | 70.36% | 0.00% | 0.4018 | 0.811 | 0.064 |
+| Pangea | REGIONAL | reserved (21) | 57 / 0.0133% | 90.13% | 54.81% | 0.36% | 0.3681 | 0.992 | 0.006 |
+| Continents | BASELINE | reserved (21) | 114 / 0.0266% | 36.37% | 25.10% | 3.25% | 0.8347 | 2.036 | 0.113 |
+| Continents | BALANCED | reserved (21) | 0 / 0.0000% | 52.00% | 37.05% | 2.56% | 0.6599 | 1.848 | 0.103 |
+| Continents | REGIONAL | reserved (21) | 204 / 0.0476% | 63.76% | 53.59% | 2.76% | 0.6592 | 1.809 | 0.232 |
+| Archipelagos | BASELINE | reserved (21) | 4920 / 1.3668% | 4.97% | 20.26% | 0.00% | 1.8958 | 2.962 | 0.258 |
+| Archipelagos | BALANCED | reserved (21) | 230 / 0.0639% | 9.96% | 31.54% | 0.00% | 1.4436 | 2.559 | 0.244 |
+| Archipelagos | REGIONAL | reserved (21) | 1381 / 0.3837% | 10.09% | 36.16% | 0.00% | 1.5239 | 2.965 | 0.308 |
+
+No favorable result is substituted for an unfavorable one. In particular,
+REGIONAL Pangea introduces 305 training recuts and retains 57 in reserved cases;
+REGIONAL Continents has 204 reserved recuts versus 114 BASELINE and zero BALANCED.
+Those cases remain in the maps and CSVs.
+
+### The original 1,464 Archipelagos cells
+
+All 1,464 are actual raw<1 recuts, not natural exact raw=1 endpoints. They are
+0.948045% of the nine training worlds' 154,423 terrestrial cells, distributed
+over 71 of 300 component occurrences. Nine complete small components (4–21
+cells each, 76 cells total) are recut entirely. There are 112 connected recut
+regions; the largest contains 111 cells. The minimum raw height is -4.853146.
+Of the recuts, 1,089 are exactly coastal and 375 have positive coastal distance;
+573 also satisfy the exploratory low-relief predicate. Component maximum
+recut count is 158, potentially split among several connected regions.
+
+| Size | Seed | Land cells | Raw min | Lower clipped | Land % | Regions | Largest region | Coast / interior clipped |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Small | 0 | 7372 | -4.853146 | 167 | 2.2653% | 19 | 58 | 135 / 32 |
+| Small | 1 | 7099 | -3.029335 | 160 | 2.2538% | 20 | 37 | 140 / 20 |
+| Small | -1 | 7027 | -0.535237 | 13 | 0.1850% | 5 | 6 | 13 / 0 |
+| Medium | 0 | 15779 | -4.552321 | 181 | 1.1471% | 12 | 71 | 117 / 64 |
+| Medium | 1 | 15990 | -2.956741 | 189 | 1.1820% | 10 | 67 | 153 / 36 |
+| Medium | -1 | 16105 | -0.431724 | 15 | 0.0931% | 2 | 10 | 15 / 0 |
+| Large | 0 | 28687 | -2.967713 | 183 | 0.6379% | 15 | 38 | 136 / 47 |
+| Large | 1 | 28246 | -3.262124 | 542 | 1.9189% | 24 | 111 | 366 / 176 |
+| Large | -1 | 28118 | 0.506544 | 14 | 0.0498% | 5 | 5 | 14 / 0 |
+
+The mechanism is the low tail of L0+C+G+R, often amplified by negative coast
+reduction and small-component conditioning, then mapped by clamping to a common
+height 1. It can create connected flat shelves or fully flat tiny islands
+without changing any Landmass geometry. It is not a Landmass/tectonic data defect.
+BALANCED reduces the training count to 9 and REGIONAL to 204, but reserved
+counts are respectively 230 and 1,381 versus BASELINE 4,920. BALANCED's largest
+reserved recut region still has 103 cells; its raw minimum is -1.920824.
+Residual artificial shelves are therefore still visible and must not be
+declared eliminated or hidden by postprocessing.
+
+### Recommendations without productive selection
+
+- Pangea: review BALANCED first if broader low interior regions and reduced
+  local variation are preferred. Reserved interior indicator median rises from
+  54.99% to 70.36%, while neighbor P95 drops 0.4796 to 0.4018 and no clipping
+  remains in this matrix. Tradeoff: the fixed high/flat plateau indicator median
+  drops from 1.38% to zero; this is not proof that every plausible mesa is absent.
+  REGIONAL improves training interior coverage but not reserved coverage, adds
+  recuts and reduces high-region variety. No systematic distance-only dome is
+  imposed; occasional positive gradients and broad mounds still require visual review.
+- Continents: BALANCED is the conservative technical review preference (no
+  clipping, smoother tails, more interior low-relief coverage); retain REGIONAL
+  as a visual alternative when larger coherent provinces are prioritized. Its
+  reserved interior indicator is 53.59% versus 37.05% BALANCED, but it introduces
+  more clipping and does not preserve the training diversity advantage on holdout.
+- Archipelagos: review BALANCED first for the largest reduction in artificial
+  shelves and neighbor tails, with larger low-relief support. It raises typical
+  base levels and reduces between-component contrast; coastal low/plain coverage
+  does not improve uniformly. REGIONAL retains more component contrast and
+  increases interior continuity, but leaves substantially more saturation.
+  Neither is a claim of physically realistic islands or final owner selection.
+
+These preferences do not change ForWorldType, freeze parameters or authorize C.
+Some plateau/coastal indicators remain sparse and seed-dependent. Absolute
+morphological sufficiency and the desired visual balance remain owner decisions,
+not conclusions inferred solely from correlations or counts.
+
+### Executed validation and limits
+
+| ID | Mapping / actual result |
+| --- | --- |
+| B3-01 | Independent graph/areas/domain/noise/full composition oracle, PASS. |
+| B3-02 | Controlled omissions, signs, coefficients/scales and clamp mutations, PASS. |
+| B3-03 | B2 lock metadata, productive-profile identity, and matrix comparison of 189 exact digests, PASS. |
+| B3-04 | Experimental validity, immutability, mismatched/null profile rejection, PASS. |
+| B3-05 | Alternative-order/domain isolation and independently reconstructed ELVBASE1 words, PASS. |
+| B3-06 | 270/270 evaluations from 90 real immutable cohorts; 81 training before 189 reserved, PASS. |
+| B3-07 | Full base/field bitwise replay in every evaluation, PASS. |
+| B3-08 | Finite bounded heights and unchanged geography in every evaluation, PASS. |
+| B3-09 | Strict clipping versus exact endpoints and seam-connected saturation controls, PASS. |
+| B3-10 | Independent local graph balls, known region connectivity and hand-computed statistics, PASS. |
+| B3-11 | All experimental fields preserve periodic X/open Y, PASS. |
+| B3-12 | Resolution-independent field samples and relative radii 2/3/4, PASS. |
+| B3-13 | Prior publication reference identities and complete digests preserved across alternatives, PASS. |
+| B3-14 | Actual Elevation executor still rejects without partial publication, PASS. |
+| B3-15 | Permanent regressions and Debug/Release builds, with the Laboratory rerun qualification below. |
+
+- Full Elevation run: 48/48 groups PASS, including all A/B1/B2 checks and the
+  B3 matrix. The controls-only command separately passes 9/9, without claiming
+  to execute the full matrix.
+- Grid V01-V06 PASS (2,320,000 independent BFS comparisons); Tectonics 38/38;
+  menu 16/16. No frozen reference export or regeneration.
+- Laboratory initially reports 34/35 during concurrent validation: the combined
+  zero-allocation/bounded-camera-origin assertion in LaboratoryWrappingChecks
+  failed once, without identifying which condition or a cause. After other
+  suites completed, the same unmodified command passes 35/35, reporting zero
+  allocated bytes for 100,000 turns at each size. The initial failure is retained
+  as an unexplained transient validation limitation; no camera/test fix is made.
+- Mantle verifier in new empty destination
+  output/elevation-b3/mantle-audit-c4cfbbe959964a0da84dae5ac1c80de8:
+  15/15 complete buffers, 60/60 bindings, 2,900,000 float words and 29 source
+  fingerprints PASS. This is a developer execution, not a new independent verdict.
+- Nine-project solution Debug and Release builds PASS with zero warnings/errors;
+  Game ProductVersion matches root v0.0.75 in both configurations.
+- Of 196 captured prior source/project/JSON/binary/CSV hashes, 191 are unchanged.
+  Only the authorized Elevation profile/base access and three affected test
+  helper/entry/project files differ. CORE/Grid/Tectonics/Landmass/Game, historical
+  fixtures and productive profile coefficient/selection lines are unchanged.
+- All 27 BASELINE base-map PNG byte hashes also match the retained B2 images;
+  no accepted B2 diagnostic image is rewritten.
+- Data audit verifies 4,035 component records, 10,800 histogram rows, component
+  saturation sums/weighted means and 270 world records. A Node DOM-stub audit
+  exercises 360 gallery selector combinations and all 1,080 image references;
+  all PNGs independently decode at expected sizes. This is not a browser/GPU
+  rendering test. Developer image inspection remains distinct from owner acceptance.
+- All 26 Markdown documents' relative links/anchors resolve; git diff --check
+  and targeted C# whitespace verification pass. No new package/project is added.
+
+Indicative Create timings range Small 3.5463–14.3878 ms, Medium 8.2995–29.0842 ms,
+Large 14.4756–56.3261 ms; allocated bytes range 274,176–277,552,
+609,728–622,376 and 1,080,296–1,102,816 respectively. Measurements include
+geometry/base creation only, exclude oracle/replay/metrics/rendering and run
+under variable concurrent load. They are not speedup claims, memory maxima or
+definitive budgets; no cross-platform bit-equivalence claim is made.
+
+### Reproducible evidence and stop
+
+Ignored output/elevation-b3 contains one selectable gallery, 1,080 fixed-scale
+PNG maps, coefficients/protocol, world/component/band/histogram/summary CSVs and
+logs. Difference display clamps colors outside +/-10 and local relief outside
+[0,10]; true numeric values remain in CSV. The optional local verify-gallery.cjs
+audits exported data and selector logic using installed Node, adding no project
+dependency. Existing B1/B2 evidence is untouched.
+
+Use the module guide's --continental-calibration command; default no-argument
+Elevation execution also runs the complete 48-group suite without exporting
+images. The new 27-case lock is the only added fixture, justified solely to
+protect accepted B2. Experimental artifacts remain temporary until authorized
+cleanup; no extra roadmap or final Landforms classification is introduced.
+
+Stop after publication for architectural review, independent audit and formal
+owner selection. B3/B are not formally accepted; no new defaults, WG-03-C or
+merge is authorized by this evaluation.

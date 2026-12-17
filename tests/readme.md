@@ -8,7 +8,7 @@ Release, not dotnet test. A failed assertion returns a nonzero exit code.
 | --- | --- |
 | [Menu](#menu-permanent-coverage) | Sixteen linked production interaction/layout checks, no OpenTK. |
 | [Laboratory](#laboratory-permanent-coverage) | Configuration, routing, manual stage execution, view/selection/camera logic; no GPU. |
-| [Elevation](../engine/worldgen/layers/elevation/readme.md) | 38 executable A/B1/B2 groups: immutable contracts, geometry, regional base/profiles, actual upstream matrices, domains, lifecycle and optional CPU diagnostics; no complete Elevation publication. |
+| [Elevation](../engine/worldgen/layers/elevation/readme.md) | 48 executable A/B1/B2/B3 groups: contracts, independent geometry/noise/composition oracle, 270 shared-engine calibration evaluations, domains/lifecycle and optional CPU diagnostics; no complete Elevation publication. |
 | [Grid](../engine/worldgen/layers/grid/readme.md) | Geometry, immutable API, CORE integration, independent BFS and performance. |
 | [Tectonics](worldgen/tectonics/readme.md) | R/M/Influence/Mantle, complete references, malformed data and atomic integration. |
 | [Independent Mantle auditor](worldgen/tectonics/audit/readme.md) | Framework-only complete binary verification and transport. |

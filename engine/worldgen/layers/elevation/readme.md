@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
-**Status:** WG-03-00/A/B1 formally accepted; WG-03-B2 regional base delivered
-for review. Complete production Elevation remains unavailable.
-**Branch:** world-elevation. **Delivery:** v0.0.74.
-**Base:** v0.0.73 / fb6473ca8f3ab3723eaeedd02f5ed97206f073f6.
+**Status:** WG-03-00/A/B1/B2 formally accepted; B3 calibration evaluation delivered
+for review and owner profile selection. Complete production Elevation remains unavailable.
+**Branch:** world-elevation. **Delivery:** v0.0.75.
+**Base:** v0.0.74 / 20222c41e74876eb9aeb612394054d42257cf539.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -23,7 +23,7 @@ are provisional for B3 evaluation; no geographic profile is frozen.
 | ElevationProfile.cs | Immutable provisional coefficients for the three implemented WorldTypes. |
 | generation/ContinentalBase.cs | Shared private regional base; reuses geometry and pure periodic noise, drawing only from ELVBASE1. |
 | game/laboratory/ElevationVisualGeometry.cs | Fixed-scale colors and selected-cell text from validated immutable data; not registered in the live selector. |
-| tests/worldgen/elevation/ | Headless production-contract tests; synthetic heights and fault executors are test-only. |
+| tests/worldgen/elevation/ | Headless contracts, independent composition oracle, calibration profiles/metrics/reports; synthetic heights and faults are test-only. |
 
 Continental Base, Tectonic Relief, Mantle Adjustment and Terrain Detail are private
 contributions, not additional CORE stages. Empty future classes are not created.
@@ -163,8 +163,8 @@ dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation
 ```
 
 [Roadmap and review gates](roadmap.md) distinguish implementation, architecture
-review, independent audit and formal acceptance. B1 is accepted; B2 alone is
-authorized for this delivery. B3 and later stages require explicit authorization.
+review, independent audit and formal acceptance. B2 is accepted; B3 evaluation
+does not authorize selecting productive coefficients, WG-03-C or branch merging.
 
 ## Continental geometry: WG-03-B1
 
@@ -335,8 +335,8 @@ Runtime is O(N + E) with fixed six-octave regional sampling per land cell and
 O(N) memory. The N doubles plus N integer distances alone occupy 12N bytes;
 summaries/histograms add small retained storage and BFS scratch adds allocations.
 
-The existing check project retains all A/B1 groups and adds B2-01 through B2-12
-and a shared B2-13/14 real matrix group: 38 executable groups total. B2-01
+The B2 delivery retained all A/B1 groups and added B2-01 through B2-12
+and a shared B2-13/14 real matrix group: 38 executable groups at that delivery. B2-01
 retains/mutates the constructor's original histogram array; B2-03 checks the
 exact first two domain words against the unchanged noise primitive. Controlled
 cases verify seam values/derivatives, open poles, exact replay, source ownership,
@@ -371,3 +371,116 @@ replay are excluded from the timed Create interval, which includes geometry.
 Warm-up/timing and memory limits remain ARCH-04's informative observation;
 they are not peak memory or definitive performance budgets. See the roadmap
 for actual measurements, saturation and observations awaiting B3 evaluation.
+
+## B3 independent validation and unselected calibration
+
+The three existing ForWorldType profiles remain byte-for-byte unchanged in
+selection and coefficients. One internal CreateExperimental profile factory and
+an explicit-profile ContinentalBase.Create overload evaluate test-only candidates
+through the same generation path. Normal Create still selects ForWorldType.
+GetRawBaseHeight recomputes the same composition used before clamping; it retains
+the immutable Landmass reference and small component offsets, avoiding an extra
+world-sized raw array. It cannot publish a candidate or change context state.
+
+### Independent composition oracle: MINOR-02
+
+ContinentalBaseOracle does not call productive composition, noise sampling,
+geometry calculation or seed generation for expected values. An explicit
+odd-column offset graph and priority-queue Dijkstra independently reconstruct
+coasts/distances, and a direct scan counts canonical component areas. The oracle
+reconstructs the two ELVBASE1 words from the documented CORE arithmetic, then
+evaluates lattice hashes, three octaves and cubic interpolation using explicit
+four-corner bilinear weights instead of the productive nested Lerps. Analytical
+centers are separately derived from the actual period/height.
+
+It checks L0, the negative exponential coastal term, area conditioning factored
+as amplitude*(sqrt(area/map)-scale)/(sqrt(area/map)+scale), both regional terms,
+raw total and manually bounded final height. Absolute tolerances are 4e-13 per
+field and 2e-11 normalized height units, allowing conservative double rounding
+from different equivalent factorizations and coordinate arithmetic. They are
+far below any morphological interval, not geological acceptance thresholds.
+Actual replay additionally compares complete double bits without tolerance.
+
+Controlled mutations omit or reverse terms, alter coefficients/scales and remove
+or widen clamping. All 13 term/sign/coefficient/scale controls and lower/upper
+clamp controls are detected without editing production source. Synthetic exact
+endpoints distinguish raw equality from actual clipping. Extreme signed seeds,
+singletons, seams, open poles and invalid profiles are checked separately.
+MINOR-01's constructor alias regression remains unchanged and passing.
+
+### Experimental design and metrics
+
+ContinentalBaseCalibrationProfiles fixes BASELINE/BALANCED/REGIONAL before the
+real evaluation. BASELINE is the accepted productive profile. BALANCED reduces
+secondary variation and coastal reduction, and raises Archipelagos' initial
+level to reduce artificial lower shelves. REGIONAL reduces initial frequencies
+and secondary amplitude to explore wider connected regional structure. Exact
+values, rationales and actual comparisons are recorded in the roadmap and
+output protocol; these are not new productive defaults or frozen profiles.
+
+Evaluate the 27 training worlds (seeds 0,1,-1) first; reserve the remaining
+63 worlds (2,42,12345,-42,2026,long.MinValue,long.MaxValue). Each world supplies one
+immutable Grid/Tectonics/Landmass cohort reused by all three alternatives: 90
+worlds and 270 evaluations. No held-out coefficient adjustment occurs. Synthetic
+arithmetic tests use extreme seeds for correctness only, not geographic tuning.
+protocol.json records candidates, criteria and environment before the first
+evaluation and is checked unchanged at checkpoints.
+
+The small b2-baseline-lock.json fixture preserves seven complete field/source
+digests for each of B2's 27 cases, with its accepted commit provenance. It is a
+cryptographic regression lock explicitly needed to preserve B2, not a frozen
+experimental profile or regenerated historical buffer. The project copies it
+to its output directory; no dependency on an old local output folder exists.
+
+Saturation uses productive raw values, verified against the oracle: raw<1,
+raw>40, and raw==1/40 without clipping are distinct. Report counts, percentages,
+components, connected regions/largest region, and exact coastline versus
+positive-distance interior occurrences. Actual height remains positive/zero
+according to Landmass; negative raw diagnostics are not published bathymetry.
+
+Local relief is max-minus-min within a terrestrial path ball of radius
+round(0.02*Rows), respectively 2/3/4 steps. Repeated graph min/max propagation is
+exact for this ball in O(radius*edges), checked against independent BFS balls.
+Low-relief range<=2 is combined with distance and/or height to form exploratory
+coastal/interior/plain/high/plateau indicators; no height-only classification is
+treated as Landforms. The lower quarter of a local envelope measures relative
+low position, not a drainage basin. Connected low-relief regions describe extent.
+Coasts, polar boundaries and small components truncate neighborhood support;
+small-island flatness can reflect limited support as well as clamping.
+
+The protocol fixes these indicators before held-out evaluation. In particular,
+coastal low-relief uses relative distance<=0.02 and height<=10; interior low-relief
+uses relative distance>=0.05 and height<=20; preliminary plateau uses height>=25 and local
+range<=2. Comparisons prefer reduced saturation/slope tails while reporting
+tradeoffs in interior coverage, component diversity and regional continuity.
+A positive coastal-correlation/ascending-band proxy is descriptive and cannot
+alone prove or exclude a continental dome. No definitive geographic thresholds,
+physical distances, automated aesthetic approval or new Landforms are introduced.
+
+### Reproduction and diagnostic interpretation
+
+```powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --calibration-controls
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --continental-calibration .\output\elevation-b3
+Start-Process .\output\elevation-b3\index.html
+```
+
+The first command runs only nine B3 controls and explicitly skips earlier suites
+and the matrix. The full command retains all previous checks and runs 48 groups,
+including 270 evaluations. Default no-argument execution also runs that complete
+check set without exporting diagnostics. B3-15 is the separate regression/build
+command set in tests/readme.md, with a new empty Mantle report destination.
+
+One standalone gallery filters type, size, exact seed string and alternative
+(or all three side by side). Its 1,080 CPU PNG maps share actual Grid geometry:
+base [1,40], difference [-10,10], categorical saturation, and local relief [0,10].
+Difference/relief colors saturate outside these fixed display ranges; CSV retains
+the true values. No observed world extrema control a palette. Reports include
+world/component CSVs, unit height histograms, relative distance bands, neighbor/
+seam distributions, P01/P05/P25/P50/P75/P95/P99, raw extrema, morphology indicators,
+training/reserved summaries, coefficients and hashes. These ignored outputs are
+temporary diagnostics, not final publications, fixtures or native GPU captures.
+
+See the roadmap for actual results, the 1,464-cell investigation, recommendations
+and limitations. Productive coefficients, final profile selection, acceptance
+of B3/B and WG-03-C all remain subject to separate owner decisions.
