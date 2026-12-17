@@ -1,5 +1,5 @@
-// Maps private Engine diagnostics onto fixed Laboratory scales and the existing grouped fill mesh.
-// Holds no generation rules or CORE publications; colors never normalize against a world's extrema.
+// Presents the selected Continental Base through the existing Laboratory mesh and fixed scale.
+// Retains historical palette helpers for regression only; the live selector exposes the base view alone.
 using System.Numerics;
 using Evolve.Engine.WorldGeneration.Layers.Elevation;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
@@ -10,6 +10,8 @@ internal enum ContinentalBaseView { Base, CoastalDistance, Primary, Secondary, C
 
 internal static class ContinentalBaseDisplay
 {
+    public static Vector3 BaseColor(double height) => Vector3.Lerp(new(.18f,.5f,.25f), new(.95f,.88f,.65f),
+        (float)Math.Clamp((height - 1) / 39, 0, 1));
     public static string Name(ContinentalBaseView view) => view switch
     {
         ContinentalBaseView.Base => "CONTINENTAL BASE",
@@ -33,6 +35,7 @@ internal static class ContinentalBaseDisplay
     public static Vector3 Color(ContinentalBaseSample sample, ContinentalBaseView view)
     {
         if (!sample.IsLand) return LandmassVisualGeometry.Ocean;
+        if (view == ContinentalBaseView.Base) return BaseColor(sample.Final);
         if (view == ContinentalBaseView.Clamping) return sample.ClampCategory switch
         {
             -2 => new(.95f,.15f,.12f), 2 => new(.9f,.15f,.85f),
@@ -71,5 +74,5 @@ internal static class ContinentalBaseDisplay
     }
 
     public static string Describe(ContinentalBaseSample s) => FormattableString.Invariant(
-        $"CELLID: {s.CellId}\nLANDMASSID: {s.LandmassId}\nCOAST: {s.CoastalDistance} ({s.RelativeCoastalDistance:G9})\nPRIMARY: {s.Primary:G17}\nSECONDARY: {s.Secondary:G17}\nL0: {s.Initial:G17}\nC: {s.Coastal:G17}\nG: {s.Component:G17}\nR: {s.Regional:G17}\nPRECLAMP: {s.Raw:G17}\nFINAL: {s.Final:G17}\nDELTA BASELINE: {s.Difference:G17}");
+        $"CELLID: {s.CellId}\nLANDMASSID: {s.LandmassId}\nCOAST: {s.CoastalDistance} ({s.RelativeCoastalDistance:G9})\nPRIMARY: {s.Primary:G17}\nSECONDARY: {s.Secondary:G17}\nL0: {s.Initial:G17}\nC: {s.Coastal:G17}\nG: {s.Component:G17}\nR: {s.Regional:G17}\nPRECLAMP: {s.Raw:G17}\nFINAL: {s.Final:G17}");
 }

@@ -61,19 +61,13 @@ internal static class LaboratoryPresentation
             Card(renderer, new(view.X + 8, view.Y + 8, Math.Min(440 * layout.Scale, view.Width - 16), 75 * layout.Scale));
             Lines(renderer, session.BaseLegend,
                 new(view.X + 12, view.Y + 12, view.Width - 24, 68 * layout.Scale), layout.Scale);
-            // The swatches use the same fixed transform as map cells, never the current world's extrema.
-            int steps = session.BaseView == ContinentalBaseView.Clamping ? 5 : 32;
+            // The selected productive base keeps its fixed 1-40 scale, independent of world extrema.
             double barWidth = Math.Min(420 * layout.Scale, view.Width - 32);
-            for (int index = 0; index < steps; index++)
+            for (int index = 0; index < 32; index++)
             {
-                double t = index / (double)(steps - 1);
-                var sample = new Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseSample(
-                    0, 1, 0, .5 * t, 2 * t - 1, 2 * t - 1, 0, 0, 0, 0,
-                    session.BaseView == ContinentalBaseView.Clamping ? index switch { 0 => 0, 1 => 1, 2 => 20, 3 => 40, _ => 41 } : 20,
-                    1 + 39 * t, -10 + 20 * t);
-                var color = ContinentalBaseDisplay.Color(sample, session.BaseView);
-                renderer.Rectangle((float)(view.X + 16 + index * barWidth / steps), (float)(view.Y + 65 * layout.Scale),
-                    (float)(barWidth / steps + .25), (float)(8 * layout.Scale), new(color.X, color.Y, color.Z, 1));
+                var color = ContinentalBaseDisplay.BaseColor(1 + 39 * index / 31d);
+                renderer.Rectangle((float)(view.X + 16 + index * barWidth / 32), (float)(view.Y + 65 * layout.Scale),
+                    (float)(barWidth / 32 + .25), (float)(8 * layout.Scale), new(color.X, color.Y, color.Z, 1));
             }
         }
         renderer.Rectangle(0, 0, (float)layout.SidebarWidth, height, MainMenuStyle.Background);
@@ -110,12 +104,10 @@ internal static class LaboratoryPresentation
         Label(renderer, "TAMANO", layout.Card(90, 10), layout.Scale);
         Label(renderer, "SEMILLA", layout.Card(140, 10), layout.Scale);
         Label(renderer, "VISTA", layout.Card(190, 10), layout.Scale);
-        Label(renderer, "CONTINENTAL BASE - EXPERIMENTAL", layout.Card(layout.ProfileY, 14), layout.Scale);
         foreach (var action in LaboratoryLayout.Controls.Where(action => action != LaboratoryAction.Back))
         {
             string label = action switch
             {
-                LaboratoryAction.BaseProfile => session.BaseVariantName,
                 LaboratoryAction.Size => session.Size.ToString(),
                 LaboratoryAction.WorldType => session.WorldType.ToString(),
                 LaboratoryAction.Seed => session.SeedText + (ui.EditingSeed ? "_" : ""),
@@ -125,10 +117,9 @@ internal static class LaboratoryPresentation
                 LaboratoryAction.Create => "CREAR SESION",
                 _ => "CONFIGURACION"
             };
-            Card(renderer, layout.Control(action), action == LaboratoryAction.Seed && ui.EditingSeed,
-                action != LaboratoryAction.BaseProfile || session.Landmass is not null);
+            Card(renderer, layout.Control(action), action == LaboratoryAction.Seed && ui.EditingSeed);
             Label(renderer, label, layout.Control(action), Math.Min(2, layout.Scale));
-            if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.BaseProfile)
+            if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
             {
                 var field = layout.Control(action);
                 for (int row = 0; row < 3; row++)
@@ -178,7 +169,6 @@ internal static class LaboratoryPresentation
         {
             string[] options = popup switch
             {
-                LaboratoryAction.BaseProfile => ["BASELINE", "BALANCED", "REGIONAL"],
                 LaboratoryAction.Size => Enum.GetNames<MapSize>(),
                 LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
                 _ => Enumerable.Range(0, LaboratorySession.ViewOptionCount).Select(LaboratorySession.ViewOptionName).ToArray()
@@ -188,8 +178,7 @@ internal static class LaboratoryPresentation
                 var bounds = layout.DropdownOption(popup, index, options.Length, ui.FirstOption);
                 Card(renderer, bounds, ui.HighlightedOption == index);
                 Label(renderer, options[index], bounds, layout.Scale,
-                    popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ||
-                    popup == LaboratoryAction.BaseProfile && session.Landmass is null ? MainMenuStyle.VersionText : MainMenuStyle.Text);
+                    popup == LaboratoryAction.View && !session.CanSelectViewOption(index) ? MainMenuStyle.VersionText : MainMenuStyle.Text);
             }
         }
     }

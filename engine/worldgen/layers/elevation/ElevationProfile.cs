@@ -1,5 +1,5 @@
-// Centralizes provisional B2 coefficients for the shared regional Continental Base algorithm.
-// Immutable world-type profiles are not frozen terrain policy or limits on future tectonic contributions.
+// Centralizes the owner-selected BALANCED coefficients for the shared Continental Base algorithm.
+// Immutable world-type profiles retain the provisional base scale, independently of future relief contributions.
 using Evolve.Definitions.WorldGeneration;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation;
@@ -19,9 +19,9 @@ internal sealed class ElevationProfile
     public double PrimaryAmplitude { get; }
     public double SecondaryAmplitude { get; }
 
-    private static readonly ElevationProfile Pangea = new(WorldType.Pangea, 18, 3, .035, 3, .18, 2, 5, 18, 7);
-    private static readonly ElevationProfile Continents = new(WorldType.Continents, 17, 4.5, .030, 3, .12, 3, 8, 17, 7);
-    private static readonly ElevationProfile Archipelagos = new(WorldType.Archipelagos, 14, 6, .020, 2, .04, 5, 12, 15, 6);
+    private static readonly ElevationProfile Pangea = new(WorldType.Pangea, 17, 2.5, .035, 2.5, .18, 2, 5, 16, 5.5);
+    private static readonly ElevationProfile Continents = new(WorldType.Continents, 17, 3.5, .030, 2.5, .12, 3, 8, 15, 5);
+    private static readonly ElevationProfile Archipelagos = new(WorldType.Archipelagos, 15.5, 4.5, .020, 1.5, .04, 5, 12, 13, 4.5);
 
     // Frequencies count horizontal cycles; coast scale is measured in Grid.Rows and component scale in sqrt(map share).
     // Height coefficients are provisional normalized units; all profiles share the same base interval.

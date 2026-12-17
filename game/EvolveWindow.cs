@@ -6,7 +6,6 @@ using OpenTK.Mathematics;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
-using Evolve.Engine.WorldGeneration.Layers.Grid;
 
 namespace Evolve.Game;
 
@@ -17,13 +16,13 @@ internal sealed class EvolveWindow : GameWindow
     private PixelMenuRenderer? renderer;
     private bool pointerInside;
     private readonly LaboratorySession laboratory = new();
-    private readonly GridCamera gridCamera = new();
+    private readonly LaboratoryViewport laboratoryViewport = new();
+    private GridCamera MapCamera => laboratoryViewport.Camera;
     private HexGridRenderer? gridRenderer;
     private readonly LaboratoryUiState laboratoryUi = new();
     private bool panning, selectingCell;
     private LaboratoryHit? laboratoryPress;
     private (double X, double Y) previousPointer;
-    private HexGridData? cameraGrid;
 
     // Configure the native window and graphics context required by the minimal UI.
     public EvolveWindow()
@@ -81,7 +80,7 @@ internal sealed class EvolveWindow : GameWindow
             {
                 var layout = CurrentLaboratoryLayout();
                 gridRenderer?.Synchronize(laboratory);
-                gridRenderer?.Draw(renderer, gridCamera, FramebufferSize.X, FramebufferSize.Y, laboratory);
+                gridRenderer?.Draw(renderer, MapCamera, FramebufferSize.X, FramebufferSize.Y, laboratory);
                 LaboratoryPresentation.Draw(renderer, laboratory, layout, FramebufferSize.X, FramebufferSize.Y, laboratoryUi);
             }
             else
@@ -117,7 +116,7 @@ internal sealed class EvolveWindow : GameWindow
         if (laboratory.IsOpen)
         {
             var point = FramePointer();
-            if (panning) gridCamera.Pan(point.X - previousPointer.X, point.Y - previousPointer.Y);
+            if (panning) MapCamera.Pan(point.X - previousPointer.X, point.Y - previousPointer.Y);
             previousPointer = point;
             var hover = laboratoryUi.HitTest(CurrentLaboratoryLayout(), point.X, point.Y);
             if (hover is { Action: LaboratoryAction.Option } option) laboratoryUi.HoverOption(option.Index);
@@ -182,7 +181,7 @@ internal sealed class EvolveWindow : GameWindow
                 ActivateLaboratory(action);
             else if (selectingCell && layout.Viewport.Contains(point.X, point.Y) && laboratory.Grid is { } grid)
             {
-                var world = gridCamera.ToWorld(point.X, point.Y);
+                var world = MapCamera.ToWorld(point.X, point.Y);
                 laboratory.Select(GridVisualGeometry.Pick(grid, world.X, world.Y));
             }
             laboratoryPress = null;
@@ -224,13 +223,13 @@ internal sealed class EvolveWindow : GameWindow
                 if (args.Key == Keys.T) laboratory.CycleWorldType();
                 if (args.Key == Keys.N) laboratory.CreateSession();
                 if (args.Key == Keys.G) laboratory.RunNextStage();
-                if (args.Key == Keys.F) gridCamera.Fit();
+                if (args.Key == Keys.F) MapCamera.Fit();
                 if (args.Key == Keys.B) laboratory.ToggleBoundaries();
                 if (args.Key == Keys.V) laboratory.ToggleMotion();
-                if (args.Key == Keys.Left) gridCamera.Pan(40, 0);
-                if (args.Key == Keys.Right) gridCamera.Pan(-40, 0);
-                if (args.Key == Keys.Up) gridCamera.Pan(0, 40);
-                if (args.Key == Keys.Down) gridCamera.Pan(0, -40);
+                if (args.Key == Keys.Left) MapCamera.Pan(40, 0);
+                if (args.Key == Keys.Right) MapCamera.Pan(-40, 0);
+                if (args.Key == Keys.Up) MapCamera.Pan(0, 40);
+                if (args.Key == Keys.Down) MapCamera.Pan(0, -40);
             }
             return;
         }
@@ -318,20 +317,9 @@ internal sealed class EvolveWindow : GameWindow
 
     private LaboratoryLayout CurrentLaboratoryLayout()
     {
-        laboratory.RefreshPublishedData();
         double scale = ClientSize.X > 0 && ClientSize.Y > 0
             ? Math.Min(FramebufferSize.X / (double)ClientSize.X, FramebufferSize.Y / (double)ClientSize.Y) : 1;
-        var layout = new LaboratoryLayout(FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale,
-            laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Tectonics,
-            laboratory.ShowingContinentalBase || laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Landmasses, laboratory.Landmass is not null);
-        gridCamera.SetViewport(layout.Viewport);
-        if (!ReferenceEquals(cameraGrid, laboratory.Grid))
-        {
-            cameraGrid = laboratory.Grid;
-            if (cameraGrid is not null)
-                gridCamera.SetBounds(GridVisualGeometry.Bounds(cameraGrid), GridVisualGeometry.PeriodWidth(cameraGrid));
-        }
-        return layout;
+        return laboratoryViewport.Synchronize(laboratory, FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale);
     }
 
     // All Laboratory interaction uses the same physical coordinates as rendering, including high DPI.
@@ -347,11 +335,10 @@ internal sealed class EvolveWindow : GameWindow
             if (popup == LaboratoryAction.Size) laboratory.SetSize(Enum.GetValues<Evolve.Definitions.WorldGeneration.MapSize>()[hit.Index]);
             if (popup == LaboratoryAction.WorldType) laboratory.SetWorldType(Enum.GetValues<Evolve.Definitions.WorldGeneration.WorldType>()[hit.Index]);
             if (popup == LaboratoryAction.View) laboratory.SelectViewOption(hit.Index);
-            if (popup == LaboratoryAction.BaseProfile) laboratory.SelectBaseVariant((Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseVariant)hit.Index);
             laboratoryUi.CloseTransient();
             return;
         }
-        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.BaseProfile)
+        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
         {
             laboratoryUi.Toggle(action);
             return;
@@ -361,7 +348,7 @@ internal sealed class EvolveWindow : GameWindow
         switch (action)
         {
             case LaboratoryAction.Randomize: laboratory.RandomizeSeed(); break;
-            case LaboratoryAction.Fit: gridCamera.Fit(); break;
+            case LaboratoryAction.Fit: MapCamera.Fit(); break;
             case LaboratoryAction.Create: laboratory.CreateSession(); break;
             case LaboratoryAction.Configure: laboratory.ClearSession(); laboratoryUi.Reset(); break;
             case LaboratoryAction.Back: ReturnToMenu(); break;
@@ -406,6 +393,6 @@ internal sealed class EvolveWindow : GameWindow
             laboratoryPress = null;
         }
         else if (layout.Viewport.Contains(point.X, point.Y))
-            gridCamera.Zoom(args.OffsetY, point.X, point.Y);
+            MapCamera.Zoom(args.OffsetY, point.X, point.Y);
     }
 }

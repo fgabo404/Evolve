@@ -26,42 +26,20 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 6;
+    public const int ViewOptionCount = DiagnosticOptionStart + 1;
     public ContinentalBaseDiagnostics? ContinentalBase { get; private set; }
-    public ContinentalBaseVariant BaseVariant { get; private set; }
-    public ContinentalBaseView BaseView { get; private set; }
     public bool ShowingContinentalBase { get; private set; }
     private ContinentalBaseDiagnostics? describedBase;
     private int? describedBaseCell;
     private string baseSelectionText = "";
-    private ContinentalBaseVariant? legendVariant;
-    private ContinentalBaseView? legendView;
-    private string baseLegend = "";
-    public string BaseLegend
-    {
-        get
-        {
-            if (legendVariant != BaseVariant || legendView != BaseView)
-            {
-                baseLegend = "EXPERIMENTAL: " + BaseVariantName + "\n" + ContinentalBaseDisplay.Legend(BaseView);
-                legendVariant = BaseVariant; legendView = BaseView;
-            }
-            return baseLegend;
-        }
-    }
-    public string BaseVariantName => BaseVariant switch
-    {
-        ContinentalBaseVariant.Baseline => "BASELINE",
-        ContinentalBaseVariant.Balanced => "BALANCED",
-        _ => "REGIONAL"
-    };
+    public string BaseLegend => "CONTINENTAL BASE: BALANCED\nBASE: 1 - 40 | AZUL: OCEANO";
     public static string ViewOptionName(int option) => option >= DiagnosticOptionStart
-        ? ContinentalBaseDisplay.Name((ContinentalBaseView)(option - DiagnosticOptionStart)) : option < TectonicDisplay.OptionCount
+        ? ContinentalBaseDisplay.Name(ContinentalBaseView.Base) : option < TectonicDisplay.OptionCount
         ? TectonicDisplay.OptionName(option) : LandmassVisualGeometry.Name((LandmassView)(option - TectonicDisplay.OptionCount));
     public TectonicView TectonicView { get; private set; } = TectonicView.Plates;
     private LayerData? tectonicPublication;
     private LayerData? gridPublication;
-    public string ViewName => ShowingContinentalBase ? ContinentalBaseDisplay.Name(BaseView) : SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
+    public string ViewName => ShowingContinentalBase ? ContinentalBaseDisplay.Name(ContinentalBaseView.Base) : SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
         SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
     public bool ShowBoundaries { get; private set; } = true;
     public bool ShowMotion { get; private set; } = true;
@@ -210,7 +188,6 @@ internal sealed class LaboratorySession
         if (option >= DiagnosticOptionStart && option < ViewOptionCount && CanSelectViewOption(option))
         {
             EnsureContinentalBase();
-            BaseView = (ContinentalBaseView)(option - DiagnosticOptionStart);
             ShowingContinentalBase = true;
             return true;
         }
@@ -268,28 +245,10 @@ internal sealed class LaboratorySession
         return Landmass is not null;
     }
 
-    // Profile selection changes only private diagnostics, preserving the request and all upstream identities.
-    public bool SelectBaseVariant(ContinentalBaseVariant variant)
-    {
-        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
-        RefreshPublishedData();
-        if (Landmass is null || Context is null || Grid is null) return false;
-        if (ContinentalBase is null || BaseVariant != variant)
-        {
-            var candidate = ContinentalBase?.WithVariant(variant) ??
-                ContinentalBaseDiagnostics.Create(Context.Request, Grid, Landmass, variant);
-            ContinentalBase = candidate;
-            BaseVariant = variant;
-        }
-        if (!ShowingContinentalBase) BaseView = ContinentalBaseView.Base;
-        ShowingContinentalBase = true;
-        return true;
-    }
-
     private void EnsureContinentalBase()
     {
         if (ContinentalBase is null)
-            ContinentalBase = ContinentalBaseDiagnostics.Create(Context!.Request, Grid!, Landmass!, BaseVariant);
+            ContinentalBase = ContinentalBaseDiagnostics.Create(Context!.Request, Grid!, Landmass!);
     }
 
     private void ClearContinentalBase()

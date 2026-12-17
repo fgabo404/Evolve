@@ -111,7 +111,11 @@ internal static class ContinentalBaseCalibrationChecks
         Require(rows.Select(Key).Distinct().Count() == 27, "Duplicate B2 reference identity.");
         foreach (var row in rows) foreach (var field in row.EnumerateObject().Where(p => p.Name.EndsWith("_sha256", StringComparison.Ordinal)))
             Require(field.Value.GetString() is string hash && hash.Length == 64 && hash.All(Uri.IsHexDigit), "Malformed B2 digest.");
-        foreach (var type in Types) Require(ReferenceEquals(Get("BASELINE", type), ElevationProfile.ForWorldType(type)), "BASELINE changes productive profile selection.");
+        foreach (var type in Types)
+        {
+            Require(!ReferenceEquals(Get("BASELINE", type), ElevationProfile.ForWorldType(type)), "Historical BASELINE follows productive selection.");
+            Require(ReferenceEquals(Get("BALANCED", type), ElevationProfile.ForWorldType(type)), "Productive selection is not accepted BALANCED.");
+        }
     }
     private static string Key(JsonElement row) => $"{row.GetProperty("world_type").GetString()}/{row.GetProperty("size").GetString()}/{row.GetProperty("seed").GetString()}";
 
@@ -215,7 +219,7 @@ internal static class ContinentalBaseCalibrationChecks
         Require(historical.Count == 270, "B3 historical equivalence lock is incomplete.");
         var references = References().ToDictionary(Key);
         using var report = new ContinentalBaseCalibrationDiagnostics(DiagnosticDirectory);
-        int evaluations = 0, worlds = 0, locked = 0, initialClip = 0;
+        int evaluations = 0, worlds = 0, locked = 0, initialClip = 0, productiveWorlds = 0;
         // Evaluate all 27 training worlds before any of the 63 reserved worlds; candidates are never retuned.
         foreach (var (split, seeds) in new[] { ("training", TrainingSeeds), ("reserved", ReservedSeeds) })
         {
@@ -237,6 +241,8 @@ internal static class ContinentalBaseCalibrationChecks
                     var data = ContinentalBase.Create(request, grid, landmass, profile); timer.Stop(); long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
                     var diagnostic = Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics.Create(request, grid, landmass,
                         Enum.Parse<ContinentalBaseVariant>(name, true));
+                    var productive = name == "BALANCED" ? ContinentalBase.Create(request, grid, landmass) : null;
+                    var live = name == "BALANCED" ? Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics.Create(request, grid, landmass) : null;
                     var heights = Values(data); var raw = new double[grid.CellCount]; var primary = new double[grid.CellCount]; var secondary = new double[grid.CellCount];
                     for (int id = 0; id < grid.CellCount; id++)
                     {
@@ -245,6 +251,15 @@ internal static class ContinentalBaseCalibrationChecks
                         Require(BitConverter.DoubleToInt64Bits(sample.Final) == BitConverter.DoubleToInt64Bits(data.GetBaseHeight(id)) &&
                             BitConverter.DoubleToInt64Bits(sample.Raw) == BitConverter.DoubleToInt64Bits(data.GetRawBaseHeight(id)) &&
                             sample.CoastalDistance == oracle.Distances[id] && sample.LandmassId == landmass.GetLandmassId(id), "B4 Laboratory/B3 exact equivalence failed.");
+                        if (productive is not null && live is not null)
+                        {
+                            var actual = live.GetSample(id);
+                            Require(BitConverter.DoubleToInt64Bits(productive.GetBaseHeight(id)) == BitConverter.DoubleToInt64Bits(sample.Final) &&
+                                BitConverter.DoubleToInt64Bits(actual.Final) == BitConverter.DoubleToInt64Bits(sample.Final) &&
+                                BitConverter.DoubleToInt64Bits(actual.Raw) == BitConverter.DoubleToInt64Bits(sample.Raw) &&
+                                actual.Primary == sample.Primary && actual.Secondary == sample.Secondary && actual.CoastalDistance == sample.CoastalDistance,
+                                "B5 productive/Laboratory values differ from historical BALANCED.");
+                        }
                         var expectedFields = data.GetRegionalFields(id);
                         Require(sample.Primary == expectedFields.Primary && sample.Secondary == expectedFields.Secondary &&
                             sample.Difference == sample.Final - (baseline is null ? sample.Final : baseline[id]), "B4 fields/difference mismatch.");
@@ -263,6 +278,11 @@ internal static class ContinentalBaseCalibrationChecks
                         if (references.TryGetValue($"{type}/{size}/{seed}", out var reference))
                         { foreach (var (key, value) in allHashes) Require(reference.GetProperty(key).GetString() == value, $"Accepted B2 hash changed: {type}/{size}/{seed}/{key}"); locked++; }
                     }
+                    if (productive is not null)
+                    {
+                        Require(Hash(Values(productive)) == historical[$"{type}/{size}/{seed}/BALANCED"], "B5 historical BALANCED hash changed.");
+                        productiveWorlds++;
+                    }
                     var analysis = metrics.Analyze(heights, raw, oracle.Distances);
                     if (name == "BASELINE" && type == WorldType.Archipelagos && split == "training") initialClip += metrics.LandIds.Count(id => analysis.Low[id]);
                     report.Record(request, name, split, metrics, analysis, baseline!, timer.Elapsed.TotalMilliseconds, allocated, allHashes, raster, width, height);
@@ -274,7 +294,8 @@ internal static class ContinentalBaseCalibrationChecks
             }
             report.Checkpoint(split); Console.WriteLine($"B3 SPLIT {split}: cumulative {worlds} worlds / {evaluations} evaluations; no candidate adjustment.");
         }
-        Require(worlds == 90 && evaluations == 270 && locked == 27 && initialClip == 1464, "Incomplete matrix, B2 lock coverage or initial Archipelagos saturation mismatch.");
+        Require(worlds == 90 && evaluations == 270 && locked == 27 && initialClip == 1464 && productiveWorlds == 90, "Incomplete matrix, B2 lock coverage or initial Archipelagos saturation mismatch.");
+        Console.WriteLine("B5 MATRIX: 90/90 productive BALANCED hashes matched B3; upstream publication identities/hashes preserved.");
         Console.WriteLine("B3 MATRIX: 270/270; 90 shared immutable cohorts; 27/27 B2 locks (189 hashes); 1464 original lower-clipped cells traced; complete oracle/replay/preservation and unavailable Elevation PASS.");
     }
 

@@ -18,6 +18,7 @@
     <Compile Include="../../game/laboratory/LandmassVisualGeometry.cs" Link="Production/LandmassVisualGeometry.cs" />
     <Compile Include="../../game/rendering/LegacyBitmapFont.cs" Link="Production/LegacyBitmapFont.cs" />
     <Compile Include="../../game/laboratory/LaboratoryLayout.cs" Link="Production/LaboratoryLayout.cs" />
+    <Compile Include="../../game/laboratory/LaboratoryViewport.cs" Link="Production/LaboratoryViewport.cs" />
     <Compile Include="../../game/laboratory/GridCamera.cs" Link="Production/GridCamera.cs" />
     <Compile Include="../../game/laboratory/GridVisualGeometry.cs" Link="Production/GridVisualGeometry.cs" />
     <Compile Include="../../game/laboratory/TectonicVisualGeometry.cs" Link="Production/TectonicVisualGeometry.cs" />

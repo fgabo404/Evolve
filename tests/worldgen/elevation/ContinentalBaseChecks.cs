@@ -24,7 +24,15 @@ internal static class ContinentalBaseChecks
         var grid = new HexGridData(size);
         var landmass = ContinentalGeometryChecks.Partition(grid, mask ?? ((c, r) => r < grid.Rows / 2));
         var request = new GenerationRequest(seed, new WorldGenerationSettings(type, size));
-        return new(request, grid, landmass, ContinentalBase.Create(request, grid, landmass));
+        return new(request, grid, landmass, HistoricalBase(request, grid, landmass));
+    }
+
+    // B2 is a historical regression: its explicit original coefficients must not follow B5 defaults.
+    private static ContinentalBase HistoricalBase(GenerationRequest request, HexGridData grid, LandmassData landmass)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return ContinentalBase.Create(request, grid, landmass,
+            ContinentalBaseProfiles.Get(ContinentalBaseVariant.Baseline, request.Settings.WorldType));
     }
 
     public static void DefensiveHistogram()
@@ -74,15 +82,15 @@ internal static class ContinentalBaseChecks
                 var unrelated = ElevationGenerator.CreateProcessRandom(f.Request, process);
                 for (int draw = 0; draw < 10000; draw++) _ = unrelated.NextUInt64();
             }
-            var repeat = ContinentalBase.Create(f.Request, f.Grid, f.Landmass);
+            var repeat = HistoricalBase(f.Request, f.Grid, f.Landmass);
             Require(Enumerable.Range(0, f.Grid.CellCount).All(id => repeat.GetBaseHeight(id) == f.Base.GetBaseHeight(id)), "Other domains shifted Continental Base.");
         }
     }
 
     public static void Determinism()
     {
-        var f = Controlled(); var repeat = ContinentalBase.Create(f.Request, f.Grid, f.Landmass);
-        var changed = ContinentalBase.Create(new GenerationRequest(1, f.Request.Settings), f.Grid, f.Landmass);
+        var f = Controlled(); var repeat = HistoricalBase(f.Request, f.Grid, f.Landmass);
+        var changed = HistoricalBase(new GenerationRequest(1, f.Request.Settings), f.Grid, f.Landmass);
         Require(BitwiseEqual(Values(f.Base), Values(repeat)) && !BitwiseEqual(Values(f.Base), Values(changed)), "Seed replay or variation failed.");
         double[] copy = Values(f.Base); copy[0] = -100;
         Require(f.Base.GetBaseHeight(0) > 0 && !typeof(ContinentalBase).IsPublic &&
@@ -239,10 +247,10 @@ internal static class ContinentalBaseChecks
             var grid = ((LayerData<HexGridDescriptor>)prior[GenerationStage.Grid])[0].ToGridData();
             var landmass = LandmassData.FromLayerData(prior[GenerationStage.Landmasses], grid);
             var timer = new Stopwatch(); long before = GC.GetAllocatedBytesForCurrentThread();
-            timer.Start(); var result = ContinentalBase.Create(request, grid, landmass); timer.Stop();
+            timer.Start(); var result = HistoricalBase(request, grid, landmass); timer.Stop();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
             var f = new Fixture(request, grid, landmass, result); Validate(f);
-            var repeat = ContinentalBase.Create(request, grid, landmass);
+            var repeat = HistoricalBase(request, grid, landmass);
             Require(BitwiseEqual(Values(result), Values(repeat)), "Real complete double base replay mismatch.");
             for (int id = 0; id < grid.CellCount; id++)
             {

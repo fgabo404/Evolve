@@ -20,7 +20,6 @@ internal sealed class HexGridRenderer : IDisposable
     private LandmassData? coloredLandmass;
     private LandmassView? coloredLandmassView;
     private Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics? coloredBase;
-    private ContinentalBaseView? coloredBaseView;
     private float[] plateArrows = [];
     private int[] starts = [], counts = [];
     private TectonicData? tectonics;
@@ -105,14 +104,14 @@ internal sealed class HexGridRenderer : IDisposable
             coloredBase = null;
             coloredLandmass = landmass; coloredLandmassView = session.LandmassView; coloredView = null;
         }
-        if (session.ContinentalBase is null) { coloredBase = null; coloredBaseView = null; }
+        if (session.ContinentalBase is null) { coloredBase = null; }
         if (session.ShowingContinentalBase && session.ContinentalBase is { } diagnostic && tectonics is not null &&
-            (!ReferenceEquals(coloredBase, diagnostic) || coloredBaseView != session.BaseView))
+            !ReferenceEquals(coloredBase, diagnostic))
         {
-            uint[] colors = ContinentalBaseDisplay.Colors(diagnostic, session.BaseView, tectonics, starts);
+            uint[] colors = ContinentalBaseDisplay.Colors(diagnostic, ContinentalBaseView.Base, tectonics, starts);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
             GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
-            coloredBase = diagnostic; coloredBaseView = session.BaseView;
+            coloredBase = diagnostic;
             coloredView = null; coloredLandmassView = null;
         }
         if (!ReferenceEquals(grid, session.Grid))

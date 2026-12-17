@@ -1,11 +1,12 @@
 // Runs headless Elevation architecture checks over production contracts and test-only candidate executors.
-// Reports A/B1/B2/B3 checks; calibration alternatives remain unselected and require separate visual review.
+// Reports historical A/B1-B4 regressions and B5 selected BALANCED checks without final Elevation publication.
 namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class ElevationCheckEntryPoint
 {
     private static int Main(string[] args)
     {
+        bool consolidationOnly = args.Length == 1 && args[0] == "--consolidation-controls";
         bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
         if (args.Length == 1 && args[0] == "--calibration-controls") ContinentalBaseCalibrationChecks.ControlsOnly = true;
         else if (args.Length == 2 && args[0] is "--diagnostics" or "--regional-diagnostics" or "--continental-calibration")
@@ -19,9 +20,11 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--regional-diagnostics") ContinentalBaseChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly) throw new ArgumentException("Use no arguments; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly) throw new ArgumentException("Use no arguments; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("B5-01/B5-02 exact selected coefficients and historical separation", ContinentalBaseConsolidationChecks.Profiles),
+            ("B5-04/B5-06/B5-07 productive domain, geography and diagnostic samples", ContinentalBaseConsolidationChecks.DomainsAndSamples),
             ("A01 immutable storage and defensive ownership", ElevationContractChecks.Immutable),
             ("A02 exhaustive canonical range and exact header", ElevationContractChecks.Range),
             ("A03 all ocean cells are exactly zero", ElevationContractChecks.Oceans),
@@ -77,13 +80,18 @@ internal static class ElevationCheckEntryPoint
             Console.WriteLine("Calibration controls only; the matrix and previous suites are not executed by this invocation.");
         }
         if (laboratoryOnly) checks = checks.Where(c => c.Name.StartsWith("B3-06", StringComparison.Ordinal)).ToArray();
+        if (consolidationOnly)
+        {
+            checks = checks.Where(c => c.Name.StartsWith("B5-", StringComparison.Ordinal) || c.Name.StartsWith("B2-07", StringComparison.Ordinal)).ToArray();
+            Console.WriteLine("Consolidation controls only; historical matrices and other groups are excluded.");
+        }
         int failures = 0;
         foreach (var (name, check) in checks)
         {
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

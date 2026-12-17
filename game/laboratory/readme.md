@@ -427,43 +427,52 @@ Elevation generation remains unavailable, including with complete prerequisites.
 No fake terrain, extra camera/mesh/window or native GPU verification is introduced.
 Live integration needs a complete authorized production result in a later increment.
 
-## Continental Base comparison (WG-03-B4)
+## Continental Base selected profile (WG-03-B5)
 
-Temporary, unselected BASELINE/BALANCED/REGIONAL profiles reuse Engine's B3
-calculation. After manual Grid -> Tectonics -> Landmasses generation, scroll below
-world statistics to the experimental Continental Base profile dropdown. Choosing
-one enters Continental Base. The existing VISTA dropdown offers Continental Base,
-Coastal Distance, Primary/Secondary Regional Field, Clamping and Profile Difference.
-All three supported world types and sizes retain their numeric seed.
+The owner accepted B3/B4 and chose BALANCED for Pangea, Continents and Archipelagos.
+After creating a session and manually generating Grid -> Tectonics -> Landmasses,
+choose CONTINENTAL BASE from the existing VISTA dropdown. WorldType selects its
+approved coefficients automatically. The productive Elevation stage remains
+NO DISPONIBLE; no provisional ElevationData is published.
 
-The map uses existing grouped positions, color buffer, always-visible hex lines,
-cylindrical repetitions, camera and picking. Changing view only recolors; changing
-profile recalculates private diagnostics and BASELINE reference, never upstream
-layers. Cached text and color identity avoid recurring diagnostic regeneration.
-CORE progress is unchanged: the real Elevation stage is unavailable and no partial
-ElevationData is published. Rebuild/session changes discard stale diagnostics.
+The live selector now has thirteen choices: the twelve previous Grid/Tectonics/
+Landmass views and Continental Base. The experimental profile control and Coastal
+Distance, Primary/Secondary Field, Clamping and Profile Difference choices are
+removed. Historical internal helpers and their regression evidence remain; B5
+does not authorize final cleanup. INICIAR remains unavailable.
 
-Fixed scales are 1-40 for base, 0-0.5 for coast distance/Rows, -1..1 for fields and
--10..10 for final-height delta. Display saturation does not alter values. Ocean is
-blue in every mode. Clamping distinguishes red below 1 / magenta above 40 from
-cyan exact 1 / yellow exact 40, with gray uncut interiors. Selected-cell G17 values
-include CellId/LandmassId, coast distance, both fields, L0/C/G/R, raw/final/delta.
+The map retains fixed land 1-40 colors and blue oceans; no world extrema are used
+for normalization. Selected-cell information retains CellId/LandmassId, geometric
+coast distance, actual regional fields, L0/C/G/R and raw/final double values in G17.
+The removed historical BASELINE delta is not displayed. Coast distance/Rows is
+geometric, not physical or topographic. Residual Archipelagos saturation is accepted.
 
-Manual review: compare three profiles on the same seed; inspect coast/interior and
-ocean; check all six views/legends; zoom/pan across seam, resize, return/reopen LAB;
-change configuration/rebuild and verify diagnostics disappear; confirm Elevation
-stays unavailable. Native input/DPI/minimize/restore and owner aesthetic acceptance
-remain separate from headless/model and programmatic OpenGL captures.
+The existing mesh/color buffer, cylindrical repetitions, zoom/pan and picking are
+reused. Returning to an existing view reuses its private diagnostics; upstream
+layers never regenerate. Session/rebuild changes discard stale references.
+LaboratoryViewport contains the exact camera/layout synchronization used by
+EvolveWindow. Only changed Grid identity resets spatial bounds; ordinary view
+transitions and menu reopening preserve camera position, zoom and selection.
 
-B4 native evidence is local under ignored `output/elevation-b4/`; captures use real
-Grid/Tectonics/Landmass, seed 0, and production Laboratory/renderer via an isolated
-reflection harness. This is programmatic GPU rendering, not manual input validation.
-No screenshots or capture harness become a production dependency. The existing
-B3 evidence is retained; no cleanup or coefficient selection is authorized.
+B5 headless checks traverse that shared production controller with fitted and
+user-navigated cameras over all nine type/size pairs, not an independent camera
+fixture. A local native harness also exercises actual EvolveWindow menu/view
+routing and OpenGL rendering with real upstream seed-0 worlds. Its captures and
+logs stay ignored under output/elevation-b5/. Programmatic checks do not establish
+manual input behavior, physical DPI or aesthetic approval on other machines.
+The [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md) records
+commands, numeric preservation, historical provenance and MINOR investigation.
 
-B4 developer validation: Laboratory 37/37; Elevation 48/48 plus the 270-case
-historical-equivalence matrix; all 189 B2 hashes retained; Grid, Tectonics 38/38,
-menu 16/16 and Mantle binary audit pass. Final nine-project Debug/Release builds
-have zero warnings/errors. The [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md#b4-validation-results)
-records exact commands, sandbox/file-lock retries, numeric provenance and limits.
-No B3/B4 acceptance or profile selection is implied.
+Manual review: compare the three supported WorldTypes/sizes; enter Continental
+Base, inspect land/ocean cells, zoom/pan across the seam, change among retained
+views, return/reopen LAB, resize and change configuration. Confirm that the five
+experimental views/profile selector are absent, the camera is retained on ordinary
+transitions, stale data disappear on rebuild and Elevation stays unavailable.
+Performance remains indicative until WG-03-F. B5 and WG-03-B are not formally closed.
+
+B5 developer evidence: Laboratory 37/37; Elevation 50/50 plus final 3/3 controls,
+90/90 productive BALANCED references, all 189 B2 and 270 B3 hashes unchanged.
+Grid, Tectonics 38/38, menu 16/16, Mantle audit and nine-project Debug/Release
+builds pass. Native window routing passes in all nine type/size pairs. The
+[reproduction section](../../engine/worldgen/layers/elevation/roadmap.md#b5-reproduction)
+contains commands; the original B3 cause remains undetermined and documented.

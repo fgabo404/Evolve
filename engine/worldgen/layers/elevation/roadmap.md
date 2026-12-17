@@ -5,23 +5,24 @@
 **Roadmap registration base:** `develop`, v0.0.69
 **Registration commit:** `chore(project): consolidate documentation and remove obsolete artifacts`
 **Registration SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
-**Status:** WG-03-00/A/B1/B2 formally owner-accepted; B3 evaluation and B4 Laboratory comparison delivered for review and owner profile selection. Productive coefficients remain unchanged; C-G remain gated.
+**Status:** WG-03-00/A/B1/B2/B3/B4 formally owner-accepted. B5 consolidates owner-selected BALANCED for all three WorldTypes; implemented pending review/audit/acceptance. WG-03-B remains open; C-G remain gated.
 
 ## Progress tracker
 
-> **Current gate:** WG-03-B3 evaluation and WG-03-B4 Laboratory comparison delivered; architectural review, independent audit, owner selection and acceptance pending.
-> **Next:** productive profile selection/B closure by the owner; WG-03-C is not authorized.
+> **Current gate:** WG-03-B5 consolidation delivered; architectural review, independent audit and owner acceptance pending.
+> **Next:** B5 review and explicit owner closure of WG-03-B; WG-03-C is not authorized.
 >
 > Delivery progress: **2/8 (25%)** · `██░░░░░░`
-> Formal acceptance: **2/8**. B substage evaluation delivery: **4/4**; substage acceptance: **2/4**. B remains open pending selection/acceptance.
+> Formal acceptance: **2/8**. B substage delivery: **5/5**; substage acceptance: **4/5**. B remains open pending B5 acceptance and formal closure.
 
 - [x] **WG-03-00 — Preparation & Structure** — formally owner-accepted
 - [x] **WG-03-A — Architecture & Contracts** — formally owner-accepted after favorable architecture review and independent APPROVED WITH OBSERVATIONS, no blockers
-- [ ] **WG-03-B — Continental Base** — B1/B2 accepted; B3 evaluated, profile selection/closure pending
+- [ ] **WG-03-B — Continental Base** - B1-B4 accepted; BALANCED selected; B5 delivered pending review and B closure
   - [x] **WG-03-B1 — Continental Geometry** — formally owner-accepted after independent APPROVED WITH OBSERVATIONS, no blockers
   - [x] **WG-03-B2 — Regional Base Generation** — formally owner-accepted after APPROVED WITH OBSERVATIONS, no blockers
-  - [x] **WG-03-B3 — Calibration & Validation** — evaluation delivered; review/audit/owner selection/acceptance pending
-  - [x] **WG-03-B4 - Laboratory & Profile Selection** - temporary diagnostic comparison delivered; review/audit/visual selection/acceptance pending
+  - [x] **WG-03-B3 — Calibration & Validation** - formally owner-accepted with review/audit observations in the B5 authorization
+  - [x] **WG-03-B4 - Laboratory & Profile Selection** - formally owner-accepted with review/audit observations in the B5 authorization
+  - [x] **WG-03-B5 - Profile Consolidation** - implemented; review/audit/owner acceptance pending
 - [ ] **WG-03-C — Tectonic Relief** — pending
 - [ ] **WG-03-D — Mantle Adjustment** — pending
 - [ ] **WG-03-E — Terrain Detail & Integration** — pending
@@ -29,6 +30,8 @@
 - [ ] **WG-03-G — Cleanup & Consolidation** — pending
 
 A checked item means delivery completed, not automatic owner acceptance.
+The chronological B1-B4 delivery records below preserve their status at delivery;
+the current tracker and B5 record supersede their then-pending selection gates.
 Update this tracker with each authorized delivery and acceptance; do not
 advance stages automatically. Final integration remains separately gated.
 
@@ -64,9 +67,9 @@ parameters, schema, rounding/saturation and statistical thresholds remain
 open until approved. Do not normalize each world by its maximum height
 without explicit design approval.
 
-B is delivered in four independently gated substeps: B1 computes coastal
+B is delivered in five independently gated substeps: B1 computes coastal
 distance/component geometry only; B2 generates regional base fields; B3 calibrates
-and validates; B4 exposes temporary private comparison in Laboratory. B1 delivery does not complete or authorize the remainder of B.
+and validates; B4 exposes temporary private comparison in Laboratory; B5 consolidates the owner-selected profile. B1 delivery does not complete or authorize the remainder of B.
 In C, major cordilleras must be primarily tied to convergent plate joins, using
 actual Boundary, Compression, Influence and Distance for position, orientation, intensity
 and extent. Coastal distance must not become a substitute mountain-placement rule.
@@ -872,3 +875,190 @@ dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-buil
 
 Run Laboratory in isolation when investigating the unexplained B3 allocation
 failure. Never infer formal acceptance from these developer checks.
+
+## WG-03-B5 - Continental Base profile consolidation
+
+Authorization accepts B3/B4 formally with architectural/independent observations
+and selects BALANCED for Pangea, Continents and Archipelagos. Base: v0.0.76,
+6646cf78c21fc8af3977770536ee12f8cb49e395; clean tree and matching remote verified
+before implementation. Delivery: v0.0.77,
+`feat(worldgen): consolidate balanced continental base profiles`.
+B5 is implemented pending architectural review, independent audit and formal
+owner acceptance. WG-03-B is not closed; WG-03-C is not authorized.
+
+### Selected coefficients and preserved algorithm
+
+Each coefficient was checked against the accepted B4 catalog before editing;
+all 27 values match the authorization exactly. ElevationProfile now owns BALANCED
+as the single productive default. The shared historical catalog delegates its
+BALANCED entry to those immutable defaults and holds explicit original BASELINE
+values; REGIONAL remains historical only. No fixture is rewritten or regenerated.
+
+| Parameter | Pangea | Continents | Archipelagos |
+| --- | ---: | ---: | ---: |
+| Initial level | 17 | 17 | 15.5 |
+| Coastal amplitude | 2.5 | 3.5 | 4.5 |
+| Coastal scale | 0.035 | 0.030 | 0.020 |
+| Component amplitude | 2.5 | 2.5 | 1.5 |
+| Component scale | 0.18 | 0.12 | 0.04 |
+| Primary frequency | 2 | 3 | 5 |
+| Secondary frequency | 5 | 8 | 12 |
+| Primary amplitude | 16 | 15 | 13 |
+| Secondary amplitude | 5.5 | 5 | 4.5 |
+
+ContinentalBase's mathematical source is unchanged: L0 + C + G + R, double,
+ELVBASE1 and exactly two seed words, original geometry and horizontal continuity,
+ocean 0, provisional land 1-40. This is not a complete Elevation candidate.
+B2 regression paths request historical BASELINE explicitly. B3 still evaluates
+all three historical alternatives and checks the original 189 B2 / 270 B3 hashes.
+Its BALANCED branch additionally checks the new default and live facade against
+each accepted output bit for bit on all 90 source worlds, not merely shared
+coefficient references. There is no recalibration or upstream algorithm change.
+
+### Laboratory and camera observation
+
+The existing VISTA selector retains Continental Base only, following WorldType
+automatically. The experimental profile control and five auxiliary diagnostic
+views are removed from live UI/hit detection/routing. Historical palette/profile
+helpers remain for regression and traceability, without a selectable production
+alternative. Ocean/base colors keep the fixed scale; selected cells retain G17
+composition/raw/final values. Elevation remains unavailable as a CORE publication.
+
+The productive diagnostic overload computes only the selected base, retaining no
+second historical BASELINE world. Explicit historical comparison overloads keep
+their original semantics for tests. The same renderer positions and buffers are
+recolored only when the diagnostic identity changes.
+
+**MINOR-B4-01 - technically addressed, pending audit:** selector removal eliminates
+profile-switch camera transitions. Equivalent retained paths are checked through
+LaboratoryViewport, extracted directly from EvolveWindow's original layout/camera
+synchronization. The actual window delegates to this controller and uses its
+single Camera for rendering, pan, zoom and selection. Headless checks call the
+same controller for fitted and user-navigated view transitions, LAB reopening,
+upstream identity and rebuild invalidation. An isolated native OpenGL harness
+also invokes EvolveWindow's actual ActivateLaboratory / ActivateButton /
+CurrentLaboratoryLayout / rendering routes. It verifies camera position, scale,
+selected CellId, context and upstream publication identities, not a disconnected
+camera fixture. Native input events and physical DPI remain separately limited.
+
+### Transient Laboratory investigation
+
+**MINOR-B3-01 - investigation documented; root cause undetermined:** the original
+B3 delivery record identifies LaboratoryWrappingChecks.Allocations, named
+`prolonged cylindrical navigation allocates no turn history`. Its combined
+assertion requires zero allocated bytes and a camera X origin in [0, period).
+The original 34/35 output did not report which condition failed or measured
+values. No causal attribution to scheduling, JIT or concurrency is demonstrated.
+
+During investigation, B5 searched the 20 then-available output text/log/report files;
+none contains that original raw failure line. The tracked B3 delivery record,
+original passing rerun and numerical check output remain intact. Raw original
+stdout therefore cannot be re-examined beyond the preserved delivery record.
+The following local evidence/source hashes were recorded during B5 investigation
+and checked unchanged after validation:
+
+| Preserved item | SHA-256 |
+| --- | --- |
+| output/elevation-b3/checks.txt | a531173810493ad4f9bf6e82fb8a31cfe35fffedc575f085017c248910c49df7 |
+| output/elevation-b3/laboratory-rerun.txt | 486178ff1276395e5f0f4f18c8436927eda78e4fa4937467c75ab40fb6630ac6 |
+| tests/laboratory/LaboratoryWrappingChecks.cs | e8af2f01976de300e6bf70be3fa58d8329b4e673b346526153bc3094991fdd72 |
+
+B3's isolated rerun was 35/35; B4 reported 37/37; B5's isolated suite is 37/37,
+with zero measured Pan/VisibleCopies bytes for 100,000 turns in each size. The
+original assertion, warm-up, iteration count and thresholds are unchanged.
+Non-recurrence does not establish a cause or turn the original failure into PASS.
+
+### Accepted informational observations and provenance
+
+- Residual BALANCED lower saturation in Archipelagos is owner-accepted, with no
+  further recalibration authorized. Existing B3 evidence records 9 training and
+  230 reserved clipped cells; these are component-cell occurrences, not a new
+  geographic acceptance threshold.
+- Performance and allocations are indicative; definitive validation belongs to
+  WG-03-F. No hardware-independent generation or memory budget is established.
+- Programmatic OpenGL captures and shared-controller checks do not establish
+  manual input, physical DPI or owner aesthetic validation on other systems.
+- The reserved-seed protocol/results remain recorded, but independent temporal
+  traceability of when reserved data were first examined is limited. B5 neither
+  reconstructs that chronology nor claims an independently proven blind holdout.
+- The Architect reports direct GitHub recovery of B3 snapshot v0.0.75,
+  993f0a94fbe377a0e3e449614889a93a2f039a2d, confirming VERSION and availability of
+  ContinentalBaseOracle.cs, ContinentalBaseCalibrationChecks.cs,
+  ContinentalBaseCalibrationProfiles.cs and ContinentalBase.cs. The Architect
+  also confirmed the B4 remote HEAD. This is architect-reported retrieval, not
+  an independent Auditor execution claim; B4's earlier 404 has no demonstrated cause.
+
+### B5 executable mapping
+
+| Requirement | Executable coverage |
+| --- | --- |
+| B5-01/02 | Independent exact authorized coefficient table and productive/historical dispatch assertions. |
+| B5-03 | BALANCED branch of the original 270-case B3 matrix: 90 default/live outputs against unchanged historical SHA-256 locks and every double sample. |
+| B5-04 | Productive deterministic replay, independent ELVBASE1/two-word oracle and unrelated-domain draws. |
+| B5-05 | Original B3 upstream hash locks/identity assertions and Laboratory executor call counts. |
+| B5-06/07 | Existing historical topology regressions plus productive independent geometry/composition, exact seam and ocean/range checks. |
+| B5-08/09 | Nine type/size Laboratory cases using the same viewport controller as EvolveWindow, plus programmatic native window routing. |
+| B5-10 | Thirteen live view options, absent profile action/API and rejection of all five removed view indices. |
+| B5-11 | Existing CORE no-candidate assertions and unavailable Laboratory capability. |
+| B5-12 | Full Elevation/Grid/Tectonics/Laboratory/menu/Mantle regressions, Debug/Release and whitespace checks. |
+
+### B5 validation results
+
+Executed developer checks on Windows x64 / .NET SDK 10.0.402, runtime 10.0.13:
+
+| Check | Actual result |
+| --- | --- |
+| Full Elevation suite | 50/50 executable groups; 90/90 productive BALANCED worlds; original 270/270 B3 and 189/189 B2 hashes preserved. |
+| Final consolidation controls | 3/3 groups, including direct productive input validation and historical RealEarth rejection; this invocation excludes the matrix. |
+| Isolated Laboratory, initial and final | 37/37 each; actual shared-controller transitions for nine type/size pairs; 0 stable diagnostic bytes per measured case. |
+| Original navigation allocation check | Unmodified assertion passes at all sizes: 100,000 turns each, 0 Pan/VisibleCopies bytes. No cause established for B3's transient failure. |
+| Grid, final current binaries | V01-V06 PASS; 1,160,000 geometry and 1,160,000 API independent BFS comparisons. V07 benchmarks were not rerun. |
+| Tectonics, final current binaries | 38/38 groups PASS. |
+| Menu, final current binaries | 16/16 PASS. |
+| Mantle Binary Audit | Fresh empty output/elevation-b5/mantle-audit-ee9c22ba6098476196c6a4bd71e96628; 15/15 buffers, 60/60 bindings, 2,900,000 words, 29 source fingerprints PASS. |
+| Solution | Nine projects compile in Debug and Release, 0 warnings/errors. Native probe reads exact compiled Game version v0.0.77. |
+| Scope / fixtures | CORE, Grid, Tectonics, Landmass, ContinentalBase/Geometry mathematical source and ElevationGenerator unchanged; two historical locks and three original evidence/source files byte-identical. |
+| Links / whitespace | Modified documentation relative targets/anchors and git diff --check PASS. |
+
+The initial consolidation run was 49/50: the explicit historical BASELINE selector
+returned ArgumentOutOfRangeException for RealEarth after default separation,
+where the old selector returned NotSupportedException. Restoring the original
+unsupported-type contract fixes that regression. The full rerun is 50/50 and the
+final focused controls explicitly protect both productive and historical rejection.
+No geographic parameter, numeric fixture or acceptance threshold was adjusted.
+
+Native evidence: nine real seed-0 worlds and ten PNGs including the retained view
+selector, via the actual EvolveWindow routes on NVIDIA GeForce RTX 3050 Laptop GPU /
+OpenGL 3.3.0, driver 592.00. Fitted and navigated camera position/zoom, selected cell,
+context and three publication identities survive all retained diagnostic/menu
+transitions. Output, probe sources and the local gallery remain ignored in
+output/elevation-b5/. This is programmatic native rendering, not manual input,
+physical DPI, independent audit or final aesthetic approval.
+
+### B5 reproduction
+
+From the repository root, build before using --no-build. Local execution used
+--no-restore where restored assets already existed. The new ignored native probe
+needed an initial restore; an early --no-restore attempt correctly failed for
+missing project.assets.json and was rerun with restore. No dependency was added
+to any production project. Historical outputs were read, never overwritten.
+
+```powershell
+dotnet build .\Evolve.sln --configuration Debug
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --consolidation-controls
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build
+$auditDirectory = Join-Path '.\output' ('elevation-b5-audit-' + [Guid]::NewGuid().ToString('N'))
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- .\tests\worldgen\tectonics $auditDirectory
+git diff --check
+dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
+```
+
+Open LAB, create a session, advance Grid -> Tectonics -> Landmasses manually, then
+choose CONTINENTAL BASE in VISTA. Selection is automatic by WorldType. Check
+inspection, pan/zoom, retained views and returning/reopening LAB. B5 remains
+pending review/audit/acceptance; no formal B closure or WG-03-C authorization.

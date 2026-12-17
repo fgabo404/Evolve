@@ -4,7 +4,7 @@ using Evolve.Engine.WorldGeneration;
 
 namespace Evolve.Game;
 
-internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, Fit, Create, Configure, Back, Stage, Option, BaseProfile }
+internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, Fit, Create, Configure, Back, Stage, Option }
 internal readonly record struct LaboratoryHit(LaboratoryAction Action, int Index = -1);
 internal readonly record struct LaboratoryBounds(double X, double Y, double Width, double Height)
 {
@@ -15,7 +15,7 @@ internal sealed class LaboratoryLayout
 {
     public static readonly LaboratoryAction[] Controls =
         [LaboratoryAction.Size, LaboratoryAction.WorldType, LaboratoryAction.Seed, LaboratoryAction.Randomize,
-         LaboratoryAction.View, LaboratoryAction.Fit, LaboratoryAction.Create, LaboratoryAction.Configure, LaboratoryAction.Back, LaboratoryAction.BaseProfile];
+         LaboratoryAction.View, LaboratoryAction.Fit, LaboratoryAction.Create, LaboratoryAction.Configure, LaboratoryAction.Back];
     public double Scale { get; }
     public double SidebarWidth { get; }
     public double Scroll { get; }
@@ -25,7 +25,6 @@ internal sealed class LaboratoryLayout
     public double InformationHeight { get; }
     public double StatisticsHeight { get; }
     public double StatisticsY => 620 + InformationHeight;
-    public double ProfileY => StatisticsY + StatisticsHeight + 10;
 
     public LaboratoryLayout(int width, int height, double scroll = 0, double scale = 1, bool tectonicInformation = false,
         bool landmassInformation = false, bool landmassStatistics = false)
@@ -36,7 +35,7 @@ internal sealed class LaboratoryLayout
         SidebarClip = new(8 * Scale, 8 * Scale, SidebarWidth - 16 * Scale, Math.Max(1, height - 56 * Scale));
         InformationHeight = landmassInformation ? 390 : tectonicInformation ? 310 : 106;
         StatisticsHeight = landmassStatistics ? 170 : 0;
-        MaximumScroll = Math.Max(0, (620 + InformationHeight + (landmassStatistics ? StatisticsHeight + 10 : 0) + 70) * Scale - SidebarClip.Height);
+        MaximumScroll = Math.Max(0, (620 + InformationHeight + (landmassStatistics ? StatisticsHeight + 10 : 0)) * Scale - SidebarClip.Height);
         Scroll = Math.Clamp(scroll, 0, MaximumScroll);
         Viewport = new(SidebarWidth + 12 * Scale, 12 * Scale,
             Math.Max(1, width - SidebarWidth - 24 * Scale), Math.Max(1, height - 24 * Scale));
@@ -49,7 +48,6 @@ internal sealed class LaboratoryLayout
 
     public LaboratoryBounds Control(LaboratoryAction action) => action switch
     {
-        LaboratoryAction.BaseProfile => Card(ProfileY + 20, 26),
         LaboratoryAction.WorldType => Card(54, 26),
         LaboratoryAction.Size => Card(104, 26),
         LaboratoryAction.Seed => At(0, 154, SidebarClip.Width / Scale - 34, 26),

@@ -11,16 +11,22 @@ public enum ContinentalBaseVariant { Baseline, Balanced, Regional }
 
 internal static class ContinentalBaseProfiles
 {
+    private static readonly ElevationProfile BaselinePangea = ElevationProfile.CreateExperimental(WorldType.Pangea, 18, 3, .035, 3, .18, 2, 5, 18, 7);
+    private static readonly ElevationProfile BaselineContinents = ElevationProfile.CreateExperimental(WorldType.Continents, 17, 4.5, .030, 3, .12, 3, 8, 17, 7);
+    private static readonly ElevationProfile BaselineArchipelagos = ElevationProfile.CreateExperimental(WorldType.Archipelagos, 14, 6, .020, 2, .04, 5, 12, 15, 6);
+
     internal static ElevationProfile Get(ContinentalBaseVariant variant, WorldType type) => variant switch
     {
-        ContinentalBaseVariant.Baseline => ElevationProfile.ForWorldType(type),
-        ContinentalBaseVariant.Balanced => type switch
+        // Historical BASELINE must never follow changes to productive defaults.
+        ContinentalBaseVariant.Baseline => type switch
         {
-            WorldType.Pangea => ElevationProfile.CreateExperimental(type, 17, 2.5, .035, 2.5, .18, 2, 5, 16, 5.5),
-            WorldType.Continents => ElevationProfile.CreateExperimental(type, 17, 3.5, .030, 2.5, .12, 3, 8, 15, 5),
-            WorldType.Archipelagos => ElevationProfile.CreateExperimental(type, 15.5, 4.5, .020, 1.5, .04, 5, 12, 13, 4.5),
+            WorldType.Pangea => BaselinePangea,
+            WorldType.Continents => BaselineContinents,
+            WorldType.Archipelagos => BaselineArchipelagos,
+            WorldType.RealEarth => throw new NotSupportedException("Continental Base for RealEarth is not implemented."),
             _ => throw new ArgumentOutOfRangeException(nameof(type))
         },
+        ContinentalBaseVariant.Balanced => ElevationProfile.ForWorldType(type),
         ContinentalBaseVariant.Regional => type switch
         {
             WorldType.Pangea => ElevationProfile.CreateExperimental(type, 17, 2.75, .035, 2.5, .18, 1, 4, 17, 6),
@@ -44,14 +50,14 @@ public readonly record struct ContinentalBaseSample(int CellId, int LandmassId, 
 public sealed class ContinentalBaseDiagnostics
 {
     private readonly ContinentalBase data;
-    private readonly ContinentalBase baseline;
+    private readonly ContinentalBase? baseline;
     private readonly LandmassData landmass;
     private readonly GenerationRequest request;
     private readonly HexGridData grid;
     public ContinentalBaseVariant Variant { get; }
     public int CellCount => data.CellCount;
 
-    private ContinentalBaseDiagnostics(ContinentalBase data, ContinentalBase baseline,
+    private ContinentalBaseDiagnostics(ContinentalBase data, ContinentalBase? baseline,
         LandmassData landmass, ContinentalBaseVariant variant, GenerationRequest request, HexGridData grid)
     {
         this.data = data; this.baseline = baseline; this.landmass = landmass; Variant = variant;
@@ -59,12 +65,21 @@ public sealed class ContinentalBaseDiagnostics
     }
 
     // No context mutator or executor is accepted: callers supply already checked immutable upstream views.
+    public static ContinentalBaseDiagnostics Create(GenerationRequest request, HexGridData grid, LandmassData landmass)
+    {
+        var data = ContinentalBase.Create(request, grid, landmass);
+        // The live view needs only productive values, not a second historical comparison world.
+        return new(data, null, landmass, ContinentalBaseVariant.Balanced, request, grid);
+    }
+
+    // Explicit variants are retained for historical calibration regression, never as live UI choices.
     public static ContinentalBaseDiagnostics Create(GenerationRequest request, HexGridData grid,
         LandmassData landmass, ContinentalBaseVariant variant)
     {
         ArgumentNullException.ThrowIfNull(request);
         var data = ContinentalBase.Create(request, grid, landmass, ContinentalBaseProfiles.Get(variant, request.Settings.WorldType));
-        var baseline = variant == ContinentalBaseVariant.Baseline ? data : ContinentalBase.Create(request, grid, landmass);
+        var baseline = variant == ContinentalBaseVariant.Baseline ? data : ContinentalBase.Create(request, grid, landmass,
+            ContinentalBaseProfiles.Get(ContinentalBaseVariant.Baseline, request.Settings.WorldType));
         return new(data, baseline, landmass, variant, request, grid);
     }
 
@@ -72,12 +87,14 @@ public sealed class ContinentalBaseDiagnostics
     public ContinentalBaseDiagnostics WithVariant(ContinentalBaseVariant variant)
     {
         if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
+        if (baseline is null) return Create(request, grid, landmass, variant);
         if (variant == Variant) return this;
         var next = variant == ContinentalBaseVariant.Baseline ? baseline :
             ContinentalBase.Create(request, grid, landmass, ContinentalBaseProfiles.Get(variant, request.Settings.WorldType));
         return new(next, baseline, landmass, variant, request, grid);
     }
 
+    // Difference is available for explicit historical comparisons; the productive-only factory returns zero.
     public ContinentalBaseSample GetSample(int cellId)
     {
         var terms = data.GetContributions(cellId);
@@ -85,6 +102,6 @@ public sealed class ContinentalBaseDiagnostics
         return new(cellId, landmass.GetLandmassId(cellId), data.Geometry.GetCoastalDistance(cellId),
             data.Geometry.GetRelativeCoastalDistance(cellId), fields.Primary, fields.Secondary,
             terms.Initial, terms.Coastal, terms.Component, terms.Regional, data.GetRawBaseHeight(cellId),
-            data.GetBaseHeight(cellId), data.GetBaseHeight(cellId) - baseline.GetBaseHeight(cellId));
+            data.GetBaseHeight(cellId), baseline is null ? 0 : data.GetBaseHeight(cellId) - baseline.GetBaseHeight(cellId));
     }
 }
