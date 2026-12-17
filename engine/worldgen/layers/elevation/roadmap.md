@@ -1,16 +1,16 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** C1, v0.0.78, pending architectural review, independent audit and owner acceptance.
-**Accepted base:** v0.0.77, ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a.
-**Commit:** `feat(worldgen): implement tectonic relief generation`.
+**Current delivery:** C2, v0.0.79, implemented; architectural review, independent audit and owner selection pending.
+**Accepted base:** C1, v0.0.78, 0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e.
+**Commit:** `feat(laboratory): integrate tectonic relief calibration`.
 The clean base and matching remote branch SHA were verified before implementation.
 
 ## Progress
 
 Delivery and formal acceptance of the completed main increments: **3/8 (37.5%)**.
 The owner formally accepts B5 and closes all of B in the C1 authorization.
-C1 is implemented, not accepted. C delivery: 1/3; C acceptance: 0/3.
+The owner formally accepts C1 with observations in the C2 authorization. C delivery: 2/3; C acceptance: 1/3.
 Checked deliveries do not imply automatic acceptance of an open increment.
 
 | Increment | Functional delivery | Status |
@@ -18,8 +18,8 @@ Checked deliveries do not imply automatic acceptance of an open increment.
 | 00 | Preparation and structure | Formally accepted |
 | A | Immutable contracts and publication boundaries | Formally accepted |
 | B | Continental geometry, regional generation, calibration and selected BALANCED | Formally closed by owner |
-| C1 | Tectonic Relief Generation | Implemented; review/audit/acceptance pending |
-| C2 | Laboratory & Calibration | Pending; not authorized |
+| C1 | Tectonic Relief Generation | Formally accepted with observations by owner |
+| C2 | Laboratory & Calibration | Implemented; review, audit and owner evaluation pending |
 | C3 | Consolidation & Validation | Pending; not authorized |
 | D | Mantle Adjustment | Pending |
 | E | Terrain Detail & Integration | Pending |
@@ -84,6 +84,9 @@ in the active tree. No reference is regenerated or deleted.
 | Accepted residual saturation | BALANCED Archipelagos: 9 training and 230 reserved lower-clipped cell occurrences in B3. Accepted; no Base recalibration authorized. |
 | Reserved-set chronology | Limited independent temporal traceability of first reserved-data inspection; do not claim independently proven blind evaluation. |
 | Upstream provenance | CORE supplies a coherent cohort; old typed buffers do not encode additional request provenance. No invented metadata. C1 additionally rejects a Base from different input references. |
+| MINOR-C1-01 | C2 independently reconstructs weighted Gaussian winners and measures nearest-guide discrepancies per channel/type/size/seed. Production approximation is retained; pointwise differences remain a review limitation, not an automatically corrected defect. |
+| MINOR-C1-02 | C2 crossing/oblique/tie/unequal-source/seam controls, axial reversal and measured neighboring-normal counterfactuals. No orientation smoothing without evidence of a relevant artifact. |
+| MINOR-C1-03 | C2 independent offset graph/Dijkstra, Gaussian fields, lattice noise, terms and composition; deliberate pipeline and composition fault controls. Technically addressed, subject to independent audit. |
 | Native presentation | Preserve [Laboratory](../../../../game/laboratory/readme.md) input/DPI/GPU/zoom limitations. C1 adds no interactive view and makes no new native/GPU claim. |
 
 The Architect reported direct recovery of B3 VERSION and its oracle/calibration/
@@ -141,8 +144,7 @@ git diff --check
 The controls-only flag executes four synthetic/control groups, not the real-world
 matrix or earlier suites. The diagnostics flag runs the full Elevation suite and
 exports C1 evidence; no-argument execution runs the same checks without exports.
-Actual results follow below once execution finishes. C1 remains pending review,
-independent audit and owner acceptance. Do not start C2/C3 or merge branches.
+C1 delivery-time results follow below; C1 is now owner-accepted. C2 is authorized; C3 and branch merges remain unauthorized.
 
 ## Executed C1 results
 
@@ -168,4 +170,76 @@ Signed applied relief spans -6.724..31.791 and provisional land 1..54.610; 21
 land-cell occurrences reach the protected land floor. Sparse-source orientation
 is approximate, the inherited influence band is finite and visible hexagonal
 facets/bands remain possible. Physical/aesthetic acceptance is not inferred.
-All parameters remain provisional for C2; no C2/C3 work or branch merge is authorized.
+C1 is now owner-accepted. C2 compares provisional candidates; C3 and branch merges remain unauthorized.
+
+## C2 implementation and review boundary
+
+Three immutable relief profiles share the C1 engine, its ELVTECT1 words and one
+immutable guidance geometry. The productive default remains exact BASELINE.
+The existing selected BALANCED Continental Base is shared by reference, not
+recomputed when changing relief candidates. No partial Elevation is published.
+
+Laboratory adds four temporary views (isolated signed relief, provisional 0-99,
+typed-boundary alignment, signed difference) and an experimental selector next
+to View. It reuses the existing fill/color buffers and boundary position buffer;
+one small boundary-color buffer is disposed by the existing renderer lifecycle.
+Inspection samples actual fields on demand and caches text, without term arrays.
+The [module guide](readme.md#c2-laboratory-calibration) records coefficients,
+chronology, limitations and the comparison protocol. No new roadmap is created.
+
+Training seeds 0/1/-1 precede registration of candidates; the remaining seven
+seeds are reserved. The committed protocol records the training CSV digest,
+registration UTC and exact scalar configuration. Developer-recorded timestamps
+are reproducible evidence, not independently authenticated proof of blindness.
+Candidates are not retuned after reserved evaluation.
+
+```powershell
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build
+# Optional exports: use a fresh directory; registration must follow training.
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --relief-calibration training .\output\elevation-c2-replay
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --register-relief-calibration .\output\elevation-c2-replay
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --relief-calibration reserved .\output\elevation-c2-replay
+dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
+```
+
+The default suite also preserves all earlier regression groups. The export-only
+commands execute C2 comparisons, not the earlier suites. Fixed comparison maps,
+CSV statistics and native captures stay ignored under output/elevation-c2/.
+Final executed results are recorded below. C2 is not automatically accepted;
+profile selection belongs to the owner and consolidation to separately authorized C3.
+
+## Executed C2 results
+
+| Verification | Developer execution evidence |
+| --- | --- |
+| Calibration export | Training 81/81, then registered candidates, then reserved 189/189; 270/270 total |
+| Full Elevation suite | 57/57 groups; 270/270 C2 evaluations, 27 C1 cohorts, selected 90 BALANCED worlds and all 270 B3 / 189 B2 references preserved |
+| Final independent controls | Three sizes; 3,510 orientation-transition incidences; 5/5 pipeline and 5/5 composition mutation classes; portable exact-scalar protocol verification PASS |
+| Laboratory, final isolated run | 39/39; fitted/navigated actual viewport, variant/view switching, shared Base/publications, invalidation and inspection; original 100,000-turn allocation controls PASS at all sizes |
+| Grid | V01-V06 PASS; 1,160,000 independent geometry BFS + 1,160,000 API comparisons; V07 not rerun |
+| Tectonics / menu | 38/38 groups / 16/16 checks |
+| Mantle binary audit | Fresh empty output/elevation-c2/mantle-audit-e91a3ee084ec4fd18a2b78fe0de34e67; 15/15 buffers, 60/60 bindings, 2,900,000 words, 29 fingerprints PASS |
+| Nine-project solution | Final Debug and Release: 0 warnings/errors |
+| Real OpenGL | Actual EvolveWindow/menu/selector routing over nine real type/size cohorts; four views and three variants rendered; retained camera/zoom/selection/publications; no reported GL errors |
+| Local visual evidence | 810 fixed-scale CPU maps, 64 native PNGs, one indexed gallery, metrics/protocol/environment and logs; no images tracked |
+| Scope / documentation | CORE/Grid/Tectonics/Mantle/Landmass and historical fixtures unchanged; 122 relative links/anchors PASS; git diff --check PASS |
+
+Builds used dotnet build Evolve.sln --configuration Debug/Release --no-restore
+with existing restore assets; suite commands used --configuration Release --no-build.
+The local native probe used its ignored project under output/elevation-c2/native/
+in Debug, exercising the production window by programmatic menu/selector calls.
+
+The full suite was followed by the final focused oracle/protocol run after export
+argument hardening and portable JSON scalar comparison. Numeric profile/source
+selection did not change after registration. Native capture harness wiring errors
+and an initial DPI-3 test that hit a clipped, unscrolled selector were corrected
+before the successful final runs; they are not reported as successful executions.
+No numerical world fixture was regenerated to satisfy a failing expectation.
+
+The [module comparison](readme.md#c2-measured-comparison) gives coefficients,
+per-profile statistics, performance scope, source discrepancies and recommendation.
+Native checks ran on NVIDIA GeForce RTX 3050 Laptop GPU / OpenGL 3.3 / driver 592.00,
+Windows x64. Programmatic rendering is not manual owner validation, physical DPI
+coverage, an independent audit or proof of geological realism. Historical accepted
+observations remain open/closed exactly as recorded above. C3 is not authorized.

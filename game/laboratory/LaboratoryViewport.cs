@@ -15,7 +15,7 @@ internal sealed class LaboratoryViewport
         session.RefreshPublishedData();
         var layout = new LaboratoryLayout(width, height, scroll, scale,
             session.SelectedView == GenerationStage.Tectonics,
-            session.ShowingContinentalBase || session.SelectedView == GenerationStage.Landmasses, session.Landmass is not null);
+            session.ShowingContinentalBase || session.SelectedView == GenerationStage.Landmasses, session.Landmass is not null, session.ShowingRelief);
         Camera.SetViewport(layout.Viewport);
         // Only a changed Grid identity warrants new spatial bounds and the initial fit.
         if (!ReferenceEquals(cameraGrid, session.Grid))

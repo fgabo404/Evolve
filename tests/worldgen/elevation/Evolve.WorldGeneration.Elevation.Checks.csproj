@@ -6,6 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="c1-relief-lock.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="c2-calibration-protocol.json" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../../../game/laboratory/TectonicReliefDisplay.cs" Link="Production/TectonicReliefDisplay.cs" />
     <None Update="b3-calibration-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="b2-baseline-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />

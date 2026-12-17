@@ -435,7 +435,7 @@ choose CONTINENTAL BASE from the existing VISTA dropdown. WorldType selects its
 approved coefficients automatically. The productive Elevation stage remains
 NO DISPONIBLE; no provisional ElevationData is published.
 
-The live selector now has thirteen choices: the twelve previous Grid/Tectonics/
+At B5 the selector had thirteen choices: the twelve previous Grid/Tectonics/
 Landmass views and Continental Base. The experimental profile control and Coastal
 Distance, Primary/Secondary Field, Clamping and Profile Difference choices are
 removed. Historical internal helpers and their regression evidence remain; B5
@@ -476,3 +476,44 @@ Grid, Tectonics 38/38, menu 16/16, Mantle audit and nine-project Debug/Release
 builds pass. Native window routing passes in all nine type/size pairs. The
 [reproduction section](../../engine/worldgen/layers/elevation/roadmap.md#validation-and-reproduction)
 contains commands; the original B3 cause remains undetermined and documented.
+
+## Temporary tectonic relief calibration (WG-03-C2)
+
+The live selector has seventeen choices: all thirteen retained views plus
+TECTONIC RELIEF, ELEVACION PROVISIONAL, TECTONIC ALIGNMENT and RELIEF DIFFERENCE.
+RELIEVE EXPERIMENTAL sits directly below VISTA with BASELINE/BALANCED/ALPINE.
+This selector changes relief only; Continental Base remains the selected BALANCED.
+C1 is owner-accepted. C2 remains subject to audit and visual owner evaluation.
+
+Create a LAB session, manually run Grid, Tectonics and Landmasses, then select a
+relief view. Choose an alternative without recreating the session. The selected
+cell inspector reports actual published fields in G9 and intermediate doubles
+in G17, clearly separating nearest approximate guides from published Influence.
+Scroll the sidebar to see all terms; its profile selector remains near View.
+No ElevationData is published, and the productive Elevation stage stays unavailable.
+
+Fixed scales are relief -60..60, difference -30..30 and provisional 0..99, with
+blue oceans. Differences are selected applied relief minus BASELINE on the exact
+same Base. BASELINE self difference is exactly zero. Values above 99 are display-
+saturated, not numerically clipped. Alignment uses thin actual typed boundaries
+over provisional elevation; Grid and selection are rendered as before.
+
+TectonicReliefDisplay owns pure colors, legends and inspection formatting. Session
+owns immutable diagnostic references; LaboratoryViewport and EvolveWindow retain
+the real camera/input path. HexGridRenderer reuses the fill/color mesh and boundary
+positions, adding only boundary colors. No additional renderer or world publication.
+
+Manual review pending: compare three candidates/four views on each supported type
+and size, inspect ocean/land and boundary cells, cross the seam with zoom/pan,
+change views, resize/DPI, return/reopen LAB and reconstruct upstream stages.
+Confirm fixed legends, unchanged camera and selection, unavailable final Elevation,
+and stale-view removal. Programmatic native captures do not establish physical
+DPI, manual-input behavior or owner acceptance of mountain morphology.
+
+C2 developer validation: Laboratory 39/39 isolated, Elevation 57/57, Tectonics
+38/38, menu 16/16, Grid V01-V06 and fresh Mantle binary audit PASS; nine-project
+Debug/Release builds have zero warnings/errors. Native programmatic routes render
+all four views/three profiles for nine real type/size cohorts with no reported GL
+errors; 64 PNGs remain local in output/elevation-c2/. Shared-controller checks
+retain fitted/navigated camera, zoom, cell, Base and publications. No owner visual
+acceptance, physical DPI/manual events or new GPU-memory-release claim follows.

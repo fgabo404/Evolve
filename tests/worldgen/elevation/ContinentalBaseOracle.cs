@@ -78,7 +78,7 @@ internal sealed class ContinentalBaseOracle
     internal static (double Primary, double Secondary) Fields(double x, double y, ElevationProfile profile, ulong primary, ulong secondary) =>
         (Noise(x, y, profile.PrimaryFrequency, primary), Noise(x, y, profile.SecondaryFrequency, secondary));
 
-    private static double Noise(double x, double y, int frequency, ulong seed)
+    internal static double Noise(double x, double y, int frequency, ulong seed)
     {
         x -= Math.Floor(x); double result = 0;
         for (int octave = 0; octave < 3; octave++)

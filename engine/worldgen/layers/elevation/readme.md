@@ -690,3 +690,123 @@ on 21 occurrences. Compression/positive-relief Pearson correlations span
 0.879249 to 0.963465; Extension/depression correlations span 0.113597 to 0.537405.
 Overlap, positive shoulders, shear and the floor prevent a one-to-one sign map.
 These descriptive findings do not prove realistic cordilleras or calibrated rifts.
+
+## C2 Laboratory calibration
+
+C1 is formally accepted with observations. C2 exposes private diagnostics through
+TectonicReliefDiagnostics; it never enables the incomplete Elevation CORE executor.
+The existing selected Continental Base remains bit-identical BALANCED (1-40).
+BASELINE is still the default relief profile. BALANCED/ALPINE below are experimental
+relief alternatives, unrelated to changing the selected Continental Base.
+
+| Coefficient | BASELINE | BALANCED | ALPINE |
+| --- | ---: | ---: | ---: |
+| Uplift / rift / shoulder / shear | 42 / 10 / 3 / 2 | 50 / 12 / 4 / 2 | 62 / 14 / 4 / 2.2 |
+| Core / foothill / regional weights | .65 / .25 / .10 | .55 / .30 / .15 | .72 / .20 / .08 |
+| Width modulation broad / regional | .22 / .12 | .30 / .20 | .30 / .20 |
+| Longitudinal broad / regional | .20 / .10 | .25 / .20 | .30 / .20 |
+| Crest variation | 0 | .45 | .65 |
+| Core / foothill / regional width multipliers | 1 / 1 / 1 | 1.10 / 1.15 / 1.10 | .90 / 1.10 / .90 |
+
+Multipliers apply to the C1 WorldType-relative widths documented above; minimum
+widths .75 / 1.5 / 2 cells remain. The exact double values are serialized in
+tests/worldgen/elevation/c2-calibration-protocol.json. All variants share strengths
+x/(x+8), published fields, nearest active guides, frequencies 3/11, two ELVTECT1
+words, land floor and exact ocean zero. Only the core uplift gains the factor
+1 + CrestVariation*(.6*regional + .4*broad). BASELINE uses factor 1 and preserves
+C1 bits. No island-size height cap, world maximum normalization or quantization.
+BALANCED spreads foothills/regional uplift; ALPINE emphasizes narrower cores.
+These are trial intentions, not geological or aesthetic acceptance.
+
+Public immutable diagnostics expose WithVariant, GetHeights and GetSample over
+the same request, Base and input references. One baseline and one selected raw
+array are retained with shared geometry. Only selected-cell inspection recomputes
+individual terms. Profile changes cannot consume a CORE stream, execute an upstream
+layer or publish results. Rebuild/configuration changes invalidate private views.
+
+The independent C2 oracle uses a manually constructed offset graph and priority
+shortest paths, reconstructs all Gaussian maxima including Quiet-source projections,
+implements independent lattice interpolation and separately factors relief arithmetic.
+It models the accepted Vector2 float rounding explicitly before double sampling.
+The golden C1 lock was extracted from the original C1 CSV before engine changes.
+Controlled crossings, oblique boundaries, equal ties, unequal sources and seam
+edges are checked in all sizes. Mutations alter actual pipeline seed, channel,
+width, guide distance and rift sign; separate composition/floor controls apply.
+No production kernel supplies oracle expectations.
+
+Metrics are descriptive: land-height quantiles, signs, floor, >99 counts, a fixed
+provisional >=40 connected-region threshold, compression/boundary association,
+normal-relative neighbor variation, seam changes, channel sums and timings.
+The >=40 diagnostic is not a Landforms classifier. Sources CSV separates each
+channel counterfactual from neighboring-normal changes. Weighted provenance is
+reconstructed only in tests, with no expensive productive source arrays.
+
+Local evidence uses common relief +/-60, difference +/-30 and provisional 0-99
+colors. Numeric values above 99 remain unchanged; only the display saturates.
+Native alignment overlays thin actual boundaries: orange convergent, cyan divergent,
+yellow transform, violet mixed, gray quiet. Existing Grid and selection remain.
+The [roadmap](roadmap.md#c2-implementation-and-review-boundary) provides commands,
+actual execution results and observation dispositions. No final profile is selected.
+
+### C2 measured comparison
+
+The 27 training cohorts (81 evaluations) preceded registration at
+2026-12-17T21:01:57.6435916Z; the reserved run began at 21:02:00.5546145Z.
+Its 63 cohorts add 189 evaluations, with unchanged candidate coefficients.
+Each cohort shares actual upstream publications. These are developer records,
+not an independent authentication of first exposure to the reserved seeds.
+
+| Metric, 90 worlds per profile | BASELINE | BALANCED | ALPINE |
+| --- | ---: | ---: | ---: |
+| Provisional land range | 1..56.488 | 1..67.856 | 1..81.690 |
+| Unweighted mean of world land means | 19.897 | 21.501 | 20.946 |
+| Floor-affected land-cell occurrences | 108 | 177 | 376 |
+| Values >99 | 0 | 0 | 0 |
+| Connected >=40 cells, all worlds | 32,887 | 86,796 | 91,645 |
+| Connected >=40 components, all worlds | 1,416 | 1,940 | 2,159 |
+| Largest >=40 region in one world | 767 | 2,452 | 2,257 |
+| Mean world longitudinal neighbor delta | 1.595 | 1.933 | 2.214 |
+| Mean world transverse neighbor delta | 2.209 | 2.695 | 3.085 |
+| Recomposition elapsed range, ms | 11.772..182.767 | 12.241..142.555 | 12.953..273.169 |
+| Current-thread managed bytes | 160,136..640,424 | 160,136..648,224 | 160,136..640,424 |
+
+Counts are cell occurrences across overlapping seeded worlds, not unique global
+cells. Region size and count are joint evidence; more fragments do not prove better
+mountains. Normal-relative deltas use absolute dot-product .7071 as a diagnostic
+split. Largest seam deltas are 18.773 / 25.355 / 40.275 respectively; real tectonic
+transitions can occur at the seam, so equality of seam neighbors is not required.
+Canonical periodic IDs, shared fields and noise periodicity are checked separately.
+
+Recomposition times exclude the initial BASELINE/guide construction, upstream CORE,
+independent oracle, inspection, metrics and PNG encoding. One measured call follows
+initial baseline work; this is not a repeated, isolated benchmark. Native/regression
+CPU contention and tiered JIT affect timings and small allocation outliers.
+Environment: Windows 10.0.26300 x64 (Intel Core i7-12650H, 16 logical processors), .NET 10.0.13 / SDK 10.0.402; full CPU/environment
+is recorded beside the local evidence. No peak retained/GPU memory claim is made.
+
+MINOR-C1-01: nearest versus weighted dominant edge differs on 352,160/1,129,660
+active land compression occurrences (31.17%), 330,222/1,094,165 extension (30.18%)
+and 466,538/1,196,852 shear (38.98%). No active field lacks a nearest guide in this
+matrix. On differing edge identities, the per-channel weighted-guide counterfactual changes raw relief by at most
+20.679 / 7.840 / .288 units. This can be significant locally; dominant provenance
+is not automatically a superior relief model because Influence already contains
+its Gaussian attenuation. The test-only alternative isolates guide identity and
+distance without altering amplitude/noise seeds. Production keeps C1's proximity
+approximation and no costly provenance reconstruction; morphology and any local
+replacement remain explicit architectural review topics. This is an evaluated
+limitation, not a claim that source identity is exact or the observation accepted.
+
+MINOR-C1-02: isolate only one channel's normal at a neighboring guide transition,
+keeping the cell, fields, guide distance, seed and widths fixed. Maximum raw changes
+are .037699 compression, .008350 extension and .000405 shear in BASELINE. Controlled
+crossings/obliques/ties/unequal strengths/seam tests cover three resolutions and
+3,510 orientation-transition incidences. Axial reversal is exact. These measurements
+do not justify productive smoothing here and do not prove every possible junction
+artifact absent. MINOR-C1-03 is technically addressed by the independent graph,
+noise/term/composition oracle and 5/5 pipeline plus 5/5 composition fault classes;
+independent audit still decides its closure.
+
+Preliminary recommendation: BALANCED is the gentler transition candidate, with
+broader connected elevated regions and less extreme gradient than ALPINE. ALPINE
+is useful for the requested stronger cores. This is not final visual selection;
+BASELINE remains the productive reference and the owner selects before C3.

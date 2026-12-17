@@ -26,20 +26,35 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 1;
+    public const int ViewOptionCount = DiagnosticOptionStart + 5;
+    public TectonicReliefDiagnostics? Relief { get; private set; }
+    public bool ShowingRelief { get; private set; }
+    public TectonicReliefView ReliefView { get; private set; }
+    public TectonicReliefVariant ReliefVariant { get; private set; }
+    private TectonicReliefDiagnostics? describedRelief;
+    private int? describedReliefCell;
+    private string reliefSelectionText = "";
+    public bool SelectReliefVariant(TectonicReliefVariant variant)
+    {
+        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
+        RefreshPublishedData();
+        ReliefVariant = variant;
+        if (Relief is not null) Relief = Relief.WithVariant(variant);
+        return true;
+    }
     public ContinentalBaseDiagnostics? ContinentalBase { get; private set; }
     public bool ShowingContinentalBase { get; private set; }
     private ContinentalBaseDiagnostics? describedBase;
     private int? describedBaseCell;
     private string baseSelectionText = "";
     public string BaseLegend => "CONTINENTAL BASE: BALANCED\nBASE: 1 - 40 | AZUL: OCEANO";
-    public static string ViewOptionName(int option) => option >= DiagnosticOptionStart
+    public static string ViewOptionName(int option) => option > DiagnosticOptionStart ? TectonicReliefDisplay.Name((TectonicReliefView)(option - DiagnosticOptionStart - 1)) : option == DiagnosticOptionStart
         ? ContinentalBaseDisplay.Name(ContinentalBaseView.Base) : option < TectonicDisplay.OptionCount
         ? TectonicDisplay.OptionName(option) : LandmassVisualGeometry.Name((LandmassView)(option - TectonicDisplay.OptionCount));
     public TectonicView TectonicView { get; private set; } = TectonicView.Plates;
     private LayerData? tectonicPublication;
     private LayerData? gridPublication;
-    public string ViewName => ShowingContinentalBase ? ContinentalBaseDisplay.Name(ContinentalBaseView.Base) : SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
+    public string ViewName => ShowingRelief ? TectonicReliefDisplay.Name(ReliefView) : ShowingContinentalBase ? ContinentalBaseDisplay.Name(ContinentalBaseView.Base) : SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
         SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
     public bool ShowBoundaries { get; private set; } = true;
     public bool ShowMotion { get; private set; } = true;
@@ -173,7 +188,7 @@ internal sealed class LaboratorySession
             if (!Display!.IsAvailable(TectonicView)) TectonicView = TectonicView.Plates;
         }
         if (stage == GenerationStage.Landmasses && !ReadLandmassPublication()) return false;
-        ShowingContinentalBase = false;
+        ShowingContinentalBase = false; ShowingRelief = false;
         SelectedView = stage;
         return true;
     }
@@ -188,7 +203,14 @@ internal sealed class LaboratorySession
         if (option >= DiagnosticOptionStart && option < ViewOptionCount && CanSelectViewOption(option))
         {
             EnsureContinentalBase();
-            ShowingContinentalBase = true;
+            if (option == DiagnosticOptionStart) { ShowingContinentalBase = true; ShowingRelief = false; }
+            else
+            {
+                Relief ??= TectonicReliefDiagnostics.Create(Context!.Request, Grid!, Tectonics!, Landmass!, ContinentalBase!);
+                Relief = Relief.WithVariant(ReliefVariant);
+                ReliefView = (TectonicReliefView)(option - DiagnosticOptionStart - 1);
+                ShowingRelief = true; ShowingContinentalBase = false;
+            }
             return true;
         }
         if (option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart && CanSelectViewOption(option))
@@ -203,7 +225,7 @@ internal sealed class LaboratorySession
         if (!Enum.IsDefined(view)) throw new ArgumentOutOfRangeException(nameof(view));
         RefreshPublishedData();
         if (!IsCompleted(GenerationStage.Tectonics) || Display?.IsAvailable(view) != true) return false;
-        ShowingContinentalBase = false; TectonicView = view; SelectedView = GenerationStage.Tectonics; return true;
+        ShowingContinentalBase = false; ShowingRelief = false; TectonicView = view; SelectedView = GenerationStage.Tectonics; return true;
     }
 
     // Rebuild/invalidation belongs to CORE. Project it into cached display references before rendering,
@@ -253,7 +275,8 @@ internal sealed class LaboratorySession
 
     private void ClearContinentalBase()
     {
-        ContinentalBase = null; ShowingContinentalBase = false;
+        Relief = null; describedRelief = null; describedReliefCell = null; reliefSelectionText = "";
+        ContinentalBase = null; ShowingContinentalBase = false; ShowingRelief = false;
         describedBase = null; describedBaseCell = null; baseSelectionText = "";
     }
 
@@ -263,6 +286,15 @@ internal sealed class LaboratorySession
     // Presentation reads the already validated result; it never regenerates or guesses plate metadata.
     public string DescribeSelection()
     {
+        if (ShowingRelief && Relief is not null && SelectedCell is int reliefCell)
+        {
+            if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell)
+            {
+                reliefSelectionText = TectonicReliefDisplay.Describe(Relief.GetSample(reliefCell));
+                describedRelief = Relief; describedReliefCell = reliefCell;
+            }
+            return reliefSelectionText;
+        }
         if (!ShowingContinentalBase || ContinentalBase is null || SelectedCell is not int cell)
             return LaboratorySelectionText.Format(SelectedCell, Grid, SelectedView, Tectonics, Landmass);
         // Stable frames reuse inspection text instead of resampling and formatting unchanged diagnostics.

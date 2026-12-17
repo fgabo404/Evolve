@@ -1,11 +1,32 @@
 // Runs headless Elevation architecture checks over production contracts and test-only candidate executors.
-// Reports historical base regressions and provisional C1 relief without final Elevation publication.
+// Reports historical base regressions and provisional C1/C2 relief without final Elevation publication.
 namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class ElevationCheckEntryPoint
 {
+    // Export commands may write evidence only inside the repository's ignored output tree.
+    private static string CalibrationDirectory(string directory)
+    {
+        string full = Path.GetFullPath(directory), root = Path.GetFullPath("output") + Path.DirectorySeparatorChar;
+        if (!full.StartsWith(root, StringComparison.OrdinalIgnoreCase)) throw new ArgumentException("Calibration exports require a child of output/.");
+        return full;
+    }
     private static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--register-relief-calibration")
+        {
+            TectonicCalibrationDiagnostics.Register(CalibrationDirectory(args[1]));
+            return 0;
+        }
+        if (args.Length == 3 && args[0] == "--relief-calibration")
+        {
+            if (args[1] is not ("training" or "reserved")) throw new ArgumentException("Use training or reserved for diagnostic exports.");
+            TectonicCalibrationChecks.Split = args[1];
+            TectonicCalibrationChecks.DirectoryPath = CalibrationDirectory(args[2]);
+            TectonicCalibrationChecks.Matrix();
+            return 0;
+        }
+        if (args.Length == 1 && args[0] == "--relief-oracle") { TectonicOracleChecks.Controlled(); return 0; }
         bool reliefOnly = args.Length == 1 && args[0] == "--tectonic-relief-controls";
         bool consolidationOnly = args.Length == 1 && args[0] == "--consolidation-controls";
         bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
@@ -22,9 +43,11 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("C2-02 independent controlled crossings and mutation detection", TectonicOracleChecks.Controlled),
+            ("C2-01 independent 270-world calibration and C1 locks", TectonicCalibrationChecks.Matrix),
             ("C1-01 signed forcing, mixed channels and scale", TectonicReliefChecks.SignedKernel),
             ("C1-02 channel geometry, seam, poles and immutable sources", TectonicReliefChecks.GeometryAndTopology),
             ("C1-03 connected elongated compression belt", TectonicReliefChecks.ConnectedBelt),
@@ -99,7 +122,7 @@ internal static class ElevationCheckEntryPoint
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

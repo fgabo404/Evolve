@@ -8,10 +8,33 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 
-internal readonly record struct TectonicReliefProfile(double CoreWidth, double FoothillWidth, double RegionalWidth)
+internal readonly record struct TectonicReliefParameters(double Uplift, double Rift, double Shoulder, double Shear,
+    double CoreWeight, double FoothillWeight, double RegionalWeight, double WidthBroad, double WidthRegional,
+    double LongitudinalBroad, double LongitudinalRegional, double CrestVariation);
+
+internal readonly record struct TectonicReliefProfile(double CoreWidth, double FoothillWidth, double RegionalWidth,
+    TectonicReliefVariant Variant = TectonicReliefVariant.Baseline)
 {
     internal const double Uplift = 42, RiftDepth = 10, RiftShoulder = 3, ShearHeight = 2, SpeedScale = 8;
     internal const int BroadFrequency = 3, RegionalFrequency = 11;
+    public TectonicReliefParameters Parameters => Variant switch
+    {
+        TectonicReliefVariant.Baseline => new(42, 10, 3, 2, .65, .25, .10, .22, .12, .20, .10, 0),
+        TectonicReliefVariant.Balanced => new(50, 12, 4, 2, .55, .30, .15, .30, .20, .25, .20, .45),
+        TectonicReliefVariant.Alpine => new(62, 14, 4, 2.2, .72, .20, .08, .30, .20, .30, .20, .65),
+        _ => throw new ArgumentOutOfRangeException(nameof(Variant))
+    };
+    internal static TectonicReliefProfile ForVariant(WorldType type, TectonicReliefVariant variant)
+    {
+        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
+        var baseline = ForWorldType(type);
+        return variant switch
+        {
+            TectonicReliefVariant.Balanced => new(baseline.CoreWidth * 1.10, baseline.FoothillWidth * 1.15, baseline.RegionalWidth * 1.10, variant),
+            TectonicReliefVariant.Alpine => new(baseline.CoreWidth * .90, baseline.FoothillWidth * 1.10, baseline.RegionalWidth * .90, variant),
+            _ => baseline
+        };
+    }
     internal static TectonicReliefProfile ForWorldType(WorldType type) => type switch
     {
         WorldType.Pangea => new(.012, .030, .055),
@@ -31,16 +54,36 @@ internal sealed class TectonicRelief
 {
     private readonly double[] contributions;
     private readonly ContinentalBase continentalBase;
+    private readonly HexGridData grid;
+    private readonly TectonicData tectonics;
+    private readonly LandmassData landmass;
+    private readonly ulong broadSeed, regionalSeed;
     public TectonicGeometry Geometry { get; }
     public TectonicReliefProfile Profile { get; }
     public int CellCount => contributions.Length;
 
-    private TectonicRelief(ContinentalBase continentalBase, TectonicGeometry geometry, TectonicReliefProfile profile, double[] contributions) =>
-        (this.continentalBase, Geometry, Profile, this.contributions) = (continentalBase, geometry, profile, contributions);
+    private TectonicRelief(ContinentalBase continentalBase, TectonicGeometry geometry, TectonicReliefProfile profile,
+        double[] contributions, HexGridData grid, TectonicData tectonics, LandmassData landmass, ulong broadSeed, ulong regionalSeed)
+    {
+        this.continentalBase = continentalBase; Geometry = geometry; Profile = profile; this.contributions = contributions;
+        this.grid = grid; this.tectonics = tectonics; this.landmass = landmass;
+        this.broadSeed = broadSeed; this.regionalSeed = regionalSeed;
+    }
 
     // All inputs are immutable published views; this private calculation never executes or publishes a CORE layer.
     public static TectonicRelief Create(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, ContinentalBase continentalBase)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        return Create(request, grid, tectonics, landmass, continentalBase, TectonicReliefProfile.ForWorldType(request.Settings.WorldType));
+    }
+
+    internal static TectonicRelief Create(GenerationRequest request, HexGridData grid, TectonicData tectonics,
+        LandmassData landmass, ContinentalBase continentalBase, TectonicReliefProfile profile) =>
+        Create(request, grid, tectonics, landmass, continentalBase, profile, null);
+
+    private static TectonicRelief Create(GenerationRequest request, HexGridData grid, TectonicData tectonics,
+        LandmassData landmass, ContinentalBase continentalBase, TectonicReliefProfile profile, TectonicGeometry? preparedGeometry)
     {
         ArgumentNullException.ThrowIfNull(request); ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(tectonics); ArgumentNullException.ThrowIfNull(landmass); ArgumentNullException.ThrowIfNull(continentalBase);
@@ -50,30 +93,43 @@ internal sealed class TectonicRelief
             !continentalBase.UsesInputs(request, grid, landmass) ||
             !ReferenceEquals(continentalBase.Profile, ElevationProfile.ForWorldType(request.Settings.WorldType)))
             throw new ArgumentException("Tectonic relief requires matching complete published dynamics, Grid, Landmass and Continental Base.");
-        var profile = TectonicReliefProfile.ForWorldType(request.Settings.WorldType);
         int reach = checked((int)Math.Ceiling((double)tectonics.DynamicsProfile.Radius * tectonics.DynamicsProfile.Cutoff));
-        var geometry = TectonicGeometry.Create(grid, Enumerable.Range(0, tectonics.BoundaryCount).Select(tectonics.GetBoundary), Math.Min(grid.CellCount - 1, reach));
+        var geometry = preparedGeometry ?? TectonicGeometry.Create(grid, Enumerable.Range(0, tectonics.BoundaryCount).Select(tectonics.GetBoundary), Math.Min(grid.CellCount - 1, reach));
         var random = ElevationGenerator.CreateProcessRandom(request, ElevationProcess.TectonicRelief);
         ulong broadSeed = random.NextUInt64(), regionalSeed = random.NextUInt64();
         var values = new double[grid.CellCount];
+        var result = new TectonicRelief(continentalBase, geometry, profile, values, grid, tectonics, landmass, broadSeed, regionalSeed);
         for (int cell = 0; cell < grid.CellCount; cell++)
         {
             if (landmass.IsOcean(cell)) continue;
-            var influence = tectonics.GetInfluence(cell);
-            double SumChannel(int channel)
-            {
-                var guide = geometry.GetGuide(cell, channel);
-                if (guide.BoundaryIndex < 0) return 0;
-                var normal = geometry.GetBoundary(guide.BoundaryIndex).Normal;
-                var variation = SampleVariation(grid, cell, normal, broadSeed, regionalSeed);
-                var terms = Evaluate(profile, grid.Rows, influence, guide.Distance, variation.Broad, variation.Regional);
-                return channel == 0 ? terms.Uplift : channel == 1 ? terms.Shoulder - terms.Rift : terms.Shear;
-            }
-            double raw = SumChannel(0) + SumChannel(1) + SumChannel(2);
+            var terms = result.GetTerms(cell);
+            // Preserve C1's exact channel grouping, including floating-point evaluation order.
+            double raw = terms.Uplift + (terms.Shoulder - terms.Rift) + terms.Shear;
             if (!double.IsFinite(raw)) throw new InvalidOperationException("Tectonic relief produced a non-finite contribution.");
             values[cell] = raw;
         }
-        return new(continentalBase, geometry, profile, values);
+        return result;
+    }
+
+    // Profiles change only scalar morphology and output values, so the immutable source geometry is reused.
+    internal TectonicRelief WithProfile(GenerationRequest request, TectonicReliefProfile profile) =>
+        Create(request, grid, tectonics, landmass, continentalBase, profile, Geometry);
+
+    // Inspection recomputes scalar terms only for the selected cell, avoiding four permanent inspection arrays.
+    public TectonicReliefTerms GetTerms(int cell)
+    {
+        if ((uint)cell >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cell));
+        if (landmass.IsOcean(cell)) return default;
+        var influence = tectonics.GetInfluence(cell);
+        TectonicReliefTerms Channel(int channel)
+        {
+            var guide = Geometry.GetGuide(cell, channel);
+            if (guide.BoundaryIndex < 0) return default;
+            var variation = SampleVariation(grid, cell, Geometry.GetBoundary(guide.BoundaryIndex).Normal, broadSeed, regionalSeed);
+            return Evaluate(Profile, grid.Rows, influence, guide.Distance, variation.Broad, variation.Regional);
+        }
+        var c = Channel(0); var e = Channel(1); var s = Channel(2);
+        return new(c.Uplift, e.Rift, e.Shoulder, s.Shear);
     }
 
     public double GetContribution(int cellId)
@@ -99,21 +155,23 @@ internal sealed class TectonicRelief
             influence.Compression < 0 || influence.Extension < 0 || influence.Shear < 0)
             throw new ArgumentException("Invalid tectonic relief kernel input.");
         double core = Math.Max(.75, rows * profile.CoreWidth);
+        var parameters = profile.Parameters;
         double foothill = Math.Max(1.5, rows * profile.FoothillWidth);
         double regionalWidth = Math.Max(2, rows * profile.RegionalWidth);
-        double d = activeDistance * (1 + .22 * broad + .12 * regional);
+        double d = activeDistance * (1 + parameters.WidthBroad * broad + parameters.WidthRegional * regional);
         double published = influence.DistanceToBoundary;
         double proximity = Math.Exp(-Math.Pow(published / regionalWidth, 2));
         double Strength(float value) => value / (value + TectonicReliefProfile.SpeedScale);
         double c = Strength(influence.Compression), e = Strength(influence.Extension), s = Strength(influence.Shear);
-        double longitudinal = 1 + .20 * broad + .10 * regional;
-        double uplift = TectonicReliefProfile.Uplift * longitudinal * proximity *
-            (.65 * c * Math.Exp(-Math.Pow(d / core, 2)) + .25 * Math.Sqrt(c) * Math.Exp(-Math.Pow(d / foothill, 2)) +
-             .10 * Math.Sqrt(Math.Sqrt(c)) * Math.Exp(-Math.Pow(d / regionalWidth, 2)));
-        double rift = TectonicReliefProfile.RiftDepth * e * longitudinal * Math.Exp(-Math.Pow(d / core, 2));
+        double longitudinal = 1 + parameters.LongitudinalBroad * broad + parameters.LongitudinalRegional * regional;
+        double crest = 1 + parameters.CrestVariation * (.6 * regional + .4 * broad);
+        double uplift = parameters.Uplift * longitudinal * proximity *
+            (parameters.CoreWeight * c * Math.Exp(-Math.Pow(d / core, 2)) * crest + parameters.FoothillWeight * Math.Sqrt(c) * Math.Exp(-Math.Pow(d / foothill, 2)) +
+             parameters.RegionalWeight * Math.Sqrt(Math.Sqrt(c)) * Math.Exp(-Math.Pow(d / regionalWidth, 2)));
+        double rift = parameters.Rift * e * longitudinal * Math.Exp(-Math.Pow(d / core, 2));
         double side = d / foothill;
-        double shoulder = TectonicReliefProfile.RiftShoulder * Math.Sqrt(e) * side * side * Math.Exp(1 - side * side);
-        double shear = TectonicReliefProfile.ShearHeight * s * regional * Math.Exp(-Math.Pow(d / foothill, 2));
+        double shoulder = parameters.Shoulder * Math.Sqrt(e) * side * side * Math.Exp(1 - side * side);
+        double shear = parameters.Shear * s * regional * Math.Exp(-Math.Pow(d / foothill, 2));
         return new(uplift, rift, shoulder, shear);
     }
 

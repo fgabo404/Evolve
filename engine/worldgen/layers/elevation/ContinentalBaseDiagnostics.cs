@@ -57,6 +57,15 @@ public sealed class ContinentalBaseDiagnostics
     public ContinentalBaseVariant Variant { get; }
     public int CellCount => data.CellCount;
 
+    // Later private diagnostics share this exact selected base, never a second calculation or CORE publication.
+    internal ContinentalBase GetSelectedBase(GenerationRequest candidate, HexGridData candidateGrid, LandmassData candidateLandmass)
+    {
+        if (!data.UsesInputs(candidate, candidateGrid, candidateLandmass) ||
+            !ReferenceEquals(data.Profile, ElevationProfile.ForWorldType(candidate.Settings.WorldType)))
+            throw new ArgumentException("Relief diagnostics require the selected Continental Base from the same cohort.");
+        return data;
+    }
+
     private ContinentalBaseDiagnostics(ContinentalBase data, ContinentalBase? baseline,
         LandmassData landmass, ContinentalBaseVariant variant, GenerationRequest request, HexGridData grid)
     {

@@ -1,4 +1,4 @@
-// Owns shared Grid/tectonic meshes, Landmass/field colors and selection overlays from published immutable results.
+// Owns shared Grid/tectonic meshes, published field/private Elevation colors and selection overlays.
 // Repeats the same GPU buffers with cylindrical instances; camera navigation never rebuilds world meshes.
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration;
@@ -15,7 +15,9 @@ internal sealed class HexGridRenderer : IDisposable
     private int vertexCount, overlayCount;
     private int fillArray, fillBuffer, boundaryArray, boundaryBuffer, arrowArray, arrowBuffer;
     private int boundaryCount, arrowCount;
-    private int colorBuffer;
+    private int colorBuffer, boundaryColorBuffer;
+    private Evolve.Engine.WorldGeneration.Layers.Elevation.TectonicReliefDiagnostics? coloredRelief;
+    private TectonicReliefView? coloredReliefView;
     private TectonicView? coloredView;
     private LandmassData? coloredLandmass;
     private LandmassView? coloredLandmassView;
@@ -37,6 +39,10 @@ internal sealed class HexGridRenderer : IDisposable
             CreateBuffer(out fillArray, out fillBuffer);
             CreateBuffer(out boundaryArray, out boundaryBuffer);
             CreateBuffer(out arrowArray, out arrowBuffer);
+            boundaryColorBuffer = GL.GenBuffer();
+            GL.BindVertexArray(boundaryArray);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, boundaryColorBuffer);
+            GL.VertexAttribPointer(1, 4, VertexAttribPointerType.UnsignedByte, true, sizeof(uint), 0);
             colorBuffer = GL.GenBuffer();
             GL.BindVertexArray(fillArray);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
@@ -72,15 +78,18 @@ internal sealed class HexGridRenderer : IDisposable
                 var mesh = TectonicVisualGeometry.Build(publishedGrid, tectonics);
                 Upload(fillBuffer, mesh.Positions);
                 Upload(boundaryBuffer, mesh.Boundaries);
+                uint[] boundaryColors = TectonicReliefDisplay.BoundaryColors(tectonics);
+                GL.BindBuffer(BufferTarget.ArrayBuffer, boundaryColorBuffer);
+                GL.BufferData(BufferTarget.ArrayBuffer, boundaryColors.Length * sizeof(uint), boundaryColors, BufferUsageHint.StaticDraw);
                 UploadArrows(mesh.Arrows);
                 plateArrows = mesh.Arrows;
                 starts = mesh.Starts; counts = mesh.Counts;
                 boundaryCount = mesh.Boundaries.Length / 2; arrowCount = mesh.Arrows.Length / 2;
             }
         }
-        if (!session.ShowingContinentalBase && session.SelectedView != GenerationStage.Landmasses && tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
+        if (!session.ShowingContinentalBase && !session.ShowingRelief && session.SelectedView != GenerationStage.Landmasses && tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
         {
-            coloredBase = null;
+            coloredBase = null; coloredRelief = null;
             coloredLandmassView = null;
             coloredView = session.TectonicView;
             if (coloredView != TectonicView.Plates)
@@ -94,25 +103,35 @@ internal sealed class HexGridRenderer : IDisposable
             UploadArrows(arrows);
         }
         if (session.Landmass is null) { coloredLandmass = null; coloredLandmassView = null; }
-        if (!session.ShowingContinentalBase && session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
+        if (!session.ShowingContinentalBase && !session.ShowingRelief && session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
             (!ReferenceEquals(coloredLandmass, landmass) || coloredLandmassView != session.LandmassView))
         {
             // Recolor the existing grouped mesh; no additional position or GPU buffer is created.
             uint[] colors = LandmassVisualGeometry.Colors(landmass, session.LandmassView, tectonics, starts);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
             GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
-            coloredBase = null;
+            coloredBase = null; coloredRelief = null;
             coloredLandmass = landmass; coloredLandmassView = session.LandmassView; coloredView = null;
         }
-        if (session.ContinentalBase is null) { coloredBase = null; }
+        if (session.ContinentalBase is null) { coloredBase = null; coloredRelief = null; }
         if (session.ShowingContinentalBase && session.ContinentalBase is { } diagnostic && tectonics is not null &&
             !ReferenceEquals(coloredBase, diagnostic))
         {
             uint[] colors = ContinentalBaseDisplay.Colors(diagnostic, ContinentalBaseView.Base, tectonics, starts);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
             GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
-            coloredBase = diagnostic;
+            coloredBase = diagnostic; coloredRelief = null;
             coloredView = null; coloredLandmassView = null;
+        }
+        if (session.Relief is null) coloredRelief = null;
+        if (session.ShowingRelief && session.Relief is { } relief && tectonics is not null &&
+            (!ReferenceEquals(coloredRelief, relief) || coloredReliefView != session.ReliefView))
+        {
+            uint[] colors = TectonicReliefDisplay.Colors(relief, session.ReliefView, tectonics, starts);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
+            GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
+            coloredRelief = relief; coloredReliefView = session.ReliefView;
+            coloredBase = null; coloredView = null; coloredLandmassView = null;
         }
         if (!ReferenceEquals(grid, session.Grid))
         {
@@ -144,8 +163,8 @@ internal sealed class HexGridRenderer : IDisposable
     {
         if (vertexCount == 0) return;
         var view = camera.Viewport;
-        bool tectonicView = !session.ShowingContinentalBase && session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
-        bool landmassView = session.ShowingContinentalBase || session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
+        bool tectonicView = !session.ShowingContinentalBase && !session.ShowingRelief && session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
+        bool landmassView = session.ShowingRelief || session.ShowingContinentalBase || session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
         bool motionVisible = tectonicView && session.ShowMotion && arrowCount > 0;
         var copies = camera.VisibleCopies(motionVisible ? Math.Min(gridBounds.X, arrowMinimumX) : gridBounds.X,
             motionVisible ? Math.Max(gridBounds.X + gridBounds.Width, arrowMaximumX) : gridBounds.X + gridBounds.Width);
@@ -184,6 +203,12 @@ internal sealed class HexGridRenderer : IDisposable
             {
                 if (session.ShowBoundaries) DrawLines(boundaryArray, boundaryCount, new Color4(.09f,.12f,.17f,1), copies.Count);
                 if (session.ShowMotion) DrawLines(arrowArray, arrowCount, new Color4(1f,1f,1f,1), copies.Count);
+            }
+            if (session.ShowingRelief && session.ReliefView == TectonicReliefView.Alignment)
+            {
+                GL.BindVertexArray(boundaryArray); GL.EnableVertexAttribArray(1);
+                GL.DrawArraysInstanced(PrimitiveType.Lines, 0, boundaryCount, copies.Count);
+                GL.DisableVertexAttribArray(1);
             }
             if (overlayCount > 0)
             {
@@ -234,11 +259,12 @@ internal sealed class HexGridRenderer : IDisposable
         if (boundaryBuffer != 0) GL.DeleteBuffer(boundaryBuffer);
         if (arrowBuffer != 0) GL.DeleteBuffer(arrowBuffer);
         if (colorBuffer != 0) GL.DeleteBuffer(colorBuffer);
+        if (boundaryColorBuffer != 0) GL.DeleteBuffer(boundaryColorBuffer);
         if (fillArray != 0) GL.DeleteVertexArray(fillArray);
         if (boundaryArray != 0) GL.DeleteVertexArray(boundaryArray);
         if (arrowArray != 0) GL.DeleteVertexArray(arrowArray);
         fillBuffer = boundaryBuffer = arrowBuffer = fillArray = boundaryArray = arrowArray = 0;
-        colorBuffer = 0;
+        colorBuffer = boundaryColorBuffer = 0;
         vertexBuffer = overlayBuffer = vertexArray = overlayArray = 0;
     }
 }
