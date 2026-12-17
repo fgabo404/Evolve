@@ -1,5 +1,6 @@
 // Owns Laboratory-only navigation and real generation-session inspection.
 // Advances only registered production capabilities through the existing orchestrator, without finalization or State integration.
+using Evolve.Engine.WorldGeneration.Layers.Elevation;
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
@@ -24,13 +25,43 @@ internal sealed class LaboratorySession
     public LandmassData? Landmass { get; private set; }
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
-    public const int ViewOptionCount = TectonicDisplay.OptionCount + 3;
-    public static string ViewOptionName(int option) => option < TectonicDisplay.OptionCount
+    public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
+    public const int ViewOptionCount = DiagnosticOptionStart + 6;
+    public ContinentalBaseDiagnostics? ContinentalBase { get; private set; }
+    public ContinentalBaseVariant BaseVariant { get; private set; }
+    public ContinentalBaseView BaseView { get; private set; }
+    public bool ShowingContinentalBase { get; private set; }
+    private ContinentalBaseDiagnostics? describedBase;
+    private int? describedBaseCell;
+    private string baseSelectionText = "";
+    private ContinentalBaseVariant? legendVariant;
+    private ContinentalBaseView? legendView;
+    private string baseLegend = "";
+    public string BaseLegend
+    {
+        get
+        {
+            if (legendVariant != BaseVariant || legendView != BaseView)
+            {
+                baseLegend = "EXPERIMENTAL: " + BaseVariantName + "\n" + ContinentalBaseDisplay.Legend(BaseView);
+                legendVariant = BaseVariant; legendView = BaseView;
+            }
+            return baseLegend;
+        }
+    }
+    public string BaseVariantName => BaseVariant switch
+    {
+        ContinentalBaseVariant.Baseline => "BASELINE",
+        ContinentalBaseVariant.Balanced => "BALANCED",
+        _ => "REGIONAL"
+    };
+    public static string ViewOptionName(int option) => option >= DiagnosticOptionStart
+        ? ContinentalBaseDisplay.Name((ContinentalBaseView)(option - DiagnosticOptionStart)) : option < TectonicDisplay.OptionCount
         ? TectonicDisplay.OptionName(option) : LandmassVisualGeometry.Name((LandmassView)(option - TectonicDisplay.OptionCount));
     public TectonicView TectonicView { get; private set; } = TectonicView.Plates;
     private LayerData? tectonicPublication;
     private LayerData? gridPublication;
-    public string ViewName => SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
+    public string ViewName => ShowingContinentalBase ? ContinentalBaseDisplay.Name(BaseView) : SelectedView == GenerationStage.Landmasses ? LandmassVisualGeometry.Name(LandmassView) :
         SelectedView == GenerationStage.Tectonics ? TectonicDisplay.Name(TectonicView) : SelectedView?.ToString() ?? "SIN DATOS";
     public bool ShowBoundaries { get; private set; } = true;
     public bool ShowMotion { get; private set; } = true;
@@ -164,17 +195,26 @@ internal sealed class LaboratorySession
             if (!Display!.IsAvailable(TectonicView)) TectonicView = TectonicView.Plates;
         }
         if (stage == GenerationStage.Landmasses && !ReadLandmassPublication()) return false;
+        ShowingContinentalBase = false;
         SelectedView = stage;
         return true;
     }
 
-    public bool CanSelectViewOption(int option) => option == 0 ? IsCompleted(GenerationStage.Grid) :
-        option >= TectonicDisplay.OptionCount && option < ViewOptionCount ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
+    public bool CanSelectViewOption(int option) => option >= DiagnosticOptionStart && option < ViewOptionCount
+        ? Landmass is not null && IsCompleted(GenerationStage.Landmasses) : option == 0 ? IsCompleted(GenerationStage.Grid) :
+        option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
         option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) && Display?.IsAvailable((TectonicView)(option - 1)) == true;
     public bool SelectViewOption(int option)
     {
         RefreshPublishedData();
-        if (option >= TectonicDisplay.OptionCount && option < ViewOptionCount && CanSelectViewOption(option))
+        if (option >= DiagnosticOptionStart && option < ViewOptionCount && CanSelectViewOption(option))
+        {
+            EnsureContinentalBase();
+            BaseView = (ContinentalBaseView)(option - DiagnosticOptionStart);
+            ShowingContinentalBase = true;
+            return true;
+        }
+        if (option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart && CanSelectViewOption(option))
         {
             LandmassView = (LandmassView)(option - TectonicDisplay.OptionCount);
             return SelectView(GenerationStage.Landmasses);
@@ -186,25 +226,26 @@ internal sealed class LaboratorySession
         if (!Enum.IsDefined(view)) throw new ArgumentOutOfRangeException(nameof(view));
         RefreshPublishedData();
         if (!IsCompleted(GenerationStage.Tectonics) || Display?.IsAvailable(view) != true) return false;
-        TectonicView = view; SelectedView = GenerationStage.Tectonics; return true;
+        ShowingContinentalBase = false; TectonicView = view; SelectedView = GenerationStage.Tectonics; return true;
     }
 
     // Rebuild/invalidation belongs to CORE. Project it into cached display references before rendering,
     // so externally rebuilt or failed contexts never keep a stale geographic image on screen.
     public void RefreshPublishedData()
     {
-        if (Grid is not null && (!IsCompleted(GenerationStage.Grid) || !ReferenceEquals(gridPublication, Context!.GetLayerData(GenerationStage.Grid))))
+        // Published slots are already completion-gated by CORE; stable rendering needs no allocated progress snapshots.
+        if (Grid is not null && !ReferenceEquals(gridPublication, Context!.GetLayerData(GenerationStage.Grid)))
         {
             Grid = null; ClearTectonicView(); gridPublication = null; SelectedCell = null; SelectedView = null;
             if (IsCompleted(GenerationStage.Grid)) SelectView(GenerationStage.Grid);
         }
-        else if (Tectonics is not null && (!IsCompleted(GenerationStage.Tectonics) ||
-            !ReferenceEquals(tectonicPublication, Context!.GetLayerData(GenerationStage.Tectonics))))
+        else if (Tectonics is not null &&
+            !ReferenceEquals(tectonicPublication, Context!.GetLayerData(GenerationStage.Tectonics)))
         {
             ClearTectonicView();
             if (SelectedView is GenerationStage.Tectonics or GenerationStage.Landmasses) SelectedView = Grid is not null ? GenerationStage.Grid : null;
         }
-        if (!IsCompleted(GenerationStage.Landmasses))
+        if (Context?.GetLayerData(GenerationStage.Landmasses) is null)
         {
             ClearLandmassView();
             if (SelectedView == GenerationStage.Landmasses) SelectedView = Tectonics is not null ? GenerationStage.Tectonics : Grid is not null ? GenerationStage.Grid : null;
@@ -219,6 +260,7 @@ internal sealed class LaboratorySession
         var published = Context!.GetLayerData(GenerationStage.Landmasses);
         if (!ReferenceEquals(landmassPublication, published))
         {
+            ClearContinentalBase();
             Landmass = null; landmassPublication = published;
             try { Landmass = LandmassData.FromLayerData(published!, Grid!); }
             catch (ArgumentException) { Notice = "RESULTADO LANDMASS INVALIDO."; }
@@ -226,12 +268,52 @@ internal sealed class LaboratorySession
         return Landmass is not null;
     }
 
+    // Profile selection changes only private diagnostics, preserving the request and all upstream identities.
+    public bool SelectBaseVariant(ContinentalBaseVariant variant)
+    {
+        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
+        RefreshPublishedData();
+        if (Landmass is null || Context is null || Grid is null) return false;
+        if (ContinentalBase is null || BaseVariant != variant)
+        {
+            var candidate = ContinentalBase?.WithVariant(variant) ??
+                ContinentalBaseDiagnostics.Create(Context.Request, Grid, Landmass, variant);
+            ContinentalBase = candidate;
+            BaseVariant = variant;
+        }
+        if (!ShowingContinentalBase) BaseView = ContinentalBaseView.Base;
+        ShowingContinentalBase = true;
+        return true;
+    }
+
+    private void EnsureContinentalBase()
+    {
+        if (ContinentalBase is null)
+            ContinentalBase = ContinentalBaseDiagnostics.Create(Context!.Request, Grid!, Landmass!, BaseVariant);
+    }
+
+    private void ClearContinentalBase()
+    {
+        ContinentalBase = null; ShowingContinentalBase = false;
+        describedBase = null; describedBaseCell = null; baseSelectionText = "";
+    }
+
     public void ToggleBoundaries() => ShowBoundaries = !ShowBoundaries;
     public void ToggleMotion() => ShowMotion = !ShowMotion;
 
     // Presentation reads the already validated result; it never regenerates or guesses plate metadata.
-    public string DescribeSelection() =>
-        LaboratorySelectionText.Format(SelectedCell, Grid, SelectedView, Tectonics, Landmass);
+    public string DescribeSelection()
+    {
+        if (!ShowingContinentalBase || ContinentalBase is null || SelectedCell is not int cell)
+            return LaboratorySelectionText.Format(SelectedCell, Grid, SelectedView, Tectonics, Landmass);
+        // Stable frames reuse inspection text instead of resampling and formatting unchanged diagnostics.
+        if (!ReferenceEquals(describedBase, ContinentalBase) || describedBaseCell != cell)
+        {
+            baseSelectionText = ContinentalBaseDisplay.Describe(ContinentalBase.GetSample(cell));
+            describedBase = ContinentalBase; describedBaseCell = cell;
+        }
+        return baseSelectionText;
+    }
 
     public void Select(int? cellId)
     {
@@ -260,7 +342,7 @@ internal sealed class LaboratorySession
         tectonicPublication = null;
     }
 
-    private void ClearLandmassView() { Landmass = null; landmassPublication = null; }
+    private void ClearLandmassView() { ClearContinentalBase(); Landmass = null; landmassPublication = null; }
 
     private sealed class UnavailableLayer(GenerationStage stage) : IWorldGenerationLayer
     {

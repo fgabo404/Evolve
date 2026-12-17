@@ -323,7 +323,7 @@ internal sealed class EvolveWindow : GameWindow
             ? Math.Min(FramebufferSize.X / (double)ClientSize.X, FramebufferSize.Y / (double)ClientSize.Y) : 1;
         var layout = new LaboratoryLayout(FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale,
             laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Tectonics,
-            laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Landmasses, laboratory.Landmass is not null);
+            laboratory.ShowingContinentalBase || laboratory.SelectedView == Evolve.Engine.WorldGeneration.GenerationStage.Landmasses, laboratory.Landmass is not null);
         gridCamera.SetViewport(layout.Viewport);
         if (!ReferenceEquals(cameraGrid, laboratory.Grid))
         {
@@ -347,10 +347,11 @@ internal sealed class EvolveWindow : GameWindow
             if (popup == LaboratoryAction.Size) laboratory.SetSize(Enum.GetValues<Evolve.Definitions.WorldGeneration.MapSize>()[hit.Index]);
             if (popup == LaboratoryAction.WorldType) laboratory.SetWorldType(Enum.GetValues<Evolve.Definitions.WorldGeneration.WorldType>()[hit.Index]);
             if (popup == LaboratoryAction.View) laboratory.SelectViewOption(hit.Index);
+            if (popup == LaboratoryAction.BaseProfile) laboratory.SelectBaseVariant((Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseVariant)hit.Index);
             laboratoryUi.CloseTransient();
             return;
         }
-        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
+        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.BaseProfile)
         {
             laboratoryUi.Toggle(action);
             return;

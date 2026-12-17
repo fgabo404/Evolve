@@ -6,6 +6,7 @@ internal static class ElevationCheckEntryPoint
 {
     private static int Main(string[] args)
     {
+        bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
         if (args.Length == 1 && args[0] == "--calibration-controls") ContinentalBaseCalibrationChecks.ControlsOnly = true;
         else if (args.Length == 2 && args[0] is "--diagnostics" or "--regional-diagnostics" or "--continental-calibration")
         {
@@ -18,7 +19,7 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--regional-diagnostics") ContinentalBaseChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0) throw new ArgumentException("Use no arguments; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly) throw new ArgumentException("Use no arguments; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
             ("A01 immutable storage and defensive ownership", ElevationContractChecks.Immutable),
@@ -75,6 +76,7 @@ internal static class ElevationCheckEntryPoint
             checks = checks.Where(c => c.Name.StartsWith("B3-", StringComparison.Ordinal) && !c.Name.StartsWith("B3-06", StringComparison.Ordinal)).ToArray();
             Console.WriteLine("Calibration controls only; the matrix and previous suites are not executed by this invocation.");
         }
+        if (laboratoryOnly) checks = checks.Where(c => c.Name.StartsWith("B3-06", StringComparison.Ordinal)).ToArray();
         int failures = 0;
         foreach (var (name, check) in checks)
         {

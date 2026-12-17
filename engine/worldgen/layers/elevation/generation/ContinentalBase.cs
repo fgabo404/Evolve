@@ -81,10 +81,19 @@ internal sealed class ContinentalBase
     {
         if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
         if (landmass.IsOcean(cellId)) return 0;
+        var terms = GetContributions(cellId);
+        return terms.Initial + terms.Coastal + terms.Component + terms.Regional;
+    }
+
+    // Share the exact composition with read-only Laboratory inspection, preserving evaluation order.
+    internal (double Initial, double Coastal, double Component, double Regional) GetContributions(int cellId)
+    {
+        if ((uint)cellId >= (uint)CellCount) throw new ArgumentOutOfRangeException(nameof(cellId));
+        if (landmass.IsOcean(cellId)) return default;
         var (primary, secondary) = GetRegionalFields(cellId);
         double coastal = -Profile.CoastalAmplitude * Math.Exp(-Geometry.GetRelativeCoastalDistance(cellId) / Profile.CoastalDecayScale);
         double regional = Profile.PrimaryAmplitude * primary + Profile.SecondaryAmplitude * secondary;
-        return Profile.InitialLevel + coastal + componentOffsets[landmass.GetLandmassId(cellId) - 1] + regional;
+        return (Profile.InitialLevel, coastal, componentOffsets[landmass.GetLandmassId(cellId) - 1], regional);
     }
 
     // Normalize actual center positions by the cylindrical period and bounded map height, including half-row offsets.

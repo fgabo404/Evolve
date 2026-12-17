@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="b3-calibration-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="b2-baseline-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <Compile Include="../../../game/laboratory/ElevationVisualGeometry.cs" Link="Production/ElevationVisualGeometry.cs" />

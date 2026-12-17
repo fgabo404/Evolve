@@ -5,15 +5,15 @@
 **Roadmap registration base:** `develop`, v0.0.69
 **Registration commit:** `chore(project): consolidate documentation and remove obsolete artifacts`
 **Registration SHA:** `c2b159a4fe1445545ff88af070b89a69d29d508f`
-**Status:** WG-03-00/A/B1/B2 formally owner-accepted; B3 evaluation delivered for review and owner profile selection. Productive coefficients remain unchanged; C-G remain gated.
+**Status:** WG-03-00/A/B1/B2 formally owner-accepted; B3 evaluation and B4 Laboratory comparison delivered for review and owner profile selection. Productive coefficients remain unchanged; C-G remain gated.
 
 ## Progress tracker
 
-> **Current gate:** WG-03-B3 evaluation delivered; architectural review, independent audit, owner selection and acceptance pending.
+> **Current gate:** WG-03-B3 evaluation and WG-03-B4 Laboratory comparison delivered; architectural review, independent audit, owner selection and acceptance pending.
 > **Next:** productive profile selection/B closure by the owner; WG-03-C is not authorized.
 >
 > Delivery progress: **2/8 (25%)** · `██░░░░░░`
-> Formal acceptance: **2/8**. B substage evaluation delivery: **3/3**; substage acceptance: **2/3**. B remains open pending selection/acceptance.
+> Formal acceptance: **2/8**. B substage evaluation delivery: **4/4**; substage acceptance: **2/4**. B remains open pending selection/acceptance.
 
 - [x] **WG-03-00 — Preparation & Structure** — formally owner-accepted
 - [x] **WG-03-A — Architecture & Contracts** — formally owner-accepted after favorable architecture review and independent APPROVED WITH OBSERVATIONS, no blockers
@@ -21,6 +21,7 @@
   - [x] **WG-03-B1 — Continental Geometry** — formally owner-accepted after independent APPROVED WITH OBSERVATIONS, no blockers
   - [x] **WG-03-B2 — Regional Base Generation** — formally owner-accepted after APPROVED WITH OBSERVATIONS, no blockers
   - [x] **WG-03-B3 — Calibration & Validation** — evaluation delivered; review/audit/owner selection/acceptance pending
+  - [x] **WG-03-B4 - Laboratory & Profile Selection** - temporary diagnostic comparison delivered; review/audit/visual selection/acceptance pending
 - [ ] **WG-03-C — Tectonic Relief** — pending
 - [ ] **WG-03-D — Mantle Adjustment** — pending
 - [ ] **WG-03-E — Terrain Detail & Integration** — pending
@@ -63,9 +64,9 @@ parameters, schema, rounding/saturation and statistical thresholds remain
 open until approved. Do not normalize each world by its maximum height
 without explicit design approval.
 
-B is delivered in three independently gated substeps: B1 computes coastal
+B is delivered in four independently gated substeps: B1 computes coastal
 distance/component geometry only; B2 generates regional base fields; B3 calibrates
-and validates. B1 delivery does not complete or authorize the remainder of B.
+and validates; B4 exposes temporary private comparison in Laboratory. B1 delivery does not complete or authorize the remainder of B.
 In C, major cordilleras must be primarily tied to convergent plate joins, using
 actual Boundary, Compression, Influence and Distance for position, orientation, intensity
 and extent. Coastal distance must not become a substitute mountain-placement rule.
@@ -776,3 +777,98 @@ cleanup; no extra roadmap or final Landforms classification is introduced.
 Stop after publication for architectural review, independent audit and formal
 owner selection. B3/B are not formally accepted; no new defaults, WG-03-C or
 merge is authorized by this evaluation.
+
+## WG-03-B4 - Laboratory comparison delivery
+
+Authorized base: v0.0.75, `993f0a94fbe377a0e3e449614889a93a2f039a2d`.
+Before editing, the working tree was clean and `git ls-remote --heads origin world-elevation`
+returned that full SHA. This verifies branch publication through Git; it does not
+establish why the Architect's separate HTTP request returned 404.
+Delivery: v0.0.76, `feat(laboratory): integrate continental base profile comparison`.
+B3 architectural review/independent audit, B4 acceptance, owner coefficient selection
+and WG-03-B closure remain pending. WG-03-C is not authorized.
+
+- Engine's internal immutable `ContinentalBaseProfiles` is the sole nine-profile
+  catalog. B3's test wrapper delegates to it; productive `ForWorldType` is unchanged.
+- Public read-only `ContinentalBaseDiagnostics` executes the existing ContinentalBase
+  algorithm over published Grid/Landmass views. Its value samples expose actual
+  composition terms, strict clipping categories and final-height delta to BASELINE.
+  It accepts no context mutator and cannot publish ElevationData.
+- Laboratory adds six options and one experimental profile selector in its existing
+  scrolling sidebar. First entry selects Continental Base. Profile changes retain
+  request, seed, publications, camera and selection. Rebuild/configuration invalidates
+  diagnostics. Existing mesh positions/buffers serve the new color attribute.
+- Fixed scales: land 1-40, coast distance/Rows 0-0.5, signals -1..1, delta -10..10.
+  Palette endpoints saturate for display only. Ocean stays blue. Strict raw <1/>40
+  clipping is distinguished from exact uncut 1/40 endpoints. These are geometric
+  diagnostics, not final relief, physical altitude or final profile selection.
+
+| Requirement | Executable evidence |
+| --- | --- |
+| B4-01/02 | Existing B3 matrix compares every facade sample against production/oracle for all nine coefficient sets; 270 historical B3 base hashes locked with provenance. |
+| B4-03 | Existing matrix preserves all 189 B2 hashes; original lock remains byte-identical. |
+| B4-04/05/08 | Laboratory profile lifecycle check: nine type/size pairs, repeated switches, request/publication identities and test executor call counts. |
+| B4-06/07 | Fixed palette/clamping checks including exact endpoints, ocean, neutral/signed difference; matrix checks exact final deltas. |
+| B4-09 | Existing camera/picking/navigation suites plus diagnostic inspection and reopening. |
+| B4-10 | Cached inspection/legend and color uploads only on changed diagnostics/view; stable refresh/sampling/inspection allocation check. No whole-frame zero-allocation claim. |
+| B4-11 | Production capabilities and matrix failure/no-candidate assertions keep Elevation unavailable. |
+| B4-12 | Full regressions and solution Debug/Release builds; results below. |
+
+The temporary B3 hash lock is an equivalence reference, not acceptance or freezing
+of any candidate. No earlier generator, frozen profile, final Elevation contract
+or CORE public API changes. No B3 tool retirement.
+
+Validation results and native evidence are recorded in the module and Laboratory
+guides. The B3 initial 34/35 Laboratory failure remains unexplained; B4's isolated
+unchanged 35/35 regression passed with zero Pan/VisibleCopies allocations in all
+three sizes. The added diagnostic check initially detected allocated progress
+snapshots in presentation refresh; querying CORE's completion-gated published
+slots removes that avoidable refresh allocation without modifying CORE.
+
+### B4 validation results
+
+Executed on Windows x64 / .NET 10.0.13 (SDK 10.0.402):
+
+| Check | Actual result |
+| --- | --- |
+| Full Elevation A/B1/B2/B3 suite with facade comparisons | 48/48 executable groups; 270/270 evaluations. |
+| Additional B3/B4 historical-lock matrix | 270/270 original B3 base hashes and all 189 B2 hashes preserved; every diagnostic sample matched. |
+| Isolated final Laboratory suite | 37/37, including all nine type/size pairs, six views, profile replay, upstream identity, rebuild invalidation and unavailable productive Elevation. |
+| Stable diagnostic refresh/sampling/inspection | 0 managed bytes in 1,000 measured iterations after warm-up for every type/size pair; existing Pan/VisibleCopies also 0 for 100,000 turns per size. This excludes existing whole-UI text/progress allocations. |
+| Grid | V01-V06 PASS; 1,160,000 geometry plus 1,160,000 Grid API independent BFS comparisons. V07 benchmarks were not rerun. |
+| Tectonics / menu | 38/38 groups; 16/16 checks. |
+| Independent Mantle binary auditor | 15/15 original buffers, 60/60 bindings, 2,900,000 complete float words, 29 source fingerprints. |
+| Nine-project solution | Debug and Release PASS, 0 warnings/errors in final serial builds. |
+| Documentation / whitespace | 20 relative links/anchors across four modified guides verified; git diff --check PASS. |
+
+Native OpenGL evidence: 42 map captures (all nine type/size combinations and three
+profiles; six views on Pangea/Small), plus a scrolled profile-selector capture.
+GPU: NVIDIA GeForce RTX 3050 Laptop GPU, OpenGL 3.3.0, driver 592.00. Production
+window/renderer invoked programmatically over real upstream seed-0 worlds;
+18 profile/view switches retained every GPU buffer/VAO handle with no GL error.
+Captures and a local gallery remain ignored under output/elevation-b4/. No
+manual mouse/keyboard, native DPI, minimize/restore or aesthetic approval is inferred.
+
+Initial plain dotnet run could not read the sandbox-external user NuGet.Config;
+existing restored assets allowed --no-restore execution. An overlapping first
+Release build hit an executable file lock; final builds were repeated after tests
+ended, with zero warnings/errors. Neither issue required a dependency change.
+
+Reproduce from repository root (omit --no-restore in a normal clean clone):
+
+```powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --laboratory-equivalence
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-restore
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-restore -- .\tests\worldgen\tectonics .\output\elevation-b4-mantle-audit-new
+dotnet build .\Evolve.sln --configuration Debug --no-restore
+dotnet build .\Evolve.sln --configuration Release --no-restore
+git diff --check
+dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
+```
+
+Run Laboratory in isolation when investigating the unexplained B3 allocation
+failure. Never infer formal acceptance from these developer checks.

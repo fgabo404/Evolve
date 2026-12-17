@@ -208,6 +208,11 @@ internal static class ContinentalBaseCalibrationChecks
     { public GenerationStage Stage => stage; public LayerExecutionResult Execute(GenerationLayerInputs inputs) => LayerExecutionResult.Failed("Test-only unavailable downstream stage."); }
     internal static void Matrix()
     {
+        using var b3Lock = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "b3-calibration-lock.json")));
+        var historical = b3Lock.RootElement.GetProperty("worlds").EnumerateArray().ToDictionary(
+            r => $"{r.GetProperty("world_type").GetString()}/{r.GetProperty("size").GetString()}/{r.GetProperty("seed").GetString()}/{r.GetProperty("variant").GetString()}",
+            r => r.GetProperty("base_sha256").GetString());
+        Require(historical.Count == 270, "B3 historical equivalence lock is incomplete.");
         var references = References().ToDictionary(Key);
         using var report = new ContinentalBaseCalibrationDiagnostics(DiagnosticDirectory);
         int evaluations = 0, worlds = 0, locked = 0, initialClip = 0;
@@ -230,13 +235,24 @@ internal static class ContinentalBaseCalibrationChecks
                 {
                     var profile = Get(name, type); var timer = new Stopwatch(); long before = GC.GetAllocatedBytesForCurrentThread(); timer.Start();
                     var data = ContinentalBase.Create(request, grid, landmass, profile); timer.Stop(); long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+                    var diagnostic = Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics.Create(request, grid, landmass,
+                        Enum.Parse<ContinentalBaseVariant>(name, true));
                     var heights = Values(data); var raw = new double[grid.CellCount]; var primary = new double[grid.CellCount]; var secondary = new double[grid.CellCount];
                     for (int id = 0; id < grid.CellCount; id++)
                     {
-                        CheckOracle(data, oracle, profile, id); raw[id] = data.GetRawBaseHeight(id); (primary[id], secondary[id]) = data.GetRegionalFields(id);
+                        CheckOracle(data, oracle, profile, id);
+                        var sample = diagnostic.GetSample(id);
+                        Require(BitConverter.DoubleToInt64Bits(sample.Final) == BitConverter.DoubleToInt64Bits(data.GetBaseHeight(id)) &&
+                            BitConverter.DoubleToInt64Bits(sample.Raw) == BitConverter.DoubleToInt64Bits(data.GetRawBaseHeight(id)) &&
+                            sample.CoastalDistance == oracle.Distances[id] && sample.LandmassId == landmass.GetLandmassId(id), "B4 Laboratory/B3 exact equivalence failed.");
+                        var expectedFields = data.GetRegionalFields(id);
+                        Require(sample.Primary == expectedFields.Primary && sample.Secondary == expectedFields.Secondary &&
+                            sample.Difference == sample.Final - (baseline is null ? sample.Final : baseline[id]), "B4 fields/difference mismatch.");
+                        raw[id] = data.GetRawBaseHeight(id); (primary[id], secondary[id]) = data.GetRegionalFields(id);
                         Require(double.IsFinite(heights[id]) && (landmass.IsOcean(id) ? heights[id] == 0 : heights[id] is >= 1 and <= 40), "Calibration changed range/geography.");
                     }
                     var replay = ContinentalBase.Create(request, grid, landmass, profile);
+                    Require(historical[$"{type}/{size}/{seed}/{name}"] == Hash(heights), "B4 changed a historical B3 base hash.");
                     Require(Hash(heights) == Hash(Values(replay)), "Calibration bitwise base replay failed.");
                     for (int id = 0; id < grid.CellCount; id++) { var next = replay.GetRegionalFields(id); Require(BitConverter.DoubleToInt64Bits(primary[id]) == BitConverter.DoubleToInt64Bits(next.Primary) && BitConverter.DoubleToInt64Bits(secondary[id]) == BitConverter.DoubleToInt64Bits(next.Secondary), "Calibration bitwise field replay failed."); }
                     var allHashes = new Dictionary<string, string>{{"coast_sha256",Hash(oracle.Distances)},{"primary_sha256",Hash(primary)},{"secondary_sha256",Hash(secondary)},{"base_sha256",Hash(heights)},

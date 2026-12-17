@@ -2,8 +2,8 @@
 
 **Status:** WG-03-00/A/B1/B2 formally accepted; B3 calibration evaluation delivered
 for review and owner profile selection. Complete production Elevation remains unavailable.
-**Branch:** world-elevation. **Delivery:** v0.0.75.
-**Base:** v0.0.74 / 20222c41e74876eb9aeb612394054d42257cf539.
+**Branch:** world-elevation. **Delivery:** v0.0.76.
+**B4 base:** v0.0.75 / 993f0a94fbe377a0e3e449614889a93a2f039a2d.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -484,3 +484,34 @@ temporary diagnostics, not final publications, fixtures or native GPU captures.
 See the roadmap for actual results, the 1,464-cell investigation, recommendations
 and limitations. Productive coefficients, final profile selection, acceptance
 of B3/B and WG-03-C all remain subject to separate owner decisions.
+
+## B4 experimental Laboratory diagnostics
+
+The temporary public immutable `ContinentalBaseDiagnostics` facade exposes the
+same Engine calculation as B3 without a LayerData candidate or context mutation.
+An internal immutable catalog supplies BASELINE/BALANCED/REGIONAL for the three
+supported WorldTypes; the test wrapper and facade share it. Game references Engine,
+never tests. Ocean samples keep height 0; land final values are provisional doubles
+1-40. Samples report geometry, both fields, L0/C/G/R, raw/final values, strict
+clipping category and final delta against a separately calculated BASELINE.
+Only private current/baseline working arrays are retained; no upstream stage is run.
+
+Open LAB, create a session and run Grid, Tectonics and Landmasses manually. Scroll
+below world statistics to CONTINENTAL BASE - EXPERIMENTAL and choose a profile.
+This enters Continental Base; the existing VISTA dropdown then offers all six
+new diagnostic modes. Production Elevation remains NO DISPONIBLE. Changing profile
+preserves seed, camera, selection and all publication identities. The diagnostic
+inspector uses G17; distance/Rows is geometric, not physical/topographic.
+
+Fixed map legends, stable rendering and input limitations are described in the
+[Laboratory guide](../../../../game/laboratory/readme.md#continental-base-comparison-wg-03-b4).
+No candidate is selected or frozen; B3/B4/B acceptance remains pending.
+
+The Elevation suite additionally checks B4 samples across the existing 270 B3
+cases and locks their historical base hashes, alongside the unchanged 189 B2 hashes:
+
+```powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release
+# Only the 270-case B3/B4 equivalence matrix; previous groups are excluded:
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release -- --laboratory-equivalence
+```

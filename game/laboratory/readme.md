@@ -426,3 +426,44 @@ normal Laboratory still exposes the same Grid/Tectonics/Landmass views only.
 Elevation generation remains unavailable, including with complete prerequisites.
 No fake terrain, extra camera/mesh/window or native GPU verification is introduced.
 Live integration needs a complete authorized production result in a later increment.
+
+## Continental Base comparison (WG-03-B4)
+
+Temporary, unselected BASELINE/BALANCED/REGIONAL profiles reuse Engine's B3
+calculation. After manual Grid -> Tectonics -> Landmasses generation, scroll below
+world statistics to the experimental Continental Base profile dropdown. Choosing
+one enters Continental Base. The existing VISTA dropdown offers Continental Base,
+Coastal Distance, Primary/Secondary Regional Field, Clamping and Profile Difference.
+All three supported world types and sizes retain their numeric seed.
+
+The map uses existing grouped positions, color buffer, always-visible hex lines,
+cylindrical repetitions, camera and picking. Changing view only recolors; changing
+profile recalculates private diagnostics and BASELINE reference, never upstream
+layers. Cached text and color identity avoid recurring diagnostic regeneration.
+CORE progress is unchanged: the real Elevation stage is unavailable and no partial
+ElevationData is published. Rebuild/session changes discard stale diagnostics.
+
+Fixed scales are 1-40 for base, 0-0.5 for coast distance/Rows, -1..1 for fields and
+-10..10 for final-height delta. Display saturation does not alter values. Ocean is
+blue in every mode. Clamping distinguishes red below 1 / magenta above 40 from
+cyan exact 1 / yellow exact 40, with gray uncut interiors. Selected-cell G17 values
+include CellId/LandmassId, coast distance, both fields, L0/C/G/R, raw/final/delta.
+
+Manual review: compare three profiles on the same seed; inspect coast/interior and
+ocean; check all six views/legends; zoom/pan across seam, resize, return/reopen LAB;
+change configuration/rebuild and verify diagnostics disappear; confirm Elevation
+stays unavailable. Native input/DPI/minimize/restore and owner aesthetic acceptance
+remain separate from headless/model and programmatic OpenGL captures.
+
+B4 native evidence is local under ignored `output/elevation-b4/`; captures use real
+Grid/Tectonics/Landmass, seed 0, and production Laboratory/renderer via an isolated
+reflection harness. This is programmatic GPU rendering, not manual input validation.
+No screenshots or capture harness become a production dependency. The existing
+B3 evidence is retained; no cleanup or coefficient selection is authorized.
+
+B4 developer validation: Laboratory 37/37; Elevation 48/48 plus the 270-case
+historical-equivalence matrix; all 189 B2 hashes retained; Grid, Tectonics 38/38,
+menu 16/16 and Mantle binary audit pass. Final nine-project Debug/Release builds
+have zero warnings/errors. The [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md#b4-validation-results)
+records exact commands, sandbox/file-lock retries, numeric provenance and limits.
+No B3/B4 acceptance or profile selection is implied.

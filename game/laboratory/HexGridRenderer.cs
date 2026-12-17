@@ -19,6 +19,8 @@ internal sealed class HexGridRenderer : IDisposable
     private TectonicView? coloredView;
     private LandmassData? coloredLandmass;
     private LandmassView? coloredLandmassView;
+    private Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics? coloredBase;
+    private ContinentalBaseView? coloredBaseView;
     private float[] plateArrows = [];
     private int[] starts = [], counts = [];
     private TectonicData? tectonics;
@@ -77,8 +79,9 @@ internal sealed class HexGridRenderer : IDisposable
                 boundaryCount = mesh.Boundaries.Length / 2; arrowCount = mesh.Arrows.Length / 2;
             }
         }
-        if (session.SelectedView != GenerationStage.Landmasses && tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
+        if (!session.ShowingContinentalBase && session.SelectedView != GenerationStage.Landmasses && tectonics is not null && session.Display is { } display && session.Grid is { } map && coloredView != session.TectonicView)
         {
+            coloredBase = null;
             coloredLandmassView = null;
             coloredView = session.TectonicView;
             if (coloredView != TectonicView.Plates)
@@ -92,14 +95,25 @@ internal sealed class HexGridRenderer : IDisposable
             UploadArrows(arrows);
         }
         if (session.Landmass is null) { coloredLandmass = null; coloredLandmassView = null; }
-        if (session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
+        if (!session.ShowingContinentalBase && session.SelectedView == GenerationStage.Landmasses && session.Landmass is { } landmass && tectonics is not null &&
             (!ReferenceEquals(coloredLandmass, landmass) || coloredLandmassView != session.LandmassView))
         {
             // Recolor the existing grouped mesh; no additional position or GPU buffer is created.
             uint[] colors = LandmassVisualGeometry.Colors(landmass, session.LandmassView, tectonics, starts);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
             GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
+            coloredBase = null;
             coloredLandmass = landmass; coloredLandmassView = session.LandmassView; coloredView = null;
+        }
+        if (session.ContinentalBase is null) { coloredBase = null; coloredBaseView = null; }
+        if (session.ShowingContinentalBase && session.ContinentalBase is { } diagnostic && tectonics is not null &&
+            (!ReferenceEquals(coloredBase, diagnostic) || coloredBaseView != session.BaseView))
+        {
+            uint[] colors = ContinentalBaseDisplay.Colors(diagnostic, session.BaseView, tectonics, starts);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
+            GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
+            coloredBase = diagnostic; coloredBaseView = session.BaseView;
+            coloredView = null; coloredLandmassView = null;
         }
         if (!ReferenceEquals(grid, session.Grid))
         {
@@ -131,8 +145,8 @@ internal sealed class HexGridRenderer : IDisposable
     {
         if (vertexCount == 0) return;
         var view = camera.Viewport;
-        bool tectonicView = session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
-        bool landmassView = session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
+        bool tectonicView = !session.ShowingContinentalBase && session.SelectedView == GenerationStage.Tectonics && tectonics is not null;
+        bool landmassView = session.ShowingContinentalBase || session.SelectedView == GenerationStage.Landmasses && session.Landmass is not null;
         bool motionVisible = tectonicView && session.ShowMotion && arrowCount > 0;
         var copies = camera.VisibleCopies(motionVisible ? Math.Min(gridBounds.X, arrowMinimumX) : gridBounds.X,
             motionVisible ? Math.Max(gridBounds.X + gridBounds.Width, arrowMaximumX) : gridBounds.X + gridBounds.Width);

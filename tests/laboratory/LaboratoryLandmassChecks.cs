@@ -62,7 +62,7 @@ internal static class LaboratoryLandmassChecks
             var context = session.Context!; var grid = session.Grid!; var data = session.Landmass!;
             var publication = context.GetLayerData(GenerationStage.Landmasses);
             var tectonics = session.Tectonics!; var mesh = TectonicVisualGeometry.Build(grid, tectonics);
-            Require(data.LandmassCount == 2 && data.OceanCount == 2 && LaboratorySession.ViewOptionCount == 12, "Fixture or selector mismatch.");
+            Require(data.LandmassCount == 2 && data.OceanCount == 2 && LaboratorySession.DiagnosticOptionStart == 12, "Fixture or selector mismatch.");
             session.Select(0); var camera = new GridCamera(); camera.SetViewport(new(300, 12, 900, 700));
             camera.SetBounds(GridVisualGeometry.Bounds(grid)); camera.Zoom(2, 700, 300); camera.Pan(17, -11);
             var before = (camera.CenterX, camera.CenterY, camera.Scale, camera.Viewport);

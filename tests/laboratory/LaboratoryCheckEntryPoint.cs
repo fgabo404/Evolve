@@ -9,6 +9,8 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 (string Name, Action Check)[] checks =
 [
+    ("B4 profiles, views and immutable upstream lifecycle", LaboratoryContinentalBaseChecks.ProfilesAndLifecycle),
+    ("B4 fixed scales, exact clamp endpoints and profile navigation", LaboratoryContinentalBaseChecks.ColorsAndClamping),
     ("navigation stays within the existing session model", Navigation),
     ("enum selectors cycle only approved values", Configuration),
     ("numeric seeds use signed 64-bit invariant validation", Seeds),

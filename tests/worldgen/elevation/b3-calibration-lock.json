@@ -1,0 +1,1896 @@
+{
+    "provenance":  "993f0a94fbe377a0e3e449614889a93a2f039a2d",
+    "description":  "Unselected B3 evaluation heights; temporary B4 equivalence reference, not profile acceptance.",
+    "worlds":  [
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "ECA6005E5AB25EAF9E0A1CF25D9291F6C0EC6BB3B83AE37F95238EB3139DF43A"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "BCE33960B242C569D2CA4CF7720F78E1633B829C58076500D608A15804B36CA4"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "56B8AA6FB998C4F5A2E6807E1EB5AEAE5F3EFAECB2166259949B66B8712EDD10"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D02DD500FBD68368BB4082F948B39321E2EDC91E2ED49C7670BB8C99C88A2C39"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "4BDD6A84897826305726D27E4586AE3936E859D0CAD1255D7F026B9AC2157780"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "73068F84A3D958624CA7C44C606A76FE9DB2633ACA337E53C0B978D3F9C16D26"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "CBF019108596175ED65B2197F6F773B85251C95FF848A69DB3E5503EE6DD86BA"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "09042CBF97905458D51396AB3DD125ABDC37BD03EA66F7B74B30CDF4CC595E0F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "F3BAFBEC9AB2CA6CF53315B7D99468862D8C042F357F104D58F067A36B4C6E62"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E1C46556EF64E71AB3362EC87A99AE538FC63615BF73ED523B1D3850F45A5C9F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "05EB07B295DB64A461D1554CA2790F135F2002D47D472344D615DC318F365A36"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "143C1CA88818223A29C1CC7F1A4925A1BAAAB12E4A8CCAFD59B46504D0B94FAF"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "798A8233182FA424B24320A1DFDC009722B7646793EC49CF5C57A47110E9C22B"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "5E1BB1F7C3B6ED8E03744B73BC8EEC00484CF45F0DBA46C0408F4EA775388A20"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "769B06C50BA4FBDC72CFA3847C0985CDB9F4864A8F54C09E2A5FA266B859AA8C"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "1093D10B2121E856707486232F790030A35CCC4DD64C347429796CE059B79C67"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "1D0DDDF4C0E5FE3B81ACA0044EB38CF53117B5EE2CC1C22E76BDF0B3A35440DF"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "E38A10F4F2A3FDA2237D24D1AC1A0A2097F1CFC2B63E94BB79F0FE35BB2B426D"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "BDDFC091D6FA31C3E198977CA377E63DE77EDD09D63E6FCEF05445A95661F720"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "3D47510E28C32D45563A2B336E11CA42106C9DCC920E3C96B79CBDE04F37B9C5"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "3B5CD41D2BBB2FFE04A764F087CB67C1D0788D4E9FB79AC33AE615462AE1F0A5"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D42EA168B97DA045C7E5B3FB4F932DBEB7D9B7224593A941B9BE7CED095962BE"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "FBBD37EA296F0BAC04CFBA9466E70ED20197B3AB84615E8BCC8290CDA9C353E2"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "C865B22B9DB609501977ECFE9C0C1CB4F988AF191D65A9D78DA4359FEB64DC48"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D510C4DBCBD2DB7A34F25DEE2EBE473C87B7143FB6D8D799B232DDEC54CAB963"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "1EE4DB92DBB7A51707554C966438FF244E895F49A16B6BC81E892BAC648F8746"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "C0E994F698E40DBD63D515849D295D9C1E5687D828DD5636183117690C2EF735"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D7AB5C187F7277BF812FD08EB536F4A300CA1F995E42D20810A16EFF55E02C39"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "6D20DCA7580864E1D81136370773E288EDE722E6D46B6F30BD4E29F2260A3BB6"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "4864520033881922CE458B14C1E5358ACC5A1BCC463681AEC3745D22E75CA317"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "8AE788FBFF7ADA10004483D505CA87FE20183EC21799C93CAFAEB283C31E11A6"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "FD9DEFF706C396C8D812628264458CBF75DB0E47DCFE1690A3D5F9C0E4E26149"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "28D3EF522756F093594130C9527F81459EEFB9C93A889D71D150A7F29EADF382"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "CD06FD55A6871FBAD01DDF707F519880E1FC5880CCF7A8078A43835FA7B29FB7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "21F36E55764BFBC73D8BD4B057F15A91D7993B590906B1500CBF914465864642"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "DAA6646244201D7AF72603F497DE09CE7CFFE49189E09060827A1BD17CEBEB36"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "DA45AF944281C9B4862CA0D4652952AAA4733268D988FC3768918F1589E3D385"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "35317F501E915517F928F3AE1BD2DA890630C30A5E22F4718174ADCB3E8FE936"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "9BE0C4BC33DDC020962459A7D109674AB6C5C52F2A396067CAF3D2EE045A0B9C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "AF0A1386A567AA8D1696CFD0A5A540CC9CFD9800D1605E4D75DCFF290437FF13"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "FC5CD4C9D37E886265A3F0BFBDCD7C4B842EEB30FFE36467328DFBFC96404F36"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "2DEA01701D7A8E83B7318B4166F90F845D2DCB67C906B51C4116218CF5120E18"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "2837F64ED41D9C6B955732D13DD6C53CDE5C93748863A12B28DEA4614F71F9B4"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "E34DBA563DCF8ACD85EC287374E21EE6E11A34A4CB624331F60D0235616EAC50"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "E70A45D9D2F28219832267CB7D657DE9B7606612EEA97A3BA8386979589F608D"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E9ACB6B5151F9CDB02DFBC4E1F67EDE33F36CB78A52BF05272D51B024FFBD047"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "054476233A763D8FADACD4CE26627C0564BBFAE25498CBBC27C04FABC8DEF86E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "52443B55DF6B1CBFCB2A8FDE8C8D4C079AC0F34E3822AD2C413B9DBB840AA33C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "44B9F88B51AA89820072E10B19D34F713A9F5CD4A2F4260DB74623783AC87C38"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "0B497CAB465150B69AA58D41E4E2CBA9EFAAF518F4E9DEDD9DF98F6BA84A327C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "948543CD5D94F5A122790C90FD4AB59AFAC78CD05DDA7B0BE34F948923E08D51"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "1B08B0D3DF55E9F340D1BCB8FAE2D92B5922FA175B6E326CE7F740F9054B77CC"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C0376CAC12DD23933DBDFFD570571629FEEF26411D077017FBA35A13C22D24C7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "A6A56C750CC9665C900153FBE5EFC2E398C2A04044BD3AA1C996EA68CBB52FD4"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D7ADB669693E27DFD56DBB08492D8E5E69F84025C83AA61506C6BC1C1DABD500"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "AF00346B1FDADC1BF5FD3B91056E6A5D610E5BCB9C17E7B4F0A522CDCAA0D1F3"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "0C491BF8D015A7E65BE775FFB8C20C3ABF4BF1D0187235647246894CD78E6B73"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D7997716E0D0C0EE0850DBCDFA1EE0D79B71200A489062BBCE77870E2421D1EF"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "A6DC482EB3302F835C0708B831271A9315F13621AA5A80BCAF1863687317A015"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "7673AA215E54CAF1B49119EFF80877CD81B79E70CA3C838DDA39C7D22CF53412"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "19C970438C2181FFEFAF3F4D3A91C4CB29804EAE0D0DE3EF10BCFB3B70141B0C"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "D37E26A1584B49D192B023787C7A7107D3B6EE6563FCBFC4B7577DFCE75737D8"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "41C661CC49395E8A5D2E3022A9A17B89CC250A9137D351ACC088F607768C8C9A"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "F91974777C85F6746B65182B44453EB7162BDEB4ECF9B7D3F4DDACC1629A9665"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "BF3BB365B96838978057D3FD695CB8260F3AAE6516CF568A904CC4BB397C0661"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D816A5DE878C8C76873417A7B20E2384D6245603C239BA53241B3EB6F7986CD5"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D796DFCA8067E6091E039DEA7162DEAA87C5DDCD5192058341A459056E4E1670"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "28552DC85D2F54BC2537A7CF5BCD8884319623B5924540E80F5C40C2F7343F73"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "9BBA4C8A81BD2D026890BCE893B50BD95B6376298ABC9F2CB04FFC8E71BFCAF6"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "97D0278BA2C95015B0D60387307EBAEE061E493F76D615F18D67375F66F2B6D1"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "9FDF46B0CAB0BACD0AAEC632936EA706D9892DF2DD059B01A6CB837E63F6A0A4"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "A064706E2D6C599E5DDEA4716617ED9B7797684F1721B4BC0D62E75E616979FD"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "7F23E4950ABAF55B59ECE84C0906723C0C33855416CFD051A4637DF1172D22DF"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "5848D3B68885CBB2323F0B3721F0EBB0197F93952FB268875C2111A64F17B463"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "0",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "A14379F62F24C8BD41E42620405627DBB404BCA569B27B5FF4698CCACB7FAE6E"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E1C385978EA92EDEE453EAFDF4D2B9EFD7C424BC79D7DDC9D3883C5E12FA80A2"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "CF8238D7F06E68737E123E6CE0975953F4A2CA8341D8FC25D77523DC60488EFC"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "4DF023FE2C397905B26C1E9834078686B9073E7BF6E11935857490014701BE27"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "0DDD891B4BE78BC92547B98B6431DAA4524F793A147461835E07B124A67BE5D1"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "D5987FDB592DA849E1566EF06F5CA109FD6128F2299BFEEF7CD76C0E7ECEF1F9"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-1",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "FE55DAAE6B6C040667E1DAD3C9F8B391E54F1C83A88E9515C65D075257E9D608"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "40301A8AEE10FCBB6EFACD42EA4D8472B187985F28F514B339E72F72DEF61264"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "6FBC97DEA225B909050EA7827A48663D56E4268BD853F99431C2A0504D5C0620"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "FBE3942CB96F731100599837851983019F9B68B4D46756070C990FA1047B962E"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "5251699780E53E8EA329A8691B285907BBA656940F67D952D070CCB2D0861E62"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C21274CE6087D6381201B36831D3F193C5F1CE294A99CC78C0003EC30F433028"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "2523A3CF45AF303CEDE7552892348A8E78913DBC63FBEE4885B4AC6982A7C224"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "5367E2388C4267D54CD6D346A9F9A696E6D78E976AA4091DC5671767D5F5FC8C"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "B413AC54D4FE6B7E28A92046CD73355F421075588A2731860450229C96A90390"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "E14E23D72B30DF373C3D9B6CB3E4542F05740A6438E4551FA8C521696CD8881B"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "8E5D657B16610588C4FD6BFBA6D6BF10ABDED12ABA5EE8A0BBD33710516C5892"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "362CB5BA343DA457B41D51DA1AF328265114E41723DF200288E8A2668339CD4F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "43B20F14CE66A9A0BBD02A40E6CEB87F2B0731B7293A8CC9A6BCE8AD6E2A74B1"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "AA07EA1D3C5CC2318064829744ED2BDACD5A262176F855271565EA6DFD247AD0"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "E6878D4EDFCB11791352947DA3D4166C999EF82971A9B9ED38AA64FAAD8F6747"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "7E0C3F0673BDA069324532CA8F1CB62EE41629BB71C145A91364129EEF9D519C"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "643CE385FBC593622E20FA3B9695FF2C679C6CF012F476A8680A8DD6B082DAF7"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C0C08E06BE58272C4C4FF531DBB3F30ECD24BE7FFA7D9E13672A9F42C4833D64"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "8049BFF7B143383A225E14D88E5A4DF0E3ADACC981B256ADEB1E75F1C958EB91"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "9AE68427C238C756ACD245469D40AE91BCBA2EFF5F025AE23DBD4E81A8B4C647"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "43E870D06D6EC721856EA721A44E2030E4CD020637E16FCD91CA42FF3FA343DD"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "039EF2A41BC8BDADAA5FEA3E0F66EF16D5552FE735F50EF5F86D668086F55622"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "C89F706205855E08E95377CA6745BD44C2FD5E63A6FB14EC1AB9C66A0BAAD1AD"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "125197F18A8F93DF1B94E42ADB01F4207098AE7D32112967CFDC1CAD01E5AD6F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "169AAF2D1BCFB7CEEC5C1F468ABF203A8A813DA587BFFEE09D2DD83173E2E6D2"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "F4B92CBD999EF443D3862ED57E1485D6ABFFF04C3A078BA55F4D4089034101E2"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "46E075A558FEA39F77A33C40A7DDD327DB16C95E04CF084FBC7B191E4E1059D6"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "A8DFECD24DA7E32288B75113A13CCCD3EB8462032E326B5262CFC2EC71272327"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "108B3D7922FFE6A892EEBF3E46E74BFEF1A1FE7E8737AADD20053AC4A358BD6C"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "07026C9F51F815CF296024A3ACE5AAF4C6F9385F73937D86DDEF5E44A27CF1D8"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "2062BFBA9798E14EA57430676FF97A7D49E0E699A2848C1D68515A0FA5FC5C9D"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "662D0AA94956A69A6823C09BAF9C0C95A500B2FA89277543097742C4374186C2"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "3DB8928CE815EDB53F55DCB9DAC2406A43A165EE75B70F924047BDD1F24A4B21"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "476D76B4519C063C9C327F78CECE51CD2B31C9F21EA3A1C641DFE154885AD12F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "F6B2EE2EA9D057E69723881304C7850FC95FA193DA41F94ACAA683C8D7682B4F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "2E7E3E0BDBC577FA2CF086F5167168678AA13109E1334805BAE225743E3695BB"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "22C8FEA4F7AF54AFE0AA535B15B9FB7036725B4DC9A72BF66CD1688BFA20D10C"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "9528272C8E3155943712260B2C6DC6FACECF9769BE399844304C755A4C4E4DCB"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "4905C936E7278B4CA6F94BA91C32C37804447C4A70F3664010A6E055FE1B8D90"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "F17EF26463AC381A4A6CFAF2685CABFC4D4E381E10CAF86D38CCAA6BEFAFF552"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "C8E7061E2F696C9CBC325A0880CD551BF25A43C8575FE77E356EAD6D19ABB2B6"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "D465333469A442C6595F8C740520BE79FD081DA45C1DA0BF47BCAFED4ED85543"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "6F41DEF99F6320C4143DF09A591CCF5A82DACB13E7127ED6E6C0E8ACA057DFA0"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "4818FE3B322F368AF3A633B3CB958522B11DC434434E8397811CF68B7B2A0706"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "73B1001D7EA529881BEE277101CB1EF750E6649E8D635DEFEBA037A9BBF48947"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D33F48438C0FA7C1C1E38A15B0AE767E6DAF276BB448DE3C38CE9A85DAEC1EA7"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "4ECAC8A33371FD6618312C7F4195E85067951C0E4AC0734D79F9F052E65644BD"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "5EAAFD373D7B05A0AC55087114020E4EBAC2378883E5363D317811CC5C231D90"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "538E7AC3C0DB7B9993482920416C5EB21F40A94C3EAACA6401663FA966FB2F45"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "7C8C5E767D71946ABC14C24ABD391D727C29221209B65DFA6CC8DB0099B8E904"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "379B9E579DC98A422445650B95C38B31A6E47E1A9231A4034F805FC556043A3E"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "A2BEBE2362839F8F24B1E01E0480D7F6923A7C8AD50D89A0D9BDC65301DF91F6"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "73321CFB1311C76E9F441EE5595F5B8C84C2F6494CFE704561C1AA203871475F"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "0CA26F32EEEA5479E7A4B2C8E739ECF43DFDD42F9D5A9D8F6C84E44FD5D8EF50"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "438FDB5F2D11511E91ED7D03858FA682EF6FC3EEAAA96F8803ED4A66A5A1B937"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "B3FFA1BD96855E658A08B8CEE5EDC52A1F5FDDA3333F3135882EC7F2DD0517E8"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "2A3B94EA733C9FDAF214EB42E8BC2062F2E92EE87680E675960CCEC47FF003B0"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "5B148ADD016ABA6665A18992DA959251E9D3C849E36A36FDD840AA9D73441B97"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "67FBE4852152A2E3BEBAC566292FB33007014498BEA5359F1E69F33EBFB490D4"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "0E7225AA91EE6A437F5518414D381E231D494CAE9DC3EACEB3A40475937ABD49"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "7613E908632027D90FD6646D1995AAB6C41851BB3EEF8498E0FED1A69827B7C9"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "B0F0AF9C051C1E643E97328BB98087C1586D9BEDB11D6C803C531CF6DA62ACBC"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "810E515E07B7AB7F06796A28515B36EFDD0DFD122290DFD84C43D997E0BFAA97"
+                   },
+                   {
+                       "world_type":  "Pangea",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "3E32E2798891D7052484B0DC964252D884F865A25EAC492CA7BA148E87D40A1F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "EABA673AA56BC0B05EEDFCCE3B620DCC6A2AF20D435E1ACFFA83FE16DDD4F5B7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "F4EB6848D7AA064D7BBB70C18298E1BFBE4971628BE4E64B9DAEC5113AC04E14"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "32D3DCDB89F912E6942477BA8187D4A61B9B385ABEB782DDE4B4AD909B82947E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "0DEA5172FB29B7A3E090F5588818B358509C5F3DE8EA7BE4CC8560FDA33A6138"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "A6046D5CE6AE9222CEBCC4E68F41FB47F407DB96F8D3C5B4A3DA3AD44CA86D14"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "81D9DC5F6EA80B291101CE30561D2B6C55637FBF9C361E6D1BCC8AFAC6DFF77F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "32F3EB670A145136A29B75BCEBAE5C5FA4B9BC16F909AE30128DCD317B6B6AC7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "AD54E16C3C778E77E9F72CA6B7D1D76036E231FFE1FC147F4279AD561623281F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D2F35534C5C28D5DD31FDE5A05F09D1A763EEA88EEBEAF933CEFFCC09CDE6F73"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "93885A687D7F09C011A607330B2D261CD4D0FEBB7908F1FA79D9C1AF7E0962C9"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "FDA9E42C75A744460023ED7DB3CD02A85EE9EB081D4FA7E3BB664E58F08D56DE"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "C57610FCD0C1EB7D439FB7DBC02C4378AD93541E060D1990E3F18496B6A60C78"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "FD7465400BCE9572E8B458AA8857ABE820CC4C2886958AC5B0F7DAF6D86B2465"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "74736D57B08913E1C91D3C3631E5169ACA9B241BF7BB5B70433C61CAA96A9A1E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "B4DFEAD88E32F3C2E91F02D780CD2BF80569A683999B2B3A69A4BD457A319606"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "A55170B970B4FEC3EF68E990C8C401F60083B32F0A1D829CA3EBB2D3C94C2E92"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "36D29FFE56EC9BA51D6ACA6EEC2490A1802D5573F9CC5015A2F97FBE46CFD860"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "3B02157B3EF5859FE2547C5E335E2690B139D67CF7B637A179AE58BA8308C50C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "965719F1F394C8810AA991D9FC50A0A76249C8C9237D9EE411C20569449448C4"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "5A9087E2A60A0B50FE643678CDA73243954870605D79B6FE6976BCB1406E18B7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "8AB5781C9D41B13F03A57F0A51BCE98228595E6F39EABFD89BDD40E5011579BE"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "BA5FBCD7F6B734B3BBBFB5A390F627A1B2A5D7CAA26FA9AE1781CD5F3C99430C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "6152833E932A246A5CAC7E8AE54E3B55C0511E34192E8D95E8E0F3938E07D0B6"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D2F78CB71121814E87BCCF17F22E2BBDA0D402AB1393909CF1C2982CF7B3E9D2"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "CA4FF5B0AC9C172302B3E87180A20B1199C912D4D1B6D8B444A5AB5F8105672F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "D951C53B37BA470B0A4B41E7D259CDC4B9D27F8CE2CFC8FD5D53EB5CBEDEAA02"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "995E2DFADB044DDEFDD0D256039CCE3CD27BEEA0F3B845153C6F9DAA908F0F0E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "1C46DCD158C8F3A00979AEFC22200D9744B86D5A48F702910B6D4F1187DAA7E2"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "4871B7A1800B9AA64E5049E8FAB1787EA8B59B1D7DBCDF1CE04F2981CF1F2807"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "0B68F76471D80B195A77A1CCC8DF403B461A8B98626015C91DB18A27FD3C31BF"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "04F1595F9709A74D2B636310C12575886A8F3A63718694DD85A7059BDA8DB49C"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "1F0520E604143866322F0A282984B9D6142EF8CA7A02B2C1E651F8A5435852DF"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "B6223BED0C47BF73DA50E3133E6C39DBC9C53DEB8CCECE6AF7FE3839C1ACA9D8"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "131257D71DBA7C7C3305F142213631AF60C04380A98545C0BBCD35916BD23116"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "18893C16209CC4DAE9C074F047C2B15776508CEAB5533088396BA73B78D2F559"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "75EB37DD69907DF9B1D6F78ACB9DC0DD78FE524A1B39F748E8F225F6B3428E37"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "01868C69F1BF21355B895DF0EB25AF0DCB7802105145109BC924A7AB0015094B"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "5372460BF025D6EFA8FC8B2074499919BF8EED67B7B01E70156F9D9CFDB96EA9"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "51ED2E1E277D82F13F11E46B1B46F3D2B09989882D5A2B498C880ED7B569BB35"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "56F4633BB0B265507F6D5B3315B3573ECEAB7169FFFB1165035C3CF95104AC1F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "BE5056F8F223D230B29123CC9AEABD947D2E6B62F0D248A83F8F2E1F709D8AD0"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "F1A53C69D6E3FD57402A39AD42893B1932ACD8801E6B7B2976A58BA570D5375E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "5165D1906F88F635F01E6A98BF874E036AB6843EB49CC74CF0413A789D29FD59"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "E457ED3B4818628CA9B526775D2517FDE607EC69D7864208960A8A5F14685397"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "103904D552D5E369149531BECA38A51C0FFDC6310F516B0EA04AE7FE6353D480"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E2F2FC5333B0592FD9D5F024BB86991A1FC553451E21DEB71DDB2E1A334874F0"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "133E1B2B889926C6191D45992265C2C99F9BD88C4F189CC2EF651CCD86EFE575"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "6CEC10B758ED0D9029448085728E45E96D21E7371C7A2B8F5C9A430FB0A8954F"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "8B6574070F1D29DCA1377D5B03C156C3ABBFABAE3F422D9B0A71C71903C923C2"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "ED9F34AA6C9020244F4F4DB2E1DCD24760FCB56B516F6399B3B79AFFBF526FD7"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "85CF7AD7099F86B30254DD7726E5748A2C398DF2C853F767843BDCC8D9D0C36A"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "F7B27EEE53FF32837182EDCA423B8F352BF23E62136D84C2802F0A67E29358EA"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "ED5CD10BACFF60730F2C03CA09BA1EB9807A91A7444CF1207C6D1C73B043938B"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "9F5409225983EB53AFAB00D26863D929FDCA35718BBBDDF76CCA798659388981"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "C60FA1EDE84C82F6420A381E95F5D9A2248FFDC83199B3AF537D51C58E1CCB92"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "A2C40E7DA73AAA4ECB62C0DA867A82B2344B616A19E624BF6FDED3F51630EBA8"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "08692B7BFC4CE157EE8580DF3AB5D150B02960CFAC7A2AF13440856F8EC9955A"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "75811CF8C0DAA7D2A19DE3D2EE577E71C65538F9FE4FA77D374F6B09097CD1F2"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "36FA68C65B5E12A23D34D54A8D39BAEA91C948C5B40F339AD6FDB79348CDBBE3"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "897780B873498F959AD7ED7ABA98B8C4BBC70F6800F62E0A68E5F38111C67889"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "222E9BE0BA935EDE1F93653706E18C297C7A4B93F9F9C8E3BA0FCB69A790F86E"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "FB38E298FBBE8871BF55C3657122BA88EC27D9DE8856C0D1E8E9F757B366F4B1"
+                   },
+                   {
+                       "world_type":  "Continents",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "ADA6833046883D20839AEB15DC6B4CB2AAF47AAE99AF4BC29854AC74163472D3"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "4A21CFD2FC07B41DC738F57B60E12FCE3409B8685D538EE31628BA0063DF5A38"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "780BBD4829AA3A58DA6CBA3DD0BCD7BEB2FF4025C4C9605644612886267F5DB7"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "B7A6B20F21FA837044E1FE6F3602CB48FA77455D5F5ABB63A9865DF4EF317B0D"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "70100E76D40D39989A5A2AE84A4DC58BE235087C6828C4D00713977A9B3167C7"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "255BB13692F937569878F96EAE1A39842B9A043322F9E8FB4FC80991849040CA"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "752CA19A836B806A30B65183596B000395971DEC0D06FE65B221D1E15AF3627F"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "8FD88A982ACCBEE4591348B00AEA7A568C4190E4CE3AA2FF74C696E1D1C46455"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "02CA6A66299C388B90859E2261988FA711686A2837DEEA75D1DC4D94F9E6963C"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D8359F4B5E0AADAD7254B3DB87C0A7365381525FCB71F01B03B3869BD7BAF711"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "8BF492605720E9C4302C69AA043AAEB1610558AFF75D9F14EF96A0294CB21D27"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "51C813008CA19D80878578A693C42C02FFA0CDC31BE9D12737846D3CF4A84922"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "895AA975CF9EE0C5DC9A42977177175A327AD140DA3740791313451E35B89B32"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E5F5083B68B346884BC31713BE2CAA14D5694DCB5A8D837103F4CB5443C28979"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "457F1D356C3C5ABD760D24E1BE1851796C71142E1EFB58AA117D4AAF5D32C8A3"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "4378AA2D6B3202C7E8832DBEF2DC25E8FAAF7AB2D48007D4DFBDB1689E60F638"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D9E02CF272EC4D60FCF601B02124E7FC90D6E5607DDF24FF3410B303B03E91F7"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "CDFCB35E548F8D2F95355E8C6DC1641390783587B9F018D6908FB72AC4C4AC06"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "B6D8D264479B9EB3BB1F1B6900989CB203CE5B520729A1186439CF08EC78A5A9"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "A2B2815ED27030FA76C5C0331C3640B41B8ECA6DD4A287C18F1C007FDFCA3209"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C4104119DFF89DE1A1D6882C0541D3CF8AD4629205C634A2B3187C3A1284C2CF"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Small",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "D5130468EA275B5C437E5CFD8AA6C6B2520FB44ABD7D8929477AA8C611C94988"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "B3141C42BA0F1500413ACD0CBA17359524744F875B3D07F95DD3F18D3AF9FB7D"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C5535DF0ABC4550AC967C76B702B848C716DF5451EBDDF2C9C9FF9D6C5B06BE2"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "1EFA8061FDFFEA42E8B1EB19961B6D4B880C8C9B753847FDDFD76D74A65E5C46"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "E93E123D1A63C7BCE7CFB4D8C2ED39FF000DEF1D8A10CF98777EF459AC6BDA58"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "E9DDC2C2E56965D2FBF7B15E54BB118C04DA3E367446561D1B96DFB81B590D18"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "AD4AD91D18C450468883C7F6BA5D4873D145B0AF454617D020CB50A9ECC99FCE"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "6F0980C2BE6E2E67851885A202596C535D64B54F0C388E17DA838FE8CA7E2BC6"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "90EE41FA121E1CB6330D35A708BDBA0F9CFF645F0963D9B4904BEBD209ADF79A"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "952381888BDD1385A4CFAEAAB847B7E2B2357017CAB42DACF628E7A255499CE0"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "C020C9896BEB2C879865C73C65B3A21F824DA666BBAE95879A0A2E28B0DB0E02"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "2AD59C4052EFDE382ABDDD6E99AAC01A06D796D60DDBFB549F5AA4253246AD56"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "7D2978F9CAF41CB0E4FABCE6DAA61F4BB5386FDC94F9308258AEE3D9F56DC5A7"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "23ED40FBE85A8565B22EE8FE5DC86F23588DFFD6B9554A623A319FB8E98F3704"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "3C1416E1D4AC0CF4FFC9C6E9319979329BECBA93B94EE4B794F558544C1865FE"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "7CD605E6E60043FE940DAE1028AA2514530F10886C4F5602FCBED5F25BD61710"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "35095ABE12E11784D9BC2A32ED4F259DB80A93CA4DC6479D6093D60E092BCDE8"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "A035CE998BFB7E3670C51D8A2A08736738D8066CD7E75A938CE08DB0FD9D1120"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "3E0C489E272282EDF10A1AA965D45B5ACEA2873D3B5CC8AD7470F8DEE02D4928"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "31BFEEDC8DAC1A0577EBEC85BFF400A8BA48613E47CC45E6A7979EEE7F044362"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "F87D3A6988D44ACD26A0A4D507AA0BC9252F49EC7FC1A0FF6148A6DCBC0CD14F"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Medium",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "25441AA4BCA66D819F2D95C35440D91F80D23DCF18EA7C02DB3882ABD5BC6AD3"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "D2C8D2670A0304384C228043A0A2C686E3380D3CB096496C8D0CFE5FF341DF32"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "142448914D9C7724E29E388D1E5CE22710D539EB77206C623558F2152227A3AD"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "714DAD38CAC482FC785AFED3B0658018CAD314A7D71A9CB075CAC03265684F30"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "6C7FDFD6765C27E158E97B749B1834A66321BAE5F08C24D27CB37D6284D117E3"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "E7C45F5DFEB58575A2DE01BC202BDB60C4BC0E8AD6CCD3268D044530F100746A"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "FED71AA14697D1407C38F233C67EDB37E2A7E33738C00458A4971E30117EFCBC"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "02D1358A298706C0FA35C9570CE1507522275E7289C41AB18EBA8FB0AFB16D00"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "1A86D0554518DDB31B7A4C2A3E351CF4DF41CE97DFFCA906ABA50C58748372CD"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "12345",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "39E1EADD1F4707D5A603DF63F1426D9B3E3039C92A04563DE17E15AC3C3C0A35"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "A01B02A987854587A647813EBA6EA117371B707FDC9E0B2363A09A5291A79DEB"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "164852205B9677C734190FCF9D94211B955F17CEBC09E4C11509C41354F4885F"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-42",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "47FAFED2716D0784C599D1440F4684E13F76B92CDAA24311AF094ADCA3E28657"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "9809A28A570337F67F45A7FA10053F530FEACBD03EB30DDD2B2E132A1B5B3111"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "1FF12C8A992A3932D6860E5FB7C0007677A247332D22C0E11B5218ED7E4BF638"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "2026",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "3816ADFEA672E9DE48382B9E57103DECE6454498F24531C12B7993A2B415139D"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "96829856740765E770F7C3581220143624CC2427E7F953EC2183C427689D3EBA"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "C57C071957148A53B473C8810DCF687B3EE37746D7B49F881C3D9D0801C09028"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "-9223372036854775808",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "37F9FCF861B47EA4853AECA577402D8E6155DD65F19FBF786E89ED969F598F2D"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BASELINE",
+                       "base_sha256":  "A4765560CA9ADAAD232F257E4A22C57756E2CA45FB2515A00523BD3614C0B8B9"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "BALANCED",
+                       "base_sha256":  "09E9829703B87F9E14CD44FF9423CACD0A73DF02D086D6E88B95597C76A7E60C"
+                   },
+                   {
+                       "world_type":  "Archipelagos",
+                       "size":  "Large",
+                       "seed":  "9223372036854775807",
+                       "variant":  "REGIONAL",
+                       "base_sha256":  "8E5AD2031B940C1A564F145A1D6D4E54E62E951902A75325D57877CAACF7F1C0"
+                   }
+               ]
+}
