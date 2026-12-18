@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B formally closed; C1 private Tectonic Relief delivered pending review/audit/acceptance. Complete Elevation remains unavailable.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B formally closed; C1/C2 accepted; C3 consolidates selected BALANCED relief pending review/audit/acceptance. Complete Elevation remains unavailable.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 

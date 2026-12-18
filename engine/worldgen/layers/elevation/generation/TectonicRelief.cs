@@ -1,5 +1,5 @@
 // Computes a signed private tectonic contribution from published deformation and boundary geometry.
-// Shares one provisional model across WorldTypes; preserves BALANCED, ocean identity and CORE publication authority.
+// Selects exact C2 BALANCED by default while retaining explicit historical profiles and CORE publication authority.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Grid.Geometry;
@@ -35,6 +35,8 @@ internal readonly record struct TectonicReliefProfile(double CoreWidth, double F
             _ => baseline
         };
     }
+    // Historical C1 widths remain independent of the selected productive profile.
+    internal static TectonicReliefProfile SelectedForWorldType(WorldType type) => ForVariant(type, TectonicReliefVariant.Balanced);
     internal static TectonicReliefProfile ForWorldType(WorldType type) => type switch
     {
         WorldType.Pangea => new(.012, .030, .055),
@@ -75,7 +77,7 @@ internal sealed class TectonicRelief
         LandmassData landmass, ContinentalBase continentalBase)
     {
         ArgumentNullException.ThrowIfNull(request);
-        return Create(request, grid, tectonics, landmass, continentalBase, TectonicReliefProfile.ForWorldType(request.Settings.WorldType));
+        return Create(request, grid, tectonics, landmass, continentalBase, TectonicReliefProfile.SelectedForWorldType(request.Settings.WorldType));
     }
 
     internal static TectonicRelief Create(GenerationRequest request, HexGridData grid, TectonicData tectonics,

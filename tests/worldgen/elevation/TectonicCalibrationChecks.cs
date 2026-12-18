@@ -1,4 +1,4 @@
-// Runs independent C2 oracle controls and the preregistered training/reserved comparison on shared CORE cohorts.
+// Checks historical C2 profiles and selected C3 BALANCED against frozen references on shared CORE cohorts.
 // Reconstructs weighted provenance only for diagnostics; expected relief never calls the production kernel.
 using System.Diagnostics;
 using System.Text;
@@ -16,6 +16,7 @@ namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class TectonicCalibrationChecks
 {
+    internal static string? ConsolidationDirectory { get; set; }
     internal static string? DirectoryPath { get; set; }
     internal static string Split { get; set; } = "all";
     private static readonly WorldType[] Types = [WorldType.Pangea, WorldType.Continents, WorldType.Archipelagos];
@@ -30,11 +31,22 @@ internal static class TectonicCalibrationChecks
         LayerData<HexGridDescriptor> p => Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes(string.Join(',', p.Select(d => d.Size))))),
         _ => throw new InvalidOperationException("Unknown upstream payload.")
     };
+    private static void CheckLock(TectonicRelief data, JsonElement expected)
+    {
+        Require(TectonicReliefChecks.Hash(Enumerable.Range(0, data.CellCount).Select(data.GetRawContribution).ToArray()) == expected.GetProperty("raw_sha256").GetString() &&
+            TectonicReliefChecks.Hash(Enumerable.Range(0, data.CellCount).Select(data.GetContribution).ToArray()) == expected.GetProperty("applied_sha256").GetString() &&
+            TectonicReliefChecks.Hash(Enumerable.Range(0, data.CellCount).Select(data.GetProvisionalHeight).ToArray()) == expected.GetProperty("height_sha256").GetString(), "C2 raw/applied/provisional bits changed.");
+    }
     internal static void Matrix()
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "c1-relief-lock.json")));
         Require(json.RootElement.GetProperty("sourceCommit").GetString() == "0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e", "Wrong C1 lock provenance.");
         var locks = json.RootElement.GetProperty("worlds").EnumerateArray().ToDictionary(r => $"{r.GetProperty("world_type").GetString()}/{r.GetProperty("size").GetString()}/{r.GetProperty("seed").GetString()}");
+        using var c2 = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "c2-relief-lock.json")));
+        Require(c2.RootElement.GetProperty("sourceCommit").GetString() == "6aa1616b4b470728e7386464f25ffac2e5eaa5fe", "Wrong C2 lock provenance.");
+        var c2Locks = c2.RootElement.GetProperty("worlds").EnumerateArray().ToDictionary(r => $"{r.GetProperty("type").GetString()}/{r.GetProperty("size").GetString()}/{r.GetProperty("seed").GetString()}/{r.GetProperty("variant").GetString()}");
+        Require(c2Locks.Count == 270, "C2 lock is incomplete.");
+        using var consolidation = new TectonicConsolidationDiagnostics(ConsolidationDirectory);
         using var report = new TectonicCalibrationDiagnostics(DirectoryPath, Split);
         int count = 0;
         foreach (var (name, seeds) in new[] { ("training", Training), ("reserved", Reserved) })
@@ -54,7 +66,7 @@ internal static class TectonicCalibrationChecks
                 var tectonics = TectonicData.FromLayerData(inputs[1], grid); var landmass = LandmassData.FromLayerData(inputs[2], grid);
                 var baseData = ContinentalBase.Create(request, grid, landmass);
                 var baseView = Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics.Create(request, grid, landmass);
-                var baseline = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+                var baseline = TectonicRelief.Create(request, grid, tectonics, landmass, baseData, TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Baseline));
                 var facade = ReliefDiagnostics.Create(request, grid, tectonics, landmass, baseView);
                 var oracle = new TectonicReliefOracle(grid, tectonics, seed);
                 var baselineValues = Enumerable.Range(0, grid.CellCount).Select(baseline.GetContribution).ToArray();
@@ -65,6 +77,12 @@ internal static class TectonicCalibrationChecks
                         reference.GetProperty("relief_sha256").GetString() == TectonicReliefChecks.Hash(baselineValues) &&
                         reference.GetProperty("combined_sha256").GetString() == TectonicReliefChecks.Hash(Enumerable.Range(0, grid.CellCount).Select(baseline.GetProvisionalHeight).ToArray()), "C2 changed a locked C1 value.");
                 }
+                var productiveTimer = new Stopwatch(); long productiveBefore = GC.GetAllocatedBytesForCurrentThread(); productiveTimer.Start();
+                var productive = TectonicRelief.Create(request, grid, tectonics, landmass, baseData); productiveTimer.Stop();
+                long productiveBytes = GC.GetAllocatedBytesForCurrentThread() - productiveBefore;
+                Require(productive.Profile == TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Balanced) && facade.Variant == TectonicReliefVariant.Balanced, "Productive selection is not exact C2 BALANCED.");
+                CheckLock(productive, c2Locks[$"{type}/{size}/{seed}/Balanced"]);
+                consolidation.Record(request, grid, tectonics, landmass, baseData, productive, oracle, productiveTimer.Elapsed.TotalMilliseconds, productiveBytes);
                 report.SourceAnalysis(request, grid, tectonics, landmass, baseData, baseline, oracle);
                 foreach (var variant in Enum.GetValues<TectonicReliefVariant>())
                 {
@@ -83,7 +101,7 @@ internal static class TectonicCalibrationChecks
                         Require(Math.Abs(expected.Terms.Uplift - actual.Uplift) <= tolerance && Math.Abs(expected.Terms.Rift - actual.Depression) <= tolerance &&
                             Math.Abs(expected.Terms.Shoulder - actual.Shoulder) <= tolerance && Math.Abs(expected.Terms.Shear - actual.ShearContribution) <= tolerance, "Independent C2 component oracle mismatch.");
                         Require(BitConverter.DoubleToInt64Bits(actual.Applied) == BitConverter.DoubleToInt64Bits(applied) &&
-                            actual.Difference == applied - baselineValues[cell] && (landmass.IsOcean(cell) ? height == 0 && raw == 0 : height >= 1), "Live diagnostic differs or changed geography.");
+                            (landmass.IsOcean(cell) ? height == 0 && raw == 0 : height >= 1), "Live diagnostic differs or changed geography.");
                         for (int channel = 0; channel < 3; channel++)
                         {
                             var guide = data.Geometry.GetGuide(cell, channel); var independent = oracle.GetGuide(cell, channel);
@@ -93,15 +111,17 @@ internal static class TectonicCalibrationChecks
                             Require(BitConverter.SingleToUInt32Bits(value) == BitConverter.SingleToUInt32Bits(oracle.Reconstructed(cell, channel)), "Independent Gaussian provenance reconstruction mismatch.");
                         }
                     }
+                    CheckLock(data, c2Locks[$"{type}/{size}/{seed}/{variant}"]);
                     report.Record(request, name, grid, tectonics, landmass, baseValues, baselineValues, data, oracle, timer.Elapsed.TotalMilliseconds, allocated);
                     count++;
                 }
-                Require(facade.GetSample(0).Difference == 0, "BASELINE self difference is nonzero.");
+                Require(facade.Variant == TectonicReliefVariant.Balanced && baseline.Profile.Variant == TectonicReliefVariant.Baseline, "Historical BASELINE depends on productive selection.");
                 for (int stage = 0; stage < 3; stage++) Require(ReferenceEquals(inputs[stage], context.GetLayerData((GenerationStage)stage)) && hashes[stage] == Digest(inputs[stage]), "C2 changed upstream publication.");
                 runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "C2 published partial Elevation.");
             }
         }
         Require(count == (Split == "all" ? 270 : Split == "training" ? 81 : 189), "Incomplete C2 matrix.");
+        Console.WriteLine($"C3 PRODUCTIVE {count / 3}/{count / 3}: exact frozen C2 BALANCED raw/applied/provisional hashes; historical BASELINE/ALPINE preserved.");
         Console.WriteLine($"C2 MATRIX {Split}: {count}/{count}; independent geometry/noise/terms/composition, Gaussian provenance, C1 locks and upstream preservation PASS.");
     }
 }

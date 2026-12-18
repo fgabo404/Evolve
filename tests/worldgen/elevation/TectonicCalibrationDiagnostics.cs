@@ -148,12 +148,12 @@ internal sealed class TectonicCalibrationDiagnostics : IDisposable
             Number(uplift), Number(rift), Number(shoulder), Number(shear), Number(land.Sum(i => Math.Max(0, raw[i]))), Number(land.Sum(i => Math.Min(0, raw[i]))) })); morphology.Flush();
         string prefix = $"{request.Settings.WorldType}-{request.Settings.MapSize}-{request.Seed}-{data.Profile.Variant}";
         int[] raster = ContinentalBaseDiagnostics.BuildRaster(grid, out int width, out int height);
-        foreach (var mode in new[] { TectonicReliefView.Relief, TectonicReliefView.Provisional, TectonicReliefView.Difference })
+        foreach (int mode in new[] { 0, 1, 2 })
         {
-            var values = Enumerable.Range(0, grid.CellCount).Select(i => landmass.IsOcean(i) ? double.NaN : mode == TectonicReliefView.Relief ? applied[i] : mode == TectonicReliefView.Difference ? applied[i] - baseline[i] : heights[i]).ToArray();
-            ContinentalBaseDiagnostics.WritePng(Path.Combine(directory, prefix + "-" + mode + ".png"), width, height, raster, values, "relief", value =>
+            var values = Enumerable.Range(0, grid.CellCount).Select(i => landmass.IsOcean(i) ? double.NaN : mode == 0 ? applied[i] : mode == 2 ? applied[i] - baseline[i] : heights[i]).ToArray();
+            ContinentalBaseDiagnostics.WritePng(Path.Combine(directory, prefix + "-" + new[] { "Relief", "Provisional", "Difference" }[mode] + ".png"), width, height, raster, values, "relief", value =>
             {
-                var color = double.IsNaN(value) ? ElevationVisualGeometry.Ocean : mode == TectonicReliefView.Provisional ? TectonicReliefDisplay.HeightColor(value) : TectonicReliefDisplay.Signed(value, mode == TectonicReliefView.Difference ? 30 : 60);
+                var color = double.IsNaN(value) ? ElevationVisualGeometry.Ocean : mode == 1 ? TectonicReliefDisplay.HeightColor(value) : TectonicReliefDisplay.Signed(value, mode == 2 ? 30 : 60);
                 return ((byte)(color.X * 255), (byte)(color.Y * 255), (byte)(color.Z * 255));
             });
         }

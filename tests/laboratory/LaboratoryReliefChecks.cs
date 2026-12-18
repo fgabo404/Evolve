@@ -1,4 +1,4 @@
-// Verifies the actual Laboratory session/viewport calibration flow without native graphics.
+// Verifies consolidated BALANCED diagnostics through the actual Laboratory session and viewport without native graphics.
 // Synthetic Landmass belongs only to the fixture; production publishes no provisional Elevation result.
 using Evolve.Game;
 using Evolve.Definitions.WorldGeneration;
@@ -27,10 +27,9 @@ internal static class LaboratoryReliefChecks
             {
                 if (navigated) { viewport.Camera.Pan(120, 45); viewport.Camera.Zoom(2, 600, 300); }
                 var position = (viewport.Camera.CenterX, viewport.Camera.CenterY, viewport.Camera.Scale);
-                foreach (var variant in Enum.GetValues<TectonicReliefVariant>())
+                foreach (int repeat in new[] { 0, 1 })
                 {
-                    Require(session.SelectReliefVariant(variant), "Experimental variant rejected.");
-                    foreach (int view in new[] { 13, 14, 15, 16, 12, 0, 1, 9, 13 })
+                    foreach (int view in new[] { 13, 14, 15, 12, 0, 1, 9, 13 })
                     {
                         Require(session.SelectViewOption(view), "Retained/calibration view unavailable.");
                         viewport.Synchronize(session, 1280, 720, 0, 1);
@@ -38,7 +37,7 @@ internal static class LaboratoryReliefChecks
                     }
                     var data = session.Relief!; var sample = data.GetSample(0);
                     Require(sample.ContinentalBase == sharedBase!.GetSample(0).Final && sample.PlateId == tectonics!.GetPlateId(0), "Inspector replaced Base or plate identity.");
-                    if (variant == TectonicReliefVariant.Baseline) for (int cell = 0; cell < grid!.CellCount; cell++) Require(data.GetHeights(cell).Difference == 0, "BASELINE self difference nonzero.");
+                    Require(data.Variant == TectonicReliefVariant.Balanced, "Live relief is not selected BALANCED.");
                     Require(ReferenceEquals(sharedBase, session.ContinentalBase) && session.DescribeSelection().Contains("PROVISIONAL"), "Shared Base or actual inspection missing.");
                     session.ReturnToMenu(); session.Open(); viewport.Synchronize(session, 1280, 720, 0, 1);
                     Require(ReferenceEquals(data, session.Relief) && position == (viewport.Camera.CenterX, viewport.Camera.CenterY, viewport.Camera.Scale), "Reopening rebuilt calibration.");
@@ -52,24 +51,19 @@ internal static class LaboratoryReliefChecks
             var runner = (WorldGenerationOrchestrator)typeof(LaboratorySession).GetField("orchestrator", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.GetValue(session)!;
             runner.RebuildFrom(session.Context, GenerationStage.Landmasses); viewport.Synchronize(session, 1280, 720, 0, 1);
             Require(session.Relief is null && !session.ShowingRelief && session.ContinentalBase is null, "Invalidated relief retained.");
-            Require(session.RunNextStage() && session.SelectViewOption(16), "Relief did not recover from rebuild.");
+            Require(session.RunNextStage() && session.SelectViewOption(15), "Relief did not recover from rebuild.");
             session.ClearSession(); viewport.Synchronize(session, 1280, 720, 0, 1); Require(session.Relief is null, "Cleared relief retained.");
         }
     }
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount == 17 && TectonicReliefDisplay.Signed(-30, 30) != TectonicReliefDisplay.Signed(30, 30), "Fixed divergent scales collapsed.");
+        Require(LaboratorySession.ViewOptionCount == 16 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
         Require(TectonicReliefDisplay.HeightColor(99) == TectonicReliefDisplay.HeightColor(120), "Display saturation changed numeric scale.");
-        foreach (var view in Enum.GetValues<TectonicReliefView>()) Require(TectonicReliefDisplay.Color(view, 0, 0, 0) == ElevationVisualGeometry.Ocean, "Ocean identity changed.");
+        foreach (var view in Enum.GetValues<TectonicReliefView>()) Require(TectonicReliefDisplay.Color(view, 0, 0) == ElevationVisualGeometry.Ocean, "Ocean identity changed.");
         Require(TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Convergent) != TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Divergent), "Alignment types indistinguishable.");
-        foreach (double scale in new[] { 1d, 2d, 3d })
-        {
-            var layout = new LaboratoryLayout(1280, 720, 0, scale);
-            if (layout.Control(LaboratoryAction.ReliefProfile).Y >= layout.SidebarClip.Y + layout.SidebarClip.Height)
-                layout = new LaboratoryLayout(1280, 720, 180 * scale, scale);
-            var profile = layout.Control(LaboratoryAction.ReliefProfile); var view = layout.Control(LaboratoryAction.View);
-            Require(profile.Y >= view.Y + view.Height && layout.HitTest(profile.X + 1, profile.Y + 1)?.Action == LaboratoryAction.ReliefProfile, "Experimental selector drawing/hit bounds differ.");
-        }
-        var ui = new LaboratoryUiState(); ui.Toggle(LaboratoryAction.ReliefProfile); Require(ui.OptionCount == 3, "Wrong calibration dropdown.");
+        Require(!Enum.GetNames<LaboratoryAction>().Contains("ReliefProfile") && !Enum.GetNames<TectonicReliefView>().Contains("Difference") &&
+            typeof(LaboratorySession).GetMethod("SelectReliefVariant") is null && typeof(TectonicReliefDiagnostics).GetMethod("WithVariant") is null,
+            "Experimental alternative APIs/controls remain public.");
+        var empty = new LaboratorySession(); Require(!empty.SelectViewOption(16), "Removed difference view selectable.");
     }
 }

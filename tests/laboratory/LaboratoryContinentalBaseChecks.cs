@@ -94,7 +94,7 @@ internal static class LaboratoryContinentalBaseChecks
         Require(ContinentalBaseDisplay.Color(sample with { Difference = 10 }, ContinentalBaseView.Difference) ==
             ContinentalBaseDisplay.Color(sample with { Difference = 100 }, ContinentalBaseView.Difference), "Fixed delta display saturation changed.");
         var ui = new LaboratoryUiState(); ui.Toggle(LaboratoryAction.View);
-        Require(ui.OptionCount == 17 && LaboratorySession.ViewOptionName(12) == "CONTINENTAL BASE", "Consolidated view selector changed.");
+        Require(ui.OptionCount == 16 && LaboratorySession.ViewOptionName(12) == "CONTINENTAL BASE", "Consolidated view selector changed.");
         var session = new LaboratorySession();
         foreach (int removed in Enumerable.Range(13, 5)) Require(!session.CanSelectViewOption(removed) && !session.SelectViewOption(removed), "Unavailable view remains selectable.");
         Require(!Enum.GetNames<LaboratoryAction>().Contains("BaseProfile") &&

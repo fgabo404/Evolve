@@ -9,8 +9,8 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 (string Name, Action Check)[] checks =
 [
-    ("C2 shared calibration and actual viewport lifecycle", LaboratoryReliefChecks.Lifecycle),
-    ("C2 fixed scales, alignment types and selector bounds", LaboratoryReliefChecks.Scales),
+    ("C3 selected BALANCED and actual viewport lifecycle", LaboratoryReliefChecks.Lifecycle),
+    ("C3 fixed scales, alignment types and retired experimental controls", LaboratoryReliefChecks.Scales),
     ("B5 automatic profile and actual viewport lifecycle", LaboratoryContinentalBaseChecks.ProfilesAndLifecycle),
     ("B5 fixed scales, historical clamps and removed experimental controls", LaboratoryContinentalBaseChecks.ColorsAndClamping),
     ("navigation stays within the existing session model", Navigation),

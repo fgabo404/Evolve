@@ -189,13 +189,13 @@ internal static class TectonicReliefChecks
             }
             string baseHash = Hash(Enumerable.Range(0, grid.CellCount).Select(baseData.GetBaseHeight).ToArray());
             Require(baseHash == references[$"{type}/{size}/{seed}"], "C1 changed accepted BALANCED.");
-            if (worlds == 0) _ = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+            if (worlds == 0) _ = TectonicRelief.Create(request, grid, tectonics, landmass, baseData, TectonicReliefProfile.ForWorldType(type));
             var timer = new Stopwatch(); long before = GC.GetAllocatedBytesForCurrentThread(); timer.Start();
-            var relief = TectonicRelief.Create(request, grid, tectonics, landmass, baseData); timer.Stop();
+            var relief = TectonicRelief.Create(request, grid, tectonics, landmass, baseData, TectonicReliefProfile.ForWorldType(type)); timer.Stop();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
             foreach (var process in Enum.GetValues<ElevationProcess>().Where(p => p != ElevationProcess.TectonicRelief))
             { var other = ElevationGenerator.CreateProcessRandom(request, process); for (int draw = 0; draw < 10000; draw++) _ = other.NextUInt64(); }
-            var replay = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+            var replay = TectonicRelief.Create(request, grid, tectonics, landmass, baseData, TectonicReliefProfile.ForWorldType(type));
             var stream = new DeterministicStageRandom(DeterministicStageRandom.DeriveSeed(seed, GenerationStage.Elevation) ^ 0x3154434554564C45UL);
             ulong broadSeed = stream.NextUInt64(), regionalSeed = stream.NextUInt64();
             for (int cell = 0; cell < grid.CellCount; cell++)

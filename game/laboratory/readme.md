@@ -477,43 +477,39 @@ builds pass. Native window routing passes in all nine type/size pairs. The
 [reproduction section](../../engine/worldgen/layers/elevation/roadmap.md#validation-and-reproduction)
 contains commands; the original B3 cause remains undetermined and documented.
 
-## Temporary tectonic relief calibration (WG-03-C2)
+## Selected tectonic relief (WG-03-C3)
 
-The live selector has seventeen choices: all thirteen retained views plus
-TECTONIC RELIEF, ELEVACION PROVISIONAL, TECTONIC ALIGNMENT and RELIEF DIFFERENCE.
-RELIEVE EXPERIMENTAL sits directly below VISTA with BASELINE/BALANCED/ALPINE.
-This selector changes relief only; Continental Base remains the selected BALANCED.
-C1 is owner-accepted. C2 remains subject to audit and visual owner evaluation.
+C2 is owner-accepted and BALANCED is definitively selected for all three supported
+WorldTypes. The live selector has sixteen views: the original thirteen plus
+TECTONIC RELIEF, ELEVACION PROVISIONAL and TECTONIC ALIGNMENT. Continental Base
+remains available and unchanged. The experimental profile selector and Relief
+Difference are removed. No BASELINE result is calculated or retained during normal LAB.
 
-Create a LAB session, manually run Grid, Tectonics and Landmasses, then select a
-relief view. Choose an alternative without recreating the session. The selected
-cell inspector reports actual published fields in G9 and intermediate doubles
-in G17, clearly separating nearest approximate guides from published Influence.
-Scroll the sidebar to see all terms; its profile selector remains near View.
-No ElevationData is published, and the productive Elevation stage stays unavailable.
+Create a LAB session and manually run Grid, Tectonics and Landmasses. Select a
+relief view without executing Elevation. Scales remain relief -60..60 and provisional
+0..99, with blue oceans and actual typed thin boundaries in Alignment. Colors alone
+saturate; numeric doubles above 99 remain intact. The inspector retains actual
+CellId/PlateId/LandmassId, Base, published Influence, approximate guide distances,
+uplift/rift/shoulder/shear, raw/applied relief and provisional height. Only the
+comparative delta is removed. Scroll to inspect all G9/G17 values.
 
-Fixed scales are relief -60..60, difference -30..30 and provisional 0..99, with
-blue oceans. Differences are selected applied relief minus BASELINE on the exact
-same Base. BASELINE self difference is exactly zero. Values above 99 are display-
-saturated, not numerically clipped. Alignment uses thin actual typed boundaries
-over provisional elevation; Grid and selection are rendered as before.
+One selected immutable result shares the exact Continental Base. Camera, zoom,
+cell selection, request and upstream publications survive view switches and menu
+reopening through LaboratoryViewport and EvolveWindow. Rebuild invalidates stale
+private diagnostics. Existing meshes, color buffers, periodic repetitions and
+selection overlays are reused; no new renderer or partial Elevation publication.
 
-TectonicReliefDisplay owns pure colors, legends and inspection formatting. Session
-owns immutable diagnostic references; LaboratoryViewport and EvolveWindow retain
-the real camera/input path. HexGridRenderer reuses the fill/color mesh and boundary
-positions, adding only boundary colors. No additional renderer or world publication.
+The [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md) records
+commands and results. Local evidence is under output/elevation-c3/, with real OpenGL
+captures distinguished from CPU counterfactual maps. Manual review should cover
+three types/sizes, all retained views, selected-cell values, zoom/pan across the seam,
+resizing/DPI, menu reopening and upstream reconstruction. Programmatic captures
+do not close accepted native-input, physical-DPI, GPU-memory or minimum-zoom limits.
+C3 remains subject to independent audit and formal owner acceptance.
 
-Manual review pending: compare three candidates/four views on each supported type
-and size, inspect ocean/land and boundary cells, cross the seam with zoom/pan,
-change views, resize/DPI, return/reopen LAB and reconstruct upstream stages.
-Confirm fixed legends, unchanged camera and selection, unavailable final Elevation,
-and stale-view removal. Programmatic native captures do not establish physical
-DPI, manual-input behavior or owner acceptance of mountain morphology.
-
-C2 developer validation: Laboratory 39/39 isolated, Elevation 57/57, Tectonics
-38/38, menu 16/16, Grid V01-V06 and fresh Mantle binary audit PASS; nine-project
-Debug/Release builds have zero warnings/errors. Native programmatic routes render
-all four views/three profiles for nine real type/size cohorts with no reported GL
-errors; 64 PNGs remain local in output/elevation-c2/. Shared-controller checks
-retain fitted/navigated camera, zoom, cell, Base and publications. No owner visual
-acceptance, physical DPI/manual events or new GPU-memory-release claim follows.
+C3 developer execution: Laboratory 39/39 isolated, Elevation 57/57, Tectonics 38/38,
+menu 16/16, Grid V01-V06 and a fresh Mantle audit PASS. Debug/Release solution builds
+have zero warnings/errors. Programmatic OpenGL routes pass at all nine type/size
+pairs; 46 native captures show the four retained Base/relief views, inspection and
+selector. One selected result is retained; no profile control or difference view
+is present. These results do not replace manual owner input/DPI/visual acceptance.

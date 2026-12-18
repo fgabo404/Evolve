@@ -693,6 +693,9 @@ These descriptive findings do not prove realistic cordilleras or calibrated rift
 
 ## C2 Laboratory calibration
 
+Historical C2 calibration record. C2 is now owner-accepted and its BALANCED relief
+profile is selected in C3; see [current consolidation](#c3-selected-balanced-relief).
+
 C1 is formally accepted with observations. C2 exposes private diagnostics through
 TectonicReliefDiagnostics; it never enables the incomplete Elevation CORE executor.
 The existing selected Continental Base remains bit-identical BALANCED (1-40).
@@ -745,7 +748,7 @@ Local evidence uses common relief +/-60, difference +/-30 and provisional 0-99
 colors. Numeric values above 99 remain unchanged; only the display saturates.
 Native alignment overlays thin actual boundaries: orange convergent, cyan divergent,
 yellow transform, violet mixed, gray quiet. Existing Grid and selection remain.
-The [roadmap](roadmap.md#c2-implementation-and-review-boundary) provides commands,
+The [roadmap](https://github.com/fgabo404/Evolve/blob/6aa1616b4b470728e7386464f25ffac2e5eaa5fe/engine/worldgen/layers/elevation/roadmap.md#c2-implementation-and-review-boundary) provides commands,
 actual execution results and observation dispositions. No final profile is selected.
 
 ### C2 measured comparison
@@ -809,4 +812,118 @@ independent audit still decides its closure.
 Preliminary recommendation: BALANCED is the gentler transition candidate, with
 broader connected elevated regions and less extreme gradient than ALPINE. ALPINE
 is useful for the requested stronger cores. This is not final visual selection;
-BASELINE remains the productive reference and the owner selects before C3.
+That was the C2 recommendation; the owner subsequently selected BALANCED in C3.
+
+## C3 selected BALANCED relief
+
+The owner accepts C2 and selects its exact BALANCED relief for Pangea, Continents
+and Archipelagos. The C2 protocol was verified against accepted source before
+changing productive selection; the original training CSV digest also matched.
+Before that change, c2-relief-lock.json froze all 270 C2 raw/applied/provisional
+hash triplets, including 90 BALANCED cohorts. Their CSV provenance is recorded,
+without regenerating references from the newly selected implementation.
+
+SelectedForWorldType selects ForVariant(type, Balanced); ForWorldType retains
+historical C1 widths independently. The unchanged coefficient table above remains
+authoritative: amplitudes 50/12/4/2, weights .55/.30/.15, width modulation .30/.20,
+longitudinal .25/.20, crest .45, and width multipliers 1.10/1.15/1.10. Original
+minimum widths, published fields, two ELVTECT1 words, double arithmetic, land floor
+and exact ocean zero are unchanged. Continental Base remains the separate selected
+BALANCED model; no height cap is imposed by island size.
+
+Public TectonicReliefDiagnostics.Create now constructs one selected BALANCED result.
+There is no retained or calculated BASELINE in normal Laboratory. GetSample retains
+all actual terms but removes the obsolete delta; GetHeights returns applied/provisional
+values only. Internal variant selection exists solely for historical headless regression.
+BASELINE and ALPINE stay locked independently of productive selection. No partial
+Elevation is published and no downstream contribution is implemented.
+
+MINOR-C1-02 and MINOR-C1-03 are formally closed per owner C3 authorization and the
+independent opinion; their controlled orientation tests, independent graph/noise/
+terms/composition oracle and deliberate mutation checks remain. MINOR-C1-01 uses
+independent BALANCED counterfactuals at every active land target in all 90 cohorts,
+including equal boundary identities with different dominant-source distances.
+Sources CSV separates edge/distance mismatch, raw signed/absolute quantiles and
+RMS, seam columns and neighboring-normal-transition targets. The combined applied
+counterfactual supplies per-LandmassId counts and connected affected regions.
+The >1-unit difference and >=40-height regions are descriptive diagnostics, not
+acceptance thresholds or a definitive Landforms classification. Junction diagnostics
+mean transitions between axial normals of neighboring compression guides, including
+curved boundaries; they are not assertions of physical multi-plate triple junctions.
+
+A weighted guide is a counterfactual, not ground truth: the unchanged published
+amplitude already includes Gaussian attenuation. No source reconstruction enters
+the productive engine, and no coefficient or morphology is changed to fit the
+counterfactual. Test-only maps compare selected/weighted height on 0-99 and their
+applied difference on +/-30. Remaining numeric/visual evidence follows after execution.
+
+### C3 BALANCED residual evaluation
+
+All 90 productive worlds match the frozen C2 raw/applied/provisional hashes bit
+for bit. All 270 historical C2 profile triplets are checked, including the 90
+BASELINE and ALPINE references. The original C1 lock and 189 B2 / 270 B3 references
+are unchanged. Across 1,736,235 land-cell occurrences, selected height spans
+1..67.8559546612; the land floor acts on 177 occurrences and none exceeds 99.
+
+| Channel | Active land targets | Different edge | Different distance | Raw max abs delta | Pooled raw RMS | Per-world abs p95 range | Per-world abs p99 range |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| Compression | 1,129,660 | 352,160 | 142,947 | 26.061019 | 1.550436 | .013487..6.360513 | 3.548373..14.755854 |
+| Extension | 1,094,165 | 330,222 | 142,178 | 9.976022 | .651849 | .000717..2.833099 | 1.679500..6.025172 |
+| Shear | 1,196,852 | 466,538 | 138,606 | .264748 | .008469 | .000059.. .031252 | .016067.. .085719 |
+
+Quantile ranges are minima/maxima of the 90 separate world quantiles, not global
+quantiles. RMS pools squared effects weighted by active-target count. Edge and
+distance discrepancy counts overlap; they must not be added as distinct targets.
+Different-edge frequencies are 31.17%, 30.18%, 38.98% respectively. The per-channel
+counterfactual holds every other channel, field, seed, Base and coefficient fixed;
+it measures raw contribution. The combined counterfactual changes all three guide
+sources/distances simultaneously, composes the same Base and applies the same floor.
+It does not alter published Influence or any geographic classification.
+
+Combined applied differences >1 affect 145,595 land-cell occurrences (8.3857%),
+in 20,148 connected affected regions, across 663 of 1,345 Landmass components.
+Largest connected affected regions are 355 cells in Pangea, 223 in Continents and
+237 in Archipelagos. By WorldType: 37,156/611,665, 38,787/610,188 and 69,652/514,382
+land-cell occurrences exceed that descriptive difference. The worst combined
+applied difference is 23.186282 units, at a neighboring-guide orientation transition.
+216,872 land targets are marked as such transitions; these include curves and do
+not necessarily denote geological triple junctions.
+
+At the two seam columns, channel edge-or-distance mismatch counts are 1,491 / 2,079 /
+2,508. Maximum selected versus weighted land-neighbor seam deltas are 17.854790 /
+17.880913 for Pangea, 21.154565 / 21.195522 for Continents, and 25.354924 / 25.431532
+for Archipelagos. These are real adjacent-cell contrasts, not equality requirements.
+The unchanged independent graph/noise and periodic-source tests check cylindrical
+identity separately. Neither poles nor source propagation acquire vertical wrap.
+
+Using the descriptive provisional >=40 regions, the counterfactual reduces elevated
+cells from 86,796 to 79,063 while increasing components from 1,940 to 2,865. The
+unweighted mean of the 90 land-neighbor mean contrasts rises from 1.639774 to
+1.657196. Nine representative selected/weighted/difference maps show changes along
+existing bands and junctions, rather than a demonstrated cure of an artificial
+seam or a consistently better connected range system. More components are not
+proof of better morphology. Pointwise changes can be significant, so source identity
+must continue to be described as approximate. No new defect was established that
+justifies altering the owner-selected BALANCED profile.
+
+Proposed MINOR-C1-01 resolution: preserve nearest active guides, expose the measured
+residual as a documented model limitation, and submit the quantitative/visual
+comparison for independent review. Do not claim exact Influence provenance,
+physical geological realism or automatic observation closure. Do not add costly
+weighted-source reconstruction or retune BALANCED. MINOR-C1-02/03 remain formally
+closed with all permanent controls intact.
+
+Selected fresh-geometry Create measured 18.5080..248.9864 ms and 918,104..3,311,168 managed
+bytes. It includes guidance/output construction over an existing Base, excluding
+upstream generation, oracle/counterfactual analysis, inspection, PNGs and peak
+retained memory. Timings were taken once per cohort under concurrent regression/
+native load, after preceding cohort initialization; not an isolated benchmark or
+an F performance budget. C2 recomposition reused existing geometry, so its timings
+are not directly comparable. Environment: .NET 10.0.13 / SDK 10.0.402, Windows
+10.0.26300 x64, Intel Core i7-12650H (16 logical processors).
+
+Local output/elevation-c3/ contains worlds.csv (90 rows), sources.csv (270 rows),
+landmass-components.csv (1,345 rows), summary.json, environment.json, 27 fixed-scale
+counterfactual PNGs, native Laboratory captures and one index.html. CPU maps and
+native captures are explicitly distinguished; none of the images is tracked.
+The [compact roadmap](roadmap.md) records final suite/build results and reproduction.

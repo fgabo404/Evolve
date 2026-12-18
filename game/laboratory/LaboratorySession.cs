@@ -26,22 +26,13 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 5;
+    public const int ViewOptionCount = DiagnosticOptionStart + 4;
     public TectonicReliefDiagnostics? Relief { get; private set; }
     public bool ShowingRelief { get; private set; }
     public TectonicReliefView ReliefView { get; private set; }
-    public TectonicReliefVariant ReliefVariant { get; private set; }
     private TectonicReliefDiagnostics? describedRelief;
     private int? describedReliefCell;
     private string reliefSelectionText = "";
-    public bool SelectReliefVariant(TectonicReliefVariant variant)
-    {
-        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
-        RefreshPublishedData();
-        ReliefVariant = variant;
-        if (Relief is not null) Relief = Relief.WithVariant(variant);
-        return true;
-    }
     public ContinentalBaseDiagnostics? ContinentalBase { get; private set; }
     public bool ShowingContinentalBase { get; private set; }
     private ContinentalBaseDiagnostics? describedBase;
@@ -207,7 +198,6 @@ internal sealed class LaboratorySession
             else
             {
                 Relief ??= TectonicReliefDiagnostics.Create(Context!.Request, Grid!, Tectonics!, Landmass!, ContinentalBase!);
-                Relief = Relief.WithVariant(ReliefVariant);
                 ReliefView = (TectonicReliefView)(option - DiagnosticOptionStart - 1);
                 ShowingRelief = true; ShowingContinentalBase = false;
             }

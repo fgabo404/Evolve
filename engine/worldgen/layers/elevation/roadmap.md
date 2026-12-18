@@ -1,50 +1,43 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** C2, v0.0.79, implemented; architectural review, independent audit and owner selection pending.
-**Accepted base:** C1, v0.0.78, 0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e.
-**Commit:** `feat(laboratory): integrate tectonic relief calibration`.
-The clean base and matching remote branch SHA were verified before implementation.
+**Current delivery:** C3, v0.0.80, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** C2, v0.0.79, 6aa1616b4b470728e7386464f25ffac2e5eaa5fe.
+**Commit:** `feat(worldgen): consolidate balanced tectonic relief`.
 
 ## Progress
 
-Delivery and formal acceptance of the completed main increments: **3/8 (37.5%)**.
-The owner formally accepts B5 and closes all of B in the C1 authorization.
-The owner formally accepts C1 with observations in the C2 authorization. C delivery: 2/3; C acceptance: 1/3.
-Checked deliveries do not imply automatic acceptance of an open increment.
+Accepted main increments: **3/8 (37.5%)**. C delivery: 3/3; C acceptance: 2/3.
+The owner accepts C2 and definitively selects BALANCED for all three implemented
+WorldTypes in the C3 authorization. This does not formally close C or authorize D.
 
-| Increment | Functional delivery | Status |
+| Increment | Delivery | Status |
 | --- | --- | --- |
 | 00 | Preparation and structure | Formally accepted |
 | A | Immutable contracts and publication boundaries | Formally accepted |
-| B | Continental geometry, regional generation, calibration and selected BALANCED | Formally closed by owner |
-| C1 | Tectonic Relief Generation | Formally accepted with observations by owner |
-| C2 | Laboratory & Calibration | Implemented; review, audit and owner evaluation pending |
-| C3 | Consolidation & Validation | Pending; not authorized |
-| D | Mantle Adjustment | Pending |
+| B | Continental geometry, regional generation and selected BALANCED Base | Formally closed by owner |
+| C1 | Tectonic Relief Generation | Formally accepted with observations |
+| C2 | Laboratory & Calibration | Formally accepted with observations in C3 authorization |
+| C3 | Consolidation & Validation | Implemented; review/audit/acceptance pending |
+| D | Mantle Adjustment | Pending; not authorized |
 | E | Terrain Detail & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
 
-C is one main increment with three complete functional deliveries, not a list of
-small technical tasks. C1 builds the common private engine and evidence. C2 will
-integrate interactive diagnostics and calibrate provisional coefficients only
-when authorized. C3 will consolidate and validate the selected model. No new
-roadmap is created. D-G and branch merges require separate authorization.
+C remains one main increment with the three existing deliveries. No subdivisions,
+new roadmaps, branch merges or automatic final acceptance are introduced.
 
 ## Permanent boundaries
 
-- CORE alone controls execution, publication, progress, errors and invalidation.
-- Preserve Grid, R/M/Influence/Mantle, Landmass, frozen contracts and fixtures.
-- One common Elevation engine serves Pangea, Continents and Archipelagos;
-  RealEarth remains unavailable. Never generate missing-type placeholder data.
-- Ocean height is 0; final land is 1-99. Intermediate values use double.
-  No bathymetry, physical altitude field or per-world maximum normalization.
-- Continental Base is the selected BALANCED 1-40 calculation. C1 does not recalibrate it.
-- Private contributions are not CORE stages. No partial ElevationData is published.
-  Complete Elevation remains unavailable until authorized integration in E.
-- No Mantle Adjustment, Terrain Detail, Landforms or Hydrology in C1.
-- Retain necessary historical tests/locks/tools until explicitly authorized cleanup.
+- CORE alone owns execution, publication, progress, errors and invalidation.
+- Preserve Grid, R/M/Influence/Mantle, Landmass, binary contracts and historical fixtures.
+- One double-precision relief engine serves Pangea, Continents and Archipelagos;
+  RealEarth remains unavailable. The selected Continental Base is unchanged BALANCED.
+- Final ocean height is 0 and land 1-99; intermediate heights remain double,
+  without final quantization, bathymetry, physical-altitude claims or world normalization.
+- Complete Elevation remains unavailable until authorized integration in E;
+  private contributions are not CORE stages and cannot publish partial ElevationData.
+- No Mantle Adjustment, Terrain Detail, Landforms, Hydrology or G cleanup in C3.
 
 ## Accepted history and traceability
 
@@ -56,14 +49,18 @@ roadmap is created. D-G and branch merges require separate authorization.
 | B2 | v0.0.74 / 20222c41e74876eb9aeb612394054d42257cf539 | Accepted |
 | B3 | v0.0.75 / 993f0a94fbe377a0e3e449614889a93a2f039a2d | Accepted in B5 authorization |
 | B4 | v0.0.76 / 6646cf78c21fc8af3977770536ee12f8cb49e395 | Accepted in B5 authorization |
-| B5 / complete B | v0.0.77 / ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a | Formally accepted/closed in C1 authorization |
+| B5 / B | v0.0.77 / ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a | Formally closed in C1 authorization |
+| C1 | v0.0.78 / 0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e | Accepted in C2 authorization |
+| C2 | v0.0.79 / 6aa1616b4b470728e7386464f25ffac2e5eaa5fe | Accepted in C3 authorization |
 
-Detailed historical deliveries, measurements, prior statuses and original
-observations remain in the [exact pre-C1 roadmap snapshot](https://github.com/fgabo404/Evolve/blob/ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a/engine/worldgen/layers/elevation/roadmap.md).
-This compact roadmap supersedes its delivery-time pending gates, not its evidence.
-The [module guide](readme.md), unchanged 189-hash B2 lock, 270-hash B3 lock,
-independent ContinentalBaseOracle and all necessary calibration sources remain
-in the active tree. No reference is regenerated or deleted.
+Detailed delivery-time results, coefficients, timings, limitations and original
+statuses remain in the [accepted C2 roadmap snapshot](https://github.com/fgabo404/Evolve/blob/6aa1616b4b470728e7386464f25ffac2e5eaa5fe/engine/worldgen/layers/elevation/roadmap.md)
+and the [module guide](readme.md). C1 reported 55/55 groups and C2 57/57, including
+270 calibration evaluations, with original B2/B3/Base locks intact. C2 exported
+810 CPU maps and 64 native captures locally. These historical developer executions
+are distinct from owner acceptance and independent audit conclusions.
+The Architect previously reported retrieving B3 source/version and matching B4;
+that report is not a new independent execution or an explanation of old HTTP 404s.
 
 ## Observation register
 
@@ -84,162 +81,82 @@ in the active tree. No reference is regenerated or deleted.
 | Accepted residual saturation | BALANCED Archipelagos: 9 training and 230 reserved lower-clipped cell occurrences in B3. Accepted; no Base recalibration authorized. |
 | Reserved-set chronology | Limited independent temporal traceability of first reserved-data inspection; do not claim independently proven blind evaluation. |
 | Upstream provenance | CORE supplies a coherent cohort; old typed buffers do not encode additional request provenance. No invented metadata. C1 additionally rejects a Base from different input references. |
-| MINOR-C1-01 | C2 independently reconstructs weighted Gaussian winners and measures nearest-guide discrepancies per channel/type/size/seed. Production approximation is retained; pointwise differences remain a review limitation, not an automatically corrected defect. |
-| MINOR-C1-02 | C2 crossing/oblique/tie/unequal-source/seam controls, axial reversal and measured neighboring-normal counterfactuals. No orientation smoothing without evidence of a relevant artifact. |
-| MINOR-C1-03 | C2 independent offset graph/Dijkstra, Gaussian fields, lattice noise, terms and composition; deliberate pipeline and composition fault controls. Technically addressed, subject to independent audit. |
-| Native presentation | Preserve [Laboratory](../../../../game/laboratory/readme.md) input/DPI/GPU/zoom limitations. C1 adds no interactive view and makes no new native/GPU claim. |
+| MINOR-C1-01 | C3 completes independent BALANCED counterfactuals over all 90 cohorts, including edge/distance ownership, quantiles, affected regions, normal transitions and seam metrics. Proposed resolution: retain the accepted approximation with measured residuals; final audit/acceptance pending. |
+| MINOR-C1-02 | **Formally closed**, recorded by owner in C3 authorization following the independent opinion. Orientation/crossing/oblique/tie/unequal-source/seam and axial-symmetry regressions remain. |
+| MINOR-C1-03 | **Formally closed**, recorded by owner in C3 authorization. Independent graph/noise/term/composition oracles and deliberate pipeline/composition mutations remain. |
+| Native presentation | Preserve [Laboratory](../../../../game/laboratory/readme.md) manual input, physical DPI, GPU memory/lifecycle and minimum-zoom limitations. Programmatic captures do not close these observations. |
 
-The Architect reported direct recovery of B3 VERSION and its oracle/calibration/
-production source files from GitHub, and matching B4 HEAD. This is architect-reported
-retrieval, not an independent Auditor test execution or an explanation of the old 404.
-Available B3 check/rerun logs remain unchanged locally; their SHA-256 values and
-the original assertion-source fingerprint are recorded in the linked historical snapshot.
+## C3 consolidation
 
-## C1 implementation and acceptance boundary
-
-- generation/TectonicGeometry.cs: immutable nearest active-edge guides for the three
-  deformation channels, using accepted periodic Grid neighbors. These are new
-  orientation/proximity metadata; published general distance and Gaussian fields
-  are neither recomputed nor replaced.
-- generation/TectonicRelief.cs: one signed provisional engine, ELVTECT1, two seed
-  words, periodic morphology subordinate to actual deformation. Separate core,
-  foothill/regional uplift, rift/shoulders and bounded secondary shear.
-- ContinentalBase adds only immutable input-reference binding, not changed math,
-  seed consumption or BALANCED coefficients. C1 composes with that exact base.
-- Existing Elevation Checks add controlled source/sign/topology/connected-belt/
-  noise tests and 27 actual CORE worlds (three types, three sizes, seeds 0/1/-1).
-  Synthetic values stay exclusively in tests. No Game source or new project changes.
-- The [module guide](readme.md#c1-private-tectonic-relief) records exact provisional
-  formulas, coefficients, normalization units, morphologic intent and limitations.
-
-Technical acceptance checks assert determinism, isolated streams, finite values,
-exact zero oceans, retained land identity, immutable inputs, coherent seam/open
-poles, signed response, accepted Base hashes and absence of partial publication.
-Morphologic statistics and diagnostic pictures are evidence for review, not
-approved aesthetics, calibrated thresholds or proof of physical geology.
+- Before selection changes, the accepted protocol and C2 source were verified.
+  New c2-relief-lock.json freezes original CSV digests and all 270 raw/applied/height
+  references, including the 90 selected BALANCED worlds. C1/B2/B3 fixtures stay intact.
+- Productive Create selects exact C2 BALANCED. Historical ForWorldType/BASELINE
+  remains explicit and independent; ALPINE is retained for numerical regression only.
+  No coefficient, formula, seed consumption, guide geometry or Base changes.
+- Laboratory keeps sixteen views, including Continental Base and three selected
+  relief views. The experimental selector, Relief Difference and delta inspection
+  are removed. One selected result shares the exact Base; normal LAB computes no
+  BASELINE result. Existing camera/viewport, mesh, typed boundaries and input paths remain.
+- Independent test-only reconstruction measures BALANCED provenance residuals on
+  all 90 worlds. Thresholds |delta|>1 and provisional height>=40 describe connected
+  regions, not acceptance limits or Landforms. A weighted winner is not assumed superior.
 
 ## Validation and reproduction
 
-Use the existing Elevation project. Diagnostic output stays ignored under
-output/elevation-c1/: 27 rows in worlds.csv, 135 PNGs, one indexed gallery and logs.
-Images use fixed scales, actual Grid polygons and the production calculation;
-they are CPU diagnostics, not Laboratory/GPU captures. Generation timings exclude
-CORE, replay, metrics and PNGs, after one initial warm-up. Concurrent regression
-load affects timings. No peak-memory or final performance budget is inferred.
+From the repository root, with the .NET 10 SDK:
 
 ```powershell
 dotnet build .\Evolve.sln --configuration Release
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --tectonic-relief-controls
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --tectonic-relief-diagnostics .\output\elevation-c1
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --tectonic-consolidation .\output\elevation-c3
 dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build
-$auditDirectory = Join-Path '.\output' ('elevation-c1-audit-' + [Guid]::NewGuid().ToString('N'))
+$auditDirectory = Join-Path '.\output\elevation-c3' ('mantle-audit-' + [Guid]::NewGuid().ToString('N'))
 dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- .\tests\worldgen\tectonics $auditDirectory
 dotnet build .\Evolve.sln --configuration Debug
 git diff --check
-```
-
-The controls-only flag executes four synthetic/control groups, not the real-world
-matrix or earlier suites. The diagnostics flag runs the full Elevation suite and
-exports C1 evidence; no-argument execution runs the same checks without exports.
-C1 delivery-time results follow below; C1 is now owner-accepted. C2 is authorized; C3 and branch merges remain unauthorized.
-
-## Executed C1 results
-
-| Verification | Actual developer evidence |
-| --- | --- |
-| Full Elevation suite | 55/55 groups, including 27/27 real C1 worlds and unchanged 90 BALANCED / 270 B3 / 189 B2 references |
-| Final controlled rerun | 4/4 source/sign/topology/noise groups after accessor-argument diagnostic hardening |
-| Laboratory, isolated | 37/37; 0 Pan/VisibleCopies bytes for 100,000 turns at each size; MINOR-B3-01 did not recur |
-| Grid | V01-V06 PASS: 1,160,000 geometry + 1,160,000 API independent BFS comparisons; V07 not rerun |
-| Tectonics / menu | 38/38 groups / 16/16 checks |
-| Mantle binary audit | New empty output/elevation-c1/mantle-audit-016628be2b04429f8d42bf06a1e7024b; 15/15 buffers, 60/60 bindings, 2,900,000 words, 29 source fingerprints PASS |
-| Nine-project solution | Debug and Release: 0 warnings/errors |
-| Historical evidence | Both numeric locks and available original B3 logs remain byte-identical; no frozen upstream source/buffer changes |
-| Diagnostic export | 27 CSV rows, 135 fixed-scale CPU PNGs and one gallery; no Laboratory changes or images tracked in Git |
-| Documentation and whitespace | Relative targets/anchors and git diff --check PASS |
-
-Initial Create timings are 14.4614-150.029 ms; managed allocations 918,504-3,307,512
-bytes, excluding upstream generation, metrics, replay and PNGs. The module guide
-contains per-type/size means and morphology indicators. Concurrent tests affect
-times; this is not a benchmark budget or peak-memory claim.
-
-Signed applied relief spans -6.724..31.791 and provisional land 1..54.610; 21
-land-cell occurrences reach the protected land floor. Sparse-source orientation
-is approximate, the inherited influence band is finite and visible hexagonal
-facets/bands remain possible. Physical/aesthetic acceptance is not inferred.
-C1 is now owner-accepted. C2 compares provisional candidates; C3 and branch merges remain unauthorized.
-
-## C2 implementation and review boundary
-
-Three immutable relief profiles share the C1 engine, its ELVTECT1 words and one
-immutable guidance geometry. The productive default remains exact BASELINE.
-The existing selected BALANCED Continental Base is shared by reference, not
-recomputed when changing relief candidates. No partial Elevation is published.
-
-Laboratory adds four temporary views (isolated signed relief, provisional 0-99,
-typed-boundary alignment, signed difference) and an experimental selector next
-to View. It reuses the existing fill/color buffers and boundary position buffer;
-one small boundary-color buffer is disposed by the existing renderer lifecycle.
-Inspection samples actual fields on demand and caches text, without term arrays.
-The [module guide](readme.md#c2-laboratory-calibration) records coefficients,
-chronology, limitations and the comparison protocol. No new roadmap is created.
-
-Training seeds 0/1/-1 precede registration of candidates; the remaining seven
-seeds are reserved. The committed protocol records the training CSV digest,
-registration UTC and exact scalar configuration. Developer-recorded timestamps
-are reproducible evidence, not independently authenticated proof of blindness.
-Candidates are not retuned after reserved evaluation.
-
-```powershell
-dotnet build .\Evolve.sln --configuration Release
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build
-# Optional exports: use a fresh directory; registration must follow training.
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --relief-calibration training .\output\elevation-c2-replay
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --register-relief-calibration .\output\elevation-c2-replay
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --relief-calibration reserved .\output\elevation-c2-replay
 dotnet run --project .\game\Evolve.Game.csproj --configuration Release --no-build
 ```
 
-The default suite also preserves all earlier regression groups. The export-only
-commands execute C2 comparisons, not the earlier suites. Fixed comparison maps,
-CSV statistics and native captures stay ignored under output/elevation-c2/.
-Final executed results are recorded below. C2 is not automatically accepted;
-profile selection belongs to the owner and consolidation to separately authorized C3.
+The consolidation flag executes the full Elevation suite and exports C3 evidence.
+No-argument execution exercises the same contracts/hashes without export. C2's
+historical training/registration/reserved commands and fixtures remain for regression,
+not as live Laboratory alternatives. Evidence stays ignored under output/elevation-c3/.
+The [module guide](readme.md#c3-selected-balanced-relief) records metrics, residual
+analysis and technical decisions. Final results are recorded after execution.
+C3 and WG-03-C remain pending review/audit/owner acceptance; D is not authorized.
 
-## Executed C2 results
+## Executed C3 evidence
 
-| Verification | Developer execution evidence |
+| Check | Actual developer result |
 | --- | --- |
-| Calibration export | Training 81/81, then registered candidates, then reserved 189/189; 270/270 total |
-| Full Elevation suite | 57/57 groups; 270/270 C2 evaluations, 27 C1 cohorts, selected 90 BALANCED worlds and all 270 B3 / 189 B2 references preserved |
-| Final independent controls | Three sizes; 3,510 orientation-transition incidences; 5/5 pipeline and 5/5 composition mutation classes; portable exact-scalar protocol verification PASS |
-| Laboratory, final isolated run | 39/39; fitted/navigated actual viewport, variant/view switching, shared Base/publications, invalidation and inspection; original 100,000-turn allocation controls PASS at all sizes |
-| Grid | V01-V06 PASS; 1,160,000 independent geometry BFS + 1,160,000 API comparisons; V07 not rerun |
-| Tectonics / menu | 38/38 groups / 16/16 checks |
-| Mantle binary audit | Fresh empty output/elevation-c2/mantle-audit-e91a3ee084ec4fd18a2b78fe0de34e67; 15/15 buffers, 60/60 bindings, 2,900,000 words, 29 fingerprints PASS |
-| Nine-project solution | Final Debug and Release: 0 warnings/errors |
-| Real OpenGL | Actual EvolveWindow/menu/selector routing over nine real type/size cohorts; four views and three variants rendered; retained camera/zoom/selection/publications; no reported GL errors |
-| Local visual evidence | 810 fixed-scale CPU maps, 64 native PNGs, one indexed gallery, metrics/protocol/environment and logs; no images tracked |
-| Scope / documentation | CORE/Grid/Tectonics/Mantle/Landmass and historical fixtures unchanged; 122 relative links/anchors PASS; git diff --check PASS |
+| Before selection | Accepted C2 source/protocol match; original training CSV SHA-256 matches protocol; 270 original hash triplets frozen before changing productive Create |
+| Selected BALANCED | 90/90 productive raw/applied/provisional triplets bit-identical to C2; 90 BASELINE and 90 ALPINE historical results also preserved |
+| Full Elevation | 57/57 groups, including independent oracle/mutations, all 270 C2 references, C1 locks, 90 selected Base worlds, 270 B3 references and 189 B2 hashes |
+| BALANCED counterfactuals | 90 worlds, 270 channel rows, 1,345 component rows; per-channel quantiles/frequencies and connected, seam and guide-transition metrics |
+| Laboratory, final isolated run | 39/39; selected BALANCED, retained views/camera/zoom/cell/Base/publications, stale-view invalidation and retired controls; original 100,000-turn allocation assertions PASS at each size |
+| Grid | V01-V06 PASS; 1,160,000 independent geometry + 1,160,000 API BFS comparisons; V07 not rerun |
+| Tectonics / menu | 38/38 / 16/16 |
+| Mantle binary audit | New empty output/elevation-c3/mantle-audit-f9201165d03846cf9dbee5e6dcbf665b; 15/15 buffers, 60/60 bindings, 2,900,000 words, 29 fingerprints PASS; no regeneration |
+| Solution | Nine projects in final Debug and Release: 0 warnings/errors; builds used --no-restore with existing assets |
+| Native presentation | Actual EvolveWindow routes over nine real type/size cohorts, all four retained Base/relief views, fitted/navigated camera and menu reopening; selected diagnostics retain one relief result, no alternative controls or reported GL errors |
+| Local evidence | 27 CPU maps, 46 native PNGs, one gallery, CSV/JSON/environment/logs; images remain ignored |
+| Documentation / scope | 123 relative links/anchors and gallery links PASS; English C# headers/comment conventions and git diff --check PASS; protected upstream source/fixtures unchanged |
 
-Builds used dotnet build Evolve.sln --configuration Debug/Release --no-restore
-with existing restore assets; suite commands used --configuration Release --no-build.
-The local native probe used its ignored project under output/elevation-c2/native/
-in Debug, exercising the production window by programmatic menu/selector calls.
+Selected geometry/output creation spans 18.508..248.986 ms and 918,104..3,311,168
+current-thread managed bytes, under concurrent load. It is not a peak-memory,
+universal budget or isolated F benchmark. The [module evaluation](readme.md#c3-balanced-residual-evaluation)
+records the complete measurement scope and residual statistics.
 
-The full suite was followed by the final focused oracle/protocol run after export
-argument hardening and portable JSON scalar comparison. Numeric profile/source
-selection did not change after registration. Native capture harness wiring errors
-and an initial DPI-3 test that hit a clipped, unscrolled selector were corrected
-before the successful final runs; they are not reported as successful executions.
-No numerical world fixture was regenerated to satisfy a failing expectation.
+MINOR-C1-01 proposed resolution is to retain the existing approximation with the
+measured limitation: combined >1 differences affect 8.3857% of land occurrences;
+maximum combined applied difference is 23.186282. The weighted counterfactual does
+not demonstrate a consistently better morphology or a new defect justifying an
+unauthorized BALANCED change. No costly provenance arrays enter production.
+Final observation disposition and C3/C closure belong to independent review and owner acceptance.
 
-The [module comparison](readme.md#c2-measured-comparison) gives coefficients,
-per-profile statistics, performance scope, source discrepancies and recommendation.
-Native checks ran on NVIDIA GeForce RTX 3050 Laptop GPU / OpenGL 3.3 / driver 592.00,
-Windows x64. Programmatic rendering is not manual owner validation, physical DPI
-coverage, an independent audit or proof of geological realism. Historical accepted
-observations remain open/closed exactly as recorded above. C3 is not authorized.
+Manual owner validation, physical DPI/native input, GPU driver memory release and
+geological realism are not inferred from programmatic rendering. No accepted
+historical observation is silently closed. No D work or branch merge is authorized.

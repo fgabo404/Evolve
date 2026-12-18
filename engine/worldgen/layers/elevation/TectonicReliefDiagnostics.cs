@@ -1,5 +1,5 @@
-// Exposes immutable private C2 calibration diagnostics over existing published inputs and a shared BALANCED base.
-// Retains one BASELINE comparison and geometry; profile switches cannot execute or publish any CORE stage.
+// Exposes selected BALANCED relief over published inputs and the exact shared Continental Base.
+// Normal Laboratory creates one selected result; historical variants are reachable only by internal regression checks.
 using Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;
@@ -13,7 +13,7 @@ public readonly record struct TectonicReliefSample(int CellId, byte PlateId, int
     float Compression, float Extension, float Shear, uint BoundaryDistance,
     int CompressionGuideDistance, int ExtensionGuideDistance, int ShearGuideDistance,
     double Uplift, double Depression, double Shoulder, double ShearContribution,
-    double Raw, double Applied, double Provisional, double Difference)
+    double Raw, double Applied, double Provisional)
 {
     public bool IsLand => LandmassId > 0;
 }
@@ -24,31 +24,31 @@ public sealed class TectonicReliefDiagnostics
     private readonly TectonicData tectonics;
     private readonly LandmassData landmass;
     private readonly ContinentalBase baseData;
-    private readonly TectonicRelief baseline, selected;
+    private readonly TectonicRelief selected;
     public TectonicReliefVariant Variant => selected.Profile.Variant;
     public int CellCount => selected.CellCount;
 
     private TectonicReliefDiagnostics(GenerationRequest request, TectonicData tectonics, LandmassData landmass,
-        ContinentalBase baseData, TectonicRelief baseline, TectonicRelief selected) =>
-        (this.request, this.tectonics, this.landmass, this.baseData, this.baseline, this.selected) =
-        (request, tectonics, landmass, baseData, baseline, selected);
+        ContinentalBase baseData, TectonicRelief selected) =>
+        (this.request, this.tectonics, this.landmass, this.baseData, this.selected) =
+        (request, tectonics, landmass, baseData, selected);
 
     public static TectonicReliefDiagnostics Create(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, ContinentalBaseDiagnostics continentalBase)
     {
         ArgumentNullException.ThrowIfNull(continentalBase);
         var baseData = continentalBase.GetSelectedBase(request, grid, landmass);
-        var baseline = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
-        return new(request, tectonics, landmass, baseData, baseline, baseline);
+        var selected = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+        return new(request, tectonics, landmass, baseData, selected);
     }
 
-    public TectonicReliefDiagnostics WithVariant(TectonicReliefVariant variant)
+    // Only headless historical checks select alternatives; the public factory always selects BALANCED.
+    internal TectonicReliefDiagnostics WithVariant(TectonicReliefVariant variant)
     {
         if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
         if (Variant == variant) return this;
-        var next = variant == TectonicReliefVariant.Baseline ? baseline :
-            baseline.WithProfile(request, TectonicReliefProfile.ForVariant(request.Settings.WorldType, variant));
-        return new(request, tectonics, landmass, baseData, baseline, next);
+        var next = selected.WithProfile(request, TectonicReliefProfile.ForVariant(request.Settings.WorldType, variant));
+        return new(request, tectonics, landmass, baseData, next);
     }
 
     public TectonicReliefSample GetSample(int cellId)
@@ -58,10 +58,10 @@ public sealed class TectonicReliefDiagnostics
             influence.Compression, influence.Extension, influence.Shear, influence.DistanceToBoundary,
             selected.Geometry.GetGuide(cellId, 0).Distance, selected.Geometry.GetGuide(cellId, 1).Distance, selected.Geometry.GetGuide(cellId, 2).Distance,
             terms.Uplift, terms.Rift, terms.Shoulder, terms.Shear, selected.GetRawContribution(cellId), selected.GetContribution(cellId),
-            selected.GetProvisionalHeight(cellId), selected.GetContribution(cellId) - baseline.GetContribution(cellId));
+            selected.GetProvisionalHeight(cellId));
     }
 
     // Stable color uploads need heights only, not recomputation of all inspection terms for every cell.
-    public (double Applied, double Provisional, double Difference) GetHeights(int cellId) =>
-        (selected.GetContribution(cellId), selected.GetProvisionalHeight(cellId), selected.GetContribution(cellId) - baseline.GetContribution(cellId));
+    public (double Applied, double Provisional) GetHeights(int cellId) =>
+        (selected.GetContribution(cellId), selected.GetProvisionalHeight(cellId));
 }
