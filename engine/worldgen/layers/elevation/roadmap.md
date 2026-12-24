@@ -1,15 +1,15 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** C3, v0.0.80, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** C2, v0.0.79, 6aa1616b4b470728e7386464f25ffac2e5eaa5fe.
-**Commit:** `feat(worldgen): consolidate balanced tectonic relief`.
+**Current delivery:** D1, v0.0.81, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** C3, v0.0.80, 1e6b5418e5468061ff1cb727b46379a5cc76a409.
+**Commit:** `feat(worldgen): implement mantle elevation adjustment`.
 
 ## Progress
 
-Accepted main increments: **3/8 (37.5%)**. C delivery: 3/3; C acceptance: 2/3.
+Accepted main increments: **4/8 (50%)**. C is formally closed by the owner.
 The owner accepts C2 and definitively selects BALANCED for all three implemented
-WorldTypes in the C3 authorization. This does not formally close C or authorize D.
+WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, closes C and accepts MINOR-C1-01 as a residual limitation.
 
 | Increment | Delivery | Status |
 | --- | --- | --- |
@@ -18,14 +18,15 @@ WorldTypes in the C3 authorization. This does not formally close C or authorize 
 | B | Continental geometry, regional generation and selected BALANCED Base | Formally closed by owner |
 | C1 | Tectonic Relief Generation | Formally accepted with observations |
 | C2 | Laboratory & Calibration | Formally accepted with observations in C3 authorization |
-| C3 | Consolidation & Validation | Implemented; review/audit/acceptance pending |
-| D | Mantle Adjustment | Pending; not authorized |
+| C3 | Consolidation & Validation | Formally accepted in D1 authorization |
+| D1 | Mantle Adjustment Generation | Implemented; review/audit/acceptance pending |
+| D2 | Laboratory & Calibration | Pending; not authorized |
+| D3 | Consolidation & Validation | Pending; not authorized |
 | E | Terrain Detail & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
 
-C remains one main increment with the three existing deliveries. No subdivisions,
-new roadmaps, branch merges or automatic final acceptance are introduced.
+C and D each consist of the three deliveries listed above.
 
 ## Permanent boundaries
 
@@ -37,7 +38,7 @@ new roadmaps, branch merges or automatic final acceptance are introduced.
   without final quantization, bathymetry, physical-altitude claims or world normalization.
 - Complete Elevation remains unavailable until authorized integration in E;
   private contributions are not CORE stages and cannot publish partial ElevationData.
-- No Mantle Adjustment, Terrain Detail, Landforms, Hydrology or G cleanup in C3.
+- D1 adds only the private Mantle contribution. Laboratory provisional height remains B + T.
 
 ## Accepted history and traceability
 
@@ -52,6 +53,7 @@ new roadmaps, branch merges or automatic final acceptance are introduced.
 | B5 / B | v0.0.77 / ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a | Formally closed in C1 authorization |
 | C1 | v0.0.78 / 0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e | Accepted in C2 authorization |
 | C2 | v0.0.79 / 6aa1616b4b470728e7386464f25ffac2e5eaa5fe | Accepted in C3 authorization |
+| C3 / C | v0.0.80 / 1e6b5418e5468061ff1cb727b46379a5cc76a409 | Formally closed in D1 authorization |
 
 Detailed delivery-time results, coefficients, timings, limitations and original
 statuses remain in the [accepted C2 roadmap snapshot](https://github.com/fgabo404/Evolve/blob/6aa1616b4b470728e7386464f25ffac2e5eaa5fe/engine/worldgen/layers/elevation/roadmap.md)
@@ -81,7 +83,7 @@ that report is not a new independent execution or an explanation of old HTTP 404
 | Accepted residual saturation | BALANCED Archipelagos: 9 training and 230 reserved lower-clipped cell occurrences in B3. Accepted; no Base recalibration authorized. |
 | Reserved-set chronology | Limited independent temporal traceability of first reserved-data inspection; do not claim independently proven blind evaluation. |
 | Upstream provenance | CORE supplies a coherent cohort; old typed buffers do not encode additional request provenance. No invented metadata. C1 additionally rejects a Base from different input references. |
-| MINOR-C1-01 | C3 completes independent BALANCED counterfactuals over all 90 cohorts, including edge/distance ownership, quantiles, affected regions, normal transitions and seam metrics. Proposed resolution: retain the accepted approximation with measured residuals; final audit/acceptance pending. |
+| MINOR-C1-01 | C3 completes independent BALANCED counterfactuals over all 90 cohorts, including edge/distance ownership, quantiles, affected regions, normal transitions and seam metrics. The owner accepts the measured residual and retains the approximation in the D1 authorization. |
 | MINOR-C1-02 | **Formally closed**, recorded by owner in C3 authorization following the independent opinion. Orientation/crossing/oblique/tie/unequal-source/seam and axial-symmetry regressions remain. |
 | MINOR-C1-03 | **Formally closed**, recorded by owner in C3 authorization. Independent graph/noise/term/composition oracles and deliberate pipeline/composition mutations remain. |
 | Native presentation | Preserve [Laboratory](../../../../game/laboratory/readme.md) manual input, physical DPI, GPU memory/lifecycle and minimum-zoom limitations. Programmatic captures do not close these observations. |
@@ -126,7 +128,7 @@ historical training/registration/reserved commands and fixtures remain for regre
 not as live Laboratory alternatives. Evidence stays ignored under output/elevation-c3/.
 The [module guide](readme.md#c3-selected-balanced-relief) records metrics, residual
 analysis and technical decisions. Final results are recorded after execution.
-C3 and WG-03-C remain pending review/audit/owner acceptance; D is not authorized.
+C3 and WG-03-C are formally accepted. The commands above document historical C3 reproduction.
 
 ## Executed C3 evidence
 
@@ -155,8 +157,83 @@ measured limitation: combined >1 differences affect 8.3857% of land occurrences;
 maximum combined applied difference is 23.186282. The weighted counterfactual does
 not demonstrate a consistently better morphology or a new defect justifying an
 unauthorized BALANCED change. No costly provenance arrays enter production.
-Final observation disposition and C3/C closure belong to independent review and owner acceptance.
+The owner subsequently accepted this residual and formally closed C.
 
 Manual owner validation, physical DPI/native input, GPU driver memory release and
 geological realism are not inferred from programmatic rendering. No accepted
-historical observation is silently closed. No D work or branch merge is authorized.
+historical observation is silently closed. D1 authorization covers only the private adjustment described below.
+
+## D1 validation
+
+Run from the repository root with the .NET 10 SDK.
+
+```powershell
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --mantle-adjustment .\output\elevation-d1
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
+dotnet run --project .\tests\menu\Evolve.Menu.Checks.csproj --configuration Release --no-build
+$auditDir = Join-Path '.\output\elevation-d1' ('mantle-audit-' + [Guid]::NewGuid().ToString('N'))
+dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.csproj --configuration Release --no-build -- .\tests\worldgen\tectonics $auditDir
+dotnet build .\Evolve.sln --configuration Debug
+git diff --check
+```
+
+The export flag runs the full Elevation suite and writes diagnostic evidence.
+Omit the flag to run the same checks without exports. Laboratory checks apply
+to the retained B + T views. No D1 native presentation is introduced.
+
+| Type | Size | Raw range | Provisional height range | Mean uplift / subsidence (%) | Land floor cells | Largest uplift / subsidence regions |
+| --- | --- | --- | --- | ---: | ---: | ---: |
+| Pangea | Small | -0.4268 to 0.7274 | 7.9748 to 61.0405 | 49.26 / 50.74 | 0 | 1751 / 3252 |
+| Pangea | Medium | -0.4018 to 0.4773 | 4.7870 to 63.7595 | 49.30 / 50.70 | 0 | 4981 / 6478 |
+| Pangea | Large | -0.3041 to 0.4444 | 5.5272 to 63.0709 | 50.42 / 49.58 | 0 | 9995 / 13648 |
+| Continents | Small | -0.3784 to 0.6062 | 4.1345 to 60.7926 | 48.65 / 51.35 | 0 | 1133 / 1651 |
+| Continents | Medium | -0.3245 to 0.4346 | 1.0047 to 57.8244 | 49.54 / 50.46 | 0 | 1933 / 1931 |
+| Continents | Large | -0.2450 to 0.3703 | 4.2996 to 58.2782 | 49.01 / 50.99 | 0 | 3562 / 6862 |
+| Archipelagos | Small | -0.2733 to 0.4552 | 1.0023 to 62.1164 | 46.28 / 53.72 | 0 | 256 / 426 |
+| Archipelagos | Medium | -0.2511 to 0.3477 | 1.0041 to 61.8090 | 47.56 / 52.44 | 0 | 691 / 625 |
+| Archipelagos | Large | -0.1901 to 0.2962 | 1.0000 to 61.5854 | 48.59 / 51.41 | 2 | 1001 / 1133 |
+
+Statistics cover 27 cohorts and 518,315 land-cell occurrences. Percentage means
+average the individual world percentages. Mean neutral land is 0.000258%.
+SignedVertical spans -0.655850 to 0.780791 across all cells, corresponding to
+approximately -0.054654 to 0.065066 normalized. The adjustment spans -0.426765
+to 0.727442 before and after the floor across the cohort. The floor affects two
+cells, both in Large Archipelagos. No provisional height exceeds 99.
+
+The mean absolute applied difference per land edge averages 0.039187 across
+worlds, with a maximum of 0.981037. The seam averages 0.037685 with a maximum of
+0.613689. Regions use cylindrical Grid neighbors and open poles. At land cells
+with published compression >=4, mean tectonic relief is 22.402525 and mean
+absolute applied Mantle adjustment is 0.039413 (means averaged across worlds).
+Whole-world mean land-neighbor height contrast changes from 1.664019 to 1.658614.
+These comparisons indicate that the tectonic relief remains the larger contributor
+in the sampled bands. They do not establish physical geological validity.
+
+Measured creation plus full-grid sampling took 0.1671 to 13.7715 ms and allocated
+56 to 304 managed bytes on the measured thread on Windows x64, .NET 10 (SDK
+10.0.402). Each cohort has one measurement, with JIT and concurrent load effects.
+Upstream generation, the harness output array, oracle, analysis and PNG encoding
+are outside the interval. This is not a peak-memory measurement or a WG-03-F budget.
+
+The ignored evidence directory includes worlds.csv, distributions.csv, summary.json
+and index.html with 162 fixed-scale CPU PNGs. The selected Mantle field uses a
+small fraction of its theoretical range, so differences can be subtle on the fixed
+maps. D2 should assess the visual legibility and the observed regional amplitude
+before considering calibration. No coefficient was changed during D1 validation.
+
+Grid V01-V06 passed with 1,160,000 independent geometry BFS comparisons and
+1,160,000 Grid API BFS comparisons. V07 benchmarking was outside this run.
+Laboratory passed 39/39, Tectonics 38/38, and Menu 16/16. The Mantle Binary Audit
+used a fresh directory and passed 15 original buffers, 60 logical/input bindings,
+2,900,000 float words and 29 fingerprints. No historical fixture was regenerated.
+Relative documentation targets and gallery image links were checked locally.
+
+Elevation passed 58/58 groups, including 27/27 D1 cohorts with 1,305,000 cells
+checked against the scalar oracle and replay. All 90 selected Base and 90 selected
+Relief references, 270 C2 and 270 B3 results, and the C1 and 189 B2 locks matched.
+Final Debug and Release builds used existing restore assets and completed with
+zero warnings and errors. Release metadata reports v0.0.81. The whitespace check
+passed. D1 awaits review, independent audit and owner acceptance.

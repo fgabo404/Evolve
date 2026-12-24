@@ -9,7 +9,7 @@ Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
 Continents and Archipelagos share one future engine; RealEarth stays unavailable.
 Regional Continental Base uses double without final quantization. Tectonic
-Relief is implemented privately in C1; Mantle Adjustment and Terrain Detail are not implemented. The owner selected
+Relief is consolidated in C3. D1 implements private Mantle Adjustment; Terrain Detail remains pending. The owner selected
 BALANCED for Continental Base without further recalibration. Earlier B1-B4 sections
 retain delivery-time evidence; the B5 section records current profiles and UI.
 
@@ -927,3 +927,47 @@ landmass-components.csv (1,345 rows), summary.json, environment.json, 27 fixed-s
 counterfactual PNGs, native Laboratory captures and one index.html. CPU maps and
 native captures are explicitly distinguished; none of the images is tracked.
 The [compact roadmap](roadmap.md) records final suite/build results and reproduction.
+
+
+## D1 Mantle Adjustment
+
+The owner formally accepts C3, closes WG-03-C, and accepts MINOR-C1-01 as a
+residual limitation. MINOR-C1-02 and MINOR-C1-03 remain closed. D1 is delivered
+for review, independent audit and owner acceptance.
+
+MantleAdjustment reads the same immutable schema-2 TectonicData and exact
+request, Grid and Landmass references bound to the selected Tectonic Relief.
+It computes a value-type sample on demand and stores no per-cell buffer. CORE
+still owns publication and invalidation. The contract encodes SignedVertical
+as a finite dimensionless float with an ideal bound of 12 (six edges times a
+potential difference of at most two). The codec permits an outward-rounded
+float endpoint of BitIncrement(12). D1 widens to double and uses the fixed
+transform s = clamp(SignedVertical / 12, -1, 1). The clamp handles only that
+outward rounding within valid input. Potential and horizontal flow are not terms.
+
+| WorldType | Subsidence amplitude | Uplift amplitude |
+| --- | ---: | ---: |
+| Pangea | 8 | 12 |
+| Continents | 7 | 10 |
+| Archipelagos | 5 | 8 |
+
+For land, previous = B + T follows the exact C3 composition. Raw adjustment
+is amplitude times s, using the subsidence amplitude for negative s. Applied
+adjustment is max(raw, 1 - previous), and provisional height is previous + applied.
+Ocean raw, applied and height are exactly zero. These are initial BALANCED
+parameters. D1 uses zero PRNG words and leaves ELVMANT1 reserved. Values retain
+double precision, including provisional heights above 99. There is no added noise
+or spatial filtering. Existing periodic geography and open poles come directly
+from the input fields. Laboratory retains B + T; the first live Mantle view
+belongs to D2. Elevation publication remains unavailable.
+
+The 27-world matrix uses all three types and sizes and seeds 0, 1, -1. The
+independent scalar oracle checks every cell and repeat evaluation, with controls
+for wrong sign, amplitude, profile, floor and ocean behavior. Existing C3 checks
+continue to verify the earlier numerical references and publication identities.
+The optional export writes per-world CSV statistics, connected sign regions,
+seam and neighbor deltas, height/relief comparisons and six fixed-scale CPU maps
+per world (signed field, raw, applied, previous, provisional and difference).
+Signed field statistics cover all cells; adjustment and height distributions
+cover land. On maps the ocean is blue, signed scales are fixed at +/-12 and heights
+use 0-99. See the [roadmap](roadmap.md#d1-validation) for commands and results.

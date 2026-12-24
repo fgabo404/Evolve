@@ -32,6 +32,11 @@ internal static class ElevationCheckEntryPoint
             TectonicCalibrationChecks.ConsolidationDirectory = CalibrationDirectory(args[1]);
             args = [];
         }
+        if (args.Length == 2 && args[0] == "--mantle-adjustment")
+        {
+            TectonicCalibrationChecks.MantleDirectory = CalibrationDirectory(args[1]);
+            args = [];
+        }
         bool reliefOnly = args.Length == 1 && args[0] == "--tectonic-relief-controls";
         bool consolidationOnly = args.Length == 1 && args[0] == "--consolidation-controls";
         bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
@@ -48,9 +53,10 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("D1 signed response, limits and independent fault controls", MantleAdjustmentChecks.Controls),
             ("C2-02 independent controlled crossings and mutation detection", TectonicOracleChecks.Controlled),
             ("C2-01 independent 270-world calibration and C1 locks", TectonicCalibrationChecks.Matrix),
             ("C1-01 signed forcing, mixed channels and scale", TectonicReliefChecks.SignedKernel),
@@ -127,7 +133,7 @@ internal static class ElevationCheckEntryPoint
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

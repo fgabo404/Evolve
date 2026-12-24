@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B formally closed; C1/C2 accepted; C3 consolidates selected BALANCED relief pending review/audit/acceptance. Complete Elevation remains unavailable.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C formally closed. D1 implements private Mantle Adjustment pending review/audit/acceptance. Complete Elevation remains unavailable.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -295,4 +295,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B are owner-accepted and formally closed on `world-elevation`; C1 adds private signed Tectonic Relief to the selected BALANCED base. C1 acceptance, C2/C3, complete Elevation, later increments and branch merges remain gated.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B/C are owner-accepted and formally closed on `world-elevation`. D1 adds private Mantle Adjustment over selected BALANCED Base and Relief. Complete Elevation remains gated.

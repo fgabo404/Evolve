@@ -64,6 +64,13 @@ internal sealed class TectonicRelief
     public TectonicReliefProfile Profile { get; }
     public int CellCount => contributions.Length;
 
+    // Bind downstream composition to the same immutable inputs and selected relief.
+    internal bool UsesSelectedInputs(GenerationRequest request, HexGridData candidateGrid,
+        TectonicData candidateTectonics, LandmassData candidateLandmass) =>
+        ReferenceEquals(grid, candidateGrid) && ReferenceEquals(tectonics, candidateTectonics) &&
+        ReferenceEquals(landmass, candidateLandmass) && continentalBase.UsesInputs(request, candidateGrid, candidateLandmass) &&
+        Profile == TectonicReliefProfile.SelectedForWorldType(request.Settings.WorldType);
+
     private TectonicRelief(ContinentalBase continentalBase, TectonicGeometry geometry, TectonicReliefProfile profile,
         double[] contributions, HexGridData grid, TectonicData tectonics, LandmassData landmass, ulong broadSeed, ulong regionalSeed)
     {

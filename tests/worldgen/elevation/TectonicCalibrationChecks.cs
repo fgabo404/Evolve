@@ -16,6 +16,7 @@ namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class TectonicCalibrationChecks
 {
+    internal static string? MantleDirectory { get; set; }
     internal static string? ConsolidationDirectory { get; set; }
     internal static string? DirectoryPath { get; set; }
     internal static string Split { get; set; } = "all";
@@ -48,6 +49,7 @@ internal static class TectonicCalibrationChecks
         Require(c2Locks.Count == 270, "C2 lock is incomplete.");
         using var consolidation = new TectonicConsolidationDiagnostics(ConsolidationDirectory);
         using var report = new TectonicCalibrationDiagnostics(DirectoryPath, Split);
+        using var mantle = new MantleAdjustmentChecks.Evidence(MantleDirectory);
         int count = 0;
         foreach (var (name, seeds) in new[] { ("training", Training), ("reserved", Reserved) })
         {
@@ -82,6 +84,7 @@ internal static class TectonicCalibrationChecks
                 long productiveBytes = GC.GetAllocatedBytesForCurrentThread() - productiveBefore;
                 Require(productive.Profile == TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Balanced) && facade.Variant == TectonicReliefVariant.Balanced, "Productive selection is not exact C2 BALANCED.");
                 CheckLock(productive, c2Locks[$"{type}/{size}/{seed}/Balanced"]);
+                if (name == "training") mantle.Check(request, grid, tectonics, landmass, productive, oracle);
                 consolidation.Record(request, grid, tectonics, landmass, baseData, productive, oracle, productiveTimer.Elapsed.TotalMilliseconds, productiveBytes);
                 report.SourceAnalysis(request, grid, tectonics, landmass, baseData, baseline, oracle);
                 foreach (var variant in Enum.GetValues<TectonicReliefVariant>())
@@ -120,6 +123,7 @@ internal static class TectonicCalibrationChecks
                 runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "C2 published partial Elevation.");
             }
         }
+        if (Split != "reserved") mantle.Complete();
         Require(count == (Split == "all" ? 270 : Split == "training" ? 81 : 189), "Incomplete C2 matrix.");
         Console.WriteLine($"C3 PRODUCTIVE {count / 3}/{count / 3}: exact frozen C2 BALANCED raw/applied/provisional hashes; historical BASELINE/ALPINE preserved.");
         Console.WriteLine($"C2 MATRIX {Split}: {count}/{count}; independent geometry/noise/terms/composition, Gaussian provenance, C1 locks and upstream preservation PASS.");
