@@ -28,14 +28,6 @@ internal sealed class LaboratorySession
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
     public const int ViewOptionCount = DiagnosticOptionStart + 6;
     public TectonicReliefDiagnostics? Relief { get; private set; }
-    public MantleAdjustmentVariant MantleVariant { get; private set; }
-    public void SelectMantleVariant(MantleAdjustmentVariant variant)
-    {
-        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
-        MantleVariant = variant;
-        describedRelief = null;
-    }
-
     public bool ShowingRelief { get; private set; }
     public TectonicReliefView ReliefView { get; private set; }
     private TectonicReliefDiagnostics? describedRelief;
@@ -291,7 +283,7 @@ internal sealed class LaboratorySession
             {
                 var sample = Relief.GetSample(reliefCell);
                 reliefSelectionText = TectonicReliefDisplay.UsesMantle(ReliefView)
-                    ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell, MantleVariant)
+                    ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell)
                     : TectonicReliefDisplay.Describe(sample);
                 describedRelief = Relief; describedReliefCell = reliefCell;
             }

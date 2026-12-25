@@ -7,6 +7,12 @@ using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Grid.Geometry;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
+if (args.Length == 1 && args[0] == "--camera-diagnostics")
+{
+    LaboratoryWrappingChecks.DiagnosticRepetitions();
+    return 0;
+}
+
 (string Name, Action Check)[] checks =
 [
     ("C3 selected BALANCED and actual viewport lifecycle", LaboratoryReliefChecks.Lifecycle),

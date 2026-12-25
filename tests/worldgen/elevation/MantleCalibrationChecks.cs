@@ -1,4 +1,4 @@
-// Verifies frozen D1 references and compares experimental gains over shared CORE cohorts.
+// Verifies exact D1/D2 references and the selected BALANCED result over shared CORE cohorts.
 // Writes descriptive calibration metrics and fixed-scale CPU maps without publishing Elevation.
 using System.Diagnostics;
 using System.Globalization;
@@ -19,6 +19,7 @@ internal sealed class MantleCalibrationChecks : IDisposable
     internal static string? ExportDirectory { get; set; }
     internal static bool CalibrationOnly { get; set; }
     private readonly Dictionary<string, string[]> locks;
+    private readonly Dictionary<string, string[]> d2Locks;
     private readonly StreamWriter? metrics, distributions;
     private readonly List<string> images = [];
     private readonly string? directory;
@@ -30,6 +31,9 @@ internal sealed class MantleCalibrationChecks : IDisposable
         var lines = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "d1-mantle-lock.csv"));
         Require(lines[0] == "# 68fe996c419b8416f61a287445b4dbe6efb58998" && lines.Length == 92, "Incomplete D1 provenance.");
         locks = lines.Skip(2).Select(line => line.Split(',')).ToDictionary(row => string.Join(',', row.Take(3)));
+        d2Locks = File.ReadAllLines(Path.Combine(AppContext.BaseDirectory, "d2-mantle-lock.csv")).Skip(2)
+            .Select(line => line.Split(',')).ToDictionary(row => string.Join(',', row.Take(4)));
+        Require(d2Locks.Count == 270, "Incomplete D2 lock.");
         directory = ExportDirectory;
         if (directory is null) return;
         Directory.CreateDirectory(directory);
@@ -99,7 +103,7 @@ internal sealed class MantleCalibrationChecks : IDisposable
         TectonicRelief relief, TectonicRelief historical, LayerData[] inputs, string[] hashes)
     {
         string key = FormattableString.Invariant($"{request.Settings.WorldType},{request.Settings.MapSize},{request.Seed}");
-        var baseline = new MantleAdjustment(request, grid, tectonics, landmass, relief);
+        var baseline = new MantleAdjustment(request, grid, tectonics, landmass, relief, MantleAdjustmentVariant.Baseline);
         if (worlds == 0)
         {
             var otherTectonics = TectonicData.FromLayerData(inputs[1], grid);
@@ -130,7 +134,10 @@ internal sealed class MantleCalibrationChecks : IDisposable
         {
             int gain = new[] { 1, 8, 16 }[(int)variant];
             long bytes = GC.GetAllocatedBytesForCurrentThread(), started = Stopwatch.GetTimestamp();
-            var model = new MantleAdjustment(request, grid, tectonics, landmass, relief, variant);
+            // Hash the automatic production selection itself for BALANCED, not only record equality.
+            var model = variant == MantleAdjustmentVariant.Balanced
+                ? new MantleAdjustment(request, grid, tectonics, landmass, relief)
+                : new MantleAdjustment(request, grid, tectonics, landmass, relief, variant);
             foreach (int i in cells) values[i] = model.GetSample(i);
             double ms = Stopwatch.GetElapsedTime(started).TotalMilliseconds;
             bytes = GC.GetAllocatedBytesForCurrentThread() - bytes;
@@ -141,10 +148,33 @@ internal sealed class MantleCalibrationChecks : IDisposable
                 Require(s == Expected(request.Settings.WorldType, gain, tectonics.GetMantle(i).SignedVertical, relief.GetProvisionalHeight(i), landmass.IsLand(i)) &&
                     s == replay.GetSample(i), "Mantle oracle or replay mismatch: " + key);
             }
+            string Digest(Func<MantleAdjustmentSample,double> read) => Canonical(values.Select(read));
+            string[] exact = [Digest(x => x.SignedVertical), Digest(x => x.Normalized), Digest(x => x.Previous),
+                Digest(x => x.Base), Digest(x => x.Scaled), Digest(x => x.Raw), Digest(x => x.Applied), Digest(x => x.Provisional), .. hashes];
+            Require(exact.SequenceEqual(d2Locks[key + "," + variant].Skip(4)), "D2 bitwise reference mismatch.");
+            if (variant == MantleAdjustmentVariant.Balanced)
+            {
+                var selected = new MantleAdjustment(request, grid, tectonics, landmass, relief);
+                Require(selected.Gain == 8, "Automatic Mantle selection is not BALANCED.");
+                foreach (int i in cells) Require(selected.GetSample(i) == values[i], "Automatic BALANCED differs.");
+            }
             if (metrics is not null) Export(key + "," + variant, request.Seed == 0, grid, tectonics, relief, values, reference, ms, bytes);
         }
         Require(cells.All(i => reference[i] == baseline.GetSample(i)), "Variant order changed BASELINE.");
         worlds++;
+    }
+
+    // New scalar locks encode exact double bits independently of the host byte order.
+    private static string Canonical(IEnumerable<double> values)
+    {
+        using var bytes = new MemoryStream();
+        Span<byte> word = stackalloc byte[8];
+        foreach (double value in values)
+        {
+            System.Buffers.Binary.BinaryPrimitives.WriteInt64LittleEndian(word, BitConverter.DoubleToInt64Bits(value));
+            bytes.Write(word);
+        }
+        return Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes.ToArray()));
     }
 
     private static string Csv(params double[] values) => string.Join(',', values.Select(x => x.ToString("G17", CultureInfo.InvariantCulture)));

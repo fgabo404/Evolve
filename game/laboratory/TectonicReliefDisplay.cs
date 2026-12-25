@@ -56,11 +56,11 @@ internal static class TectonicReliefDisplay
         _ => new(.4f,.45f,.5f)
     };
     public static uint Pack(Vector3 color) => (uint)(color.X * 255) | (uint)(color.Y * 255) << 8 | (uint)(color.Z * 255) << 16 | 0xFF000000u;
-    public static uint[] Colors(TectonicReliefDiagnostics data, TectonicReliefView view, TectonicData tectonics, int[] starts, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Baseline)
+    public static uint[] Colors(TectonicReliefDiagnostics data, TectonicReliefView view, TectonicData tectonics, int[] starts)
     {
         if (data.CellCount != tectonics.CellCount || starts.Length != 14) throw new ArgumentException("Relief colors require the published mesh.");
         var colors = new uint[checked(data.CellCount * 18)]; int[] cursor = starts.ToArray();
-        var mantle = UsesMantle(view) ? data.CreateMantleAdjustment(variant) : null;
+        var mantle = UsesMantle(view) ? data.CreateMantleAdjustment() : null;
         for (int cell = 0; cell < data.CellCount; cell++)
         {
             var heights = data.GetHeights(cell);
@@ -85,13 +85,12 @@ internal static class TectonicReliefDisplay
         for (int index = 0; index < data.BoundaryCount; index++) colors[index * 2] = colors[index * 2 + 1] = Pack(BoundaryColor(data.GetBoundary(index).Kind));
         return colors;
     }
-    public static string DescribeMantle(TectonicReliefSample relief, TectonicReliefDiagnostics data, int cell, MantleAdjustmentVariant variant)
+    public static string DescribeMantle(TectonicReliefSample relief, TectonicReliefDiagnostics data, int cell)
     {
-        var adjustment = data.CreateMantleAdjustment(variant);
+        var adjustment = data.CreateMantleAdjustment();
         var s = adjustment.GetSample(cell);
-        var baseline = data.CreateMantleAdjustment(MantleAdjustmentVariant.Baseline).GetSample(cell);
         return FormattableString.Invariant(
-            $"CELLID: {cell} | PLATEID: {relief.PlateId}\nLANDMASSID: {relief.LandmassId}\nBASE: {relief.ContinentalBase:G17}\nRELIEVE: {relief.Applied:G17}\nB+T: {s.Previous:G17}\nSIGNEDVERTICAL: {s.SignedVertical:G9}\nNORMALIZADO: {s.Normalized:G17}\nMANTO: {variant} | GAIN: {adjustment.Gain:G}\nLIMITES: -{adjustment.SubsidenceAmplitude:G} / +{adjustment.UpliftAmplitude:G}\nM BASE: {s.Base:G17}\nM ESCALADO: {s.Scaled:G17}\nM BRUTO: {s.Raw:G17}\nM APLICADO: {s.Applied:G17}\nLIMITE: {(s.Scaled != s.Raw ? "SI" : "NO")} | SUELO: {(s.Raw != s.Applied ? "SI" : "NO")}\nB+T+M: {s.Provisional:G17}\nDELTA BASELINE: {s.Provisional - baseline.Provisional:G17}");
+            $"CELLID: {cell} | PLATEID: {relief.PlateId}\nLANDMASSID: {relief.LandmassId}\nBASE: {relief.ContinentalBase:G17}\nRELIEVE: {relief.Applied:G17}\nB+T: {s.Previous:G17}\nSIGNEDVERTICAL: {s.SignedVertical:G9}\nNORMALIZADO: {s.Normalized:G17}\nMANTO: BALANCED | GAIN: {adjustment.Gain:G}\nLIMITES: -{adjustment.SubsidenceAmplitude:G} / +{adjustment.UpliftAmplitude:G}\nM BASE: {s.Base:G17}\nM ESCALADO: {s.Scaled:G17}\nM BRUTO: {s.Raw:G17}\nM APLICADO: {s.Applied:G17}\nLIMITE: {(s.Scaled != s.Raw ? "SI" : "NO")} | SUELO: {(s.Raw != s.Applied ? "SI" : "NO")}\nB+T+M: {s.Provisional:G17}");
     }
 
     public static string Describe(TectonicReliefSample s) => FormattableString.Invariant(

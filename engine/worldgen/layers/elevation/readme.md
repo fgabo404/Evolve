@@ -1082,3 +1082,20 @@ are +/-1 for the original field, +/-12 for contributions/differences and 0-99
 for height. The hypothetical integer-delta maps use +/-12. Physical DPI,
 manual input and owner visual acceptance remain separate from programmatic
 window-route verification.
+
+
+## D3 selected Mantle adjustment
+
+The owner selects exact D2 BALANCED for all supported types. Gain is 8 and
+amplitudes remain 8/12, 7/10 and 5/8. The shared response, fixed divisor, limits,
+double composition, ocean zero and zero PRNG consumption are the D2 formula.
+The normal factory chooses BALANCED. Historical profiles are accessible only in
+internal regression paths. Laboratory retains all six views with B+T+M in
+Provisional Elevation, while Tectonic Alignment retains B+T. Obsolete comparison
+and profile controls are removed. The immutable reader computes cells on demand.
+
+The D3 little-endian reference lock includes original input, normalized field,
+B+T, base/scaled/raw/applied contributions and final provisional heights for
+all 90 worlds and all three historical variants. Earlier native-byte locks
+are preserved. The [roadmap](roadmap.md#d3-consolidation-and-observations)
+records capture provenance, validation and the open camera observation.

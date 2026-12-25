@@ -1,5 +1,5 @@
 // Runs headless Elevation architecture checks over production contracts and test-only candidate executors.
-// Reports historical base regressions and provisional C1/C2 relief without final Elevation publication.
+// Reports historical Base/Relief/Mantle regressions without final Elevation publication.
 namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class ElevationCheckEntryPoint
@@ -46,6 +46,11 @@ internal static class ElevationCheckEntryPoint
             TectonicCalibrationChecks.Matrix();
             return 0;
         }
+        if (args.Length == 2 && args[0] == "--mantle-consolidation")
+        {
+            MantleCalibrationChecks.ExportDirectory = CalibrationDirectory(args[1]);
+            args = [];
+        }
         bool reliefOnly = args.Length == 1 && args[0] == "--tectonic-relief-controls";
         bool consolidationOnly = args.Length == 1 && args[0] == "--consolidation-controls";
         bool laboratoryOnly = args.Length == 1 && args[0] == "--laboratory-equivalence";
@@ -62,7 +67,7 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
             ("D2 gains, caps and independent fault controls", MantleCalibrationChecks.Controls),
@@ -143,7 +148,7 @@ internal static class ElevationCheckEntryPoint
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2/D3: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

@@ -99,11 +99,11 @@ internal static class MantleAdjustmentChecks
             var values = new MantleAdjustmentSample[grid.CellCount];
             long before = GC.GetAllocatedBytesForCurrentThread();
             timer.Start();
-            var adjustment = new MantleAdjustment(request, grid, tectonics, landmass, relief);
+            var adjustment = new MantleAdjustment(request, grid, tectonics, landmass, relief, Evolve.Engine.WorldGeneration.Layers.Elevation.MantleAdjustmentVariant.Baseline);
             for (int cell = 0; cell < values.Length; cell++) values[cell] = adjustment.GetSample(cell);
             timer.Stop();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
-            var replay = new MantleAdjustment(request, grid, tectonics, landmass, relief);
+            var replay = new MantleAdjustment(request, grid, tectonics, landmass, relief, Evolve.Engine.WorldGeneration.Layers.Elevation.MantleAdjustmentVariant.Baseline);
             for (int cell = 0; cell < values.Length; cell++)
             {
                 double height = relief.GetProvisionalHeight(cell);

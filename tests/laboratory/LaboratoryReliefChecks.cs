@@ -37,13 +37,11 @@ internal static class LaboratoryReliefChecks
                     }
                     var data = session.Relief!;
                     Require(session.SelectViewOption(17), "Mantle alignment is unavailable.");
-                    foreach (var profile in Enum.GetValues<MantleAdjustmentVariant>())
-                    {
-                        session.SelectMantleVariant(profile);
-                        viewport.Synchronize(session, 1280, 720, 0, 1);
-                        Require(ReferenceEquals(data, session.Relief) && (viewport.Camera.CenterX, viewport.Camera.CenterY, viewport.Camera.Scale) == position &&
-                            session.SelectedCell == 0 && session.DescribeSelection().Contains("DELTA BASELINE"), "Mantle profile changed camera, inputs or inspection.");
-                    }
+                    Require(session.DescribeSelection().Contains("BALANCED") &&
+                        !session.DescribeSelection().Contains("DELTA BASELINE") &&
+                        !Enum.GetNames<LaboratoryAction>().Contains("MantleProfile") &&
+                        typeof(LaboratorySession).GetMethod("SelectMantleVariant") is null,
+                        "Retired mantle controls or inspection remain live.");
                     session.SelectViewOption(13); var sample = data.GetSample(0);
                     Require(sample.ContinentalBase == sharedBase!.GetSample(0).Final && sample.PlateId == tectonics!.GetPlateId(0), "Inspector replaced Base or plate identity.");
                     Require(data.Variant == TectonicReliefVariant.Balanced, "Live relief is not selected BALANCED.");
@@ -74,13 +72,12 @@ internal static class LaboratoryReliefChecks
             typeof(LaboratorySession).GetMethod("SelectReliefVariant") is null && typeof(TectonicReliefDiagnostics).GetMethod("WithVariant") is null,
             "Experimental alternative APIs/controls remain public.");
         var layout = new LaboratoryLayout(1280, 720);
-        var profile = layout.Control(LaboratoryAction.MantleProfile);
         var create = layout.Control(LaboratoryAction.Create);
         var fit = layout.Control(LaboratoryAction.Fit);
-        Require(profile.Y + profile.Height < create.Y && create.Y + create.Height < fit.Y &&
+        Require(create.Y + create.Height < fit.Y &&
             fit.Y == layout.Control(LaboratoryAction.Configure).Y &&
             layout.HitTest(fit.X + 2, fit.Y + 2)?.Action == LaboratoryAction.Fit,
-            "Mantle profile and adjacent controls overlap or cannot be hit.");
+            "Selected diagnostics and adjacent controls overlap or cannot be hit.");
         var empty = new LaboratorySession(); Require(!empty.SelectViewOption(18), "Removed difference view selectable.");
     }
 }

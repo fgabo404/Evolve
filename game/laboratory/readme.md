@@ -517,6 +517,8 @@ is present. These results do not replace manual owner input/DPI/visual acceptanc
 
 ## D2 Mantle diagnostics
 
+Historical workflow, superseded by the selected D3 path below.
+
 After creating a supported world and generating Grid, Tectonics and Landmasses,
 use VISTA to select ELEVACION PROVISIONAL, MANTLE ADJUSTMENT or MANTLE ALIGNMENT.
 MANTO EXPERIMENTAL immediately below the view selects BASELINE, BALANCED or
@@ -533,3 +535,18 @@ activation, exact provisional height and the delta from BASELINE. Press B as
 before in the tectonic views that expose boundary controls. Reopen Laboratory or
 regenerate to check that readings follow the active publications. Diagnostics
 stay private. See the [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md#d2-validation).
+
+
+## D3 selected Mantle
+
+The live view selector retains Continental Base, Tectonic Relief, Tectonic
+Alignment, Mantle Adjustment, Mantle Alignment and Provisional Elevation.
+Mantle uses owner-selected BALANCED automatically. The temporary MANTO
+EXPERIMENTAL selector and baseline delta are retired. The inspector retains
+input, gain, amplitudes, response stages and limit states. Previous D2
+instructions describe the historical calibration workflow.
+
+Camera diagnostics can be run with --camera-diagnostics on Laboratory Checks.
+They report independent strict-zero allocation and bounded-origin conditions
+after each measured section. Logs live under output/elevation-d3/camera-diagnostics/.
+Native input, physical DPI and driver memory limits remain documented.

@@ -53,7 +53,7 @@ public sealed class TectonicReliefDiagnostics
         return new(request, tectonics, landmass, baseData, next);
     }
 
-    public MantleAdjustment CreateMantleAdjustment(MantleAdjustmentVariant variant) => selected.CreateMantle(request, variant);
+    public MantleAdjustment CreateMantleAdjustment() => selected.CreateMantle(request, MantleAdjustmentVariant.Balanced);
 
     public TectonicReliefSample GetSample(int cellId)
     {

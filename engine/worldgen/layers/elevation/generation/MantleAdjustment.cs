@@ -55,7 +55,7 @@ public sealed class MantleAdjustment
     public double UpliftAmplitude => Profile.UpliftAmplitude;
 
     internal MantleAdjustment(GenerationRequest request, HexGridData grid, TectonicData tectonics,
-        LandmassData landmass, TectonicRelief relief, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Baseline)
+        LandmassData landmass, TectonicRelief relief, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Balanced)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(grid);

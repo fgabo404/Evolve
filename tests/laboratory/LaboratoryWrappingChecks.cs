@@ -200,6 +200,54 @@ internal static class LaboratoryWrappingChecks
         }
     }
 
+    // Separates both conditions under repeatable load while logging outside strict measured intervals.
+    internal static void DiagnosticRepetitions()
+    {
+        int failedMeasurements = 0;
+        Console.WriteLine($"CAMERA ENV configuration={System.Reflection.CustomAttributeExtensions.GetCustomAttribute<System.Reflection.AssemblyConfigurationAttribute>(System.Reflection.Assembly.GetExecutingAssembly())?.Configuration} runtime={System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription} os={System.Runtime.InteropServices.RuntimeInformation.OSDescription} arch={System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture} cpu={Environment.ProcessorCount} sdk=recorded-in-dotnet-environment.txt");
+        foreach (bool loaded in new[] { false, true })
+        {
+            using var cancellation = new CancellationTokenSource();
+            Task[] workers = loaded ? Enumerable.Range(0, Math.Max(1, Environment.ProcessorCount / 2)).Select(worker => Task.Run(() =>
+            {
+                double accumulator = worker + 1;
+                while (!cancellation.IsCancellationRequested)
+                    for (int i = 0; i < 10000; i++) accumulator = Math.Sqrt(accumulator + i + 1);
+                GC.KeepAlive(accumulator);
+            })).ToArray() : [];
+            try
+            {
+                foreach (var size in Enum.GetValues<MapSize>())
+                foreach (string operation in new[] { "Pan", "VisibleCopies", "Combined" })
+                for (int repetition = 0; repetition < 12; repetition++)
+                {
+                    var grid = new HexGridData(size);
+                    var camera = Camera(grid);
+                    var bounds = GridVisualGeometry.Bounds(grid);
+                    for (int warm = 0; warm < 100000; warm++)
+                    {
+                        camera.Pan(camera.HorizontalPeriod * camera.Scale + 31, 0);
+                        _ = camera.VisibleCopies(bounds.X, bounds.X + bounds.Width);
+                    }
+                    long before = GC.GetAllocatedBytesForCurrentThread();
+                    for (int turn = 0; turn < 100000; turn++)
+                    {
+                        if (operation != "VisibleCopies") camera.Pan(camera.HorizontalPeriod * camera.Scale + 31, 0);
+                        if (operation != "Pan") _ = camera.VisibleCopies(bounds.X, bounds.X + bounds.Width);
+                    }
+                    long bytes = GC.GetAllocatedBytesForCurrentThread() - before;
+                    double center = camera.CenterX, period = camera.HorizontalPeriod;
+                    bool allocationPassed = bytes == 0, originPassed = center >= 0 && center < period;
+                    if (!allocationPassed || !originPassed) failedMeasurements++;
+                    Console.WriteLine(FormattableString.Invariant($"CAMERA loaded={loaded} size={size} operation={operation} repetition={repetition} turns=100000 bytes={bytes} center={center:G17} period={period:G17} allocations={allocationPassed} origin={originPassed}"));
+                }
+            }
+            finally { cancellation.Cancel(); Task.WaitAll(workers); }
+        }
+        Require(failedMeasurements == 0, "Camera diagnostic assertions failed; inspect all raw rows.");
+        Allocations();
+    }
+
     internal static void Allocations()
     {
         foreach (var size in Enum.GetValues<MapSize>())
@@ -213,7 +261,11 @@ internal static class LaboratoryWrappingChecks
                 _ = camera.VisibleCopies(bounds.X, bounds.X + bounds.Width);
             }
             allocated = GC.GetAllocatedBytesForCurrentThread() - allocated;
-            Require(allocated == 0 && camera.CenterX >= 0 && camera.CenterX < camera.HorizontalPeriod,
+            double capturedCenter = camera.CenterX, capturedPeriod = camera.HorizontalPeriod;
+            bool allocationPassed = allocated == 0;
+            bool originPassed = capturedCenter >= 0 && capturedCenter < capturedPeriod;
+            Console.WriteLine(FormattableString.Invariant($"CAMERA ORIGINAL size={size} allocated={allocated} center={capturedCenter:G17} period={capturedPeriod:G17} allocations={allocationPassed} origin={originPassed} runtime={Environment.Version}"));
+            Require(allocationPassed && originPassed,
                 "Camera turns allocate persistent history or lose their bounded origin.");
             Console.WriteLine($"LAB-WRAP-01 {size}: 100000 turns; {allocated} managed bytes allocated by Pan/VisibleCopies.");
         }

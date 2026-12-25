@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** D2, v0.0.82, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** D1, v0.0.81, 68fe996c419b8416f61a287445b4dbe6efb58998.
-**Commit:** `feat(laboratory): integrate mantle adjustment calibration`.
+**Current delivery:** D3, v0.0.83, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** D2, v0.0.82, 175ac883e5efb8cb86c145d0fd8d2d0b1c0d943a.
+**Commit:** `feat(worldgen): consolidate balanced mantle adjustment`.
 
 ## Progress
 
@@ -20,8 +20,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | C2 | Laboratory & Calibration | Formally accepted with observations in C3 authorization |
 | C3 | Consolidation & Validation | Formally accepted in D1 authorization |
 | D1 | Mantle Adjustment Generation | Formally accepted with observations in D2 authorization |
-| D2 | Laboratory & Calibration | Implemented; review/audit/acceptance pending |
-| D3 | Consolidation & Validation | Pending; not authorized |
+| D2 | Laboratory & Calibration | Formally accepted in D3 authorization |
+| D3 | Consolidation & Validation | Implemented; review/audit/acceptance pending |
 | E | Terrain Detail & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
@@ -78,7 +78,7 @@ that report is not a new independent execution or an explanation of old HTTP 404
 | B2 MINOR-02 | B3 independent full-composition oracle added; accepted B3/B is closed. |
 | B2 INFO-02 | Original 1,464 lower-clipped Archipelagos cells investigated in B3; original evidence retained. |
 | B2 INFO-03/04/06 | B3/B4 evaluation and owner-selected BALANCED resolve the selection gate; no claim of complete future topographic realism or independent physical validation. |
-| MINOR-B3-01 | **Accepted residual limitation**, per C1 authorization. Original combined zero-allocation/bounded-origin assertion in LaboratoryWrappingChecks.Allocations failed once (34/35), then passed isolated (35/35), B4/B5 (37/37). Cause undetermined; original raw failing stdout unavailable among retained local files. Preserve records and the unmodified assertion. Reopen only on reproduction. |
+| MINOR-B3-01 | **Reopened in D2 audit, remains open.**  Previously accepted residual limitation, per C1 authorization. Original combined zero-allocation/bounded-origin assertion in LaboratoryWrappingChecks.Allocations failed once (34/35), then passed isolated (35/35), B4/B5 (37/37). Cause undetermined; original raw failing stdout unavailable among retained local files. Preserve records and the unmodified assertion. D2 reproduced the original combined assertion. D3 records separate bytes and bounded-origin diagnostics. |
 | MINOR-B4-01 | **Formally closed by owner**, per C1 authorization, after shared real viewport/controller checks and native window-route evidence in B5. |
 | Accepted residual saturation | BALANCED Archipelagos: 9 training and 230 reserved lower-clipped cell occurrences in B3. Accepted; no Base recalibration authorized. |
 | Reserved-set chronology | Limited independent temporal traceability of first reserved-data inspection; do not claim independently proven blind evaluation. |
@@ -244,7 +244,7 @@ passed. D1 was subsequently accepted in the D2 authorization.
 The owner accepts D1 with two nonblocking MINOR and five INFO findings.
 The audit reported zero critical, major or blocking findings. D2 adds individual
 negative dependency checks (MINOR-D1-01) and immutable, bounded amplitude and
-gain configuration (MINOR-D1-02). Both resolutions await independent review.
+gain configuration (MINOR-D1-02). Both MINOR-D1-01 and MINOR-D1-02 were formally closed by the owner in D3 authorization.
 INFO-D1-01 is covered by the 90-cohort D1 lock captured before editing the D1
 kernel. INFO-D1-02 is evaluated by resolution. ARCH-D1-02 uses hypothetical
 integer rounding with midpoints away from zero and a floor sensitivity control.
@@ -264,8 +264,8 @@ used seeds 0, 1 and -1. After inspecting 81 results, the developer registered th
 initial gain and cap configuration with the training CSV digest and UTC timestamp.
 Reserved seeds were 2, 42, 12345, -42, 2026 and both signed Int64 endpoints. The
 reserved 189 evaluations used the registered configuration. The local protocol
-records developer chronology. Production Mantle defaults to BASELINE. WG-03
-remains 50% formally accepted. D2 awaits review and owner selection.
+records developer chronology. At D2, production Mantle defaulted to BASELINE. WG-03
+remains 50% formally accepted. D2 was accepted and BALANCED selected in D3 authorization.
 
 Final developer execution passed Elevation 59/59, Laboratory 39/39 on the
 isolated run, Tectonics 38/38 and Menu 16/16. Grid V01-V06 passed with 2,320,000
@@ -283,3 +283,168 @@ allocation assertion were left intact. The underlying intermittent cause was
 not established. The final OpenGL probe exercised all nine type/size pairs on
 an RTX 3050 Laptop GPU and OpenGL 3.3, producing 91 captures. Local documentation
 (126 relative links/anchors), gallery links and whitespace checks passed.
+
+
+## D3 consolidation and observations
+
+The owner accepts D2 and selects gain 8 with down/up amplitudes 8/12, 7/10 and
+5/8 for Pangea, Continents and Archipelagos. All mathematical operations are
+the accepted D2 operations. D1 BASELINE and D2 DYNAMIC remain explicit historical
+regression configurations. Normal Laboratory uses BALANCED only and removes
+the alternative selector and baseline delta. All six Base/relief/Mantle views
+and fixed scales remain. Mantle Alignment maps the original field independently
+of gain. The inspector retains exact input, response stages and limit activation.
+
+D2 references were captured with the accepted engine before changing its default
+profile. The new lock records all 270 historical results, including 90 BALANCED.
+Scalar samples use explicit eight-byte IEEE double encodings in little-endian
+order. The float input is widened exactly to double. The prior publication
+digests retain the historical native-byte representation. D1 locks also retain
+their original native-byte representation and are not rewritten.
+
+The local preselection.json records SHA, UTC, configuration, capture command and
+lock SHA-256. It is developer-recorded chronology, not independent temporal
+authentication. The D3 lock and original D1 lock can be verified from a fresh
+clone with the permanent headless suite.
+
+| Observation | D3 disposition |
+| --- | --- |
+| MINOR-D1-01 / MINOR-D1-02 | Formally closed following independent D2 audit and owner D3 authorization |
+| MINOR-B3-01 / INFO-D2-04 | Open; separate strict allocation and bounded-origin diagnostic logs retained |
+| ARCH-D1-01 | BALANCED selected by owner after intensity evaluation |
+| ARCH-D1-02 | Hypothetical quantization studied; final policy and validation remain in F |
+| ARCH-D1-03 | Timing remains indicative until F |
+| INFO-D1-01 | Exact D1 and D2 locks preserved; capture chronology limits documented |
+| INFO-D1-02 | Resolution sensitivity documented; no compensation |
+| INFO-D2-01 | New scalar locks explicitly little-endian; old digests retain native-byte dependency |
+| INFO-D2-02 | Local registration chronology retains its authentication limitation |
+| INFO-D2-03 | Removed selector and obsolete renderer variant state eliminate profile-triggered Alignment updates |
+
+Reproduction from repository root:
+
+```powershell
+dotnet build .\Evolve.sln -c Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --mantle-consolidation .\output\elevation-d3
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj -c Release --no-build
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj -c Release --no-build -- --camera-diagnostics
+dotnet build .\Evolve.sln -c Debug
+```
+
+The previous D1 block lists Grid/Tectonics/Menu/Mantle audit commands. Use a new
+empty audit directory for each Mantle audit. Camera output records mode, size,
+repetition, operation, bytes, center, period and both assertions after measurement.
+The existing strict original assertion is retained with immediate diagnostic
+capture. Production GridCamera is unchanged. D3 and WG-03-D await independent
+review, final camera disposition and explicit owner acceptance. Accepted progress
+remains 50%.
+
+### D3 camera evidence
+
+The instrumented diagnostic ran 12 repetitions for each size, operation
+(Pan, VisibleCopies, Combined) and load mode (isolated, controlled CPU load),
+in both Debug and Release. All 432 measured sections reported zero bytes and
+bounded CenterX. Warm-up executes 100,000 combined turns before each section.
+Each measured section executes another 100,000 operations. Original combined
+strict assertions also passed in both configurations. Logs contain both
+condition values even if an assertion would fail and record runtime 10.0.13,
+process architecture, OS, processor count and the captured SDK environment.
+The controlled load uses half the logical processors in numeric worker loops.
+
+The previous D2 combined assertion failure remains evidence of recurrence.
+These successful repetitions do not establish a cause. MINOR-B3-01 remains
+open. Proposed residual disposition is to retain the strict regression and
+diagnostic recording while the owner and independent reviewer consider the
+observed recurrence and unresolved causality. No new residual acceptance is
+assumed, and production GridCamera was not modified.
+
+The first D3 full-suite attempt failed because the D1 historical replay used
+the newly selected default profile. It was corrected to request historical
+BASELINE explicitly. The initial log is retained as elevation.log and the
+corrected full run as elevation-corrected.log. Temporary reference-capture
+build errors were corrected before the complete 270-row lock was created.
+
+### D3 selected-path timing
+
+A separate Release harness uses the public selected BALANCED factory and sums
+provisional heights over each full grid, with no comparative profiles. It uses
+nine real seed-0 input worlds, five warm-up passes (including first use) and
+ten measured batches per pair. Generation, Base/Relief preparation, arrays,
+logging and graphics are excluded. Checksums prevent unused-result elimination.
+Per-thread counters measure allocations; there is no collection in the measured
+loop. Concurrent validation ran during timing; camera diagnostics also ran in the
+same validation period. Per-batch scheduler/load utilization was not sampled.
+The environment was .NET 10.0.13/SDK 10.0.402,
+Windows 10.0.26300 x64, Core i7-12650H, 16 logical processors.
+
+| Size | Mean full-grid sampling ms | Observed batch range ms | Mean creation ms | Creation / sampling bytes |
+| --- | ---: | ---: | ---: | ---: |
+| Small | 0.7041 | 0.1958-1.7757 | 0.00108 | 88 / 0 |
+| Medium | 0.4949 | 0.4453-0.7598 | 0.00183 | 88 / 0 |
+| Large | 0.8938 | 0.7862-1.2137 | 0.00131 | 88 / 0 |
+
+First process use (Small/Pangea) took 1.1556 ms creation and 13.4444 ms
+sampling, with 264/0 bytes. Warm-up does not guarantee final JIT tier or
+isolation from scheduling. Cross-size means are descriptive, not a scaling
+guarantee. Raw rows, source and project remain under ignored
+output/elevation-d3/performance/. The first local harness build used an
+incorrect relative reference; its failed log is retained before correction.
+F remains responsible for final performance budgets.
+
+### D3 exact selected results
+
+The final Release split runs verify 90/90 automatic BALANCED results and all
+270 D2 historical variants against the preselection lock, including unchanged
+prior publication digests. All 90 D1 BASELINE references also match. The
+BALANCED hashes are computed from the automatic constructor itself. The
+applied absolute mean is 0.26190340444330135, range
+-4.758019129435222 to 6.678947925567627 and hypothetical integer changes
+19.815577960356748%. There are zero amplitude caps, 37 floor activations,
+zero heights above 99, 86,537 high cells and 1,843 high regions; the largest
+is 2,442 cells. Mean neighbor contrast is 1.6467659965846548. These match D2
+and remain descriptive, without introducing Landforms criteria.
+
+The 270-row lock was captured at 2026-12-25T02:22:40.755Z from accepted D2
+175ac883e5efb8cb86c145d0fd8d2d0b1c0d943a with gains 1/8/16 and unchanged
+per-type amplitudes. Its Windows CRLF working-tree SHA-256 is
+acf5d700db8b74c64bb8ecd3cac7fe0eb821442b5816d38af84a485c01215987.
+The frozen LF lock / normalized Git blob SHA-256 is
+90d0e0c8088639c5069979ade4ec3461d7c1906bb6721dbe39fb716c75c905e2.
+World identities and numerical digest fields are identical. Local
+capture-reproduction.ps1 and its retained temporary instrumentation replay
+the accepted engine in an isolated worktree. The permanent suite validates
+all references directly from a fresh clone without those helpers.
+
+### D3 final developer verification
+
+The corrected full Debug suite passed 59/59 groups, including unchanged B2/B3,
+C1/C2, 90 selected Continental Base hashes and 90 selected Relief references.
+Final Release split checks additionally hash the automatic BALANCED constructor
+itself over all 90 cohorts and preserve all 270 D2 and 90 D1 references.
+Laboratory passed 39/39, Tectonics 38/38, Menu 16/16 and Grid V01-V06 with
+1,160,000 geometry plus 1,160,000 Grid API BFS comparisons. The fresh independent
+Mantle audit passed 15 buffers, 60 bindings, 2,900,000 words and 29 source
+fingerprints. Protected CORE/Grid/Tectonics/Landmass sources and fixtures have
+no diff. Native OpenGL checks produced 64 captures across nine type/size pairs
+for all six retained views, inspection and the selector, preserving actual
+window-route camera, selection and publication identities. CPU maps are labeled
+separately in the local gallery. Manual input, physical DPI and physical GPU
+memory approval are not inferred.
+
+Final configured camera logs contain 432 successful sections; two earlier
+Debug/Release pairs add 864 successful sections, for 1,296 total. All report
+zero bytes and bounded origins. Original strict combined assertions also pass.
+The intermittent D2 failure remains unexplained and MINOR-B3-01 stays open.
+
+A restore-enabled sandbox build initially could not read the user NuGet
+configuration. Existing-assets builds then passed; a Debug rebuild attempted
+while its regression process held the copied DLL failed with MSB3027/MSB3021.
+These failed logs are retained separately. The final sequential builds run
+after process exit, with permitted NuGet access. The initial 58/59 test failure
+and explicit historical BASELINE correction are recorded above. No failed
+attempt is represented as successful.
+
+Final Debug and Release solution builds with restore both passed with zero
+warnings/errors. All 125 active relative documentation links/anchors passed,
+and git diff --check passed. Version metadata is exactly v0.0.83. The local
+summary, gallery, commands and raw logs reside in ignored output/elevation-d3/.
+D3 remains pending review/audit/acceptance; accepted progress stays 50%.
