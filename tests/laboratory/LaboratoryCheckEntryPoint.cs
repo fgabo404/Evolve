@@ -509,7 +509,7 @@ static void TectonicInspection()
         session.SelectView(GenerationStage.Grid); session.SelectView(GenerationStage.Tectonics);
         Require(camera.ToScreen(100, 50) == transform && ReferenceEquals(session.Grid, grid), "View switch requires a different Grid/camera.");
         var layout = new LaboratoryLayout(800, 500, double.MaxValue, 2, true);
-        Require(layout.InformationHeight >= 260 && layout.Card(610, layout.InformationHeight).Y + layout.InformationHeight * layout.Scale <=
+        Require(layout.InformationHeight >= 260 && layout.Card(LaboratoryLayout.InformationY, layout.InformationHeight).Y + layout.InformationHeight * layout.Scale <=
             layout.SidebarClip.Y + layout.SidebarClip.Height, "Plate information cannot be reached by scrolling.");
         session.SetSeedText("1");
         Require(session.Tectonics is null && session.Grid is null, "Changed request retained stale Tectonics.");

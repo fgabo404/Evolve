@@ -29,7 +29,7 @@ internal static class MantleAdjustmentChecks
         if (!land) return new(vertical, s, 0, 0, 0, 0);
         double raw = s * (vertical < 0 ? down : up);
         double applied = height + raw < 1 ? 1 - height : raw;
-        return new(vertical, s, height, raw, applied, height + applied);
+        return new(vertical, s, height, raw, applied, height + applied, raw, raw);
     }
 
     private static void Reject(Action action)
@@ -58,7 +58,7 @@ internal static class MantleAdjustmentChecks
             Require(MantleAdjustment.Compose(profile, -12, 1.25, true) == floor && floor.Raw < floor.Applied && floor.Provisional == 1 &&
                 positive.Provisional > 99, "Floor or upper-range contract changed.");
             Require(MantleAdjustment.Compose(profile, -6, 100.125, true) != positive &&
-                MantleAdjustment.Compose(profile with { UpliftAmplitude = 1 }, 6, 100.125, true) != positive &&
+                MantleAdjustment.Compose(new MantleAdjustmentProfile(profile.SubsidenceAmplitude, 1), 6, 100.125, true) != positive &&
                 MantleAdjustment.Compose(MantleAdjustmentProfile.ForWorldType(type == WorldType.Pangea ? WorldType.Continents : WorldType.Pangea), 6, 100.125, true) != positive &&
                 (floor with { Applied = floor.Raw, Provisional = floor.Previous + floor.Raw }) != floor &&
                 MantleAdjustment.Compose(profile, 12, 1, true) != ocean, "Oracle did not detect a deliberate fault.");

@@ -7,30 +7,55 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 
-internal readonly record struct MantleAdjustmentProfile(double SubsidenceAmplitude, double UpliftAmplitude)
+internal sealed record MantleAdjustmentProfile
 {
-    internal static MantleAdjustmentProfile ForWorldType(WorldType type) => type switch
+    internal double SubsidenceAmplitude { get; }
+    internal double UpliftAmplitude { get; }
+    internal double Gain { get; }
+
+    internal MantleAdjustmentProfile(double down, double up, double gain = 1)
     {
-        WorldType.Pangea => new(8, 12),
-        WorldType.Continents => new(7, 10),
-        WorldType.Archipelagos => new(5, 8),
-        WorldType.RealEarth => throw new NotSupportedException("Mantle adjustment for RealEarth is unavailable."),
-        _ => throw new ArgumentOutOfRangeException(nameof(type))
-    };
+        if (!double.IsFinite(down) || down < 0 || down > 8) throw new ArgumentOutOfRangeException(nameof(down));
+        if (!double.IsFinite(up) || up < 0 || up > 12) throw new ArgumentOutOfRangeException(nameof(up));
+        if (gain is not (1 or 8 or 16)) throw new ArgumentOutOfRangeException(nameof(gain));
+        (SubsidenceAmplitude, UpliftAmplitude, Gain) = (down, up, gain);
+    }
+
+    internal static MantleAdjustmentProfile ForWorldType(WorldType type, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Baseline)
+    {
+        double gain = variant switch
+        {
+            MantleAdjustmentVariant.Baseline => 1,
+            MantleAdjustmentVariant.Balanced => 8,
+            MantleAdjustmentVariant.Dynamic => 16,
+            _ => throw new ArgumentOutOfRangeException(nameof(variant))
+        };
+        return type switch
+        {
+            WorldType.Pangea => new(8, 12, gain),
+            WorldType.Continents => new(7, 10, gain),
+            WorldType.Archipelagos => new(5, 8, gain),
+            WorldType.RealEarth => throw new NotSupportedException("Mantle adjustment for RealEarth is unavailable."),
+            _ => throw new ArgumentOutOfRangeException(nameof(type))
+        };
+    }
 }
 
-internal readonly record struct MantleAdjustmentSample(double SignedVertical, double Normalized,
-    double Previous, double Raw, double Applied, double Provisional);
+public readonly record struct MantleAdjustmentSample(double SignedVertical, double Normalized,
+    double Previous, double Raw, double Applied, double Provisional, double Base = 0, double Scaled = 0);
 
-internal sealed class MantleAdjustment
+public sealed class MantleAdjustment
 {
     private readonly TectonicData tectonics;
     private readonly LandmassData landmass;
     private readonly TectonicRelief relief;
     internal MantleAdjustmentProfile Profile { get; }
+    public double Gain => Profile.Gain;
+    public double SubsidenceAmplitude => Profile.SubsidenceAmplitude;
+    public double UpliftAmplitude => Profile.UpliftAmplitude;
 
     internal MantleAdjustment(GenerationRequest request, HexGridData grid, TectonicData tectonics,
-        LandmassData landmass, TectonicRelief relief)
+        LandmassData landmass, TectonicRelief relief, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Baseline)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(grid);
@@ -42,10 +67,10 @@ internal sealed class MantleAdjustment
         this.tectonics = tectonics;
         this.landmass = landmass;
         this.relief = relief;
-        Profile = MantleAdjustmentProfile.ForWorldType(request.Settings.WorldType);
+        Profile = MantleAdjustmentProfile.ForWorldType(request.Settings.WorldType, variant);
     }
 
-    internal MantleAdjustmentSample GetSample(int cell) =>
+    public MantleAdjustmentSample GetSample(int cell) =>
         Compose(Profile, tectonics.GetMantle(cell).SignedVertical, relief.GetProvisionalHeight(cell), landmass.IsLand(cell));
 
     internal static MantleAdjustmentSample Compose(MantleAdjustmentProfile profile, float vertical, double previous, bool land)
@@ -57,8 +82,10 @@ internal sealed class MantleAdjustment
         // The model bound is 12. Only the codec's outward-rounded float endpoint can exceed it.
         double normalized = Math.Clamp(vertical / 12d, -1d, 1d);
         if (!land) return new(vertical, normalized, 0, 0, 0, 0);
-        double raw = (normalized < 0 ? profile.SubsidenceAmplitude : profile.UpliftAmplitude) * normalized;
+        double baseAdjustment = (normalized < 0 ? profile.SubsidenceAmplitude : profile.UpliftAmplitude) * normalized;
+        double scaled = baseAdjustment * profile.Gain;
+        double raw = Math.Clamp(scaled, -profile.SubsidenceAmplitude, profile.UpliftAmplitude);
         double applied = Math.Max(raw, 1d - previous);
-        return new(vertical, normalized, previous, raw, applied, previous + applied);
+        return new(vertical, normalized, previous, raw, applied, previous + applied, baseAdjustment, scaled);
     }
 }

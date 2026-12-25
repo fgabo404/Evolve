@@ -7,6 +7,8 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation;
 
+public enum MantleAdjustmentVariant { Baseline, Balanced, Dynamic }
+
 public enum TectonicReliefVariant { Baseline, Balanced, Alpine }
 
 public readonly record struct TectonicReliefSample(int CellId, byte PlateId, int LandmassId, double ContinentalBase,
@@ -50,6 +52,8 @@ public sealed class TectonicReliefDiagnostics
         var next = selected.WithProfile(request, TectonicReliefProfile.ForVariant(request.Settings.WorldType, variant));
         return new(request, tectonics, landmass, baseData, next);
     }
+
+    public MantleAdjustment CreateMantleAdjustment(MantleAdjustmentVariant variant) => selected.CreateMantle(request, variant);
 
     public TectonicReliefSample GetSample(int cellId)
     {

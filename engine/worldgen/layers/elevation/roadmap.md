@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** D1, v0.0.81, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** C3, v0.0.80, 1e6b5418e5468061ff1cb727b46379a5cc76a409.
-**Commit:** `feat(worldgen): implement mantle elevation adjustment`.
+**Current delivery:** D2, v0.0.82, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** D1, v0.0.81, 68fe996c419b8416f61a287445b4dbe6efb58998.
+**Commit:** `feat(laboratory): integrate mantle adjustment calibration`.
 
 ## Progress
 
@@ -19,8 +19,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | C1 | Tectonic Relief Generation | Formally accepted with observations |
 | C2 | Laboratory & Calibration | Formally accepted with observations in C3 authorization |
 | C3 | Consolidation & Validation | Formally accepted in D1 authorization |
-| D1 | Mantle Adjustment Generation | Implemented; review/audit/acceptance pending |
-| D2 | Laboratory & Calibration | Pending; not authorized |
+| D1 | Mantle Adjustment Generation | Formally accepted with observations in D2 authorization |
+| D2 | Laboratory & Calibration | Implemented; review/audit/acceptance pending |
 | D3 | Consolidation & Validation | Pending; not authorized |
 | E | Terrain Detail & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
@@ -38,7 +38,7 @@ C and D each consist of the three deliveries listed above.
   without final quantization, bathymetry, physical-altitude claims or world normalization.
 - Complete Elevation remains unavailable until authorized integration in E;
   private contributions are not CORE stages and cannot publish partial ElevationData.
-- D1 adds only the private Mantle contribution. Laboratory provisional height remains B + T.
+- D2 displays B + T + M provisionally. Tectonic Alignment keeps B + T for comparison.
 
 ## Accepted history and traceability
 
@@ -236,4 +236,50 @@ checked against the scalar oracle and replay. All 90 selected Base and 90 select
 Relief references, 270 C2 and 270 B3 results, and the C1 and 189 B2 locks matched.
 Final Debug and Release builds used existing restore assets and completed with
 zero warnings and errors. Release metadata reports v0.0.81. The whitespace check
-passed. D1 awaits review, independent audit and owner acceptance.
+passed. D1 was subsequently accepted in the D2 authorization.
+
+
+## D2 validation
+
+The owner accepts D1 with two nonblocking MINOR and five INFO findings.
+The audit reported zero critical, major or blocking findings. D2 adds individual
+negative dependency checks (MINOR-D1-01) and immutable, bounded amplitude and
+gain configuration (MINOR-D1-02). Both resolutions await independent review.
+INFO-D1-01 is covered by the 90-cohort D1 lock captured before editing the D1
+kernel. INFO-D1-02 is evaluated by resolution. ARCH-D1-02 uses hypothetical
+integer rounding with midpoints away from zero and a floor sensitivity control.
+ARCH-D1-03 keeps performance indicative until F.
+
+```powershell
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --mantle-calibration training .\output\elevation-d2-recheck
+Set-Content -Encoding ascii .\output\elevation-d2-recheck\registered.txt 'gains=1,8,16; caps=8/12,7/10,5/8'
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --mantle-calibration reserved .\output\elevation-d2-recheck
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build
+dotnet run --project .\game\Evolve.Game.csproj -c Release --no-build
+```
+
+The D1 validation block lists the other regression and audit commands. Training
+used seeds 0, 1 and -1. After inspecting 81 results, the developer registered the
+initial gain and cap configuration with the training CSV digest and UTC timestamp.
+Reserved seeds were 2, 42, 12345, -42, 2026 and both signed Int64 endpoints. The
+reserved 189 evaluations used the registered configuration. The local protocol
+records developer chronology. Production Mantle defaults to BASELINE. WG-03
+remains 50% formally accepted. D2 awaits review and owner selection.
+
+Final developer execution passed Elevation 59/59, Laboratory 39/39 on the
+isolated run, Tectonics 38/38 and Menu 16/16. Grid V01-V06 passed with 2,320,000
+BFS comparisons. The fresh Mantle audit passed 15 buffers, 60 bindings,
+2,900,000 words and 29 fingerprints. Debug and Release completed with zero
+warnings or errors using existing restore assets. All 90 Base BALANCED
+references, 90 Relief BALANCED references, historical B2/B3/C1/C2 references
+and binary fixtures were preserved. The version is v0.0.82.
+
+A sidebar scrolling failure and a Fit-button overlap were corrected and
+rechecked. A concurrent Laboratory run reproduced the previously observed
+camera allocation assertion failure. The isolated run passed the existing
+assertion with zero bytes at all sizes. The camera implementation and its
+allocation assertion were left intact. The underlying intermittent cause was
+not established. The final OpenGL probe exercised all nine type/size pairs on
+an RTX 3050 Laptop GPU and OpenGL 3.3, producing 91 captures. Local documentation
+(126 relative links/anchors), gallery links and whitespace checks passed.

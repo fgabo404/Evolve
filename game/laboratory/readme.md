@@ -513,3 +513,23 @@ have zero warnings/errors. Programmatic OpenGL routes pass at all nine type/size
 pairs; 46 native captures show the four retained Base/relief views, inspection and
 selector. One selected result is retained; no profile control or difference view
 is present. These results do not replace manual owner input/DPI/visual acceptance.
+
+
+## D2 Mantle diagnostics
+
+After creating a supported world and generating Grid, Tectonics and Landmasses,
+use VISTA to select ELEVACION PROVISIONAL, MANTLE ADJUSTMENT or MANTLE ALIGNMENT.
+MANTO EXPERIMENTAL immediately below the view selects BASELINE, BALANCED or
+DYNAMIC. The default is BASELINE. Camera, zoom, selected cell and publications
+stay in the same session when selecting a profile.
+
+Provisional Elevation displays B + T + M with the fixed 0-99 palette. Mantle
+Adjustment shows applied values at fixed +/-12. Mantle Alignment maps the
+original terrestrial SignedVertical on fixed +/-1, with ocean blue and the
+corresponding actual adjustment in the inspector. Continental Base, Tectonic
+Relief and the B + T Tectonic Alignment remain available. Inspect a cell and
+scroll for profile limits, input, scaled and applied contributions, limit
+activation, exact provisional height and the delta from BASELINE. Press B as
+before in the tectonic views that expose boundary controls. Reopen Laboratory or
+regenerate to check that readings follow the active publications. Diagnostics
+stay private. See the [Elevation roadmap](../../engine/worldgen/layers/elevation/roadmap.md#d2-validation).

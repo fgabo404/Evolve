@@ -26,8 +26,16 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 4;
+    public const int ViewOptionCount = DiagnosticOptionStart + 6;
     public TectonicReliefDiagnostics? Relief { get; private set; }
+    public MantleAdjustmentVariant MantleVariant { get; private set; }
+    public void SelectMantleVariant(MantleAdjustmentVariant variant)
+    {
+        if (!Enum.IsDefined(variant)) throw new ArgumentOutOfRangeException(nameof(variant));
+        MantleVariant = variant;
+        describedRelief = null;
+    }
+
     public bool ShowingRelief { get; private set; }
     public TectonicReliefView ReliefView { get; private set; }
     private TectonicReliefDiagnostics? describedRelief;
@@ -198,6 +206,7 @@ internal sealed class LaboratorySession
             else
             {
                 Relief ??= TectonicReliefDiagnostics.Create(Context!.Request, Grid!, Tectonics!, Landmass!, ContinentalBase!);
+                describedRelief = null;
                 ReliefView = (TectonicReliefView)(option - DiagnosticOptionStart - 1);
                 ShowingRelief = true; ShowingContinentalBase = false;
             }
@@ -280,7 +289,10 @@ internal sealed class LaboratorySession
         {
             if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell)
             {
-                reliefSelectionText = TectonicReliefDisplay.Describe(Relief.GetSample(reliefCell));
+                var sample = Relief.GetSample(reliefCell);
+                reliefSelectionText = TectonicReliefDisplay.UsesMantle(ReliefView)
+                    ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell, MantleVariant)
+                    : TectonicReliefDisplay.Describe(sample);
                 describedRelief = Relief; describedReliefCell = reliefCell;
             }
             return reliefSelectionText;

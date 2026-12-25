@@ -49,6 +49,7 @@ internal static class TectonicCalibrationChecks
         Require(c2Locks.Count == 270, "C2 lock is incomplete.");
         using var consolidation = new TectonicConsolidationDiagnostics(ConsolidationDirectory);
         using var report = new TectonicCalibrationDiagnostics(DirectoryPath, Split);
+        using var calibration = new MantleCalibrationChecks(Split);
         using var mantle = new MantleAdjustmentChecks.Evidence(MantleDirectory);
         int count = 0;
         foreach (var (name, seeds) in new[] { ("training", Training), ("reserved", Reserved) })
@@ -70,6 +71,15 @@ internal static class TectonicCalibrationChecks
                 var baseView = Evolve.Engine.WorldGeneration.Layers.Elevation.ContinentalBaseDiagnostics.Create(request, grid, landmass);
                 var baseline = TectonicRelief.Create(request, grid, tectonics, landmass, baseData, TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Baseline));
                 var facade = ReliefDiagnostics.Create(request, grid, tectonics, landmass, baseView);
+
+                var selected = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+                calibration.Check(request, grid, tectonics, landmass, selected, baseline, inputs, hashes);
+                if (MantleCalibrationChecks.CalibrationOnly)
+                {
+                    for (int stage = 0; stage < 3; stage++)
+                        Require(ReferenceEquals(inputs[stage], context.GetLayerData((GenerationStage)stage)) && Digest(inputs[stage]) == hashes[stage], "Calibration changed an upstream publication.");
+                    continue;
+                }
                 var oracle = new TectonicReliefOracle(grid, tectonics, seed);
                 var baselineValues = Enumerable.Range(0, grid.CellCount).Select(baseline.GetContribution).ToArray();
                 var baseValues = Enumerable.Range(0, grid.CellCount).Select(baseData.GetBaseHeight).ToArray();
@@ -80,7 +90,7 @@ internal static class TectonicCalibrationChecks
                         reference.GetProperty("combined_sha256").GetString() == TectonicReliefChecks.Hash(Enumerable.Range(0, grid.CellCount).Select(baseline.GetProvisionalHeight).ToArray()), "C2 changed a locked C1 value.");
                 }
                 var productiveTimer = new Stopwatch(); long productiveBefore = GC.GetAllocatedBytesForCurrentThread(); productiveTimer.Start();
-                var productive = TectonicRelief.Create(request, grid, tectonics, landmass, baseData); productiveTimer.Stop();
+                var productive = ConsolidationDirectory is null ? selected : TectonicRelief.Create(request, grid, tectonics, landmass, baseData); productiveTimer.Stop();
                 long productiveBytes = GC.GetAllocatedBytesForCurrentThread() - productiveBefore;
                 Require(productive.Profile == TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Balanced) && facade.Variant == TectonicReliefVariant.Balanced, "Productive selection is not exact C2 BALANCED.");
                 CheckLock(productive, c2Locks[$"{type}/{size}/{seed}/Balanced"]);
@@ -123,6 +133,8 @@ internal static class TectonicCalibrationChecks
                 runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "C2 published partial Elevation.");
             }
         }
+        calibration.Complete(Split);
+        if (MantleCalibrationChecks.CalibrationOnly) return;
         if (Split != "reserved") mantle.Complete();
         Require(count == (Split == "all" ? 270 : Split == "training" ? 81 : 189), "Incomplete C2 matrix.");
         Console.WriteLine($"C3 PRODUCTIVE {count / 3}/{count / 3}: exact frozen C2 BALANCED raw/applied/provisional hashes; historical BASELINE/ALPINE preserved.");

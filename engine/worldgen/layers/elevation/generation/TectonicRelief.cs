@@ -64,6 +64,9 @@ internal sealed class TectonicRelief
     public TectonicReliefProfile Profile { get; }
     public int CellCount => contributions.Length;
 
+    internal MantleAdjustment CreateMantle(GenerationRequest request, MantleAdjustmentVariant variant) =>
+        new(request, grid, tectonics, landmass, this, variant);
+
     // Bind downstream composition to the same immutable inputs and selected relief.
     internal bool UsesSelectedInputs(GenerationRequest request, HexGridData candidateGrid,
         TectonicData candidateTectonics, LandmassData candidateLandmass) =>

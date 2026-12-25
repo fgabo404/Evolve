@@ -932,8 +932,7 @@ The [compact roadmap](roadmap.md) records final suite/build results and reproduc
 ## D1 Mantle Adjustment
 
 The owner formally accepts C3, closes WG-03-C, and accepts MINOR-C1-01 as a
-residual limitation. MINOR-C1-02 and MINOR-C1-03 remain closed. D1 is delivered
-for review, independent audit and owner acceptance.
+residual limitation. MINOR-C1-02 and MINOR-C1-03 remain closed. D1 was formally accepted with observations in the D2 authorization.
 
 MantleAdjustment reads the same immutable schema-2 TectonicData and exact
 request, Grid and Landmass references bound to the selected Tectonic Relief.
@@ -971,3 +970,115 @@ per world (signed field, raw, applied, previous, provisional and difference).
 Signed field statistics cover all cells; adjustment and height distributions
 cover land. On maps the ocean is blue, signed scales are fixed at +/-12 and heights
 use 0-99. See the [roadmap](roadmap.md#d1-validation) for commands and results.
+
+
+## D2 Mantle calibration
+
+The engine's existing SignedVertical transform and land floor remain. The shared
+response computes base = s * amplitude, scaled = base * gain, and raw = scaled
+clamped to the world's signed amplitude limits. The floor then produces applied
+and provisional height. Gains are BASELINE 1, BALANCED 8 and DYNAMIC 16. The
+down/up amplitudes and raw limits remain 8/12 for Pangea, 7/10 for Continents and
+5/8 for Archipelagos. The actual variants use only those immutable profiles.
+Validation also rejects non-finite, negative and out-of-envelope amplitudes and
+unsupported gains. No random stream is opened. Heights remain double.
+
+The D1 lock records the exact float SignedVertical array and double normalized,
+previous, raw, applied and provisional arrays, plus the Grid descriptor identity
+and hashes of packed Tectonics and Landmass. It was captured using the accepted
+D1 engine before the kernel change. The D2 matrix checks all nine digests per
+world, using little-endian array bytes for scalar fields. Candidate responses
+are separately checked with the scalar oracle. Both test phases reuse every
+publication in a cohort. The full suite additionally verifies historical relief
+and Base references and unavailable Elevation publication.
+
+Exports include signed fields, adjustment stages, fixed-scale maps and prior/new
+height distributions. Connected diagnostics use cylindrical adjacency and open
+poles. The high-region threshold is height 40; near/far boundary bands are at
+most 2 and at least 8 cells from a real boundary. These are descriptive
+thresholds. Integer retention compares rounding the two heights independently to
+nearest integer, with midpoint ties away from zero. The ratio of mean absolute
+integer changes to mean absolute applied adjustment is an aggregate indicator
+and can exceed one due to rounding. The floor sensitivity uses truncation toward
+the smaller integer on both heights. No integer value enters production.
+
+Laboratory continues to use the shared Base and Relief. It creates small
+immutable Mantle readers on demand for coloring or inspecting a cell. See the
+[roadmap](roadmap.md#d2-validation) for the phase commands and evidence.
+
+### D2 measured comparison
+
+The training split passed 81/81 and the reserved split 189/189. All 90 BASELINE
+cohorts match D1 bit for bit. The decision to retain gains 1/8/16 was registered
+at 2026-12-25T00:37:45.3064780+00:00, after training showed distinct contrasts and no amplitude
+clipping. Training metrics SHA-256: 1F404E048F2A7C30D0089E79E1856D74EBF038E2251CD1F6D700A33D5EA63823.
+The experimental gains were unchanged during reserved evaluation.
+
+| Profile | Applied range | Mean absolute adjustment | Hypothetical integer change | Raw limit cells | Land floor cells | Height >=40 cells / regions |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| BASELINE | -0.595 to 0.835 | 0.0327 | 2.68% | 0 | 24 | 86768 / 1921 |
+| BALANCED | -4.758 to 6.679 | 0.2619 | 19.82% | 0 | 37 | 86537 / 1843 |
+| DYNAMIC | -8.000 to 12.000 | 0.5238 | 31.91% | 9 | 41 | 86734 / 1905 |
+
+The 90 cohorts have 1,736,235 land-cell occurrences per profile. The B+T
+reference has 86,796 cells at height >=40 across 1,940 connected regions.
+The largest such region has 2,452 cells in the reference, 2,453 in BASELINE,
+2,442 in BALANCED and 2,480 in DYNAMIC. On land with published compression
+>=4, average tectonic relief is 22.240 and mean absolute Mantle adjustment is
+0.039 / 0.313 / 0.626. Sharp local effects remain possible. The mean
+land-neighbor height contrast goes from 1.640 without Mantle to 1.634 / 1.647 /
+1.754. No sample exceeds 99. The data support continued tectonic prominence
+on the sampled compression bands without proving geological realism.
+
+Mean absolute applied differences across land neighbors are .039 / .312 / .624,
+across seam neighbors .035 / .279 / .558 and in the three rows nearest either
+pole .025 / .202 / .404. Near-boundary adjustment means are .049 / .395 / .790
+versus .005 / .041 / .082 far from boundaries. Shares at one unit or above are
+0% / 3.75% / 13.94%; at two units 0% / .43% / 3.75%; at five units 0% / .002% /
+.159%. Largest one-unit connected regions have 0 / 130 / 1,072 cells.
+
+| Profile | Size | Mean absolute applied | Mean p05 / p95 | Share abs(applied) >=1 | Integer change |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BASELINE | Small | 0.0485 | -0.108 / 0.162 | 0.00% | 4.80% |
+| BASELINE | Medium | 0.0293 | -0.068 / 0.102 | 0.00% | 2.93% |
+| BASELINE | Large | 0.0204 | -0.050 / 0.076 | 0.00% | 2.01% |
+| BALANCED | Small | 0.3880 | -0.861 / 1.296 | 11.37% | 32.18% |
+| BALANCED | Medium | 0.2345 | -0.544 / 0.818 | 4.14% | 21.72% |
+| BALANCED | Large | 0.1632 | -0.402 / 0.605 | 1.64% | 15.66% |
+| DYNAMIC | Small | 0.7759 | -1.722 / 2.592 | 26.84% | 46.20% |
+| DYNAMIC | Medium | 0.4691 | -1.088 / 1.635 | 15.29% | 34.81% |
+| DYNAMIC | Large | 0.3264 | -0.804 / 1.211 | 9.96% | 26.71% |
+
+Mean per-world magnitudes, quantiles and affected area decrease as resolution
+increases across this cohort. These are comparisons of separately generated
+worlds using equal seed labels. They do not isolate a causal resolution effect.
+No compensation or normalization by resolution is added.
+
+Hypothetical nearest-integer change counts (up/down) are 27,978/18,571,
+199,294/144,751 and 305,339/248,631. The largest connected retained changes are
+11, 1,769 and 5,703 cells. Mean absolute integer changes are .0327 / .2618 /
+.5235 units, about 99.8% / 100.0% / 100.0% of the corresponding average
+absolute adjustment. This ratio describes aggregate magnitude. The changed-cell
+shares with floor instead of nearest are 2.68% / 19.81% / 31.90%.
+
+For initial owner review, assess BALANCED in Pangea and Archipelagos because it
+shows distinct adjustment with smaller changes in local contrast. Compare
+BALANCED and DYNAMIC in Continents, especially Large where BALANCED is more
+subtle. In Continents the profiles change integer heights in 17.31% and 27.78%
+of land, respectively. Archipelagos warrant care with DYNAMIC (38.92% integer
+changes), and Pangea holds the most extreme observed applied effects. These
+are review suggestions. Final selection is reserved for the owner.
+
+Sampling took 0.2259 to 19.4912 ms per cohort/profile, excluding upstream work,
+the destination array, oracle, metrics and exports. Current-thread allocation
+was 88 to 24,712 bytes, including first-use overhead. Single measurements ran
+under concurrent load. There are no peak-memory or final performance claims.
+
+Local evidence includes all 270 world/profile rows, 2,160 field-distribution
+rows, result stratification by type and size, 162 fixed-scale CPU maps for
+representative seed 0, and separate native OpenGL captures. The local outputs
+and phase registration record are under output/elevation-d2. The fixed scales
+are +/-1 for the original field, +/-12 for contributions/differences and 0-99
+for height. The hypothetical integer-delta maps use +/-12. Physical DPI,
+manual input and owner visual acceptance remain separate from programmatic
+window-route verification.

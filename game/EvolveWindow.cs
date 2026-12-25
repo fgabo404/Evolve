@@ -334,11 +334,12 @@ internal sealed class EvolveWindow : GameWindow
             if (hit.Index < 0 || hit.Index >= laboratoryUi.OptionCount) return;
             if (popup == LaboratoryAction.Size) laboratory.SetSize(Enum.GetValues<Evolve.Definitions.WorldGeneration.MapSize>()[hit.Index]);
             if (popup == LaboratoryAction.WorldType) laboratory.SetWorldType(Enum.GetValues<Evolve.Definitions.WorldGeneration.WorldType>()[hit.Index]);
+            if (popup == LaboratoryAction.MantleProfile) laboratory.SelectMantleVariant((Evolve.Engine.WorldGeneration.Layers.Elevation.MantleAdjustmentVariant)hit.Index);
             if (popup == LaboratoryAction.View) laboratory.SelectViewOption(hit.Index);
             laboratoryUi.CloseTransient();
             return;
         }
-        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
+        if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.MantleProfile)
         {
             laboratoryUi.Toggle(action);
             return;
