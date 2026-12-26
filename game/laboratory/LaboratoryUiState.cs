@@ -15,13 +15,14 @@ internal sealed class LaboratoryUiState
     {
         LaboratoryAction.Size => Enum.GetValues<MapSize>().Length,
         LaboratoryAction.WorldType => Enum.GetValues<WorldType>().Length,
+        LaboratoryAction.TerrainProfile => 3,
         LaboratoryAction.View => LaboratorySession.ViewOptionCount,
         _ => 0
     };
 
     public void Toggle(LaboratoryAction action)
     {
-        if (action is not (LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View))
+        if (action is not (LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.TerrainProfile))
             throw new ArgumentOutOfRangeException(nameof(action));
         Dropdown = Dropdown == action ? null : action;
         HighlightedOption = 0;

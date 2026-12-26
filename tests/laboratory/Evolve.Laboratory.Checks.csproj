@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../game/laboratory/TerrainDetailDisplay.cs" Link="Production/TerrainDetailDisplay.cs" />
     <ProjectReference Include="../../engine/worldgen/Evolve.Engine.WorldGeneration.csproj" />
     <Compile Include="../../game/menu/MainMenuButton.cs" Link="Production/MainMenuButton.cs" />
     <Compile Include="../../game/menu/MainMenuInteraction.cs" Link="Production/MainMenuInteraction.cs" />

@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Integration branch:** `world`
-**Status:** WG-CORE accepted; WG-01/E5/GATE-01 formally closed. WG-02 and all three Landmass generators technically closed and formally owner-accepted after favorable independent audits. Definitive cleanup and administrative closure formally accepted. WG-03-00/A/B/C/D are formally closed (5/8, 62.5%). E1 implements provisional private Terrain Detail pending review/audit/acceptance. Complete Elevation is unavailable.
+**Status:** WG-CORE accepted; WG-01/E5/GATE-01 formally closed. WG-02 and all three Landmass generators technically closed and formally owner-accepted after favorable independent audits. Definitive cleanup and administrative closure formally accepted. WG-03-00/A/B/C/D are formally closed (5/8, 62.5%). E1 formally accepted; E2 private Terrain Detail calibration/Laboratory implemented, pending review/audit/visual selection. Complete Elevation is unavailable.
 **Source of truth:** [World Generation Architecture](../../WORLD_GENERATION_ARCHITECTURE.md)
 
 ## Goal
@@ -19,7 +19,7 @@ This roadmap is deliberately **high-level**. Detailed scope, algorithms, accepta
 | [WG-00](layers/grid/readme.md) | Hex Grid | `world-grid` | Define a continuous east/west hex map with polar north/south limits, three configurable sizes and a proposed 2:1 equirectangular geographic representation. |
 | [WG-01](layers/tectonics/readme.md) | Tectonic Plates | `world-tectonics` | Generate geologically useful tectonic plates and convergent/divergent/transform boundary relationships. |
 | [WG-02](layers/landmass/readme.md) | Landmass | `world-landmass` | A/B/C/D accepted; Pangea, Continents and Archipelagos available. Technically and administratively closed by the owner; three generators accepted; deferred observations remain visible. |
-| [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | 00/A/B/C/D formally accepted, 62.5%. E1 private Terrain Detail implemented, pending review/audit/acceptance. No partial Elevation publication. |
+| [WG-03](layers/elevation/roadmap.md) | Elevation | `world-elevation` | 00/A/B/C/D formally accepted, 62.5%. E1 accepted; E2 calibration/Laboratory implemented, pending review/audit/visual selection. No partial Elevation publication. |
 | [WG-04](layers/landforms/readme.md) | Terrestrial Landforms | `world-landforms` | Identify coherent geographical features from existing relief instead of arbitrarily scattering labels. |
 | [WG-05](layers/hydrology/readme.md) | Base Hydrology | `world-hydrology` | Model terrain-dependent drainage without presupposing final climate-based river discharge. |
 | [WG-06](layers/climate/readme.md) | Climate | `world-climate` | Derive plausible climate distributions from geography, altitude, maritime influence and atmospheric factors. |
@@ -91,6 +91,6 @@ INFO-01 native graphics profiling is deferred; INFO-02/03/04 are closed;
 INFO-05 synchronous Archipelagos latency is accepted as a nonblocking limitation.
 Exact dispositions and generator contracts remain in the Landmass guide.
 
-WG-03-00/A/B/C are owner-accepted. The [active Elevation roadmap](layers/elevation/roadmap.md) records accepted D1 evidence, D2 calibration and the pending D3 delivery. No complete
+WG-03-00/A/B/C/D and E1 are owner-accepted. The [active Elevation roadmap](layers/elevation/roadmap.md) records implemented E2 calibration/Laboratory, pending review, independent audit and visual selection. Accepted main progress remains 62.5%; E3 is not started. No complete
 elevation generation, later increment or merge is implied. Landforms, Hydrology, Climate and Biomes retain
 responsibility/dependency guides until separately designed and approved.

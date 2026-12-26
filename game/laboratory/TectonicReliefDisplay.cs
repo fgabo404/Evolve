@@ -6,14 +6,23 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Game;
 
-internal enum TectonicReliefView { Relief, Provisional, Alignment, MantleAdjustment, MantleAlignment }
+internal enum TectonicReliefView { Relief, Provisional, Alignment, MantleAdjustment, MantleAlignment, TerrainDetail, RegionalDetail, IntermediateDetail, LocalDetail, TerrainAdaptation, DetailDifference }
 
 internal static class TectonicReliefDisplay
 {
+    public static bool UsesTerrain(TectonicReliefView view) => view == TectonicReliefView.Provisional || view >= TectonicReliefView.TerrainDetail;
+    public static double Limit(TectonicReliefView view) => view switch { TectonicReliefView.TerrainDetail=>10, TectonicReliefView.RegionalDetail=>5,
+        TectonicReliefView.IntermediateDetail=>4,TectonicReliefView.LocalDetail=>3,TectonicReliefView.TerrainAdaptation=>1,TectonicReliefView.DetailDifference=>20,_=>99 };
     public static bool UsesMantle(TectonicReliefView view) => view is TectonicReliefView.Provisional or TectonicReliefView.MantleAdjustment or TectonicReliefView.MantleAlignment;
 
     public static string Name(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.TerrainDetail => "TERRAIN DETAIL",
+        TectonicReliefView.RegionalDetail => "REGIONAL DETAIL",
+        TectonicReliefView.IntermediateDetail => "INTERMEDIATE DETAIL",
+        TectonicReliefView.LocalDetail => "LOCAL DETAIL",
+        TectonicReliefView.TerrainAdaptation => "TERRAIN ADAPTATION",
+        TectonicReliefView.DetailDifference => "DETAIL DIFFERENCE",
         TectonicReliefView.MantleAdjustment => "MANTLE ADJUSTMENT",
         TectonicReliefView.MantleAlignment => "MANTLE ALIGNMENT",
         TectonicReliefView.Relief => "TECTONIC RELIEF",
@@ -23,10 +32,16 @@ internal static class TectonicReliefDisplay
     };
     public static string Legend(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.TerrainDetail => "DETALLE APLICADO -10 / 0 / +10",
+        TectonicReliefView.RegionalDetail => "REGIONAL -5 / 0 / +5",
+        TectonicReliefView.IntermediateDetail => "INTERMEDIO -4 / 0 / +4",
+        TectonicReliefView.LocalDetail => "LOCAL -3 / 0 / +3",
+        TectonicReliefView.TerrainAdaptation => "AMPLITUD EFECTIVA / NOMINAL: 0 - 1",
+        TectonicReliefView.DetailDifference => "DIFERENCIA CONTRA BASELINE -20 / 0 / +20",
         TectonicReliefView.MantleAdjustment => "MANTO APLICADO | -12 / 0 / +12\nAZUL: DESCENSO | ROJO: ASCENSO",
         TectonicReliefView.MantleAlignment => "SIGNEDVERTICAL ORIGINAL | -1 / 0 / +1\nOCEANO AZUL | INSPECCION: AJUSTE TERRESTRE",
         TectonicReliefView.Relief => "RELIEVE: -60 AZUL / 0 / +60 ROJO",
-        TectonicReliefView.Provisional => "PROVISIONAL B+T+M: 0 OCEANO | TIERRA 1-99\n99+ BLANCO; SIN RECORTE NUMERICO",
+        TectonicReliefView.Provisional => "PROVISIONAL B+T+M+D: 0 OCEANO | TIERRA 1-99\n99+ BLANCO; SIN RECORTE NUMERICO",
         TectonicReliefView.Alignment => "B+T 0-99 | LIMITES REALES\nNARANJA: CONV. | CIAN: DIV.\nAMARILLO: TRANSF. | VIOLETA: MIXTO",
         _ => throw new ArgumentOutOfRangeException(nameof(view))
     };
@@ -56,28 +71,42 @@ internal static class TectonicReliefDisplay
         _ => new(.4f,.45f,.5f)
     };
     public static uint Pack(Vector3 color) => (uint)(color.X * 255) | (uint)(color.Y * 255) << 8 | (uint)(color.Z * 255) << 16 | 0xFF000000u;
-    public static uint[] Colors(TectonicReliefDiagnostics data, TectonicReliefView view, TectonicData tectonics, int[] starts)
+    public static uint[] Colors(TectonicReliefDiagnostics data, TectonicReliefView view, TectonicData tectonics, int[] starts, TerrainDetailDiagnostics? terrain = null)
     {
         if (data.CellCount != tectonics.CellCount || starts.Length != 14) throw new ArgumentException("Relief colors require the published mesh.");
         var colors = new uint[checked(data.CellCount * 18)]; int[] cursor = starts.ToArray();
-        var mantle = UsesMantle(view) ? data.CreateMantleAdjustment() : null;
+        var mantle = !UsesTerrain(view) && UsesMantle(view) ? data.CreateMantleAdjustment() : null;
         for (int cell = 0; cell < data.CellCount; cell++)
         {
-            var heights = data.GetHeights(cell);
-            var color = Color(view, heights.Applied, heights.Provisional);
-            if (mantle is not null && heights.Provisional != 0)
+            Vector3 color;
+            if (UsesTerrain(view))
             {
-                var sample = mantle.GetSample(cell);
-                color = view switch
+                if (terrain is null) throw new ArgumentException("Terrain views require the shared Terrain Detail reader.");
+                color = TerrainColor(view, terrain.Read(cell, view == TectonicReliefView.DetailDifference));
+            }
+            else
+            {
+                var heights = data.GetHeights(cell);
+                color = Color(view, heights.Applied, heights.Provisional);
+                if (mantle is not null && heights.Provisional != 0)
                 {
-                    TectonicReliefView.MantleAdjustment => Signed(sample.Applied, 12),
-                    TectonicReliefView.MantleAlignment => Signed(sample.SignedVertical, 1),
-                    _ => HeightColor(sample.Provisional)
-                };
+                    var sample = mantle.GetSample(cell);
+                    color = view == TectonicReliefView.MantleAlignment ? Signed(sample.SignedVertical,1) : Signed(sample.Applied,12);
+                }
             }
             byte plate = tectonics.GetPlateId(cell); Array.Fill(colors, Pack(color), cursor[plate], 18); cursor[plate] += 18;
         }
         return colors;
+    }
+    public static Vector3 TerrainColor(TectonicReliefView view,TerrainDetailInspection inspection)
+    {
+        var s=inspection.Sample;
+        if(s.Previous==0)return ElevationVisualGeometry.Ocean;
+        return view==TectonicReliefView.Provisional?HeightColor(s.Provisional):Signed(view switch
+        {TectonicReliefView.TerrainDetail=>s.Applied,TectonicReliefView.RegionalDetail=>s.Regional,
+        TectonicReliefView.IntermediateDetail=>s.Intermediate,TectonicReliefView.LocalDetail=>s.Local,
+        TectonicReliefView.TerrainAdaptation=>inspection.Adaptation,TectonicReliefView.DetailDifference=>inspection.BaselineDifference,
+        _=>throw new ArgumentOutOfRangeException(nameof(view))},Limit(view));
     }
     public static uint[] BoundaryColors(TectonicData data)
     {

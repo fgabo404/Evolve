@@ -7,10 +7,10 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 
-internal readonly record struct TerrainDetailFields(double Regional, double Intermediate, double Local);
-internal readonly record struct TerrainDetailResponse(double Height, double Roughness, double Tectonics,
+public readonly record struct TerrainDetailFields(double Regional, double Intermediate, double Local);
+public readonly record struct TerrainDetailResponse(double Height, double Roughness, double Tectonics,
     double Coast, double Regional, double Intermediate, double Local);
-internal readonly record struct TerrainDetailSample(double Previous, double Roughness, double TectonicContribution,
+public readonly record struct TerrainDetailSample(double Previous, double Roughness, double TectonicContribution,
     int CoastalDistance, TerrainDetailFields Fields, TerrainDetailResponse Response,
     double RegionalAmplitude, double IntermediateAmplitude, double LocalAmplitude,
     double Regional, double Intermediate, double Local, double Raw, double Applied, double Provisional)
@@ -30,7 +30,7 @@ internal sealed class TerrainDetail
     internal const int SeedWordCount = 3;
 
     internal TerrainDetail(GenerationRequest request, HexGridData grid, TectonicData tectonics,
-        LandmassData landmass, ContinentalBase continentalBase, TectonicRelief relief, MantleAdjustment mantle)
+        LandmassData landmass, ContinentalBase continentalBase, TectonicRelief relief, MantleAdjustment mantle, TerrainDetailVariant variant = TerrainDetailVariant.Baseline)
     {
         ArgumentNullException.ThrowIfNull(request); ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(tectonics); ArgumentNullException.ThrowIfNull(landmass);
@@ -39,7 +39,7 @@ internal sealed class TerrainDetail
         if (!continentalBase.UsesInputs(request, grid, landmass) || !relief.UsesBase(continentalBase) ||
             !relief.UsesSelectedInputs(request, grid, tectonics, landmass) || !mantle.UsesSelectedRelief(relief))
             throw new ArgumentException("Terrain Detail requires the exact selected Base/Relief/Mantle cohort.");
-        Profile = TerrainDetailProfile.ForWorldType(request.Settings.WorldType);
+        Profile = TerrainDetailProfile.ForWorldType(request.Settings.WorldType, variant);
         this.grid = grid; this.landmass = landmass; geometry = continentalBase.Geometry;
         this.relief = relief; this.mantle = mantle;
         Seeds = DrawFieldSeeds(ElevationGenerator.CreateProcessRandom(request, ElevationProcess.TerrainDetail));
@@ -53,6 +53,33 @@ internal sealed class TerrainDetail
         return (random.NextUInt64(), random.NextUInt64(), random.NextUInt64());
     }
 
+    internal int CellCount => grid.CellCount;
+    // Profile changes reuse the original three seeds and immutable inputs; they are not a new generation attempt.
+    private TerrainDetail(TerrainDetail source,TerrainDetailProfile profile)
+    {
+        if(profile.WorldType!=source.Profile.WorldType)throw new ArgumentException("Profile world types differ.");
+        grid=source.grid;landmass=source.landmass;geometry=source.geometry;relief=source.relief;mantle=source.mantle;
+        Profile=profile;Seeds=source.Seeds;
+    }
+    internal TerrainDetail WithProfile(TerrainDetailProfile profile)=>new(this,profile);
+    // Difference diagnostics reuse invariant previous heights, roughness and response inputs rather than reevaluating B/T/M.
+    internal TerrainDetailSample OnPrevious(int cell,TerrainDetailSample source,TerrainDetailProfile? sourceProfile=null)
+    {
+        bool land=landmass.IsLand(cell);TerrainDetailFields fields=default;
+        if(land)
+        {
+            if(sourceProfile is null)fields=GetFields(cell);
+            else
+            {
+                var center=FlatHexGeometry.Center(grid.GetOffset(cell));double period=FlatHexGeometry.PeriodWidth(grid.Columns);
+                double u=center.X/period,v=center.Y/period;u-=Math.Floor(u);
+                fields=new(Profile.RegionalFrequency==sourceProfile.RegionalFrequency?source.Fields.Regional:PeriodicTectonicNoise.Sample(u,v,1,1,Profile.RegionalFrequency,Seeds.Regional),
+                    Profile.IntermediateFrequency==sourceProfile.IntermediateFrequency?source.Fields.Intermediate:PeriodicTectonicNoise.Sample(u,v,1,1,Profile.IntermediateFrequency,Seeds.Intermediate),
+                    Profile.LocalFrequency==sourceProfile.LocalFrequency?source.Fields.Local:PeriodicTectonicNoise.Sample(u,v,1,1,Profile.LocalFrequency,Seeds.Local));
+            }
+        }
+        return Evaluate(Profile,source.Previous,source.Roughness,source.TectonicContribution,source.CoastalDistance,grid.Rows,fields,land);
+    }
     internal double GetPrevious(int cell) => mantle.GetSample(cell).Provisional;
 
     // Ignore oceans and missing polar neighbors; use only the immutable pre-detail heights.

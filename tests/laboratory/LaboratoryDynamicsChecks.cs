@@ -129,7 +129,7 @@ internal static class LaboratoryDynamicsChecks
                 reached.Add(selected);ui.MoveOption(1,layout);
             }
             Require(reached.Count==LaboratorySession.ViewOptionCount&&ui.HighlightedOption==0,"View choices do not wrap.");
-            for(int count=0;count<20;count++)ui.ScrollOptions(1,layout);
+            for(int count=0;count<ui.OptionCount;count++)ui.ScrollOptions(1,layout);
             Require(ui.FirstOption==Math.Max(0,ui.OptionCount-layout.VisibleOptions(ui.OptionCount))&&ui.Dropdown==LaboratoryAction.View,"Wheel lost popup or last option.");
             ui.CloseTransient();Require(ui.FirstOption==0&&ui.Dropdown is null,"Focus/resize cancellation retained popup state.");
         }

@@ -13,6 +13,21 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--freeze-terrain")
+        {
+            TerrainDetailReferences.Capture(CalibrationDirectory(args[1]));
+            return 0;
+        }
+        if(args.Length==3&&args[0]=="--terrain-calibration")
+        {
+            try { TerrainCalibrationChecks.Run(args[1],CalibrationDirectory(args[2])); return 0; }
+            catch(Exception error) { Console.Error.WriteLine("FAIL terrain calibration: "+error); return 1; }
+        }
+        if(args.Length==2&&args[0]=="--terrain-analytical")
+        {
+            try { TerrainAnalyticalChecks.Controls();TerrainAnalyticalChecks.Run(CalibrationDirectory(args[1]));return 0; }
+            catch(Exception error) { Console.Error.WriteLine("FAIL analytical controls: "+error);return 1; }
+        }
         bool terrainOnly = args.Length == 1 && args[0] == "--terrain-detail-controls";
         bool terrainMatrixOnly = args.Length == 2 && args[0] == "--terrain-detail-only";
         if (args.Length == 2 && args[0] is "--terrain-detail" or "--terrain-detail-only")
@@ -75,9 +90,11 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("E2-01 complete negative controls and nine approved profiles", TerrainCalibrationChecks.Controls),
+            ("E2-02 independent FFT and physical gradient controls", TerrainAnalyticalChecks.Controls),
             ("E1-01 immutable profiles, frequencies and exactly three isolated PRNG words", TerrainDetailChecks.ProfilesAndDomains),
             ("E1-02 independent synthetic morphology and deliberate faults", TerrainDetailChecks.ControlledAndFaults),
             ("E1-03 exact cohort identity, seam, poles and land-only neighbor roughness", TerrainDetailChecks.IdentityAndTopology),
@@ -142,7 +159,7 @@ internal static class ElevationCheckEntryPoint
             ("B3-12 comparable resolution-relative metrics and fields",ContinentalBaseCalibrationChecks.Resolution),
             ("B3-06/B3-07/B3-08/B3-13/B3-14 270 evaluations and immutable cohorts",ContinentalBaseCalibrationChecks.Matrix)
         ];
-        if (terrainOnly || terrainMatrixOnly) checks = checks.Where(c => c.Name.StartsWith("E1-", StringComparison.Ordinal) && (!terrainOnly || !c.Name.StartsWith("E1-04", StringComparison.Ordinal))).ToArray();
+        if (terrainOnly || terrainMatrixOnly) checks = checks.Where(c => (c.Name.StartsWith("E1-", StringComparison.Ordinal) || c.Name.StartsWith("E2-", StringComparison.Ordinal)) && (!terrainOnly || !c.Name.StartsWith("E1-04", StringComparison.Ordinal))).ToArray();
         if (ContinentalBaseCalibrationChecks.ControlsOnly)
         {
             checks = checks.Where(c => c.Name.StartsWith("B3-", StringComparison.Ordinal) && !c.Name.StartsWith("B3-06", StringComparison.Ordinal)).ToArray();
@@ -161,7 +178,7 @@ internal static class ElevationCheckEntryPoint
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2/D3/E1: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2/D3/E1/E2: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

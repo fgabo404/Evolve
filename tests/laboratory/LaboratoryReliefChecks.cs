@@ -64,7 +64,7 @@ internal static class LaboratoryReliefChecks
     }
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount == 18 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
+        Require(LaboratorySession.ViewOptionCount == 24 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
         Require(TectonicReliefDisplay.HeightColor(99) == TectonicReliefDisplay.HeightColor(120), "Display saturation changed numeric scale.");
         foreach (var view in Enum.GetValues<TectonicReliefView>()) Require(TectonicReliefDisplay.Color(view, 0, 0) == ElevationVisualGeometry.Ocean, "Ocean identity changed.");
         Require(TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Convergent) != TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Divergent), "Alignment types indistinguishable.");
@@ -78,6 +78,6 @@ internal static class LaboratoryReliefChecks
             fit.Y == layout.Control(LaboratoryAction.Configure).Y &&
             layout.HitTest(fit.X + 2, fit.Y + 2)?.Action == LaboratoryAction.Fit,
             "Selected diagnostics and adjacent controls overlap or cannot be hit.");
-        var empty = new LaboratorySession(); Require(!empty.SelectViewOption(18), "Removed difference view selectable.");
+        var empty = new LaboratorySession(); Require(!empty.SelectViewOption(24), "Removed difference view selectable.");
     }
 }

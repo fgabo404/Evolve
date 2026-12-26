@@ -1,6 +1,7 @@
 // Independently reconstructs E1 seeds, frequencies, land-only roughness and continuous Terrain Detail composition.
 // Reuses the existing test-only lattice oracle and explicit offset graph, never the productive adaptation/noise kernel.
 using Evolve.Definitions.WorldGeneration;
+using Evolve.Engine.WorldGeneration.Layers.Elevation;
 using Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 
@@ -8,12 +9,18 @@ namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class TerrainDetailOracle
 {
-    internal static (double R, double I, double L, int FR, int FI, int FL) Profile(WorldType type) => type switch
+    internal static (double R, double I, double L, int FR, int FI, int FL) Profile(WorldType type, TerrainDetailVariant variant = TerrainDetailVariant.Baseline) => (type,variant) switch
     {
-        WorldType.Pangea => (5, 3, 1, 2, 4, 8),
-        WorldType.Continents => (4.5, 3.5, 1.5, 2, 5, 9),
-        WorldType.Archipelagos => (3.5, 4, 1.5, 3, 6, 10),
-        _ => throw new NotSupportedException()
+        (WorldType.Pangea,TerrainDetailVariant.Baseline)=>(5,3,1,2,4,8),
+        (WorldType.Pangea,TerrainDetailVariant.Balanced)=>(4,3.5,1.5,2,5,9),
+        (WorldType.Pangea,TerrainDetailVariant.Rugged)=>(3,3.5,2.5,2,6,10),
+        (WorldType.Continents,TerrainDetailVariant.Baseline)=>(4.5,3.5,1.5,2,5,9),
+        (WorldType.Continents,TerrainDetailVariant.Balanced)=>(3.5,4,2,2,6,10),
+        (WorldType.Continents,TerrainDetailVariant.Rugged)=>(2.5,4,3,3,7,10),
+        (WorldType.Archipelagos,TerrainDetailVariant.Baseline)=>(3.5,4,1.5,3,6,10),
+        (WorldType.Archipelagos,TerrainDetailVariant.Balanced)=>(3,4,2,3,7,10),
+        (WorldType.Archipelagos,TerrainDetailVariant.Rugged)=>(2,4,3,4,8,10),
+        _=>throw new NotSupportedException()
     };
 
     private static ulong Mix(ulong value)
@@ -30,19 +37,19 @@ internal static class TerrainDetailOracle
         }
     }
 
-    internal static TerrainDetailFields Fields(WorldType type, long seed, double u, double v)
+    internal static TerrainDetailFields Fields(WorldType type, long seed, double u, double v, TerrainDetailVariant variant = TerrainDetailVariant.Baseline)
     {
-        var p = Profile(type);
+        var p = Profile(type,variant);
         return new(ContinentalBaseOracle.Noise(u, v, p.FR, Word(seed, 1)),
             ContinentalBaseOracle.Noise(u, v, p.FI, Word(seed, 2)), ContinentalBaseOracle.Noise(u, v, p.FL, Word(seed, 3)));
     }
 
     // Respect Grid's published float center contract, independently deriving its column parity and physical units.
-    internal static TerrainDetailFields CellFields(WorldType type, long seed, HexGridData grid, int cell)
+    internal static TerrainDetailFields CellFields(WorldType type, long seed, HexGridData grid, int cell, TerrainDetailVariant variant = TerrainDetailVariant.Baseline)
     {
         int c = cell % grid.Columns, r = cell / grid.Columns;
         double x = (float)(1 + 1.5 * c), y = (float)(Math.Sqrt(3) * (r + .5 * (c % 2) + .5));
-        return Fields(type, seed, x / (1.5 * grid.Columns), y / (1.5 * grid.Columns));
+        return Fields(type, seed, x / (1.5 * grid.Columns), y / (1.5 * grid.Columns),variant);
     }
 
     internal static double Roughness(double center, IEnumerable<double> landNeighbors)
@@ -60,10 +67,10 @@ internal static class TerrainDetailOracle
     }
 
     internal static TerrainDetailSample Evaluate(WorldType type, double previous, double rough, double tectonic,
-        int coast, int rows, TerrainDetailFields fields, bool land)
+        int coast, int rows, TerrainDetailFields fields, bool land, TerrainDetailVariant variant = TerrainDetailVariant.Baseline)
     {
         if (!land) return new(0, 0, 0, -1, fields, default, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        var p = Profile(type);
+        var p = Profile(type,variant);
         double h = Ease(previous, 8, 40), r = Ease(rough, .25, 4), t = Math.Abs(tectonic) / (Math.Abs(tectonic) + 12);
         double c = .35 + .65 * Ease(coast, 0, rows / 40d);
         double rf = .2 + .35 * h + .25 * r + .2 * t, mf = .1 + .15 * h + .5 * r + .25 * t;

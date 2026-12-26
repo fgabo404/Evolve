@@ -26,8 +26,19 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 6;
+    public const int ViewOptionCount = DiagnosticOptionStart + 12;
     public TectonicReliefDiagnostics? Relief { get; private set; }
+    public TerrainDetailDiagnostics? Terrain { get; private set; }
+    public TerrainDetailVariant TerrainVariant { get; private set; }
+    private TerrainDetailDiagnostics? describedTerrain;
+    public void SelectTerrainVariant(TerrainDetailVariant variant)
+    {
+        if(!Enum.IsDefined(variant))throw new ArgumentOutOfRangeException(nameof(variant));
+        if(TerrainVariant==variant)return;
+        TerrainVariant=variant;
+        if(Terrain is not null)Terrain=Terrain.WithVariant(variant);
+        if(TectonicReliefDisplay.UsesTerrain(ReliefView)){describedRelief=null;describedTerrain=null;}
+    }
     public bool ShowingRelief { get; private set; }
     public TectonicReliefView ReliefView { get; private set; }
     private TectonicReliefDiagnostics? describedRelief;
@@ -200,6 +211,7 @@ internal sealed class LaboratorySession
                 Relief ??= TectonicReliefDiagnostics.Create(Context!.Request, Grid!, Tectonics!, Landmass!, ContinentalBase!);
                 describedRelief = null;
                 ReliefView = (TectonicReliefView)(option - DiagnosticOptionStart - 1);
+                if(TectonicReliefDisplay.UsesTerrain(ReliefView)) Terrain ??= Relief.CreateTerrainDetail().WithVariant(TerrainVariant);
                 ShowingRelief = true; ShowingContinentalBase = false;
             }
             return true;
@@ -266,6 +278,7 @@ internal sealed class LaboratorySession
 
     private void ClearContinentalBase()
     {
+        Terrain=null;describedTerrain=null;
         Relief = null; describedRelief = null; describedReliefCell = null; reliefSelectionText = "";
         ContinentalBase = null; ShowingContinentalBase = false; ShowingRelief = false;
         describedBase = null; describedBaseCell = null; baseSelectionText = "";
@@ -279,13 +292,15 @@ internal sealed class LaboratorySession
     {
         if (ShowingRelief && Relief is not null && SelectedCell is int reliefCell)
         {
-            if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell)
+            if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell || (TectonicReliefDisplay.UsesTerrain(ReliefView) && !ReferenceEquals(describedTerrain,Terrain)))
             {
                 var sample = Relief.GetSample(reliefCell);
-                reliefSelectionText = TectonicReliefDisplay.UsesMantle(ReliefView)
+                reliefSelectionText = TectonicReliefDisplay.UsesTerrain(ReliefView)
+                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell)
+                    : TectonicReliefDisplay.UsesMantle(ReliefView)
                     ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell)
                     : TectonicReliefDisplay.Describe(sample);
-                describedRelief = Relief; describedReliefCell = reliefCell;
+                describedRelief = Relief; describedReliefCell = reliefCell;describedTerrain=Terrain;
             }
             return reliefSelectionText;
         }

@@ -18,6 +18,7 @@ internal sealed class HexGridRenderer : IDisposable
     private int colorBuffer, boundaryColorBuffer;
     private Evolve.Engine.WorldGeneration.Layers.Elevation.TectonicReliefDiagnostics? coloredRelief;
     private TectonicReliefView? coloredReliefView;
+    private Evolve.Engine.WorldGeneration.Layers.Elevation.TerrainDetailDiagnostics? coloredTerrain;
     private TectonicView? coloredView;
     private LandmassData? coloredLandmass;
     private LandmassView? coloredLandmassView;
@@ -123,14 +124,14 @@ internal sealed class HexGridRenderer : IDisposable
             coloredBase = diagnostic; coloredRelief = null;
             coloredView = null; coloredLandmassView = null;
         }
-        if (session.Relief is null) coloredRelief = null;
+        if (session.Relief is null) { coloredRelief = null; coloredTerrain = null; }
         if (session.ShowingRelief && session.Relief is { } relief && tectonics is not null &&
-            (!ReferenceEquals(coloredRelief, relief) || coloredReliefView != session.ReliefView))
+            (!ReferenceEquals(coloredRelief, relief) || coloredReliefView != session.ReliefView || (TectonicReliefDisplay.UsesTerrain(session.ReliefView) && !ReferenceEquals(coloredTerrain,session.Terrain))))
         {
-            uint[] colors = TectonicReliefDisplay.Colors(relief, session.ReliefView, tectonics, starts);
+            uint[] colors = TectonicReliefDisplay.Colors(relief, session.ReliefView, tectonics, starts, session.Terrain);
             GL.BindBuffer(BufferTarget.ArrayBuffer, colorBuffer);
             GL.BufferData(BufferTarget.ArrayBuffer, colors.Length * sizeof(uint), colors, BufferUsageHint.DynamicDraw);
-            coloredRelief = relief; coloredReliefView = session.ReliefView;
+            coloredRelief = relief; coloredReliefView = session.ReliefView; coloredTerrain=session.Terrain;
             coloredBase = null; coloredView = null; coloredLandmassView = null;
         }
         if (!ReferenceEquals(grid, session.Grid))

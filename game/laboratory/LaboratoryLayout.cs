@@ -4,7 +4,7 @@ using Evolve.Engine.WorldGeneration;
 
 namespace Evolve.Game;
 
-internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, Fit, Create, Configure, Back, Stage, Option }
+internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, TerrainProfile, Fit, Create, Configure, Back, Stage, Option }
 internal readonly record struct LaboratoryHit(LaboratoryAction Action, int Index = -1);
 internal readonly record struct LaboratoryBounds(double X, double Y, double Width, double Height)
 {
@@ -15,7 +15,7 @@ internal sealed class LaboratoryLayout
 {
     public static readonly LaboratoryAction[] Controls =
         [LaboratoryAction.Size, LaboratoryAction.WorldType, LaboratoryAction.Seed, LaboratoryAction.Randomize,
-         LaboratoryAction.View, LaboratoryAction.Fit, LaboratoryAction.Create, LaboratoryAction.Configure, LaboratoryAction.Back];
+         LaboratoryAction.View, LaboratoryAction.TerrainProfile, LaboratoryAction.Fit, LaboratoryAction.Create, LaboratoryAction.Configure, LaboratoryAction.Back];
     public double Scale { get; }
     public double SidebarWidth { get; }
     public double Scroll { get; }
@@ -24,8 +24,8 @@ internal sealed class LaboratoryLayout
     public LaboratoryBounds Viewport { get; }
     public double InformationHeight { get; }
     public double StatisticsHeight { get; }
-    private const double ConfigurationY = 280;
-    public const double InformationY = 610;
+    private const double ConfigurationY = 330;
+    public const double InformationY = 660;
     public double StatisticsY => InformationY + 10 + InformationHeight;
 
     public LaboratoryLayout(int width, int height, double scroll = 0, double scale = 1, bool tectonicInformation = false,
@@ -55,14 +55,15 @@ internal sealed class LaboratoryLayout
         LaboratoryAction.Seed => At(0, 154, SidebarClip.Width / Scale - 34, 26),
         LaboratoryAction.Randomize => At(SidebarClip.Width / Scale - 28, 154, 28, 26),
         LaboratoryAction.View => Card(204, 26),
-        LaboratoryAction.Create => Card(244, 28),
+        LaboratoryAction.TerrainProfile => Card(254,26),
+        LaboratoryAction.Create => Card(294, 28),
         LaboratoryAction.Configure => At(0, ConfigurationY, SidebarClip.Width / Scale * 0.67 - 3, 24),
         LaboratoryAction.Fit => At(SidebarClip.Width / Scale * 0.67 + 3, ConfigurationY, SidebarClip.Width / Scale * 0.33 - 3, 24),
         LaboratoryAction.Back => new(SidebarClip.X, SidebarClip.Y + SidebarClip.Height + 8 * Scale, SidebarClip.Width, 28 * Scale),
         _ => throw new ArgumentOutOfRangeException(nameof(action))
     };
 
-    public LaboratoryBounds Stage(GenerationStage stage) => Card(380 + (int)stage * 27, 24);
+    public LaboratoryBounds Stage(GenerationStage stage) => Card(430 + (int)stage * 27, 24);
 
     public int VisibleOptions(int count) => Math.Max(1, Math.Min(count, (int)(SidebarClip.Height / (26 * Scale))));
 

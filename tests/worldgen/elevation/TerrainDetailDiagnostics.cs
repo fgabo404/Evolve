@@ -1,4 +1,4 @@
-// Measures actual E1 production operations and exports fixed-scale CPU maps plus descriptive morphology metrics.
+// Measures actual E1/E2 production operations and exports fixed-scale CPU maps plus descriptive morphology metrics.
 // Arrays, rasters and component traversals belong only to this disposable diagnostic, never to the production reader.
 using System.Diagnostics;
 using System.Globalization;
@@ -14,12 +14,13 @@ namespace Evolve.WorldGeneration.Elevation.Checks;
 internal sealed class TerrainDetailDiagnostics : IDisposable
 {
     private readonly string? directory;
+    private readonly bool calibration;
     private readonly StreamWriter? metrics, distributions, contexts, performance, scales;
     private readonly List<string> images = [];
     private static double sink;
-    internal TerrainDetailDiagnostics(string? directory)
+    internal TerrainDetailDiagnostics(string? directory, bool calibration = false)
     {
-        this.directory = directory;
+        this.directory = directory; this.calibration=calibration;
         if (directory is null) return;
         Directory.CreateDirectory(directory);
         metrics = new(Path.Combine(directory, "worlds.csv"));
@@ -27,19 +28,19 @@ internal sealed class TerrainDetailDiagnostics : IDisposable
         contexts = new(Path.Combine(directory, "contexts.csv"));
         performance = new(Path.Combine(directory, "performance.csv"));
         scales = new(Path.Combine(directory, "scales.csv"));
-        metrics.WriteLine("type,size,seed,cells,land,floors,over99,abs_ge1,ge1_regions,ge1_largest,abs_ge2,ge2_regions,ge2_largest,abs_ge5,ge5_regions,ge5_largest,previous_high,previous_high_regions,previous_high_largest,high,high_regions,high_largest,previous_high_retained,smooth_before,smooth_before_regions,smooth_before_largest,smooth_after,smooth_after_regions,smooth_after_largest,contrast_before,contrast_after,max_contrast_before,max_contrast_after,seam_detail_mean,seam_detail_max,pole_detail_mean,coastal_detail_mean,positive,negative");
-        distributions.WriteLine("type,size,seed,field,min,p05,p50,p95,max,mean,abs_mean");
-        contexts.WriteLine("type,size,seed,context,cells,rough_before_mean,rough_after_mean,detail_abs_mean,contrast_before_mean,contrast_after_mean,contrast_before_max,contrast_after_max");
-        performance.WriteLine("type,size,seed,operation,batch,operations,ms,allocated_bytes,checksum");
-        scales.WriteLine("type,size,seed,pair,correlation,first_field_neighbor_contrast,second_field_neighbor_contrast");
+        metrics.WriteLine((calibration?"type,size,seed,variant,":"type,size,seed,")+"cells,land,floors,over99,abs_ge1,ge1_regions,ge1_largest,abs_ge2,ge2_regions,ge2_largest,abs_ge5,ge5_regions,ge5_largest,previous_high,previous_high_regions,previous_high_largest,high,high_regions,high_largest,previous_high_retained,smooth_before,smooth_before_regions,smooth_before_largest,smooth_after,smooth_after_regions,smooth_after_largest,contrast_before,contrast_after,max_contrast_before,max_contrast_after,seam_detail_mean,seam_detail_max,pole_detail_mean,coastal_detail_mean,positive,negative");
+        distributions.WriteLine((calibration?"type,size,seed,variant,":"type,size,seed,")+"field,min,p05,p50,p95,max,mean,abs_mean");
+        contexts.WriteLine((calibration?"type,size,seed,variant,":"type,size,seed,")+"context,cells,rough_before_mean,rough_after_mean,detail_abs_mean,contrast_before_mean,contrast_after_mean,contrast_before_max,contrast_after_max");
+        performance.WriteLine((calibration?"type,size,seed,variant,":"type,size,seed,")+"operation,batch,operations,ms,allocated_bytes,checksum");
+        scales.WriteLine((calibration?"type,size,seed,variant,":"type,size,seed,")+"pair,correlation,first_field_neighbor_contrast,second_field_neighbor_contrast");
     }
 
     private static string Csv(params double[] values) => string.Join(',', values.Select(x => x.ToString("G17", CultureInfo.InvariantCulture)));
 
-    internal void Record(TerrainDetailChecks.World w, TerrainDetail reader, TerrainDetailSample[] samples)
+    internal void Record(TerrainDetailChecks.World w, TerrainDetail reader, TerrainDetailSample[] samples, TerrainDetailSample[]? baselineComparison = null, string? label = null)
     {
         if (directory is null) return;
-        string key = FormattableString.Invariant($"{w.Request.Settings.WorldType},{w.Request.Settings.MapSize},{w.Request.Seed}");
+        string key = FormattableString.Invariant($"{w.Request.Settings.WorldType},{w.Request.Settings.MapSize},{w.Request.Seed}")+(calibration?","+(label??reader.Profile.Variant.ToString()):"");
         var grid = w.Grid; int[] land = Enumerable.Range(0, grid.CellCount).Where(w.Landmass.IsLand).ToArray();
         long before = GC.GetAllocatedBytesForCurrentThread(), start = Stopwatch.GetTimestamp();
         var u = new double[grid.CellCount]; var v = new double[grid.CellCount]; var postRough = new double[grid.CellCount];
@@ -171,9 +172,9 @@ internal sealed class TerrainDetailDiagnostics : IDisposable
         var maps = new (string Name, Func<TerrainDetailSample, double> Read, double Limit, bool Height)[]
         {
             ("previous",s=>s.Previous,99,true),("regional",s=>s.Regional,5,false),("intermediate",s=>s.Intermediate,4,false),
-            ("local",s=>s.Local,1.5,false),("roughness",s=>s.Roughness,10,false),
-            ("morphology",s=>(s.Response.Regional+s.Response.Intermediate+s.Response.Local)/3,1,false),
-            ("coastal",s=>s.Response.Coast,1,false),("applied",s=>s.Applied,9.5,false),("provisional",s=>s.Provisional,99,true)
+            ("local",s=>s.Local,calibration?3:1.5,false),("roughness",s=>s.Roughness,10,false),
+            ("morphology",s=>calibration?(s.RegionalAmplitude+s.IntermediateAmplitude+s.LocalAmplitude)/reader.Profile.MaximumAbsoluteDetail:(s.Response.Regional+s.Response.Intermediate+s.Response.Local)/3,1,false),
+            ("coastal",s=>s.Response.Coast,1,false),("applied",s=>s.Applied,calibration?10:9.5,false),("provisional",s=>s.Provisional,99,true)
         };
         foreach (var pair in new (string Name, Func<TerrainDetailSample,double> A, Func<TerrainDetailSample,double> B)[]
         {
@@ -194,6 +195,7 @@ internal sealed class TerrainDetailDiagnostics : IDisposable
             }
             scales!.WriteLine(key + "," + pair.Name + "," + Csv(covariance / Math.Sqrt(va * vb), da / Math.Max(1, count), db / Math.Max(1, count)));
         }
+        if(calibration && (w.Request.Seed!=0 || label is not null)) { metrics.Flush(); distributions!.Flush(); contexts!.Flush(); performance.Flush(); scales!.Flush(); return; }
         int[] raster = ContinentalBaseDiagnostics.BuildRaster(grid, out int width, out int height);
         foreach (var map in maps)
         {
@@ -206,6 +208,14 @@ internal sealed class TerrainDetailDiagnostics : IDisposable
             });
             images.Add(file);
         }
+        if(calibration && baselineComparison is not null)
+        {
+            string file=key.Replace(',','-')+"-difference.png";
+            double[] values=Enumerable.Range(0,grid.CellCount).Select(i=>w.Landmass.IsOcean(i)?double.NaN:samples[i].Applied-baselineComparison[i].Applied).ToArray();
+            ContinentalBaseDiagnostics.WritePng(Path.Combine(directory,file),width,height,raster,values,"difference",x=>
+            {var color=double.IsNaN(x)?ElevationVisualGeometry.Ocean:TectonicReliefDisplay.Signed(x,20);return((byte)(color.X*255),(byte)(color.Y*255),(byte)(color.Z*255));});
+            images.Add(file);
+        }
         metrics.Flush(); distributions!.Flush(); contexts!.Flush(); performance.Flush(); scales!.Flush();
     }
 
@@ -214,8 +224,9 @@ internal sealed class TerrainDetailDiagnostics : IDisposable
         metrics?.Dispose(); distributions?.Dispose(); contexts?.Dispose(); performance?.Dispose(); scales?.Dispose();
         if (directory is null) return;
         File.WriteAllText(Path.Combine(directory, "index.html"),
-            "<!doctype html><meta charset='utf-8'><title>E1 Terrain Detail CPU diagnostics</title><style>body{font:16px system-ui}figure{display:inline-block;width:30%;margin:1%}img{width:100%}</style>" +
-            "<h1>E1 provisional Terrain Detail</h1><p>CPU diagnostic maps, not Laboratory screenshots. Oceans are blue; neutral terrestrial detail is light. Height uses fixed 0-99 display only; raw data is not clamped or quantized. Roughness scale 10; factors 1; contributions 5/4/1.5 and total 9.5.</p>" +
+            "<!doctype html><meta charset='utf-8'><title>Terrain Detail CPU diagnostics</title><style>body{font:16px system-ui}figure{display:inline-block;width:30%;margin:1%}img{width:100%}</style>" +
+            "<h1>Provisional Terrain Detail</h1><p>CPU diagnostic maps, not Laboratory screenshots. Oceans are blue; neutral terrestrial detail is light. Height uses fixed 0-99 display only; raw data is not clamped or quantized. Roughness scale 10; factors 1. </p>" +
+            (calibration ? "<p>E2 contributions 5/4/3; total 10; difference 20; same fixed scales for every variant.</p>" : "<p>E1 contributions 5/4/1.5; total 9.5.</p>") +
             string.Concat(images.Select(file => $"<figure><a href='{file}'><img loading='lazy' alt='{file}' src='{file}'></a><figcaption>{file}</figcaption></figure>")));
     }
 }

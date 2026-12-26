@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** E1, v0.0.84, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** D3, v0.0.83, 657acefcfb519b0a326c00b5463b82eb1ba27d7e.
-**Commit:** `feat(worldgen): implement adaptive multiscale terrain detail`.
+**Current delivery:** E2, v0.0.85, implemented; review, audit, visual selection and owner acceptance pending.
+**Accepted base:** E1, v0.0.84, e94b1aacb81c24771ff01ead48725e32351d64a4.
+**Commit:** `feat(laboratory): integrate terrain detail calibration`.
 
 ## Progress
 
@@ -22,8 +22,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | D1 | Mantle Adjustment Generation | Formally accepted with observations in D2 authorization |
 | D2 | Laboratory & Calibration | Formally accepted in D3 authorization |
 | D3 | Consolidation & Validation | Formally accepted; D closed in E1 authorization |
-| E1 | Terrain Detail Generation | Implemented; review/audit/acceptance pending |
-| E2 | Laboratory & Calibration | Pending |
+| E1 | Terrain Detail Generation | Formally accepted with observations in E2 authorization |
+| E2 | Laboratory & Calibration | Implemented v0.0.85; review/audit/visual selection/acceptance pending |
 | E3 | Consolidation & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
@@ -40,7 +40,7 @@ C, D and E each consist of the three deliveries listed above.
   without final quantization, bathymetry, physical-altitude claims or world normalization.
 - Complete Elevation remains unavailable until expressly authorized integration;
   private contributions are not CORE stages and cannot publish partial ElevationData.
-- D2 displays B + T + M provisionally. Tectonic Alignment keeps B + T for comparison.
+- E2 displays B + T + M + D provisionally. Tectonic Alignment keeps B + T; Mantle Alignment keeps original SignedVertical.
 
 ## Accepted history and traceability
 
@@ -57,6 +57,7 @@ C, D and E each consist of the three deliveries listed above.
 | C2 | v0.0.79 / 6aa1616b4b470728e7386464f25ffac2e5eaa5fe | Accepted in C3 authorization |
 | C3 / C | v0.0.80 / 1e6b5418e5468061ff1cb727b46379a5cc76a409 | Formally closed in D1 authorization |
 | D3 / D | v0.0.83 / 657acefcfb519b0a326c00b5463b82eb1ba27d7e | Formally accepted and closed in E1 authorization |
+| E1 | v0.0.84 / e94b1aacb81c24771ff01ead48725e32351d64a4 | Formally accepted with observations in E2 authorization |
 
 Detailed delivery-time results, coefficients, timings, limitations and original
 statuses remain in the [accepted C2 roadmap snapshot](https://github.com/fgabo404/Evolve/blob/6aa1616b4b470728e7386464f25ffac2e5eaa5fe/engine/worldgen/layers/elevation/roadmap.md)
@@ -526,3 +527,40 @@ raw logs, commands and inventory. Images/results remain ignored. No new native
 Laboratory screenshot, physical-DPI or GPU-memory validation is claimed.
 Protected layers, source fixtures and Game are unchanged. Accepted progress
 remains 62.5%; E1 awaits review, independent audit and explicit acceptance.
+
+
+## E2 implementation and pending disposition
+
+E1 is formally owner-accepted. E2 implements the exact nine approved immutable
+configurations, a shared readonly diagnostics facade and six new Laboratory
+views. Baseline stays automatic until explicit E3 selection. No full Elevation
+publication, new CORE stage, frozen-layer change or G cleanup is included.
+
+The [module guide](readme.md#e2-terrain-detail-calibration-and-laboratory) records
+exact tables, chronology/encoding, methodology, results, performance, recommendations
+and limitations. The 90-world E1 lock was captured before engine edits and every
+Baseline row matches. Training 27/81 plus reserved 63/189 principal evaluations
+passed; 108 additional factorials and 54 reused joint cases are documented.
+135 equivalent analytical surfaces and 270 coastal controls supplement real data.
+
+| Observation | E2 technical disposition; independent closure not assumed |
+| --- | --- |
+| MINOR-E1-01 | Negative cases and independent nine-configuration oracle pass; technically addressed pending independent confirmation/formal closure. |
+| ARCH-E1-01 | Variograms, sign regions, correlations and continuous/interpolated 512/1024 spectra show differentiation with substantial overlap; no absolute no-aliasing claim. |
+| ARCH-E1-02 | Physical gradient/guide and crest/region diagnostics show limited mean rotation with local changes retained; no anisotropic production change. |
+| ARCH-E1-03 | Only 23 unique real high-smooth cells; stratified metrics and controlled surfaces supplement but do not establish general plateau behavior. |
+| ARCH-E1-04 | Equivalent analytical surfaces isolate sampling/RMS/coast effects; no automatic size compensation. |
+| INFO-E1-02 | Coastal and small-component moderation quantified; formula unchanged and selection tradeoffs retained. |
+| INFO-E1-01 / 03 / 04 | Exact auditor wording requested but not supplied; no invented reinterpretation or closure. |
+| INFO-E1-05 | Stale general-roadmap D3 current-status paragraph corrected; historical delivery records retained. |
+| MINOR-B3-01 | Original strict assertions and 432 Debug/Release diagnostic sections pass; no recurrence, accepted residual status unchanged. |
+
+Developer verification: Elevation 65/65, Laboratory 41/41, Tectonics 38/38,
+Menu 16/16, Grid V01-V06 (two independent 1,160,000-comparison suites), fresh
+Mantle audit 15/60/2,900,000/29. Native OpenGL: 324 actual view routes across nine
+worlds and 73 captures; separate CPU gallery 270 maps. Existing physical-input,
+DPI, GPU-memory and independent chronology limitations remain. Failed initial
+attempts and corrections are recorded in the guide and ignored local logs.
+Recommendations are Balanced per type for distinct measured tradeoffs, not formal
+selection. E2 remains pending architectural review, independent audit and owner
+visual selection/acceptance; progress remains 62.5%. No E3 authorization is inferred.

@@ -1,17 +1,18 @@
 # Layer 03: Elevation
 
-**Status:** 00/A and all of B formally owner-accepted/closed. C1 implements private
-Tectonic Relief, pending review/audit/acceptance; C2/C3 are not authorized.
-**Branch:** world-elevation. **Delivery:** v0.0.78.
-**Accepted base:** v0.0.77 / ae6ebb626ca3dc097827519d1504cf7a0dfe7b1a.
+**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 calibration and Laboratory
+implemented, pending review, independent audit and visual profile selection.
+**Branch:** world-elevation. **Delivery:** v0.0.85. Accepted progress: 62.5%.
+**Accepted base:** v0.0.84 / e94b1aacb81c24771ff01ead48725e32351d64a4.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
 Continents and Archipelagos share one future engine; RealEarth stays unavailable.
 Regional Continental Base uses double without final quantization. Tectonic
-Relief is consolidated in C3. D1 implements private Mantle Adjustment; Terrain Detail remains pending. The owner selected
-BALANCED for Continental Base without further recalibration. Earlier B1-B4 sections
-retain delivery-time evidence; the B5 section records current profiles and UI.
+Relief and Mantle Adjustment are consolidated with selected BALANCED profiles.
+Terrain Detail retains automatic Baseline while E2 compares the three authorized
+variants. Earlier delivery sections preserve historical evidence and statuses;
+the E2 section records the current UI and pending selection.
 
 ## Files and authority
 
@@ -25,7 +26,9 @@ retain delivery-time evidence; the B5 section records current profiles and UI.
 | generation/ContinentalBase.cs | Shared BALANCED base, ELVBASE1 and immutable cohort binding; mathematical coefficients/composition unchanged in C1. |
 | generation/TectonicGeometry.cs | New per-channel nearest active-edge guidance for morphology; not a replacement Influence/distance field. |
 | generation/TectonicRelief.cs | Shared private signed contribution, provisional type widths and ELVTECT1 morphology. |
-| game/laboratory/ElevationVisualGeometry.cs | Fixed-scale colors and selected-cell text from validated immutable data; not registered in the live selector. |
+| TerrainDetailDiagnostics.cs | Immutable shared-cohort detail diagnostics and small experimental variant readers. |
+| generation/TerrainDetail.cs / TerrainDetailProfile.cs | Unchanged adaptive kernel with nine approved amplitude/frequency configurations, automatic Baseline. |
+| game/laboratory/ElevationVisualGeometry.cs / TectonicReliefDisplay.cs / TerrainDetailDisplay.cs | Fixed-scale live diagnostics and real double inspector; no generation authority. |
 | tests/worldgen/elevation/ | Headless contracts, independent composition oracle, calibration profiles/metrics/reports; synthetic heights and faults are test-only. |
 
 Continental Base, Tectonic Relief, Mantle Adjustment and Terrain Detail are private
@@ -1247,3 +1250,234 @@ in an initially concurrent run and a final focused run after the other suites
 finished. Neither run isolates OS activity, CPU affinity or JIT tier evolution;
 these are not cold-start timings or final budgets.
 Final performance and classification policies remain in F.
+
+
+## E2 Terrain Detail calibration and Laboratory
+
+The owner formally accepts E1 in the E2 authorization. E2, v0.0.85, is implemented
+and awaits architectural review, independent audit, visual selection and owner
+acceptance. Accepted main progress remains 62.5%. Baseline remains automatic;
+E3 and G have not started. No ElevationData is published and progress remains
+owned by CORE, with the first three real stages available.
+
+### Exact configurations and shared execution
+
+| WorldType | Variant | Amplitudes R/I/L | Frequencies R/I/L |
+| --- | --- | --- | --- |
+| Pangea | Baseline | 5 / 3 / 1 | 2 / 4 / 8 |
+| Pangea | Balanced | 4 / 3.5 / 1.5 | 2 / 5 / 9 |
+| Pangea | Rugged | 3 / 3.5 / 2.5 | 2 / 6 / 10 |
+| Continents | Baseline | 4.5 / 3.5 / 1.5 | 2 / 5 / 9 |
+| Continents | Balanced | 3.5 / 4 / 2 | 2 / 6 / 10 |
+| Continents | Rugged | 2.5 / 4 / 3 | 3 / 7 / 10 |
+| Archipelagos | Baseline | 3.5 / 4 / 1.5 | 3 / 6 / 10 |
+| Archipelagos | Balanced | 3 / 4 / 2 | 3 / 7 / 10 |
+| Archipelagos | Rugged | 2 / 4 / 3 | 4 / 8 / 10 |
+
+The immutable table changes only amplitudes and fundamental frequencies. Totals
+remain 9 / 9.5 / 9 and maximum fundamental frequency 10. ELVDETL1, three original
+seeds, cubic adaptation, coastal moderation, land-neighbor RMS, double precision,
+land floor 1, ocean 0 and PeriodicTectonicNoise f/2f/4f remain unchanged. The
+maximum internal nominal frequency is 40. No world normalization, productive
+anisotropy, quantization, upper saturation or resolution compensation is added.
+
+TerrainDetailDiagnostics exposes readonly samples and selected small readers over
+the existing cohort. Initial construction derives the original three seed words;
+WithVariant shares them and draws no new words. Sampling draws none. Difference
+sampling reuses prior height/RMS/coast and any matching-frequency fields. There
+is no persistent per-world H_previous/sample cache. Rendering uses the existing
+mesh and one color buffer. Old views do not recolor when the experimental detail
+profile changes; dependent views and selected-cell text alone are invalidated.
+
+### Preselection lock and registration
+
+The permanent tests/worldgen/elevation/e1-terrain-lock.csv contains 90 original
+E1 rows captured from e94b1aacb81c24771ff01ead48725e32351d64a4 before engine
+edits. Capture UTC was 2026-12-26T05:53:39.894Z to 05:54:59.175Z, Release.
+SHA-256 is e56ea6f4b9bf02173bf9f1562cdff4c639d05f598f10a43a75d538e47578c26c
+for the Windows CRLF file and
+93e443b0808ab1b159c127862e3f592966afcdfcbda020b5fb849cdfa48cced2 for normalized
+LF / Git bytes. Scalar doubles use IEEE754 little-endian 8-byte encoding; signed
+identifiers use signed Int64 little-endian, uint payload words are losslessly
+zero-extended to that width, seeds use UInt64 little-endian. Row-major order is
+explicit. Identity, complete prior publication payloads, Base, raw/applied Relief,
+Mantle, H_previous, seeds and all 22 Terrain sample channels are locked.
+TerrainDetailReferences is the encoding authority. Existing historical locks are
+untouched. The freeze command refuses an existing destination. Temporary capture
+instrumentation, its entry point and commands remain in ignored local evidence.
+Local file chronology is not independently authenticated temporal evidence.
+
+The matrix is three WorldTypes x three sizes x ten seeds: 0, 1, -1, 2, 42,
+12345, -42, 2026 and both Int64 endpoints. Training uses 27 worlds / 81 principal
+evaluations, reserved uses 63 / 189. Each world publishes inputs once and shares
+those exact references across variants. All 90 Baseline digests match E1.
+Registration at 2026-12-26T06:15:05.9314283Z preceded reserved evaluation and the
+training-completed gate. The nine configurations were unchanged after registration
+and reserved execution. This records developer chronology without proving an
+independently blind experiment. Factorials on training add 108 amplitude-only or
+frequency-only evaluations; 54 joint cases reuse principal rows, totaling 162
+factorial references. No factorial configuration is selectable in Laboratory.
+
+### Matched factorial effects
+
+Mean absolute applied detail on the same nine training worlds per WorldType:
+
+| Type / alternative | Training Baseline | Amplitudes only | Frequencies only | Joint |
+| --- | ---: | ---: | ---: | ---: |
+| Pangea / Balanced | 0.544376 | 0.497966 | 0.535459 | 0.497717 |
+| Pangea / Rugged | 0.544376 | 0.455345 | 0.472002 | 0.390052 |
+| Continents / Balanced | 0.469624 | 0.432870 | 0.462450 | 0.428273 |
+| Continents / Rugged | 0.469624 | 0.409493 | 0.440004 | 0.358308 |
+| Archipelagos / Balanced | 0.499775 | 0.497217 | 0.507819 | 0.500461 |
+| Archipelagos / Rugged | 0.499775 | 0.513454 | 0.525137 | 0.498946 |
+
+Effects are non-additive: higher frequency does not imply higher applied magnitude.
+Joint rows reuse principal results and never become extra selectable profiles.
+
+### Measured outcomes
+
+| WorldType / variant | Mean absolute D | Floors | High-cell retention | High Jaccard | Nearest integer changed | Mean gradient rotation |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Pangea / Baseline | 0.5044 | 122 | 94.55% | 0.8886 | 43.04% | 1.59 deg |
+| Pangea / Balanced | 0.4630 | 116 | 95.21% | 0.8981 | 39.89% | 1.76 deg |
+| Pangea / Rugged | 0.3857 | 109 | 95.07% | 0.9031 | 33.84% | 1.89 deg |
+| Continents / Baseline | 0.4858 | 10 | 93.15% | 0.8767 | 40.31% | 1.76 deg |
+| Continents / Balanced | 0.4450 | 0 | 93.46% | 0.8817 | 37.09% | 1.99 deg |
+| Continents / Rugged | 0.3792 | 15 | 94.19% | 0.8912 | 31.95% | 2.21 deg |
+| Archipelagos / Baseline | 0.4817 | 59 | 92.26% | 0.8746 | 37.96% | 1.28 deg |
+| Archipelagos / Balanced | 0.4850 | 63 | 92.31% | 0.8713 | 38.28% | 1.37 deg |
+| Archipelagos / Rugged | 0.4730 | 46 | 93.51% | 0.8819 | 36.79% | 1.51 deg |
+
+Means above weight worlds equally; retention/Jaccard and integer counts aggregate
+cell occurrences. All profiles have zero heights above 99 in this cohort, but no
+productive upper cap has been introduced. Real high-smooth context (Hprev>=40,
+RMS<=.25) contains only 23 unique cells: Pangea 11, Continents 10, Archipelagos 2.
+Variants reuse those cells and are not independent samples. This remains too small
+for general real-plateau claims. Continuous height/RMS/tectonic/coast strata,
+135 equivalent analytic surfaces and 270 prescribed coastal responses complement
+it; synthetic plains/plateaus/slopes/ridges/depressions are not geographic worlds.
+
+ARCH-E1-01: raw and adapted scales have measured contrast, cross-correlations,
+positive/negative connected regions and variograms at lags 1/2/4/8/16/32. The
+first measured lag below correlation 1/e is an interval-scale estimate, censored
+beyond 32 when absent. Small/Pangea/Balanced raw observed lengths are about
+32/30.4/16 cells (regional has three censored worlds); adapted are 28.44/19.2/12
+(one regional censored). Scales differentiate, but overlap substantially and are
+not orthogonal bands. Normalized cross-scale spectral-power overlap (sum of
+minimum normalized bin powers) spans .3540-.9057 raw and .4675-.9179 modulated.
+512-to-1024 convergence overlap is at least .9999986 raw / .9989935 modulated;
+maximum total-power change is .0000796% / .30236%, respectively. These quantify
+the sampled spectra, not full-field orthogonality or independent alias validation.
+On seed-0 representatives, 512/1024 regular X samples over
+8 physical Y transects support spectra of continuous noise and amplitude-modulated
+fields. The latter interpolates staggered hex amplitudes bilinearly with ocean
+mask zero; it is not a rectangular FFT of cell IDs. Interpolation, coastline mask
+and adaptive modulation affect its spectrum. Raw 95%-power frequencies commonly
+span R 2-4, I 4-7, L 8-10. Tail above the conservative physical hex reference is
+at most 0.0001136% for raw noise and 0.08984% for masked modulation in sampled
+transects. Finite 1D transects do not prove absolute absence of aliasing or full
+2D/polar behavior. Nominal lattice spacing remains E1; effective power is not
+identical to the nominal fundamental or its highest internal octave.
+
+ARCH-E1-02: least-squares gradients use physical neighbor deltas and existing
+compression-guide normals. Longitudinal/transverse contrast, gradient alignment,
+rotation and strict crest proxies complement high-region overlap and fragmentation.
+Small average rotations (table) do not guarantee local preservation: CSVs retain
+local contrast maxima, crest loss and region splits. The existing isotropic
+implementation is sufficient for this comparative delivery; there is no measured
+basis here to authorize a new anisotropic generator. Crest proxies are not a
+geological cordillera classifier and near-zero gradients are excluded as defined
+by the executable checks.
+
+ARCH-E1-03/04: controlled periodic-X/open-Y analytic surfaces hold the physical
+surface fixed across sizes. Pangea/Balanced ridge RMS falls .411628/.273374/.204703
+and effective amplitude sum 2.688222/2.551468/2.502391 from Small to Large. Plain
+and plateau RMS remain zero. Prescribed coast distances 0/1 isolate the unchanged
+Rows-dependent moderation. Real same-seed labels at different sizes are different
+generated worlds, so those differences are not attributed solely to sampling.
+No automatic MapSize compensation or Base recalibration is justified here.
+
+INFO-E1-02: coastal, first-strip, interior, low/mountainous coasts and component
+strata are retained. Archipelagos land-weighted mean absolute D for Baseline /
+Balanced / Rugged is .1468/.1452/.1385 on coastal cells, .6131/.6215/.5866 in the
+interior and .1130/.1154/.1019 on components below 100 cells. Moderation visibly
+limits small islands; Balanced does not remove it. Preserve the formula for
+selection rather than claiming equal detail across component sizes. No coast or
+component identity changed. Exact wording for INFO-E1-01/03/04 was requested but
+not supplied; they remain pending explicit mapping, not silently closed. INFO-E1-05
+is technically addressed by correcting the current general-roadmap D3 paragraph.
+
+Hypothetical nearest-away and floor quantization operate only in tests. Aggregate
+integer magnitude is close to the double magnitude, whereas individual capped
+retention is only about .59-.70; aggregate conservation is not individual
+perceptibility. Histograms, signed changes, lost contributions, connected changed
+regions and hypothetical 1-99 bounds are retained. Final quantization remains E3/F.
+
+### Recommendation and performance limits
+
+Recommend Balanced for owner comparison in each type, without automatic selection:
+Pangea trades some integer visibility (43.04% to 39.89%) for more intermediate/local
+structure and slightly better high-cell retention; Rugged reduces visibility to
+33.84%. Continents Balanced improves high overlap with fewer floors (10 to 0 in
+this cohort) while preserving more visibility than Rugged (37.09% versus 31.95%).
+Archipelagos Balanced retains nearly the same coastal detail and slightly increases
+small-component detail/visibility versus Baseline; Rugged has better high-cell
+retention but reduces already moderated small-island detail and integer visibility.
+These are distinct tradeoffs, not a ranking based on names or contrast alone.
+Sparse plateaus, overlapping bands and lack of physical-geology validation limit
+confidence; the owner must inspect the fixed-scale maps and native captures.
+
+Release full on-demand sampling includes B/T/M, local RMS and detail. Mean ranges
+across types/variants are approximately Small 4.44-8.42 ms, Medium 9.90-11.65 ms,
+Large 17.48-20.31 ms per whole grid, with zero measured sampling bytes. Pangea
+Baseline Small includes a 23.77 ms batch outlier; no universal budget is inferred.
+The construction benchmark intentionally measures the common Baseline factory,
+not alternative switching; profile-handler timings are measured separately in
+Laboratory. Construction and isolated operation costs, batch variation and checksums are in
+performance.csv. Environment: .NET 10.0.13, SDK 10.0.402, Windows 10.0.26300 x64,
+Core i7-12650H / 16 logical processors. Warm-up does not guarantee JIT-tier or
+scheduler isolation. Variant handlers and actual OpenGL frame times are separately
+recorded: 324 native frames range 11.20-343.02 ms, with handler-only timings
+.0182-.7689 ms (these exclude the subsequent recolor). Headless variant handlers
+allocate 0 bytes for no change and 128 bytes for a new alternative reader.
+A full diagnostic recolor can exceed a smooth interactive-frame budget.
+No persistent H_previous cache or global performance claim is introduced. F owns
+final budgets.
+
+### Reproduction and delivery evidence
+
+From the repository root, use a fresh output directory for registration:
+
+```powershell
+dotnet build .\Evolve.sln --configuration Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration training .\output\elevation-e2-replay
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration reserved .\output\elevation-e2-replay
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-analytical .\output\elevation-e2-replay\analytical
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj -c Release --no-build
+dotnet run --project .\game\Evolve.Game.csproj -c Release --no-build
+```
+
+Developer checks passed: Elevation 65/65, Laboratory 41/41, Tectonics 38/38,
+Menu 16/16, Grid V01-V06 including 1,160,000 geometry plus 1,160,000 API BFS
+comparisons; fresh Mantle binary audit 15 buffers / 60 bindings / 2,900,000 words /
+29 source fingerprints. Debug and Release camera diagnostics each passed 216
+sections at zero bytes and bounded origin, including original strict assertions.
+MINOR-B3-01 did not recur; accepted residual status and reopen-on-recurrence remain.
+Native OpenGL routed 324 views over nine real worlds / three variants, preserving
+camera, selection and publication references, and recorded 73 captures. Repeated
+old Alignment buffer content matched across switches; this is not driver memory
+tracing. CPU maps (270) and native captures are explicitly separated. Physical
+input, physical DPI, GPU memory release and owner visual approval remain unclaimed.
+
+MINOR-E1-01 is technically addressed by focused invalid-value, dimension, cohort,
+WorldType and variant cases plus independent nine-table checks; independent
+confirmation and formal closure remain pending. Initial compile errors (missing
+linked display file and an extra color-call argument), an obsolete popup-scroll
+test bound and an oracle using Baseline amplitudes for alternative profiles were
+corrected. No production coefficients changed after registration. The first
+calibration failure held an apphost via crash-dump capture; one build consequently
+failed with MSB3027/MSB3021 before verified test-process cleanup and successful
+retry. Scoped CLI errors now exit controllably. Original failures and retries are
+retained, not reported as passes. Local ignored output/elevation-e2 contains
+registration, preselection metadata, raw CSVs/logs, commands, gallery and inventory.

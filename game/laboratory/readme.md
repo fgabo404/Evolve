@@ -550,3 +550,31 @@ Camera diagnostics can be run with --camera-diagnostics on Laboratory Checks.
 They report independent strict-zero allocation and bounded-origin conditions
 after each measured section. Logs live under output/elevation-d3/camera-diagnostics/.
 Native input, physical DPI and driver memory limits remain documented.
+
+
+## E2 Terrain Detail comparison
+
+E2 adds DETALLE EXPERIMENTAL (Baseline/Balanced/Rugged), initially Baseline.
+TerrainDetailDisplay owns the G17 numerical inspector; TerrainDetailDiagnostics
+is the shared immutable engine reader. Session switches small readers without
+regenerating Grid/Tectonics/Landmass, changing progress, camera, zoom or selection.
+Twelve Elevation views coexist with the prior Grid/Tectonics/Landmass views.
+The six added views are Terrain Detail, Regional Detail, Intermediate Detail,
+Local Detail, Terrain Adaptation and Detail Difference. Their fixed scales are
+respectively +/-10, +/-5, +/-4, +/-3, 0..1 and +/-20. Provisional Elevation is now
+B+T+M+D (display 0..99 only); Tectonic Alignment remains B+T and Mantle Alignment
+remains original SignedVertical. Oceans differ from zero-valued terrestrial data.
+Variant changes invalidate only dependent colors/text; no persistent sample cache
+or second renderer is added. Rebuild clears the diagnostic and color-cache refs.
+The existing scrolled configuration/inspection cards support the added controls.
+
+Release Laboratory checks pass 41/41. Native OpenGL probes exercise the actual
+window routes for nine real type/size worlds, three variants and twelve views
+(324 routes), with 73 local captures. The inspector checks real double values;
+old Alignment color-buffer content stays identical across variant switches.
+Physical input, physical DPI, driver memory lifetime and owner visual acceptance
+are not established by these programmatic probes. CPU maps are separate evidence.
+The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#e2-terrain-detail-calibration-and-laboratory)
+records configuration tables, replay commands, recommendations and limitations.
+E2 is pending review/audit/selection; no final profile is selected and no
+ElevationData is published. Existing navigation and unavailable INICIAR remain.
