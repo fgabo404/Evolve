@@ -34,9 +34,9 @@ internal static class TerrainCalibrationChecks
             Require(typeof(TerrainDetailProfile).GetProperties().All(property=>property.SetMethod is null),"Mutable E2 configuration.");
         }
         foreach(var variant in new[]{(TerrainDetailVariant)(-1),(TerrainDetailVariant)99})Reject<ArgumentOutOfRangeException>(()=>TerrainDetailProfile.ForWorldType(WorldType.Pangea,variant));
-        Reject<NotSupportedException>(()=>TerrainDetailProfile.ForWorldType(WorldType.RealEarth));
-        Reject<ArgumentOutOfRangeException>(()=>TerrainDetailProfile.ForWorldType((WorldType)99));
-        var w=TerrainDetailChecks.Create(WorldType.Pangea,MapSize.Small,0);var p0=TerrainDetailProfile.ForWorldType(WorldType.Pangea);
+        Reject<NotSupportedException>(()=>TerrainDetailProfile.ForWorldType(WorldType.RealEarth,TerrainDetailVariant.Baseline));
+        Reject<ArgumentOutOfRangeException>(()=>TerrainDetailProfile.ForWorldType((WorldType)99,TerrainDetailVariant.Baseline));
+        var w=TerrainDetailChecks.Create(WorldType.Pangea,MapSize.Small,0);var p0=TerrainDetailProfile.ForWorldType(WorldType.Pangea,TerrainDetailVariant.Baseline);
         Reject<ArgumentException>(()=>new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,w.Base,w.Relief,
             new MantleAdjustment(w.Request,w.Grid,w.Tectonics,w.Landmass,w.Relief,MantleAdjustmentVariant.Dynamic)));
         Reject<ArgumentException>(()=>new TerrainDetail(new GenerationRequest(1,w.Request.Settings),w.Grid,w.Tectonics,w.Landmass,w.Base,w.Relief,w.Mantle));
@@ -73,6 +73,7 @@ internal static class TerrainCalibrationChecks
         Require(File.ReadAllText(registration).Replace("\r\n","\n")==Configuration(),"Registered E2 coefficients changed.");
         if(split=="reserved")Require(File.Exists(Path.Combine(directory,"training-completed.txt")),"Reserved evaluation requires successful training first.");
         var locks=TerrainDetailReferences.Read();
+        var historical=TerrainConsolidationChecks.Read();
         using var report=new TerrainDetailDiagnostics(Path.Combine(directory,split),true);
         using var factorReport=new TerrainDetailDiagnostics(Path.Combine(directory,split+"-factorial"),true);
         using var analysis=new TerrainCalibrationAnalysis(Path.Combine(directory,split));
@@ -100,6 +101,7 @@ internal static class TerrainCalibrationChecks
                 }
                 for(int cell=data.Length-1;cell>=0;cell-=97)Require(samples[cell]==model.GetSample(cell),"Alternative order/reverse replay differs.");
                 Require(model.Seeds==baseline.Seeds,"Alternative changed field seeds.");
+                Require(TerrainDetailReferences.Digests(w,model,samples).SequenceEqual(historical[TerrainDetailReferences.Key(w)+","+variant]),"Historical E2 variant changed.");
                 report.Record(w,model,samples,data);analysis.Record(w,model,samples,data);
                 if(split=="training"&&variant!=TerrainDetailVariant.Baseline)
                 {

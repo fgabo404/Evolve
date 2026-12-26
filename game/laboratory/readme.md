@@ -578,3 +578,35 @@ The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#e2-terrai
 records configuration tables, replay commands, recommendations and limitations.
 E2 is pending review/audit/selection; no final profile is selected and no
 ElevationData is published. Existing navigation and unavailable INICIAR remain.
+
+
+## E3 complete Elevation
+
+The owner accepts E2, selects BALANCED for all three implemented WorldTypes and
+approves final clamp/round quantization. The E2 section above is historical;
+DETALLE EXPERIMENTAL and Detail Difference are now removed. Eleven Elevation
+views remain (23 total selector options). Elevation replaces the provisional
+view at its existing position and reads completed ElevationData bytes directly.
+Its fixed 0-99 palette is unchanged. The ten decimal contribution/guide views
+remain available after their prerequisites, with Tectonic Alignment B+T and
+Mantle Alignment original SignedVertical unchanged.
+
+Create a LAB session and manually execute Grid, Tectonics, Landmasses and then
+Elevation. CORE alone executes/publishes stages; normal INICIAR and all later
+layers remain unavailable. Final Elevation is disabled until the real byte
+publication exists. The selected-cell panel labels the final integer separately
+from G17 diagnostic B/T/M/D values. Rebuild invalidation drops the final view
+and renderer cache without losing the camera or valid preceding diagnostics.
+View changes never regenerate results. Existing color/mesh resources are reused.
+
+Headless checks exercise all nine type/size pairs, final byte-derived colors,
+manual generation, camera/selection/navigation, invalidation and deterministic
+rebuilding. Native OpenGL probes verify every final uploaded vertex color against
+published bytes, fixed buffer identity and actual window stage-button rebuilding.
+Developer captures are programmatic evidence; physical input/DPI, driver memory
+release and owner visual acceptance remain distinct. Recolor performance stays
+an F observation. The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#e3-selected-terrain-detail-and-complete-elevation)
+contains exact contracts, results and replay commands. E3 awaits review/audit/
+acceptance; accepted roadmap progress remains 62.5% and F/G are not started.
+
+E3 developer verification: Laboratory 41/41; native OpenGL 99 view routes over nine real worlds, 57 captures, every final uploaded color checked against its published byte. Existing strict camera assertions and 216 diagnostic sections per Debug/Release configuration pass. No physical-DPI/input or driver memory approval is inferred.

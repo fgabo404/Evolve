@@ -60,14 +60,14 @@ internal static class LaboratoryPresentation
         if (session.ShowingRelief)
         {
             Card(renderer, new(view.X + 8, view.Y + 8, Math.Min(570 * layout.Scale, view.Width - 16), 92 * layout.Scale));
-            Lines(renderer, (TectonicReliefDisplay.UsesTerrain(session.ReliefView)?session.TerrainVariant.ToString().ToUpperInvariant():"BALANCED") + "\n" + TectonicReliefDisplay.Legend(session.ReliefView),
+            Lines(renderer, "BALANCED" + "\n" + TectonicReliefDisplay.Legend(session.ReliefView),
                 new(view.X + 12, view.Y + 12, view.Width - 24, 80 * layout.Scale), layout.Scale);
             double barWidth = Math.Min(540 * layout.Scale, view.Width - 32);
             // The legend samples the same fixed transfer function as the shared mesh colors.
             for (int index = 0; index < 32; index++)
             {
                 double fraction = index / 31d;
-                var color = TectonicReliefDisplay.UsesTerrain(session.ReliefView) && session.ReliefView != TectonicReliefView.Provisional
+                var color = TectonicReliefDisplay.UsesTerrain(session.ReliefView) && session.ReliefView != TectonicReliefView.Elevation
                     ? TectonicReliefDisplay.Signed(session.ReliefView==TectonicReliefView.TerrainAdaptation?fraction:(2*fraction-1)*TectonicReliefDisplay.Limit(session.ReliefView),TectonicReliefDisplay.Limit(session.ReliefView))
                     : session.ReliefView == TectonicReliefView.Relief
                     ? TectonicReliefDisplay.Signed((2 * fraction - 1) * 60, 60)
@@ -125,7 +125,6 @@ internal static class LaboratoryPresentation
         Label(renderer, "TAMANO", layout.Card(90, 10), layout.Scale);
         Label(renderer, "SEMILLA", layout.Card(140, 10), layout.Scale);
         Label(renderer, "VISTA", layout.Card(190, 10), layout.Scale);
-        Label(renderer,"DETALLE EXPERIMENTAL",layout.Card(240,10),layout.Scale);
         foreach (var action in LaboratoryLayout.Controls.Where(action => action != LaboratoryAction.Back))
         {
             string label = action switch
@@ -134,7 +133,6 @@ internal static class LaboratoryPresentation
                 LaboratoryAction.WorldType => session.WorldType.ToString(),
                 LaboratoryAction.Seed => session.SeedText + (ui.EditingSeed ? "_" : ""),
                 LaboratoryAction.Randomize => "R",
-                LaboratoryAction.TerrainProfile => session.TerrainVariant.ToString().ToUpperInvariant(),
                 LaboratoryAction.View => session.ViewName,
                 LaboratoryAction.Fit => "AJUSTAR",
                 LaboratoryAction.Create => "CREAR SESION",
@@ -142,7 +140,7 @@ internal static class LaboratoryPresentation
             };
             Card(renderer, layout.Control(action), action == LaboratoryAction.Seed && ui.EditingSeed);
             Label(renderer, label, layout.Control(action), Math.Min(2, layout.Scale));
-            if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View or LaboratoryAction.TerrainProfile)
+            if (action is LaboratoryAction.Size or LaboratoryAction.WorldType or LaboratoryAction.View)
             {
                 var field = layout.Control(action);
                 for (int row = 0; row < 3; row++)
@@ -160,10 +158,10 @@ internal static class LaboratoryPresentation
     // Progress and notices are projected from the same session without executing generation.
     private static void DrawStageProgress(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
     {
-        Card(renderer, layout.Card(362, 44));
-        Lines(renderer, session.Notice, layout.Card(364, 40), layout.Scale);
+        Card(renderer, layout.Card(312, 44));
+        Lines(renderer, session.Notice, layout.Card(314, 40), layout.Scale);
         Label(renderer, "GENERACION MANUAL",
-            layout.Card(416, 10), layout.Scale);
+            layout.Card(366, 10), layout.Scale);
         foreach (var stage in Enum.GetValues<GenerationStage>())
         {
             var bounds = layout.Stage(stage);
@@ -192,7 +190,6 @@ internal static class LaboratoryPresentation
         {
             string[] options = popup switch
             {
-                LaboratoryAction.TerrainProfile => Enum.GetNames<TerrainDetailVariant>().Select(x=>x.ToUpperInvariant()).ToArray(),
                 LaboratoryAction.Size => Enum.GetNames<MapSize>(),
                 LaboratoryAction.WorldType => Enum.GetNames<WorldType>(),
                 _ => Enumerable.Range(0, LaboratorySession.ViewOptionCount).Select(LaboratorySession.ViewOptionName).ToArray()

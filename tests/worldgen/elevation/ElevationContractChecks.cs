@@ -329,7 +329,7 @@ internal static class ElevationContractChecks
         }
     }
 
-    public static void Unavailable()
+    public static void Availability()
     {
         foreach (var size in Enum.GetValues<MapSize>())
         {
@@ -338,13 +338,13 @@ internal static class ElevationContractChecks
             {
                 var result = layer.Execute(input);
                 var expected = new DeterministicStageRandom(DeterministicStageRandom.DeriveSeed(input.Request.Seed, GenerationStage.Elevation));
-                Require(input.Random.NextUInt64() == expected.NextUInt64(), "Unavailable layer consumed randomness.");
-                Require(result.Candidate is null && result.Failure!.Contains("unavailable"), "Provisional terrain escaped.");
+                Require(input.Random.NextUInt64() == expected.NextUInt64(), "Layer consumed the shared random stream instead of isolated process streams.");
+                Require(result.Candidate is LayerData<byte> && result.Failure is null, "Complete Elevation did not produce a candidate.");
                 return result;
             }));
             var context = runner.CreateGeneration(world.Request); runner.RunAll(context);
-            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed &&
-                context.GetLayerData(GenerationStage.Elevation) is null, "Production Elevation became completed.");
+            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed &&
+                context.GetLayerData(GenerationStage.Elevation) is LayerData<byte>, "Complete Elevation did not publish.");
         }
         var small = World(MapSize.Small);
         var earthRunner = Runner(small, new ElevationLayer());

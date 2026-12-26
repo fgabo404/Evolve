@@ -288,7 +288,7 @@ internal static class ContinentalBaseCalibrationChecks
                     report.Record(request, name, split, metrics, analysis, baseline!, timer.Elapsed.TotalMilliseconds, allocated, allHashes, raster, width, height);
                     evaluations++;
                 }
-                runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "Calibration enabled partial Elevation.");
+                runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is LayerData<byte> && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed, "Complete Elevation did not publish.");
                 foreach (var (stage, data) in prior) Require(ReferenceEquals(data, context.GetLayerData(stage)) && hashes[stage] == Digest(data), "Calibration mutated upstream publication.");
                 worlds++;
             }
@@ -296,7 +296,7 @@ internal static class ContinentalBaseCalibrationChecks
         }
         Require(worlds == 90 && evaluations == 270 && locked == 27 && initialClip == 1464 && productiveWorlds == 90, "Incomplete matrix, B2 lock coverage or initial Archipelagos saturation mismatch.");
         Console.WriteLine("B5 MATRIX: 90/90 productive BALANCED hashes matched B3; upstream publication identities/hashes preserved.");
-        Console.WriteLine("B3 MATRIX: 270/270; 90 shared immutable cohorts; 27/27 B2 locks (189 hashes); 1464 original lower-clipped cells traced; complete oracle/replay/preservation and unavailable Elevation PASS.");
+        Console.WriteLine("B3 MATRIX: 270/270; 90 shared immutable cohorts; 27/27 B2 locks (189 hashes); 1464 original lower-clipped cells traced; complete oracle/replay/preservation and complete Elevation integration PASS.");
     }
 
     internal static double[] Values(ContinentalBase data) => Enumerable.Range(0, data.CellCount).Select(data.GetBaseHeight).ToArray();

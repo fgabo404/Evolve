@@ -1,11 +1,9 @@
-// Exercises E2 through the production Laboratory session, dropdown and viewport controllers used by EvolveWindow.
-// Verifies fixed transfer functions, selective invalidation and immutable real publications without requiring OpenGL.
-using System.Diagnostics;
+﻿// Exercises final Elevation publication and retained diagnostics through actual Laboratory session/viewport logic.
+// Uses real production worlds and byte-derived colors; no comparative profile route or synthetic terrain is enabled.
+using Evolve.Game;
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Elevation;
-using Evolve.Game;
-
 internal static class LaboratoryTerrainChecks
 {
     private static void Require(bool value,string text){if(!value)throw new InvalidOperationException(text);}
@@ -14,58 +12,45 @@ internal static class LaboratoryTerrainChecks
         foreach(var type in new[]{WorldType.Pangea,WorldType.Continents,WorldType.Archipelagos})foreach(var size in Enum.GetValues<MapSize>())
         {
             var s=new LaboratorySession();s.SetWorldType(type);s.SetSize(size);s.SetSeedText("0");s.Open();
-            Require(s.TerrainVariant==TerrainDetailVariant.Baseline&&s.CreateSession()&&s.RunNextStage()&&s.RunNextStage()&&s.RunNextStage(),"Real E2 world failed.");
-            var viewport=new LaboratoryViewport();var layout=viewport.Synchronize(s,1280,720,0,1);
-            long first=Stopwatch.GetTimestamp();Require(s.SelectViewOption(15),"Provisional unavailable.");double firstMs=Stopwatch.GetElapsedTime(first).TotalMilliseconds;
-            int cell=Enumerable.Range(0,s.Grid!.CellCount).First(s.Landmass!.IsLand);s.Select(cell);
-            viewport.Camera.Pan(97,31);viewport.Camera.Zoom(2,700,400);var camera=(viewport.Camera.CenterX,viewport.Camera.CenterY,viewport.Camera.Scale);
-            var grid=s.Grid;var tect=s.Tectonics;var land=s.Landmass;var baseData=s.ContinentalBase;var relief=s.Relief;var context=s.Context!;
-            var publications=Enumerable.Range(0,3).Select(i=>context.GetLayerData((GenerationStage)i)).ToArray();
-            foreach(var variant in Enum.GetValues<TerrainDetailVariant>())
+            Require(s.CreateSession()&&s.RunNextStage()&&s.RunNextStage()&&s.RunNextStage(),"Real upstream generation failed.");
+            Require(!s.SelectViewOption(LaboratorySession.FinalElevationOption)&&s.CanAdvance&&s.Elevation is null,"Final view was available before publication.");
+            var controller=new LaboratoryViewport();controller.Synchronize(s,1280,720,0,1);s.Select(s.Grid!.CellCount/2);
+            controller.Camera.Pan(124,40);controller.Camera.Zoom(2,640,360);var camera=(controller.Camera.CenterX,controller.Camera.CenterY,controller.Camera.Scale);
+            var previous=Enumerable.Range(0,3).Select(i=>s.Context!.GetLayerData((GenerationStage)i)).ToArray();
+            Require(s.RunNextStage()&&s.Elevation is not null&&s.ReliefView==TectonicReliefView.Elevation,"Manual Elevation did not publish/show final data.");
+            var publication=(LayerData<byte>)s.Context!.GetLayerData(GenerationStage.Elevation)!;var snapshot=publication.ToArray();
+            for(int view=12;view<23;view++)
             {
-                s.SelectViewOption(17);string oldInspection=s.DescribeSelection();
-                long bytes=GC.GetAllocatedBytesForCurrentThread(),started=Stopwatch.GetTimestamp();s.SelectTerrainVariant(variant);
-                double changeMs=Stopwatch.GetElapsedTime(started).TotalMilliseconds;bytes=GC.GetAllocatedBytesForCurrentThread()-bytes;
-                Require(ReferenceEquals(oldInspection,s.DescribeSelection()),"Changing detail reformatted invariant Mantle inspection.");
-                foreach(int view in Enumerable.Range(12,12))
-                {
-                    var ui=new LaboratoryUiState();ui.Toggle(LaboratoryAction.View);for(int i=0;i<view;i++)ui.MoveOption(1,layout);
-                    Require(ui.HighlightedOption==view&&s.SelectViewOption(ui.HighlightedOption),"Real dropdown/session route lost an E2 view.");
-                    viewport.Synchronize(s,1280,720,0,1);
-                    Require((viewport.Camera.CenterX,viewport.Camera.CenterY,viewport.Camera.Scale)==camera&&s.SelectedCell==cell,"Detail switch reset navigation.");
-                    Require(ReferenceEquals(grid,s.Grid)&&ReferenceEquals(tect,s.Tectonics)&&ReferenceEquals(land,s.Landmass)&&ReferenceEquals(baseData,s.ContinentalBase)&&ReferenceEquals(relief,s.Relief),"Detail switch regenerated a prior input.");
-                    if(TectonicReliefDisplay.UsesTerrain(s.ReliefView)&&s.ShowingRelief)
-                    {
-                        var read=s.Terrain!.Read(cell,true);var baseline=s.Terrain.WithVariant(TerrainDetailVariant.Baseline).GetSample(cell);
-                        Require(read.Sample.Applied-baseline.Applied==read.BaselineDifference,"Difference is not same-cohort BASELINE.");
-                        var amps=s.Terrain.Amplitudes;
-                        Require(read.Adaptation==(read.Sample.RegionalAmplitude+read.Sample.IntermediateAmplitude+read.Sample.LocalAmplitude)/(amps.Regional+amps.Intermediate+amps.Local),"Combined adaptation differs from authorized ratio.");
-                        string text=s.DescribeSelection();Require(text.Contains("D APLICADO:")&&text.Contains("DIFERENCIA BASELINE:")&&text.Contains(variant.ToString()),"Actual inspector lacks selected Terrain Detail.");
-                        Require(TectonicReliefDisplay.TerrainColor(TectonicReliefView.TerrainDetail,read)==TectonicReliefDisplay.Signed(read.Sample.Applied,10)&&
-                            TectonicReliefDisplay.TerrainColor(TectonicReliefView.Provisional,read)==TectonicReliefDisplay.HeightColor(read.Sample.Provisional),"E2 palette uses synthetic or stale values.");
-                    }
-                }
-                s.ReturnToMenu();s.Open();viewport.Synchronize(s,1280,720,0,1);
-                Require(ReferenceEquals(context,s.Context)&&s.SelectedCell==cell,"Menu route lost the world.");
-                Console.WriteLine(FormattableString.Invariant($"E2 LAB {type}/{size}/{variant}: first diagnostic {firstMs:G17} ms; variant handler {changeMs:G17} ms / {bytes} bytes; twelve views/camera/publications PASS."));
+                Require(s.SelectViewOption(view),"Retained Elevation diagnostic unavailable.");controller.Synchronize(s,1280,720,0,1);
+                Require(camera==(controller.Camera.CenterX,controller.Camera.CenterY,controller.Camera.Scale)&&s.SelectedCell==s.Grid.CellCount/2,"View switch changed camera or selection.");
+                Require(ReferenceEquals(publication,s.Context.GetLayerData(GenerationStage.Elevation)),"Viewing regenerated Elevation.");
             }
-            for(int i=0;i<3;i++)Require(ReferenceEquals(publications[i],context.GetLayerData((GenerationStage)i)),"E2 replaced a publication.");
-            Require(context.GetLayerData(GenerationStage.Elevation)is null,"E2 published a provisional result.");
-            var runner=(WorldGenerationOrchestrator)typeof(LaboratorySession).GetField("orchestrator",System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.Instance)!.GetValue(s)!;
-            runner.RebuildFrom(context,GenerationStage.Landmasses);viewport.Synchronize(s,1280,720,0,1);
-            Require(s.Terrain is null&&!s.ShowingRelief,"Rebuild retained invalid Terrain Detail.");
-            Require(s.RunNextStage()&&s.SelectViewOption(23)&&s.Terrain is not null,"Terrain Detail did not recover after manual rebuilding.");
-            s.ClearSession();Require(s.Terrain is null,"Clearing retained a terrain reader.");
+            s.SelectViewOption(LaboratorySession.FinalElevationOption);int cell=s.SelectedCell!.Value;
+            Require(s.DescribeSelection().Contains("ALTURA FINAL ENTERA: "+s.Elevation!.GetElevation(cell))&&s.DescribeSelection().Contains("DIAGNOSTICO DOUBLE B+T+M+D:"),"Final integer and decimal diagnostics are not distinguished.");
+            int[] starts=new int[14],counts=new int[14];for(int i=0;i<s.Grid.CellCount;i++)counts[s.Tectonics!.GetPlateId(i)]+=18;
+            for(int i=1;i<14;i++)starts[i]=starts[i-1]+counts[i-1];
+            var colors=TectonicReliefDisplay.Colors(s.Relief!,TectonicReliefView.Elevation,s.Tectonics!,starts,s.Terrain,s.Elevation);var cursor=starts.ToArray();
+            for(int i=0;i<s.Grid.CellCount;i++)
+            {
+                byte plate=s.Tectonics!.GetPlateId(i);uint expected=TectonicReliefDisplay.Pack(TectonicReliefDisplay.HeightColor(s.Elevation.GetElevation(i)));
+                for(int v=0;v<18;v++)Require(colors[cursor[plate]++]==expected,"Final map color does not read the published byte.");
+            }
+            s.ReturnToMenu();s.Open();controller.Synchronize(s,1280,720,0,1);
+            Require(camera==(controller.Camera.CenterX,controller.Camera.CenterY,controller.Camera.Scale),"Navigation reset camera.");
+            var runner=(WorldGenerationOrchestrator)typeof(LaboratorySession).GetField("orchestrator",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(s)!;
+            runner.RebuildFrom(s.Context,GenerationStage.Elevation);controller.Synchronize(s,1280,720,0,1);
+            Require(s.Elevation is null&&!s.SelectViewOption(LaboratorySession.FinalElevationOption)&&s.Terrain is not null,"Elevation invalidation kept final data or dropped valid prior diagnostics.");
+            Require(s.RunNextStage()&&snapshot.SequenceEqual((LayerData<byte>)s.Context.GetLayerData(GenerationStage.Elevation)!),"Manual rebuild changed deterministic bytes.");
+            for(int i=0;i<3;i++)Require(ReferenceEquals(previous[i],s.Context.GetLayerData((GenerationStage)i)),"Rebuild replaced upstream publication.");
+            s.ClearSession();Require(s.Elevation is null&&s.Terrain is null,"Cleared session retained data.");
         }
     }
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount==24,"Expected twelve Elevation views plus previous fields.");
-        var ui=new LaboratoryUiState();ui.Toggle(LaboratoryAction.TerrainProfile);Require(ui.OptionCount==3,"Unexpected experimental profiles.");
-        foreach(var view in new[]{TectonicReliefView.TerrainDetail,TectonicReliefView.RegionalDetail,TectonicReliefView.IntermediateDetail,TectonicReliefView.LocalDetail,TectonicReliefView.TerrainAdaptation,TectonicReliefView.DetailDifference})
-            Require(TectonicReliefDisplay.TerrainColor(view,default)==ElevationVisualGeometry.Ocean,"Zero ocean became neutral land.");
-        Require(TectonicReliefDisplay.Limit(TectonicReliefView.TerrainDetail)==10&&TectonicReliefDisplay.Limit(TectonicReliefView.DetailDifference)==20&&
-            TectonicReliefDisplay.Limit(TectonicReliefView.RegionalDetail)==5&&TectonicReliefDisplay.Limit(TectonicReliefView.IntermediateDetail)==4&&
-            TectonicReliefDisplay.Limit(TectonicReliefView.LocalDetail)==3&&TectonicReliefDisplay.Limit(TectonicReliefView.TerrainAdaptation)==1,"World-dependent or incorrect limits.");
+        Require(LaboratorySession.ViewOptionCount==23&&LaboratorySession.ViewOptionName(LaboratorySession.FinalElevationOption)=="ELEVATION","Wrong consolidated selector.");
+        Require(!Enum.GetNames<LaboratoryAction>().Contains("TerrainProfile")&&!Enum.GetNames<TectonicReliefView>().Contains("DetailDifference")&&typeof(LaboratorySession).GetMethod("SelectTerrainVariant")is null,"Retired controls remain public.");
+        Require(typeof(TerrainDetailDiagnostics).GetMethod("WithVariant")is null&&typeof(TerrainDetailDiagnostics).GetProperty("Variant")is null,"Historical selection escaped engine tests.");
+        foreach(var view in new[]{TectonicReliefView.TerrainDetail,TectonicReliefView.RegionalDetail,TectonicReliefView.IntermediateDetail,TectonicReliefView.LocalDetail,TectonicReliefView.TerrainAdaptation})
+            Require(TectonicReliefDisplay.TerrainColor(view,default)==ElevationVisualGeometry.Ocean,"Ocean looks like zero detail land.");
     }
 }

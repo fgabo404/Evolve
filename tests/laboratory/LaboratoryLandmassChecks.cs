@@ -195,7 +195,7 @@ internal static class LaboratoryLandmassChecks
                 Require(session.IsImplemented(GenerationStage.Landmasses) && session.CanAdvance && session.RunNextStage() &&
                     session.Landmass is not null && session.Landmass.LandCoveragePercentage >= (type == WorldType.Archipelagos ? 35 : 40) &&
                     session.CanSelectViewOption(9) && session.CanSelectViewOption(10) && session.CanSelectViewOption(11) &&
-                    !session.CanAdvance, "Real Landmass capability or publication failed.");
+                    session.CanAdvance && session.Context!.GetLayerData(GenerationStage.Elevation) is null, "Real Landmass capability or publication failed.");
                 var published = session.Context!.GetLayerData(GenerationStage.Landmasses);
                 for (int view = 9; view < 12; view++) Require(session.SelectViewOption(view), "Real Landmass view unavailable.");
                 Require(ReferenceEquals(published, session.Context.GetLayerData(GenerationStage.Landmasses)), "View switch regenerated Landmass.");

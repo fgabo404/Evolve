@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <None Update="e2-terrain-lock.csv" CopyToOutputDirectory="PreserveNewest" />
     <None Update="e1-terrain-lock.csv" CopyToOutputDirectory="PreserveNewest" />
     <None Update="c2-relief-lock.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="d2-mantle-lock.csv" CopyToOutputDirectory="PreserveNewest" />

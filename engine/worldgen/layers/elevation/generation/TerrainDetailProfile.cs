@@ -1,4 +1,4 @@
-// Defines immutable approved E2 calibration rows without per-world normalization or automatic profile selection.
+// Defines immutable approved E2 calibration rows without per-world normalization; BALANCED is the owner-selected automatic profile.
 // BASELINE exactly retains E1; diagnostic factorial combinations are internal and never appear in Laboratory.
 using Evolve.Definitions.WorldGeneration;
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
@@ -31,7 +31,7 @@ internal sealed class TerrainDetailProfile
         new(WorldType.Archipelagos,TerrainDetailVariant.Balanced,3,4,2,3,7,10),
         new(WorldType.Archipelagos,TerrainDetailVariant.Rugged,2,4,3,4,8,10)
     ];
-    public static TerrainDetailProfile ForWorldType(WorldType type,TerrainDetailVariant variant=TerrainDetailVariant.Baseline)
+    public static TerrainDetailProfile ForWorldType(WorldType type,TerrainDetailVariant variant=TerrainDetailVariant.Balanced)
     {
         if(!Enum.IsDefined(variant))throw new ArgumentOutOfRangeException(nameof(variant));
         int index=type switch {WorldType.Pangea=>0,WorldType.Continents=>1,WorldType.Archipelagos=>2,

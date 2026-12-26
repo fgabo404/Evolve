@@ -1,33 +1,32 @@
 # Layer 03: Elevation
 
-**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 calibration and Laboratory
-implemented, pending review, independent audit and visual profile selection.
-**Branch:** world-elevation. **Delivery:** v0.0.85. Accepted progress: 62.5%.
-**Accepted base:** v0.0.84 / e94b1aacb81c24771ff01ead48725e32351d64a4.
+**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 formally accepted; E3 complete Elevation
+implemented, pending architectural review, independent audit and owner acceptance.
+**Branch:** world-elevation. **Delivery:** v0.0.86. Accepted progress: 62.5%.
+**Accepted base:** v0.0.85 / 80e3c85b0b4169d1e3494e3c18cb266d895d3df5.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
-Continents and Archipelagos share one future engine; RealEarth stays unavailable.
+Continents and Archipelagos share the same engine; RealEarth stays unavailable.
 Regional Continental Base uses double without final quantization. Tectonic
 Relief and Mantle Adjustment are consolidated with selected BALANCED profiles.
-Terrain Detail retains automatic Baseline while E2 compares the three authorized
-variants. Earlier delivery sections preserve historical evidence and statuses;
-the E2 section records the current UI and pending selection.
+Terrain Detail selects exact BALANCED after owner approval in E3. Earlier delivery sections preserve historical evidence and statuses;
+the E3 section records the current publication/UI; earlier states are historical.
 
 ## Files and authority
 
 | File | Current responsibility |
 | --- | --- |
 | ElevationData.cs | Checked immutable byte candidate/view, metadata and canonical CellId queries. |
-| ElevationLayer.cs | Validate actual prior results, then return an explicit unavailable failure without candidate/random consumption. |
-| ElevationGenerator.cs | Define stable independent process streams only; there is no Generate terrain method. |
+| ElevationLayer.cs | Validate actual prerequisites and return one complete selected Elevation candidate; CORE owns publication. |
+| ElevationGenerator.cs | Preserve isolated streams; compose selected B/T/M/D in double, finite-check and quantize once into the existing byte contract. |
 | generation/ContinentalGeometry.cs | Internal multiorigin coastal distances and immutable statistics over existing Landmass components; no elevation assignment. |
 | ElevationProfile.cs | Owner-selected immutable BALANCED defaults for the three implemented WorldTypes. |
 | generation/ContinentalBase.cs | Shared BALANCED base, ELVBASE1 and immutable cohort binding; mathematical coefficients/composition unchanged in C1. |
 | generation/TectonicGeometry.cs | New per-channel nearest active-edge guidance for morphology; not a replacement Influence/distance field. |
 | generation/TectonicRelief.cs | Shared private signed contribution, provisional type widths and ELVTECT1 morphology. |
 | TerrainDetailDiagnostics.cs | Immutable shared-cohort detail diagnostics and small experimental variant readers. |
-| generation/TerrainDetail.cs / TerrainDetailProfile.cs | Unchanged adaptive kernel with nine approved amplitude/frequency configurations, automatic Baseline. |
+| generation/TerrainDetail.cs / TerrainDetailProfile.cs | Unchanged adaptive kernel with nine approved amplitude/frequency configurations, automatic BALANCED; alternatives internal to historical checks. |
 | game/laboratory/ElevationVisualGeometry.cs / TectonicReliefDisplay.cs / TerrainDetailDisplay.cs | Fixed-scale live diagnostics and real double inspector; no generation authority. |
 | tests/worldgen/elevation/ | Headless contracts, independent composition oracle, calibration profiles/metrics/reports; synthetic heights and faults are test-only. |
 
@@ -1254,6 +1253,8 @@ Final performance and classification policies remain in F.
 
 ## E2 Terrain Detail calibration and Laboratory
 
+Historical delivery record; owner acceptance and the selected E3 integration below supersede pending-selection statements.
+
 The owner formally accepts E1 in the E2 authorization. E2, v0.0.85, is implemented
 and awaits architectural review, independent audit, visual selection and owner
 acceptance. Accepted main progress remains 62.5%. Baseline remains automatic;
@@ -1386,8 +1387,8 @@ Small average rotations (table) do not guarantee local preservation: CSVs retain
 local contrast maxima, crest loss and region splits. The existing isotropic
 implementation is sufficient for this comparative delivery; there is no measured
 basis here to authorize a new anisotropic generator. Crest proxies are not a
-geological cordillera classifier and near-zero gradients are excluded as defined
-by the executable checks.
+geological cordillera classifier and exactly null gradients are excluded. No threshold for near-zero gradients
+is established; INFO-E2-01 reserves that evaluation for F.
 
 ARCH-E1-03/04: controlled periodic-X/open-Y analytic surfaces hold the physical
 surface fixed across sizes. Pangea/Balanced ridge RMS falls .411628/.273374/.204703
@@ -1481,3 +1482,145 @@ failed with MSB3027/MSB3021 before verified test-process cleanup and successful
 retry. Scoped CLI errors now exit controllably. Original failures and retries are
 retained, not reported as passes. Local ignored output/elevation-e2 contains
 registration, preselection metadata, raw CSVs/logs, commands, gallery and inventory.
+
+
+## E3 selected Terrain Detail and complete Elevation
+
+The owner accepts E2, selects exact BALANCED for every supported type, closes
+MINOR-E1-01 and approves final quantization. E3 v0.0.86 is implemented pending
+architectural review, independent audit and owner acceptance. Accepted progress
+remains 62.5%; E is not formally closed and F/G are not authorized.
+
+Selected R/I/L amplitudes and frequencies are Pangea 4/3.5/1.5 and 2/5/9;
+Continents 3.5/4/2 and 2/6/10; Archipelagos 3/4/2 and 3/7/10. Adaptation,
+coasts, RMS, seeds, periodic noise, octave weights and all prior profiles remain
+unchanged. Historical alternatives are internal to regression tools, with no
+public reader selection or live comparative state.
+
+### Freeze and exact equivalence
+
+The 270-row e2-terrain-lock.csv was captured before engine changes from accepted
+80e3c85b0b4169d1e3494e3c18cb266d895d3df5 in Release, from 2026-12-26T20:59:52.1318539Z
+to 2026-12-26T21:02:06.8159857Z. Original file SHA-256 is
+9a4ce14472f2c026b20ea5e2c376179a2b2e4ed843891c6bac6c543c84046783; normalized LF / Git bytes SHA-256 is
+aa7da5a61d36d23f72603cf86fd3fea942a3b0325a9a05072614b0407ff01423. Its trailing digests follow the exact E1 channel
+order, using explicit IEEE754 little-endian doubles, signed Int64 identifiers,
+zero-extended uint words and UInt64 seed words. Both earlier locks and the full
+prior-publication/coast/seed/sample digests remain unchanged. Local chronology
+is not independently authenticated. The retained temporary capture source and
+capture-reproduction.ps1 replay the accepted E2 engine in an isolated checkout;
+normal checks read references and never replace them.
+
+Automatic BALANCED matches all 90 accepted E2 selected rows bit for bit before
+quantization. The explicit historical training/reserved commands separately
+verify all 270 variants against the complete pre-E3 lock, the original E1 rows
+and independent scalar oracles. A general group-count PASS does not substitute
+for those commands (INFO-E2-03).
+
+### Final generation and binary publication
+
+ElevationGenerator.Generate builds the selected Base, Relief, Mantle and Detail
+cohort and streams the resulting double provisional heights into the existing
+ElevationData.CreateCandidate encoder. It rejects non-finite provisional heights,
+returns ocean 0 and rounds clamped land height to the nearest byte with ties away
+from zero. No intermediate rounding, global normalization, new permanent double
+world buffer, geological recalibration or new publication contract is introduced.
+The existing packing buffer and LayerData defensive copy remain transiently
+necessary; do not confuse their allocation with retained or maximum memory.
+
+ElevationLayer validates the actual Grid descriptor, complete Tectonics and
+Landmass. It returns a complete candidate only; CORE alone handles publication,
+progress, atomic failure, retry, reconstruction and downstream invalidation.
+The unchanged six-word header plus one byte per cell yields exact lengths
+20,024 / 45,024 / 80,024. RealEarth remains unavailable. Prior byte buffers lack
+extra request provenance; the existing coherent-CORE-cohort limitation remains.
+Normal INICIAR, active State and saves are not implemented by this integration.
+
+The 90-world production matrix checks all 4,350,000 cell occurrences against an
+independent Terrain oracle and independent final rounding, exact selected double
+locks, byte range/identity, immutable encoding, actual publication and repeated
+rebuilding. Separate controlled cases cover half ties, finite extremes, non-finite
+inputs, malformed buffers, private-generation failures/exceptions, retry and
+unchanged prior publications. Never-executed downstream stages remain Pending
+under the existing CORE rebuild policy; published suffixes become Invalidated.
+
+| Type | Worlds | Land cells | Integer detail changes | Detail lost individually | Retained individual magnitude | D floors | Final lower/upper clamps |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Pangea | 30 | 611665 | 244008 (39.8924%) | 367643 | 63.8148% | 116 | 0 / 0 |
+| Continents | 30 | 610188 | 226341 (37.0936%) | 383847 | 63.7506% | 0 | 0 / 0 |
+| Archipelagos | 30 | 514382 | 196903 (38.2795%) | 317473 | 69.6781% | 63 | 0 / 0 |
+
+Integer detail changes compare Q(Hprev+D) against Q(Hprev), not the fraction of
+continuous heights rounded. Lost-detail counts require nonzero D but zero integer
+difference. Retained magnitude is sum(min(abs(D),abs(integer difference))) divided
+by sum(abs(D)); aggregate magnitude conservation is not individual retention.
+The existing D floor is distinct from the final clamp. No final clamp activates
+in these 90 worlds. Counts match all 90 original retained E2 bounded-nearest-away
+hypothetical rows; no recalibration is applied. Histograms retain every final
+height count, and local CPU maps distinguish doubles, final bytes and rounding
+error on the same fixed scales.
+
+### Laboratory and measurement scopes
+
+LaboratorySession registers real Elevation as the fourth manual capability.
+Its final view reads only validated published ElevationData. The ten accepted
+contribution/guide views remain; the experimental selector and Detail Difference
+are removed. The inspector distinguishes actual integer height from G17 decimal
+B/T/M/D diagnostics. Camera, periodic picking, selection, prior publications and
+manual-stage authority are preserved. Rebuilding Elevation clears final-data and
+renderer-cache references while retaining valid prior contribution diagnostics.
+The existing mesh, palette and color buffer are reused; final colors sample the
+published byte directly, not a recomputed provisional height.
+
+worlds.csv measures composition sampling, quantization, candidate encoding/copy,
+full ElevationLayer execution and total RunNext separately. The post-candidate
+callback-to-return interval includes CORE validation/publication/progress-return
+work; it is not an isolated lock-only publication timer. Scratch arrays/oracle/
+report work are outside measured loops. Sampling and quantization report zero
+managed bytes in measured loops. Full-stage allocations include temporary guide
+geometry and validated input readers; they are not retained or peak memory.
+
+Across types, per-size mean full-layer times are Small 86.79-111.63 ms,
+Medium 216.99-228.85 ms and Large 474.39-487.50 ms. Mean quantization is
+.218-.272 / .634-.919 / 1.305-1.739 ms, respectively. Mean post-candidate CORE
+validation/publication/return is .00738-.01333 ms. Full-stage managed allocations
+are about 6.11 / 13.53 / 23.85 MB per call. These developer observations ran
+concurrently with other regression/calibration/native tasks and include JIT,
+scheduling and GC variation; they establish no hardware-independent budget.
+Environment: .NET 10.0.13 / SDK 10.0.402, Windows 10.0.26300 x64, i7-12650H,
+16 logical processors; native GPU RTX 3050 Laptop / OpenGL 3.3 NVIDIA 592.00.
+Native route/frame times are separate from engine timings. No complex optimization
+or permanent sample cache is introduced. Final budgets/recolor responsiveness
+remain in F (INFO-E2-04).
+
+### Reproduction and observations
+
+From the repository root, after a Release solution build:
+
+```powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --elevation-integration .\output\elevation-e3-replay\integration
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration training .\output\elevation-e3-replay\history
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration reserved .\output\elevation-e3-replay\history
+dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj -c Release --no-build
+dotnet run --project .\game\Evolve.Game.csproj -c Release --no-build
+```
+
+Use a new directory for each calibration registration and Mantle binary audit.
+The local output/elevation-e3 commands.ps1 includes all regression/build/camera
+commands; local evidence contains logs, metrics, gallery, native helper and an
+inventory. Large evidence is not committed. Initial build/selector-index/old
+capability-test failures are retained alongside corrected runs. In particular,
+an initial rebuild assertion incorrectly expected never-run downstream stages to
+be Invalidated; it was corrected to the existing CORE Pending policy without any
+CORE change. Scope remains E3, without F/G, merges or independent acceptance.
+
+The roadmap records exact owner-provided dispositions: INFO-E1-01/03 addressed
+with chronology limitations, INFO-E1-04 retained as an audit limitation, E1-02
+coastal evidence retained and E1-05 documentation corrected. ARCH-E1-01/02/04
+retain the accepted comparative evidence; ARCH-E1-03 remains a sparse-plateau
+residual. INFO-E2-01/02 remain for F (near-zero gradient sensitivity and lack of
+exhaustive individual region correspondence). INFO-E2-03 requires the separate
+historical executions above. MINOR-B3-01 stays residual accepted, strict assertions
+unchanged and reopened on recurrence. No developer execution substitutes for
+independent audit or owner acceptance.

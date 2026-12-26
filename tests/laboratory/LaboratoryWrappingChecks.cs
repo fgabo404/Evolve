@@ -178,7 +178,7 @@ internal static class LaboratoryWrappingChecks
         foreach (var size in Enum.GetValues<MapSize>())
         {
             var session = new LaboratorySession(); session.SetSize(size);
-            Require(session.CreateSession() && session.RunNextStage() && session.RunNextStage() && session.RunNextStage(), "Real world failed.");
+            Require(session.CreateSession() && session.RunNextStage() && session.RunNextStage() && session.RunNextStage() && session.RunNextStage(), "Real world failed.");
             var context = session.Context!; var grid = session.Grid!; var camera = Camera(grid);
             var publications = Enum.GetValues<GenerationStage>().Select(context.GetLayerData).ToArray();
             int cell = grid.CellCount / 2; var center = FlatHexGeometry.Center(grid.GetOffset(cell));

@@ -1,11 +1,37 @@
-// Defines isolated deterministic streams for the four future private Elevation processes.
-// Reuses CORE's seed derivation and PRNG without implementing geographic contributions or consuming other streams.
+// Composes the four accepted double-precision contributions and creates one complete immutable Elevation candidate.
+// Quantizes only the final height; CORE retains exclusive publication, progress and reconstruction authority.
+using Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
+using Evolve.Engine.WorldGeneration.Layers.Grid;
+using Evolve.Engine.WorldGeneration.Layers.Landmass;
+using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation;
 
 public enum ElevationProcess { ContinentalBase = 0, TectonicRelief = 1, MantleAdjustment = 2, TerrainDetail = 3 }
 
 public static class ElevationGenerator
 {
+    // Stream byte values directly into the existing encoder; no permanent double world buffer is introduced.
+    public static LayerData<byte> Generate(GenerationRequest request, HexGridData grid, TectonicData tectonics, LandmassData landmass)
+    {
+        var baseData = ContinentalBase.Create(request, grid, landmass);
+        var relief = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
+        var mantle = new MantleAdjustment(request, grid, tectonics, landmass, relief);
+        var detail = new TerrainDetail(request, grid, tectonics, landmass, baseData, relief, mantle);
+        IEnumerable<byte> Heights()
+        {
+            for (int cell = 0; cell < grid.CellCount; cell++)
+                yield return Quantize(detail.GetSample(cell).Provisional, landmass.IsOcean(cell));
+        }
+        return ElevationData.CreateCandidate(request, grid, landmass, Heights());
+    }
+
+    // Validate even ocean inputs before applying the single approved final clamp/round operation.
+    internal static byte Quantize(double heightProvisional, bool isOcean)
+    {
+        if (!double.IsFinite(heightProvisional)) throw new ArgumentException("Final Elevation requires a finite provisional height.");
+        return isOcean ? (byte)0 : (byte)Math.Round(Math.Clamp(heightProvisional, 1.0, 99.0), MidpointRounding.AwayFromZero);
+    }
+
     // Fixed little-endian ASCII domains separate processes without an order-dependent shared parent draw.
     public static DeterministicStageRandom CreateProcessRandom(GenerationRequest request, ElevationProcess process)
     {

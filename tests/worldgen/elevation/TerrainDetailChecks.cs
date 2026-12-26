@@ -28,7 +28,7 @@ internal static class TerrainDetailChecks
     internal sealed record World(GenerationRequest Request, HexGridData Grid, TectonicData Tectonics, LandmassData Landmass,
         ContinentalBase Base, TectonicRelief Relief, MantleAdjustment Mantle, GenerationContext Context, LayerData[] Publications)
     {
-        internal TerrainDetail Detail() => new(Request, Grid, Tectonics, Landmass, Base, Relief, Mantle);
+        internal TerrainDetail Detail() => new(Request, Grid, Tectonics, Landmass, Base, Relief, Mantle, TerrainDetailVariant.Baseline);
     }
 
     internal static World Create(WorldType type, MapSize size, long seed)
@@ -54,15 +54,15 @@ internal static class TerrainDetailChecks
     {
         foreach (var type in Types)
         {
-            var actual = TerrainDetailProfile.ForWorldType(type); var expected = TerrainDetailOracle.Profile(type);
+            var actual = TerrainDetailProfile.ForWorldType(type,TerrainDetailVariant.Baseline); var expected = TerrainDetailOracle.Profile(type);
             Require((actual.RegionalAmplitude, actual.IntermediateAmplitude, actual.LocalAmplitude, actual.RegionalFrequency,
                 actual.IntermediateFrequency, actual.LocalFrequency) == expected && actual.WorldType == type, "E1 profile mismatch.");
             Require(typeof(TerrainDetailProfile).GetProperties().All(p => p.SetMethod is null), "Mutable E1 profile.");
             // The highest octave has at least four nearest-center spacings at the smallest supported resolution.
             Require(300d / (4 * actual.LocalFrequency) >= 4 * Math.Sqrt(3), "E1 finest frequency aliases cell spacing.");
         }
-        Reject<NotSupportedException>(() => TerrainDetailProfile.ForWorldType(WorldType.RealEarth));
-        Reject<ArgumentOutOfRangeException>(() => TerrainDetailProfile.ForWorldType((WorldType)99));
+        Reject<NotSupportedException>(() => TerrainDetailProfile.ForWorldType(WorldType.RealEarth,TerrainDetailVariant.Baseline));
+        Reject<ArgumentOutOfRangeException>(() => TerrainDetailProfile.ForWorldType((WorldType)99,TerrainDetailVariant.Baseline));
         foreach (long seed in new[] { 0L, 1, -1, long.MinValue, long.MaxValue })
         {
             var request = new GenerationRequest(seed, new WorldGenerationSettings(WorldType.Pangea, MapSize.Small));
@@ -89,7 +89,7 @@ internal static class TerrainDetailChecks
         foreach (var c in cases)
         foreach (var fields in new[] { new TerrainDetailFields(.7, -.4, .2), new(-1, -1, -1), new(1, 1, 1) })
         {
-            var profile = TerrainDetailProfile.ForWorldType(type);
+            var profile = TerrainDetailProfile.ForWorldType(type,TerrainDetailVariant.Baseline);
             var actual = TerrainDetail.Evaluate(profile, c.H, c.R, c.T, c.C, 100, fields, true);
             CheckSample(actual, TerrainDetailOracle.Evaluate(type, c.H, c.R, c.T, c.C, 100, fields, true));
             Require(actual.Provisional >= 1 && Math.Abs(actual.Raw) <= profile.MaximumAbsoluteDetail + 1e-12 &&
@@ -106,9 +106,9 @@ internal static class TerrainDetailChecks
         Near(TerrainDetail.Roughness(10, [8, 12]), 2);
         Reject<ArgumentException>(() => TerrainDetail.Roughness(10, [0]));
         Reject<ArgumentException>(() => TerrainDetail.Adapt(10, double.NaN, 0, 0, 100));
-        Reject<ArgumentException>(() => TerrainDetail.Evaluate(TerrainDetailProfile.ForWorldType(WorldType.Pangea), 0, 0, 0, -1, 100, new(double.NaN, 0, 0), false));
-        Reject<ArgumentException>(() => TerrainDetail.Evaluate(TerrainDetailProfile.ForWorldType(WorldType.Pangea), 1, 0, 0, -1, 100, default, false));
-        var p = TerrainDetailProfile.ForWorldType(WorldType.Pangea);
+        Reject<ArgumentException>(() => TerrainDetail.Evaluate(TerrainDetailProfile.ForWorldType(WorldType.Pangea,TerrainDetailVariant.Baseline), 0, 0, 0, -1, 100, new(double.NaN, 0, 0), false));
+        Reject<ArgumentException>(() => TerrainDetail.Evaluate(TerrainDetailProfile.ForWorldType(WorldType.Pangea,TerrainDetailVariant.Baseline), 1, 0, 0, -1, 100, default, false));
+        var p = TerrainDetailProfile.ForWorldType(WorldType.Pangea,TerrainDetailVariant.Baseline);
         var uncapped = TerrainDetail.Evaluate(p, 120, 8, 35, 10, 100, new(1, 1, 1), true);
         Require(uncapped.Provisional > 120, "E1 prematurely capped total height at 99.");
         var ocean = TerrainDetail.Evaluate(p, 0, 0, 0, -1, 100, new(1, -1, 1), false);

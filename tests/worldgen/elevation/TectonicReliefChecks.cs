@@ -220,12 +220,12 @@ internal static class TectonicReliefChecks
             Reject<ArgumentException>(() => TectonicRelief.Create(new GenerationRequest(seed, request.Settings), grid, tectonics, landmass, baseData));
             Reject<ArgumentOutOfRangeException>(() => relief.GetContribution(-1));
             Require(baseHash == Hash(Enumerable.Range(0, grid.CellCount).Select(baseData.GetBaseHeight).ToArray()), "Relief mutated Continental Base.");
-            runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "Partial relief was published.");
+            runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is LayerData<byte> && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed, "Complete Elevation did not publish.");
             foreach (var (stage, data) in prior) Require(ReferenceEquals(data, context.GetLayerData(stage)) && hashes[stage] == Digest(data), "Relief mutated an upstream publication.");
             report.Record(request, grid, landmass, tectonics, baseData, relief, timer.Elapsed.TotalMilliseconds, allocated, hashes);
             worlds++;
         }
         Require(worlds == 27, "Incomplete C1 world matrix.");
-        Console.WriteLine("C1 MATRIX 27/27: accepted BALANCED and upstream hashes unchanged; signed relief replay, geometry, raw composition and unavailable Elevation PASS.");
+        Console.WriteLine("C1 MATRIX 27/27: accepted BALANCED and upstream hashes unchanged; signed relief replay, geometry, raw composition and complete Elevation PASS.");
     }
 }

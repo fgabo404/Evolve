@@ -1,5 +1,5 @@
 // Runs headless Elevation architecture checks over production contracts and test-only candidate executors.
-// Reports historical Base/Relief/Mantle regressions without final Elevation publication.
+// Reports historical contribution locks and complete atomic Elevation generation through the production CORE lifecycle.
 namespace Evolve.WorldGeneration.Elevation.Checks;
 
 internal static class ElevationCheckEntryPoint
@@ -13,6 +13,11 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if(args.Length==2 && args[0]=="--freeze-e2")
+        {
+            try { TerrainConsolidationChecks.Capture(CalibrationDirectory(args[1]));return 0; }
+            catch(Exception error){Console.Error.WriteLine(error);return 1;}
+        }
         if (args.Length == 2 && args[0] == "--freeze-terrain")
         {
             TerrainDetailReferences.Capture(CalibrationDirectory(args[1]));
@@ -27,6 +32,11 @@ internal static class ElevationCheckEntryPoint
         {
             try { TerrainAnalyticalChecks.Controls();TerrainAnalyticalChecks.Run(CalibrationDirectory(args[1]));return 0; }
             catch(Exception error) { Console.Error.WriteLine("FAIL analytical controls: "+error);return 1; }
+        }
+        if(args.Length==2 && args[0]=="--elevation-integration")
+        {
+            try { ElevationGenerationChecks.Matrix(CalibrationDirectory(args[1]));return 0; }
+            catch(Exception error){Console.Error.WriteLine("FAIL E3 integration: "+error);return 1;}
         }
         bool terrainOnly = args.Length == 1 && args[0] == "--terrain-detail-controls";
         bool terrainMatrixOnly = args.Length == 2 && args[0] == "--terrain-detail-only";
@@ -90,9 +100,11 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --elevation-integration <output-directory>; --freeze-e2 <output-directory>; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --tectonic-consolidation <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("E3-01 selected profile and final quantization", ElevationGenerationChecks.Controls),
+            ("E3-02 real atomic failure, retry and rebuild", ElevationGenerationChecks.Lifecycle),
             ("E2-01 complete negative controls and nine approved profiles", TerrainCalibrationChecks.Controls),
             ("E2-02 independent FFT and physical gradient controls", TerrainAnalyticalChecks.Controls),
             ("E1-01 immutable profiles, frequencies and exactly three isolated PRNG words", TerrainDetailChecks.ProfilesAndDomains),
@@ -122,7 +134,7 @@ internal static class ElevationCheckEntryPoint
             ("A10 suffix invalidation, reconstruction and history", ElevationContractChecks.Rebuild),
             ("A11 isolated stable process domains", ElevationContractChecks.RandomDomains),
             ("A12 synthetic presentation and existing cylindrical navigation", ElevationContractChecks.Presentation),
-            ("A13 production executor cannot publish provisional heights", ElevationContractChecks.Unavailable),
+            ("A13 complete production execution and RealEarth unavailability", ElevationContractChecks.Availability),
             ("B1-01 exact independent per-cell oracle", ContinentalGeometryChecks.ExactOracle),
             ("B1-02 every real coastal land cell has distance zero", ContinentalGeometryChecks.Coasts),
             ("B1-03 ocean sentinel", ContinentalGeometryChecks.Oceans),
@@ -178,7 +190,7 @@ internal static class ElevationCheckEntryPoint
             try { check(); Console.WriteLine($"PASS {name}"); }
             catch (Exception exception) { failures++; Console.Error.WriteLine($"FAIL {name}: {exception}"); }
         }
-        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2/D3/E1/E2: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
+        Console.WriteLine($"Elevation WG-03-A/B1/B2/B3/B5/C1/C2/C3/D1/D2/D3/E1/E2/E3: {checks.Length - failures}/{checks.Length} selected executable groups passed; B1/B2/B3-15 require separate regressions/builds.");
         return failures == 0 ? 0 : 1;
     }
 }

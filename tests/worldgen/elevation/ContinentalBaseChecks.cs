@@ -259,13 +259,13 @@ internal static class ContinentalBaseChecks
                     BitConverter.DoubleToInt64Bits(first.Secondary) == BitConverter.DoubleToInt64Bits(second.Secondary), "Real regional bitwise replay mismatch.");
             }
             runner.RunNext(context);
-            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed && context.GetLayerData(GenerationStage.Elevation) is null, "Partial base was published as completed Elevation.");
+            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed && context.GetLayerData(GenerationStage.Elevation) is LayerData<byte>, "Complete Elevation did not publish.");
             foreach (var (stage, data) in prior) Require(ReferenceEquals(data, context.GetLayerData(stage)) && Digest(data) == hashes[stage], "Upstream publication changed.");
             diagnostics.Record(request, grid, landmass, result, timer.Elapsed.TotalMilliseconds, allocated, hashes);
             count++;
         }
         Require(count == 27, "Incomplete B2 real matrix.");
-        Console.WriteLine("B2-13/B2-14: 27/27 real worlds; exact replay, complete upstream identities/hashes and unavailable Elevation PASS.");
+        Console.WriteLine("B2-13/B2-14: 27/27 real worlds; exact replay, complete upstream identities/hashes and complete Elevation integration PASS.");
     }
 
     private static readonly WorldType[] ProductiveTypes = [WorldType.Pangea, WorldType.Continents, WorldType.Archipelagos];

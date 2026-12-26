@@ -26,19 +26,12 @@ internal sealed class LaboratorySession
     public LandmassView LandmassView { get; private set; } = LandmassView.LandAndOcean;
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
-    public const int ViewOptionCount = DiagnosticOptionStart + 12;
+    public const int FinalElevationOption = DiagnosticOptionStart + 1 + (int)TectonicReliefView.Elevation;
+    public const int ViewOptionCount = DiagnosticOptionStart + 11;
     public TectonicReliefDiagnostics? Relief { get; private set; }
     public TerrainDetailDiagnostics? Terrain { get; private set; }
-    public TerrainDetailVariant TerrainVariant { get; private set; }
-    private TerrainDetailDiagnostics? describedTerrain;
-    public void SelectTerrainVariant(TerrainDetailVariant variant)
-    {
-        if(!Enum.IsDefined(variant))throw new ArgumentOutOfRangeException(nameof(variant));
-        if(TerrainVariant==variant)return;
-        TerrainVariant=variant;
-        if(Terrain is not null)Terrain=Terrain.WithVariant(variant);
-        if(TectonicReliefDisplay.UsesTerrain(ReliefView)){describedRelief=null;describedTerrain=null;}
-    }
+    public ElevationData? Elevation { get; private set; }
+    private LayerData? elevationPublication;
     public bool ShowingRelief { get; private set; }
     public TectonicReliefView ReliefView { get; private set; }
     private TectonicReliefDiagnostics? describedRelief;
@@ -70,7 +63,7 @@ internal sealed class LaboratorySession
     // This inventory is the single extension point for future real executors; missing stages are capability guards.
     public LaboratorySession(IEnumerable<IWorldGenerationLayer>? availableLayers = null)
     {
-        available = (availableLayers ?? new IWorldGenerationLayer[] { new HexGridLayer(), new TectonicPlatesLayer(), new LandmassLayer() }).ToDictionary(layer => layer.Stage);
+        available = (availableLayers ?? new IWorldGenerationLayer[] { new HexGridLayer(), new TectonicPlatesLayer(), new LandmassLayer(), new ElevationLayer() }).ToDictionary(layer => layer.Stage);
         if (available.Keys.Any(stage => !Enum.IsDefined(stage)))
             throw new ArgumentException("Unknown generation capability.", nameof(availableLayers));
         var layers = Enum.GetValues<GenerationStage>().Select(stage =>
@@ -86,9 +79,9 @@ internal sealed class LaboratorySession
         Open();
         return true;
     }
-    // Production Landmass capability follows the selected WorldType; injected test executors remain test-owned.
+    // Production Landmass/Elevation capabilities follow the selected WorldType; injected executors remain test-owned.
     public bool IsImplemented(GenerationStage stage) => available.TryGetValue(stage, out var layer) &&
-        (layer is not LandmassLayer || WorldType is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos);
+        (layer is not (LandmassLayer or ElevationLayer) || WorldType is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos);
 
     // Availability is a display projection; the context remains the sole writable source of stage progress.
     public string StageStatus(GenerationStage stage) => !IsImplemented(stage) ? "NO DISPONIBLE"
@@ -157,7 +150,7 @@ internal sealed class LaboratorySession
             return false;
         }
         // A completed CORE stage can still fail checked presentation; preserve its specific diagnostic and state.
-        if ((stage is GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) && !SelectView(stage))
+        if ((stage is GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses or GenerationStage.Elevation) && !SelectView(stage))
             return false;
         Notice = $"{stage}: COMPLETADA. LAS CAPAS RESTANTES PUEDEN NO ESTAR DISPONIBLES.";
         return true;
@@ -169,7 +162,7 @@ internal sealed class LaboratorySession
     // Only completed data with a real visualization may be selected, never a placeholder image.
     public bool SelectView(GenerationStage stage)
     {
-        if (stage is not (GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses) || !IsCompleted(stage)) return false;
+        if (stage is not (GenerationStage.Grid or GenerationStage.Tectonics or GenerationStage.Landmasses or GenerationStage.Elevation) || !IsCompleted(stage)) return false;
         var data = Context!.GetLayerData(GenerationStage.Grid) as LayerData<HexGridDescriptor>;
         if (data is null || data.Count != 1 || data[0].Size != Context.Request.Settings.MapSize)
             throw new InvalidOperationException("Published Grid does not match the immutable request.");
@@ -178,7 +171,7 @@ internal sealed class LaboratorySession
             Grid = data[0].ToGridData(); gridPublication = data;
             ClearTectonicView(); SelectedCell = null;
         }
-        if (stage is GenerationStage.Tectonics or GenerationStage.Landmasses)
+        if (stage is GenerationStage.Tectonics or GenerationStage.Landmasses or GenerationStage.Elevation)
         {
             var activeGrid = Grid ?? throw new InvalidOperationException("Published Grid view is unavailable.");
             var published = Context.GetLayerData(GenerationStage.Tectonics)!;
@@ -189,19 +182,28 @@ internal sealed class LaboratorySession
             }
             if (!Display!.IsAvailable(TectonicView)) TectonicView = TectonicView.Plates;
         }
-        if (stage == GenerationStage.Landmasses && !ReadLandmassPublication()) return false;
+        if (stage is GenerationStage.Landmasses or GenerationStage.Elevation && !ReadLandmassPublication()) return false;
         ShowingContinentalBase = false; ShowingRelief = false;
         SelectedView = stage;
+        if(stage == GenerationStage.Elevation)
+        {
+            if(!ReadElevationPublication())return false;
+            EnsureContinentalBase();
+            Relief ??= TectonicReliefDiagnostics.Create(Context!.Request,Grid!,Tectonics!,Landmass!,ContinentalBase!);
+            Terrain ??= Relief.CreateTerrainDetail();
+            ReliefView=TectonicReliefView.Elevation;ShowingRelief=true;describedRelief=null;
+        }
         return true;
     }
 
-    public bool CanSelectViewOption(int option) => option >= DiagnosticOptionStart && option < ViewOptionCount
+    public bool CanSelectViewOption(int option) => option == FinalElevationOption ? Elevation is not null && IsCompleted(GenerationStage.Elevation) : option >= DiagnosticOptionStart && option < ViewOptionCount
         ? Landmass is not null && IsCompleted(GenerationStage.Landmasses) : option == 0 ? IsCompleted(GenerationStage.Grid) :
         option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
         option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) && Display?.IsAvailable((TectonicView)(option - 1)) == true;
     public bool SelectViewOption(int option)
     {
         RefreshPublishedData();
+        if(option == FinalElevationOption)return SelectView(GenerationStage.Elevation);
         if (option >= DiagnosticOptionStart && option < ViewOptionCount && CanSelectViewOption(option))
         {
             EnsureContinentalBase();
@@ -211,7 +213,7 @@ internal sealed class LaboratorySession
                 Relief ??= TectonicReliefDiagnostics.Create(Context!.Request, Grid!, Tectonics!, Landmass!, ContinentalBase!);
                 describedRelief = null;
                 ReliefView = (TectonicReliefView)(option - DiagnosticOptionStart - 1);
-                if(TectonicReliefDisplay.UsesTerrain(ReliefView)) Terrain ??= Relief.CreateTerrainDetail().WithVariant(TerrainVariant);
+                if(TectonicReliefDisplay.UsesTerrain(ReliefView)) Terrain ??= Relief.CreateTerrainDetail();
                 ShowingRelief = true; ShowingContinentalBase = false;
             }
             return true;
@@ -245,15 +247,16 @@ internal sealed class LaboratorySession
             !ReferenceEquals(tectonicPublication, Context!.GetLayerData(GenerationStage.Tectonics)))
         {
             ClearTectonicView();
-            if (SelectedView is GenerationStage.Tectonics or GenerationStage.Landmasses) SelectedView = Grid is not null ? GenerationStage.Grid : null;
+            if (SelectedView is GenerationStage.Tectonics or GenerationStage.Landmasses or GenerationStage.Elevation) SelectedView = Grid is not null ? GenerationStage.Grid : null;
         }
         if (Context?.GetLayerData(GenerationStage.Landmasses) is null)
         {
             ClearLandmassView();
-            if (SelectedView == GenerationStage.Landmasses) SelectedView = Tectonics is not null ? GenerationStage.Tectonics : Grid is not null ? GenerationStage.Grid : null;
+            if (SelectedView is GenerationStage.Landmasses or GenerationStage.Elevation) SelectedView = Tectonics is not null ? GenerationStage.Tectonics : Grid is not null ? GenerationStage.Grid : null;
         }
         else if (Grid is not null && Tectonics is not null && !ReadLandmassPublication() && SelectedView == GenerationStage.Landmasses)
             SelectedView = GenerationStage.Tectonics;
+        if(Grid is not null && Landmass is not null) ReadElevationPublication();
     }
 
     // Decode only a changed publication; an invalid result never becomes an available visual capability.
@@ -270,6 +273,24 @@ internal sealed class LaboratorySession
         return Landmass is not null;
     }
 
+    // Decode only a changed completed byte publication; no diagnostic value can stand in for final Elevation.
+    private bool ReadElevationPublication()
+    {
+        var published=Context!.GetLayerData(GenerationStage.Elevation);
+        if(!ReferenceEquals(elevationPublication,published))
+        {
+            Elevation=null;elevationPublication=published;describedRelief=null;
+            if(published is not null)
+            {
+                try { Elevation=ElevationData.FromLayerData(published,Context.Request,Grid!,Landmass!); }
+                catch(ArgumentException) { Notice="RESULTADO ELEVATION INVALIDO."; }
+            }
+            if(Elevation is null && ShowingRelief && ReliefView==TectonicReliefView.Elevation)
+            { ShowingRelief=false;SelectedView=GenerationStage.Landmasses; }
+        }
+        return Elevation is not null;
+    }
+
     private void EnsureContinentalBase()
     {
         if (ContinentalBase is null)
@@ -278,7 +299,7 @@ internal sealed class LaboratorySession
 
     private void ClearContinentalBase()
     {
-        Terrain=null;describedTerrain=null;
+        Terrain=null;Elevation=null;elevationPublication=null;
         Relief = null; describedRelief = null; describedReliefCell = null; reliefSelectionText = "";
         ContinentalBase = null; ShowingContinentalBase = false; ShowingRelief = false;
         describedBase = null; describedBaseCell = null; baseSelectionText = "";
@@ -292,15 +313,15 @@ internal sealed class LaboratorySession
     {
         if (ShowingRelief && Relief is not null && SelectedCell is int reliefCell)
         {
-            if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell || (TectonicReliefDisplay.UsesTerrain(ReliefView) && !ReferenceEquals(describedTerrain,Terrain)))
+            if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell)
             {
                 var sample = Relief.GetSample(reliefCell);
                 reliefSelectionText = TectonicReliefDisplay.UsesTerrain(ReliefView)
-                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell)
+                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell,Elevation?.GetElevation(reliefCell))
                     : TectonicReliefDisplay.UsesMantle(ReliefView)
                     ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell)
                     : TectonicReliefDisplay.Describe(sample);
-                describedRelief = Relief; describedReliefCell = reliefCell;describedTerrain=Terrain;
+                describedRelief = Relief; describedReliefCell = reliefCell;
             }
             return reliefSelectionText;
         }

@@ -274,7 +274,7 @@ internal static class ContinentalGeometryChecks
             var repeat = ContinentalGeometry.Calculate(grid, landmass);
             for (int cell = 0; cell < grid.CellCount; cell++) Require(geometry.GetCoastalDistance(cell) == repeat.GetCoastalDistance(cell), "Real geometry replay mismatch.");
             runner.RunNext(context);
-            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed && context.GetLayerData(GenerationStage.Elevation) is null, "B1 enabled productive Elevation.");
+            Require(context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed && context.GetLayerData(GenerationStage.Elevation) is LayerData<byte>, "Complete Elevation did not publish.");
             foreach (var (stage, data) in prior)
                 Require(ReferenceEquals(data, context.GetLayerData(stage)) && Digest(data) == digests[stage], "B1 changed an upstream publication.");
             var components = Enumerable.Range(1, geometry.ComponentCount).Select(geometry.GetComponent).ToArray();
@@ -286,7 +286,7 @@ internal static class ContinentalGeometryChecks
         }
         Require(worlds == 27, "Incomplete real matrix.");
         if (DiagnosticDirectory is not null) File.WriteAllLines(Path.Combine(DiagnosticDirectory, "worlds.csv"), rows);
-        Console.WriteLine($"B1-12/B1-13/B1-14: {worlds}/27 real worlds; all cell distances, statistics, upstream identities/hashes and unavailable Elevation PASS.");
+        Console.WriteLine($"B1-12/B1-13/B1-14: {worlds}/27 real worlds; all cell distances, statistics, upstream identities/hashes and complete Elevation integration PASS.");
     }
 
     // Diagnostics sample the actual geometry; colored cells show depth, not provisional elevations or a live Lab view.

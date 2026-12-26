@@ -130,7 +130,7 @@ internal static class TectonicCalibrationChecks
                 }
                 Require(facade.Variant == TectonicReliefVariant.Balanced && baseline.Profile.Variant == TectonicReliefVariant.Baseline, "Historical BASELINE depends on productive selection.");
                 for (int stage = 0; stage < 3; stage++) Require(ReferenceEquals(inputs[stage], context.GetLayerData((GenerationStage)stage)) && hashes[stage] == Digest(inputs[stage]), "C2 changed upstream publication.");
-                runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is null && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Failed, "C2 published partial Elevation.");
+                runner.RunNext(context); Require(context.GetLayerData(GenerationStage.Elevation) is LayerData<byte> && context.GetProgress().GetStatus(GenerationStage.Elevation) == GenerationStageStatus.Completed, "Complete Elevation did not publish.");
             }
         }
         calibration.Complete(Split);

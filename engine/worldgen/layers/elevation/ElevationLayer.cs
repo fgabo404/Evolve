@@ -1,5 +1,5 @@
 // Checks actual immutable Grid, complete frozen Tectonics and Landmass prerequisites for Elevation.
-// Keeps execution unavailable until an authorized complete generator exists; CORE alone controls lifecycle/publication.
+// Executes the accepted B/T/M/D composition atomically as one candidate; CORE alone controls lifecycle/publication.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;
@@ -15,6 +15,7 @@ public sealed class ElevationLayer : IWorldGenerationLayer
     {
         ArgumentNullException.ThrowIfNull(inputs);
         if (inputs.Stage != Stage) throw new ArgumentException("Elevation requires Elevation inputs.", nameof(inputs));
+        if (inputs.Request.Settings.WorldType == WorldType.RealEarth) return LayerExecutionResult.Failed("Elevation RealEarth is not implemented.");
         string phase = "Grid";
         try
         {
@@ -27,15 +28,13 @@ public sealed class ElevationLayer : IWorldGenerationLayer
             if (!tectonics.HasMotion || !tectonics.HasBoundaries || !tectonics.HasInfluence || !tectonics.HasMantle)
                 return LayerExecutionResult.Failed("Elevation Tectonics prerequisite requires regions, motion, boundaries, Influence and Mantle.");
             phase = "Landmass";
-            _ = LandmassData.FromLayerData(inputs.GetLayerData(GenerationStage.Landmasses), grid);
+            var landmass = LandmassData.FromLayerData(inputs.GetLayerData(GenerationStage.Landmasses), grid);
+            phase = "generation";
+            return LayerExecutionResult.Success(ElevationGenerator.Generate(inputs.Request, grid, tectonics, landmass));
         }
-        catch (Exception exception) when (exception is ArgumentException or OverflowException)
+        catch (Exception exception) when (exception is ArgumentException or OverflowException or NotSupportedException)
         {
             return LayerExecutionResult.Failed($"Elevation {phase} prerequisite failed: {exception.Message}");
         }
-        // No placeholder candidate or random draw is allowed while the four contributions remain unimplemented.
-        return LayerExecutionResult.Failed(inputs.Request.Settings.WorldType == WorldType.RealEarth
-            ? "Elevation RealEarth is not implemented."
-            : "Elevation generation is unavailable until the complete authorized algorithm is implemented.");
     }
 }

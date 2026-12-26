@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** E2, v0.0.85, implemented; review, audit, visual selection and owner acceptance pending.
-**Accepted base:** E1, v0.0.84, e94b1aacb81c24771ff01ead48725e32351d64a4.
-**Commit:** `feat(laboratory): integrate terrain detail calibration`.
+**Current delivery:** E3, v0.0.86, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** E2, v0.0.85, 80e3c85b0b4169d1e3494e3c18cb266d895d3df5.
+**Commit:** `feat(worldgen): consolidate terrain detail and integrate elevation`.
 
 ## Progress
 
@@ -23,8 +23,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | D2 | Laboratory & Calibration | Formally accepted in D3 authorization |
 | D3 | Consolidation & Validation | Formally accepted; D closed in E1 authorization |
 | E1 | Terrain Detail Generation | Formally accepted with observations in E2 authorization |
-| E2 | Laboratory & Calibration | Implemented v0.0.85; review/audit/visual selection/acceptance pending |
-| E3 | Consolidation & Integration | Pending |
+| E2 | Laboratory & Calibration | Formally owner-accepted in E3 authorization; BALANCED selected for all three types |
+| E3 | Consolidation & Integration | Implemented v0.0.86; review/audit/acceptance pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
 
@@ -37,10 +37,9 @@ C, D and E each consist of the three deliveries listed above.
 - One double-precision relief engine serves Pangea, Continents and Archipelagos;
   RealEarth remains unavailable. The selected Continental Base is unchanged BALANCED.
 - Final ocean height is 0 and land 1-99; intermediate heights remain double,
-  without final quantization, bathymetry, physical-altitude claims or world normalization.
-- Complete Elevation remains unavailable until expressly authorized integration;
-  private contributions are not CORE stages and cannot publish partial ElevationData.
-- E2 displays B + T + M + D provisionally. Tectonic Alignment keeps B + T; Mantle Alignment keeps original SignedVertical.
+  without intermediate quantization, bathymetry, physical-altitude claims or world normalization.
+- E3 publishes complete Elevation through CORE; private contributions are not CORE stages and cannot publish partial ElevationData.
+- E3 final Elevation reads the published byte data; decimal contributions remain diagnostics. Tectonic Alignment keeps B + T; Mantle Alignment keeps original SignedVertical.
 
 ## Accepted history and traceability
 
@@ -564,3 +563,68 @@ attempts and corrections are recorded in the guide and ignored local logs.
 Recommendations are Balanced per type for distinct measured tradeoffs, not formal
 selection. E2 remains pending architectural review, independent audit and owner
 visual selection/acceptance; progress remains 62.5%. No E3 authorization is inferred.
+
+
+## E3 consolidation and integration
+
+The owner accepts E2, selects exact BALANCED for Pangea/Continents/Archipelagos,
+formally closes MINOR-E1-01 and authorizes final clamp-then-round AwayFromZero.
+E3 is implemented, pending review/audit/acceptance. Main progress remains 62.5%;
+E is not formally closed and F/G are not authorized.
+
+Before engine edits, 270 exact E2 variant rows were captured from
+80e3c85b0b4169d1e3494e3c18cb266d895d3df5 in Release. The permanent
+[lock](../../../../tests/worldgen/elevation/e2-terrain-lock.csv) uses the explicit
+little-endian encoding of TerrainDetailReferences. All older locks remain intact.
+Capture metadata, UTC, SHA-256 and temporary instrumentation are local under
+output/elevation-e3; chronology is developer-recorded, not independently authenticated.
+
+ElevationGenerator streams selected B/T/M/D samples in double into the existing
+24-byte-header/one-byte-per-cell candidate, with one final finite-check/clamp/round.
+ElevationLayer validates real prerequisites and returns one complete candidate.
+CORE alone controls atomic publication, progress, failure, retry and reconstruction.
+RealEarth stays unavailable. No new persistent double world buffer is introduced.
+Laboratory manually executes the real fourth stage. Final Elevation uses published
+bytes; ten contribution/guide views remain, with no detail selector or Difference.
+
+| Observation | Owner-authorized E3 disposition |
+| --- | --- |
+| MINOR-E1-01 | Formally closed by owner in E3 authorization. |
+| ARCH-E1-01/02/04 | E2 spectral/overlap, orientation and equivalent-resolution evidence retained; exact selected algorithm unchanged. |
+| ARCH-E1-03 | Residual limitation: only 23 real high-smooth cells; analytic controls do not establish general plateau behavior. |
+| INFO-E1-01 | Addressed: distinguish nominal lattice separation from spectral absence of aliasing. |
+| INFO-E1-02 | Coastal moderation evidence retained; owner selects BALANCED without recalibration. |
+| INFO-E1-03 | Addressed: exact E1 IEEE754 little-endian references captured before E2; temporal traceability limitation retained. |
+| INFO-E1-04 | Audit limitation retained: maps, CSV, raw logs and local performance were not personally inspected/reproduced by the Auditor. Developer execution is distinct. |
+| INFO-E1-05 | Current general-roadmap D3 paragraph corrected in E2; historical status retained. |
+| INFO-E2-01 | For F: orientation excludes exactly null gradients, but establishes no near-zero-gradient threshold. |
+| INFO-E2-02 | For F: region counts/sizes do not exhaustively reconstruct individual matches/splits/merges. |
+| INFO-E2-03 | Requires explicit complete historical calibration and lock execution in E3; general executable group count is insufficient. |
+| INFO-E2-04 | Full recolor cost and final graphics budgets remain for F. |
+| MINOR-B3-01 | Accepted residual, strict assertions intact; reopen on recurrence, retaining bytes/origin diagnostics. |
+
+The [module guide](readme.md) records final contracts, replay commands and measured
+developer verification. These are not an independent audit or formal E3 acceptance.
+
+
+### E3 final developer verification
+
+The explicit production matrix passed 90/90 selected E2 equivalences and byte
+publications/rebuilds. Historical commands passed 81 training + 189 reserved
+principal evaluations and 108 additional factorials with every E2/E1 lock intact.
+The general suite passed 67/67, Laboratory 41/41, Tectonics 38/38, Menu 16/16,
+Grid V01-V06 (1,160,000 geometry + 1,160,000 API BFS comparisons), and a fresh
+Mantle audit passed 15 buffers / 60 bindings / 2,900,000 words / 29 fingerprints.
+Debug/Release solution builds passed with zero warnings/errors. Camera diagnostics
+passed 216 sections per configuration and original strict assertions; no recurrence.
+Native OpenGL passed 99 retained-view routes in nine real worlds and 57 captures,
+including every final uploaded color, stage-button rebuild, invalidated-cache
+release and stable shared buffer. This is not physical input/DPI or driver-memory
+approval. INFO-E2-03 is technically addressed by those specific historical runs.
+
+All 90 original retained E2 bounded-nearest-away hypothetical changed/lost counts
+match. There are 179 accepted D-floor activations, zero final land clamps and no
+recalibration. Detail remains individually invisible after quantization in many
+cells; the guide and local report retain counts/retention and final histograms.
+Initial failures and corrections remain in local logs. These developer results
+are not an independent audit or formal E/E3 closure; progress remains 62.5%.

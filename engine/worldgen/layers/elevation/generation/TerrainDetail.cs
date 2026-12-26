@@ -30,7 +30,7 @@ internal sealed class TerrainDetail
     internal const int SeedWordCount = 3;
 
     internal TerrainDetail(GenerationRequest request, HexGridData grid, TectonicData tectonics,
-        LandmassData landmass, ContinentalBase continentalBase, TectonicRelief relief, MantleAdjustment mantle, TerrainDetailVariant variant = TerrainDetailVariant.Baseline)
+        LandmassData landmass, ContinentalBase continentalBase, TectonicRelief relief, MantleAdjustment mantle, TerrainDetailVariant variant = TerrainDetailVariant.Balanced)
     {
         ArgumentNullException.ThrowIfNull(request); ArgumentNullException.ThrowIfNull(grid);
         ArgumentNullException.ThrowIfNull(tectonics); ArgumentNullException.ThrowIfNull(landmass);

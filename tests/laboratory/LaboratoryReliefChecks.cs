@@ -29,7 +29,7 @@ internal static class LaboratoryReliefChecks
                 var position = (viewport.Camera.CenterX, viewport.Camera.CenterY, viewport.Camera.Scale);
                 foreach (int repeat in new[] { 0, 1 })
                 {
-                    foreach (int view in new[] { 13, 14, 15, 16, 17, 12, 0, 1, 9, 13 })
+                    foreach (int view in new[] { 13, 15, 16, 17, 12, 0, 1, 9, 13 })
                     {
                         Require(session.SelectViewOption(view), "Retained/calibration view unavailable.");
                         viewport.Synchronize(session, 1280, 720, 0, 1);
@@ -64,7 +64,7 @@ internal static class LaboratoryReliefChecks
     }
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount == 24 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
+        Require(LaboratorySession.ViewOptionCount == 23 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
         Require(TectonicReliefDisplay.HeightColor(99) == TectonicReliefDisplay.HeightColor(120), "Display saturation changed numeric scale.");
         foreach (var view in Enum.GetValues<TectonicReliefView>()) Require(TectonicReliefDisplay.Color(view, 0, 0) == ElevationVisualGeometry.Ocean, "Ocean identity changed.");
         Require(TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Convergent) != TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Divergent), "Alignment types indistinguishable.");

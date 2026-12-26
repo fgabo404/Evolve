@@ -15,8 +15,8 @@ if (args.Length == 1 && args[0] == "--camera-diagnostics")
 
 (string Name, Action Check)[] checks =
 [
-    ("E2 real terrain variants, twelve views and selective invalidation", LaboratoryTerrainChecks.Lifecycle),
-    ("E2 fixed terrain scales, ocean identity and experimental selector", LaboratoryTerrainChecks.Scales),
+    ("E3 real final Elevation, retained diagnostics and invalidation", LaboratoryTerrainChecks.Lifecycle),
+    ("E3 fixed scales, ocean identity and retired selector", LaboratoryTerrainChecks.Scales),
     ("C3 selected BALANCED and actual viewport lifecycle", LaboratoryReliefChecks.Lifecycle),
     ("C3 fixed scales, alignment types and retired experimental controls", LaboratoryReliefChecks.Scales),
     ("B5 automatic profile and actual viewport lifecycle", LaboratoryContinentalBaseChecks.ProfilesAndLifecycle),
@@ -330,7 +330,7 @@ static void ManualStages()
         Require(session.StageStatus(GenerationStage.Grid) == "COMPLETADA", "Completed projection");
         foreach (var stage in Enum.GetValues<GenerationStage>().Skip(2))
         {
-            if (stage == GenerationStage.Landmasses && type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
+            if (stage is GenerationStage.Landmasses or GenerationStage.Elevation && type is WorldType.Pangea or WorldType.Continents or WorldType.Archipelagos)
             {
                 Require(session.IsImplemented(stage) && session.Context.GetLayerData(stage) is null &&
                     session.Context.GetProgress().GetStatus(stage) == GenerationStageStatus.Pending,
