@@ -1,13 +1,13 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** D3, v0.0.83, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** D2, v0.0.82, 175ac883e5efb8cb86c145d0fd8d2d0b1c0d943a.
-**Commit:** `feat(worldgen): consolidate balanced mantle adjustment`.
+**Current delivery:** E1, v0.0.84, implemented; review, independent audit and owner acceptance pending.
+**Accepted base:** D3, v0.0.83, 657acefcfb519b0a326c00b5463b82eb1ba27d7e.
+**Commit:** `feat(worldgen): implement adaptive multiscale terrain detail`.
 
 ## Progress
 
-Accepted main increments: **4/8 (50%)**. C is formally closed by the owner.
+Accepted main increments: **5/8 (62.5%)**. C and D are formally closed by the owner.
 The owner accepts C2 and definitively selects BALANCED for all three implemented
 WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, closes C and accepts MINOR-C1-01 as a residual limitation.
 
@@ -21,12 +21,14 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | C3 | Consolidation & Validation | Formally accepted in D1 authorization |
 | D1 | Mantle Adjustment Generation | Formally accepted with observations in D2 authorization |
 | D2 | Laboratory & Calibration | Formally accepted in D3 authorization |
-| D3 | Consolidation & Validation | Implemented; review/audit/acceptance pending |
-| E | Terrain Detail & Integration | Pending |
+| D3 | Consolidation & Validation | Formally accepted; D closed in E1 authorization |
+| E1 | Terrain Detail Generation | Implemented; review/audit/acceptance pending |
+| E2 | Laboratory & Calibration | Pending |
+| E3 | Consolidation & Integration | Pending |
 | F | Calibration & Final Validation | Pending |
 | G | Cleanup & Consolidation | Pending |
 
-C and D each consist of the three deliveries listed above.
+C, D and E each consist of the three deliveries listed above.
 
 ## Permanent boundaries
 
@@ -36,7 +38,7 @@ C and D each consist of the three deliveries listed above.
   RealEarth remains unavailable. The selected Continental Base is unchanged BALANCED.
 - Final ocean height is 0 and land 1-99; intermediate heights remain double,
   without final quantization, bathymetry, physical-altitude claims or world normalization.
-- Complete Elevation remains unavailable until authorized integration in E;
+- Complete Elevation remains unavailable until expressly authorized integration;
   private contributions are not CORE stages and cannot publish partial ElevationData.
 - D2 displays B + T + M provisionally. Tectonic Alignment keeps B + T for comparison.
 
@@ -54,6 +56,7 @@ C and D each consist of the three deliveries listed above.
 | C1 | v0.0.78 / 0db8a9bd6d6daf7c16322063bf3d8a74e4daab6e | Accepted in C2 authorization |
 | C2 | v0.0.79 / 6aa1616b4b470728e7386464f25ffac2e5eaa5fe | Accepted in C3 authorization |
 | C3 / C | v0.0.80 / 1e6b5418e5468061ff1cb727b46379a5cc76a409 | Formally closed in D1 authorization |
+| D3 / D | v0.0.83 / 657acefcfb519b0a326c00b5463b82eb1ba27d7e | Formally accepted and closed in E1 authorization |
 
 Detailed delivery-time results, coefficients, timings, limitations and original
 statuses remain in the [accepted C2 roadmap snapshot](https://github.com/fgabo404/Evolve/blob/6aa1616b4b470728e7386464f25ffac2e5eaa5fe/engine/worldgen/layers/elevation/roadmap.md)
@@ -78,7 +81,7 @@ that report is not a new independent execution or an explanation of old HTTP 404
 | B2 MINOR-02 | B3 independent full-composition oracle added; accepted B3/B is closed. |
 | B2 INFO-02 | Original 1,464 lower-clipped Archipelagos cells investigated in B3; original evidence retained. |
 | B2 INFO-03/04/06 | B3/B4 evaluation and owner-selected BALANCED resolve the selection gate; no claim of complete future topographic realism or independent physical validation. |
-| MINOR-B3-01 | **Reopened in D2 audit, remains open.**  Previously accepted residual limitation, per C1 authorization. Original combined zero-allocation/bounded-origin assertion in LaboratoryWrappingChecks.Allocations failed once (34/35), then passed isolated (35/35), B4/B5 (37/37). Cause undetermined; original raw failing stdout unavailable among retained local files. Preserve records and the unmodified assertion. D2 reproduced the original combined assertion. D3 records separate bytes and bounded-origin diagnostics. |
+| MINOR-B3-01 | **Residual limitation expressly accepted again in E1 authorization; reopen on recurrence.**  Previously accepted residual limitation, per C1 authorization. Original combined zero-allocation/bounded-origin assertion in LaboratoryWrappingChecks.Allocations failed once (34/35), then passed isolated (35/35), B4/B5 (37/37). Cause undetermined; original raw failing stdout unavailable among retained local files. Preserve records and the unmodified assertion. D2 reproduced the original combined assertion. D3 records separate bytes and bounded-origin diagnostics. |
 | MINOR-B4-01 | **Formally closed by owner**, per C1 authorization, after shared real viewport/controller checks and native window-route evidence in B5. |
 | Accepted residual saturation | BALANCED Archipelagos: 9 training and 230 reserved lower-clipped cell occurrences in B3. Accepted; no Base recalibration authorized. |
 | Reserved-set chronology | Limited independent temporal traceability of first reserved-data inspection; do not claim independently proven blind evaluation. |
@@ -287,6 +290,10 @@ an RTX 3050 Laptop GPU and OpenGL 3.3, producing 91 captures. Local documentatio
 
 ## D3 consolidation and observations
 
+Historical delivery-time status below is superseded by owner acceptance in E1:
+D3 and D are formally closed; MINOR-B3-01 has a new accepted residual disposition
+with unknown cause, strict checks retained and mandatory reopening on recurrence.
+
 The owner accepts D2 and selects gain 8 with down/up amplitudes 8/12, 7/10 and
 5/8 for Pangea, Continents and Archipelagos. All mathematical operations are
 the accepted D2 operations. D1 BASELINE and D2 DYNAMIC remain explicit historical
@@ -448,3 +455,74 @@ warnings/errors. All 125 active relative documentation links/anchors passed,
 and git diff --check passed. Version metadata is exactly v0.0.83. The local
 summary, gallery, commands and raw logs reside in ignored output/elevation-d3/.
 D3 remains pending review/audit/acceptance; accepted progress stays 50%.
+
+## E1 Adaptive Multiscale Terrain
+
+The owner accepts D3, formally closes D, selects Adaptive Multiscale Terrain
+and authorizes the E1/E2/E3 roadmap. Accepted progress is 62.5%, not 75%.
+E1 introduces a private immutable TerrainDetail reader and provisional profiles;
+no ElevationData is published and normal Laboratory still shows B+T+M.
+
+E1 validation, provisional frequencies, formulas and storage/performance scopes
+are maintained in the [module guide](readme.md#e1-adaptive-multiscale-terrain-detail).
+MINOR-B3-01 remains an accepted residual limitation with indeterminate cause;
+any recurrence reopens it and must retain original bytes/origin diagnostics.
+GridCamera changes still require separate authorization. All earlier ARCH/INFO
+observations and historical fixtures remain intact. No E2/E3 implementation,
+new Laboratory view, productive quantization or general G cleanup is included.
+
+### E1 developer verification
+
+The full Release suite passed 63/63 groups with the historical B/C/D1/D2 locks
+and all 90 D3 automatic BALANCED references intact. Final focused E1 checks
+passed 4/4 over 27 worlds / 1,305,000 cells; controlled Debug checks passed
+3/3. After extending diagnostic metrics and benchmark checksums, repeating E1
+produced identical SHA-256 values for all 243 maps and worlds.csv (244 files).
+No algorithm, profile or frozen reference changed between runs.
+
+Laboratory 39/39, Tectonics 38/38, Menu 16/16 and Grid V01-V06 passed, including
+1,160,000 geometry and 1,160,000 Grid API BFS comparisons. A new empty Mantle
+audit directory passed 15 buffers, 60 bindings, 2,900,000 words and 29 source
+fingerprints. Debug/Release solution builds with restore passed without
+warnings/errors. Both camera diagnostic configurations passed 216 sections
+each with zero bytes and bounded origin; original combined assertions passed.
+MINOR-B3-01 did not recur. The strict checks and accepted residual condition
+remain; no GridCamera modification is included.
+
+Required functional checks had no failures. One additional invocation targeted
+the retired tests/worldgen/Evolve.WorldGeneration.Checks.csproj and exited 1
+because it does not exist. Its core.log is retained; no standalone CORE pass
+is claimed and no retired project was recreated. Existing Elevation CORE
+lifecycle/prerequisite/publication/rebuild checks passed instead.
+
+The cohort has 518,315 land cells, applied detail -4.558999 to +4.750521, mean
+per-world absolute detail .504592, 14 floor activations and zero heights above
+99. Previous/new maxima are 63.669600/66.463070. Absolute changes >=1/2/5
+affect 67,421/12,447/0 cells. Mean world neighbor contrast is 1.673126 before
+and 1.677711 after. High cells (diagnostic >=40) change 27,013 to 27,599, with
+25,541 previous high cells retained; region counts change 563 to 553 and the
+largest 2,442 to 2,410. Smooth cells (diagnostic RMS<=.25) change 131,717 to
+130,147. These are evidence, not terrain classes or acceptance thresholds.
+
+Low-smooth and rough-tectonic contexts have mean absolute detail .251920 and
+.957146. Only eight real high-smooth cells are present, insufficient for broad
+plateau conclusions; controlled plateau/mountain tests establish the response
+distinction. Mean field-neighbor contrast increases across the three scales:
+.0059695 / .0125337 / .0223907. Cross-field correlations are retained in the
+local scales.csv rather than claiming orthogonality. Explicit orientation is
+deferred as documented; coefficients and aesthetic selection remain in E2.
+
+Final warm full-grid sampling means are 7.4260 / 14.2566 / 23.7973 ms for
+Small/Medium/Large, with batch ranges 5.1910-15.0868 / 11.9783-20.7023 /
+20.2515-30.5797 ms. Sampling reports zero managed bytes; construction observed
+88/112 bytes per call across batches. This is .NET 10.0.13 / SDK 10.0.402,
+Windows 10.0.26300 x64, i7-12650H / 16 logical CPUs. Initial measurements
+overlapped validation; final focused measurements followed other suites,
+without OS-load, affinity or JIT-tier isolation. Separate scale, adaptation,
+BTM, RMS and diagnostic preparation costs are retained; final budgets await F.
+
+Local output/elevation-e1 contains the CPU gallery, CSVs, aggregate, environment,
+raw logs, commands and inventory. Images/results remain ignored. No new native
+Laboratory screenshot, physical-DPI or GPU-memory validation is claimed.
+Protected layers, source fixtures and Game are unchanged. Accepted progress
+remains 62.5%; E1 awaits review, independent audit and explicit acceptance.

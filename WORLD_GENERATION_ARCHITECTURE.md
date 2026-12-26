@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C formally closed. D1/D2 are accepted. D3 consolidates selected BALANCED Mantle pending review/audit/acceptance. Complete Elevation remains unavailable.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D formally closed (62.5%). E1 private Terrain Detail pending review/audit/acceptance. Complete Elevation remains unavailable.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 

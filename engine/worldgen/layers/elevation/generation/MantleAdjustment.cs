@@ -54,6 +54,9 @@ public sealed class MantleAdjustment
     public double SubsidenceAmplitude => Profile.SubsidenceAmplitude;
     public double UpliftAmplitude => Profile.UpliftAmplitude;
 
+    // Bind Terrain Detail to the selected Mantle instance's exact relief without exposing mutable input references.
+    internal bool UsesSelectedRelief(TectonicRelief candidate) => ReferenceEquals(relief, candidate) && Profile.Gain == 8;
+
     internal MantleAdjustment(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, TectonicRelief relief, MantleAdjustmentVariant variant = MantleAdjustmentVariant.Balanced)
     {

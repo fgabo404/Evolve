@@ -1099,3 +1099,151 @@ B+T, base/scaled/raw/applied contributions and final provisional heights for
 all 90 worlds and all three historical variants. Earlier native-byte locks
 are preserved. The [roadmap](roadmap.md#d3-consolidation-and-observations)
 records capture provenance, validation and the open camera observation.
+
+## E1 Adaptive Multiscale Terrain Detail
+
+E1 adds internal TerrainDetail and TerrainDetailProfile under generation/.
+The owner accepts D3, closes D and accepts MINOR-B3-01 again as a residual
+limitation with unknown cause and mandatory reopening on recurrence. Accepted
+progress is 5/8 (62.5%). E1 coefficients remain provisional until E2 selection.
+No public Terrain Detail factory, Laboratory view, selector or ElevationData
+publication is introduced; Provisional Elevation still displays B+T+M.
+
+### Provisional profiles and spatial units
+
+| Type | Regional / intermediate / local amplitudes | Fundamental frequencies | Fundamental wavelengths, Small (Grid radius units) |
+| --- | --- | --- | --- |
+| Pangea | 5 / 3 / 1 | 2 / 4 / 8 | 150 / 75 / 37.5 |
+| Continents | 4.5 / 3.5 / 1.5 | 2 / 5 / 9 | 150 / 60 / 33.333333 |
+| Archipelagos | 3.5 / 4 / 1.5 | 3 / 6 / 10 | 100 / 50 / 30 |
+
+Let W=FlatHexGeometry.PeriodWidth(Columns)=1.5*Columns. Approved Grid centers
+are the existing float Vector2 values, widened to double; all subsequent
+coordinates, noise, responses and composition use double. Normalize both axes
+by W: u=X/W, v=Y/W. This preserves isotropic wavelengths rather than stretching
+noise to a normalized rectangular aspect. X is reduced modulo one; Y stays open.
+Frequency f means f fundamental cycles per horizontal period; wavelength is
+W/f radius units. Medium wavelengths are Small times 1.5, Large times 2.
+These are geometric units, not physical kilometers. Frequencies do not depend
+on observed world distributions, component areas or height statistics.
+
+Reuse PeriodicTectonicNoise.Sample unchanged. Each scale has three cubic
+interpolated lattice octaves f/2f/4f with weights 1, 1/2, 1/4 divided by 1.75.
+Each field lies in [-1,1]. Independent seeds and distinct fundamentals provide
+three scales; their octave bands overlap rather than forming an orthogonal
+spectral decomposition. The shortest supported wavelength is 7.5 radius units
+(Archipelagos Small), more than four nearest-center spacings of sqrt(3). Thus
+no octave is single-cell white noise or above the sampling Nyquist limit.
+Regional structure is widest in Pangea; Archipelagos uses shorter wavelengths
+and a larger relative intermediate amplitude. No per-resolution compensation
+is inferred from the prior observed resolution sensitivity.
+
+### Domains, cohort and storage
+
+TerrainDetail obtains the existing ELVDETL1 stream and consumes exactly three
+NextUInt64 words in Regional, Intermediate, Local order. Only those three seeds
+are retained. No random stream survives construction or is used when sampling.
+Earlier domains and original publications are never advanced or mutated.
+Construction checks exact request/Grid/Tectonics/Landmass identity through the
+existing selected Relief check, exact Base instance and exact selected Mantle
+Relief reference (gain 8). Two internal identity predicates expose no mutators
+and change no previous contribution values. RealEarth is unavailable.
+
+There are no new production world-sized arrays or preparation buffers. The
+reader retains immutable prior readers, ContinentalGeometry and its small
+profile/seed tuple. Each sample reads Hprev=B+T+M on demand. Land roughness
+uses up to six valid terrestrial neighbors, ignores ocean height zero and
+missing polar neighbors, and samples no Terrain Detail output. Scaled RMS of
+neighbor-minus-center differences avoids intermediate square overflow. Isolated
+land cells have roughness zero. Full sampling may reevaluate prior heights up
+to eight times (center composition plus center/neighbors for RMS). Performance
+reports distinguish this from exclusive noise/adaptation cost. Nothing changes
+CORE execution, ownership, progress, invalidation or atomic publication.
+
+### Continuous response and composition
+
+S(x,a,b)=t*t*(3-2*t), t=clamp((x-a)/(b-a),0,1). Define
+h=S(Hprev,8,40), r=S(RMS,.25,4), t=1-12/(12+abs(T_applied)),
+c=.35+.65*S(coastalDistance,0,.025*Rows). Coastal distance is the existing
+ContinentalGeometry terrestrial graph distance, with coastal land at zero.
+The 8/40, .25/4, 12 and 2.5%-Rows widths are provisional continuous response
+scales, not Landforms categories or physical slope/elevation thresholds.
+
+Regional factor=.20+.35*h+.25*r+.20*t.
+Intermediate factor=.10+.15*h+.50*r+.25*t.
+Local factor=.05+.05*h+.65*r+.25*t.
+
+Effective amplitude per scale = nominal amplitude * that factor * c. All
+factors are continuous and bounded by one. A smooth high plateau has regional
+factor .55 and local factor .10 without tectonic forcing, whereas a rough
+mountain approaches one for each. Height alone therefore cannot force maximum
+local irregularity. Coastal moderation has a nonzero .35 floor and applies
+only to the new contribution: it cannot remove B/T/M mountains on coasts or
+small islands and imposes no mountain-height cap based on component area.
+
+Dregional=Nregional*AregionalEffective; likewise intermediate and local.
+Draw=Dregional+Dintermediate+Dlocal. Dapplied=max(Draw,1-Hprev).
+Hprovisional=Hprev+Dapplied. Ocean contributions and height are exactly zero;
+ocean field diagnostics are skipped (zero, with coast sentinel -1). The sum
+of nominal amplitudes bounds both absolute raw and applied detail: 9, 9.5, 9
+for Pangea/Continents/Archipelagos respectively. Each individual contribution
+is bounded by its effective amplitude. There is no world normalization, extra
+noise, smoothing, erosion, productive rounding or final upper height clamp.
+Heights above 99 are counted; only diagnostic display palettes saturate.
+
+Nearest-boundary guide normals were evaluated as an orientation source. They
+have discrete ownership changes, not a continuous orientation field. E1 uses
+coherent isotropic fields and tectonic amplitude adaptation; smooth oriented
+secondary ridges would require a separately validated interpolation policy.
+No new orientation infrastructure, boundary calculation or frozen geometry
+change is introduced. Explicit ridge-direction refinement is an E2 limitation.
+
+### Verification and reproduction
+
+TerrainDetailOracle independently selects coefficients/frequencies, derives
+three SplitMix words, reuses the preexisting test-only bilinear lattice oracle,
+computes land-only neighbor RMS and reconstructs every response/composition
+term. It never calls the productive adaptation or noise method. Scalar
+comparisons use a 3e-11 tolerance for differently factored floating expressions;
+same-code replay and reverse-order sampling require exact record equality.
+Checks cover synthetic plains, plateaus, mountains, slopes, depressions,
+coasts, singletons, narrow strips, seam-connected components and polar caps.
+Deliberate scale/frequency/amplitude/omission/sign/adaptation/roughness/period
+and floor faults must be exposed; incompatible input references are rejected.
+
+The real cohort is 27 worlds: three types, all three sizes and seeds 0/1/-1,
+1,305,000 cells. Each world uses the same three immutable prior publications
+for all comparisons and verifies their identity and content afterwards. B/T/M
+values, context progress and absence of any Elevation publication are checked.
+
+```powershell
+dotnet build .\Evolve.sln -c Release
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-detail .\output\elevation-e1-replay
+# E1-only iteration; this excludes historical regression suites:
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-detail-only .\output\elevation-e1-focused
+```
+
+Output contains nine fixed-scale CPU maps per world (243 total), one HTML
+gallery, per-world/distribution/context/performance CSVs and local aggregate,
+inventory and reproduction evidence. scales.csv records cross-field correlation
+and neighbor contrast; contexts.csv records before/after mean and maximum
+contrast as well as RMS by diagnostic context. These are CPU diagnostics, not native
+Laboratory captures. Blue ocean differs from neutral land. Scales are fixed
+across types/sizes/seeds: heights 0-99, regional +/-5, intermediate +/-4, local
++/-1.5, roughness 0-10, morphology/coast 0-1, applied detail +/-9.5. Raw CSVs
+retain unsaturated doubles. Context and region thresholds are descriptive
+only: they introduce no production terrain classification.
+
+Benchmarks prepare delegates, coordinates and checksums outside measured loops.
+They warm up to 4,096 calls then record three complete batches for creation,
+three noise primitives, previous BTM, roughness including previous-height
+reevaluation, pure adaptation with prepared land inputs and full sampling.
+Per-thread allocation counters exclude logging and harness delegate creation.
+Diagnostic coordinate/post-roughness preparation is separately timed; no
+production preparation array exists. Samples, reference arrays, maps and
+component traversals are disposable test-only scratch, excluded from normal
+reader memory. Calls include delegate overhead; they are warm measurements
+in an initially concurrent run and a final focused run after the other suites
+finished. Neither run isolates OS activity, CPU affinity or JIT tier evolution;
+these are not cold-start timings or final budgets.
+Final performance and classification policies remain in F.

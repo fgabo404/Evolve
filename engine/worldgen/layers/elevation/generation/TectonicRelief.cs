@@ -64,6 +64,9 @@ internal sealed class TectonicRelief
     public TectonicReliefProfile Profile { get; }
     public int CellCount => contributions.Length;
 
+    // Later private contributions must share this exact Base instance, not an equivalent rebuilt view.
+    internal bool UsesBase(ContinentalBase candidate) => ReferenceEquals(continentalBase, candidate);
+
     internal MantleAdjustment CreateMantle(GenerationRequest request, MantleAdjustmentVariant variant) =>
         new(request, grid, tectonics, landmass, this, variant);
 
