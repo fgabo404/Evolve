@@ -13,8 +13,15 @@ if (args.Length == 1 && args[0] == "--camera-diagnostics")
     return 0;
 }
 
+if(args.Length==1 && args[0]=="--elevation-ocean")
+{
+    try { LaboratoryTerrainChecks.OceanColors();Console.WriteLine("PASS ARCH-E3-01 independent ocean/land RGB and unchanged payload");return 0; }
+    catch(Exception error) {Console.Error.WriteLine("FAIL ARCH-E3-01: "+error);return 1;}
+}
+
 (string Name, Action Check)[] checks =
 [
+    ("ARCH-E3-01 independent ocean and full land palette with unchanged data", LaboratoryTerrainChecks.OceanColors),
     ("E3 real final Elevation, retained diagnostics and invalidation", LaboratoryTerrainChecks.Lifecycle),
     ("E3 fixed scales, ocean identity and retired selector", LaboratoryTerrainChecks.Scales),
     ("C3 selected BALANCED and actual viewport lifecycle", LaboratoryReliefChecks.Lifecycle),

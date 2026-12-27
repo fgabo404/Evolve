@@ -80,7 +80,8 @@ internal static class TectonicReliefDisplay
             if (view == TectonicReliefView.Elevation)
             {
                 if(elevation is null)throw new ArgumentException("Elevation view requires a completed published result.");
-                color=HeightColor(elevation.GetElevation(cell));
+                byte height = elevation.GetElevation(cell);
+                color = height == 0 ? ElevationVisualGeometry.Ocean : HeightColor(height);
             }
             else if (UsesTerrain(view))
             {

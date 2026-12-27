@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** E3, v0.0.86, implemented; review, independent audit and owner acceptance pending.
-**Accepted base:** E2, v0.0.85, 80e3c85b0b4169d1e3494e3c18cb266d895d3df5.
-**Commit:** `feat(worldgen): consolidate terrain detail and integrate elevation`.
+**Current delivery:** E3-FIX01, v0.0.87, implemented; independent verification and owner visual acceptance pending.
+**Implementation base:** E3, v0.0.86, 79c5aa6eac09fdf55711341fcd3bb258b4fbf714; E3 acceptance remains pending.
+**Commit:** `fix(laboratory): restore ocean color in elevation view`.
 
 ## Progress
 
@@ -628,3 +628,23 @@ recalibration. Detail remains individually invisible after quantization in many
 cells; the guide and local report retain counts/retention and final histograms.
 Initial failures and corrections remain in local logs. These developer results
 are not an independent audit or formal E/E3 closure; progress remains 62.5%.
+
+
+## E3-FIX01: ARCH-E3-01 ocean color
+
+The final Elevation branch now renders published height 0 with the explicit
+Ocean color; positive heights retain the unchanged HeightColor palette. The
+previous E3 color checks reused HeightColor for zero and therefore did not
+independently establish ocean semantics. A new independent fixed RGB regression
+fails against the original branch and checks blue oceans plus all 99 land heights
+against the corrected branch. It also protects the accepted E3 Small/Pangea/0
+complete payload SHA-256 and confirms that rendering never replaces/mutates it.
+Synthetic full-range heights exist only in tests and never enter the real context.
+
+No engine, BALANCED profile, quantization, topology, binary contract or other view
+is changed. ARCH-E3-01 is technically addressed, pending independent confirmation
+and owner visual review; no formal E/E3 closure is inferred. Version is v0.0.87.
+Formal progress remains 62.5%; F/G are not started. Developer validation and the
+native capture are recorded in the module guide and ignored local evidence.
+
+FIX01 developer verification: Elevation 67/67 and Laboratory 42/42 PASS; the independent ocean regression fails on the original code and passes after correction. Debug and Release solution builds pass with zero warnings/errors. Native OpenGL verifies 11,754 ocean cells, 8,246 land cells and 201,773 visible blue pixels, with the original E3 payload SHA-256 unchanged. All 131 relative documentation references and git diff --check pass. ARCH-E3-01 is technically addressed pending review; formal progress remains 62.5%.

@@ -610,3 +610,16 @@ contains exact contracts, results and replay commands. E3 awaits review/audit/
 acceptance; accepted roadmap progress remains 62.5% and F/G are not started.
 
 E3 developer verification: Laboratory 41/41; native OpenGL 99 view routes over nine real worlds, 57 captures, every final uploaded color checked against its published byte. Existing strict camera assertions and 216 diagnostic sections per Debug/Release configuration pass. No physical-DPI/input or driver memory approval is inferred.
+
+
+## E3-FIX01 ocean color
+
+ARCH-E3-01 corrects only the final published Elevation color branch: height 0 is
+Ocean blue, while heights 1-99 keep the existing land transfer function. The new
+independent RGB regression reproduces the original error, covers every land
+height and preserves the accepted real E3 payload digest. Other views, geometry,
+profiles and quantization are unchanged. E3-FIX01 v0.0.87 awaits independent/visual
+review; formal progress remains 62.5%. Native evidence is local under
+output/elevation-e3-fix01; synthetic palette fixtures remain test-only.
+
+FIX01 developer verification: Elevation 67/67 and Laboratory 42/42 PASS; the independent ocean regression fails on the original code and passes after correction. Debug and Release solution builds pass with zero warnings/errors. Native OpenGL verifies 11,754 ocean cells, 8,246 land cells and 201,773 visible blue pixels, with the original E3 payload SHA-256 unchanged. All 131 relative documentation references and git diff --check pass. ARCH-E3-01 is technically addressed pending review; formal progress remains 62.5%.

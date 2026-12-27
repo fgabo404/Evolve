@@ -1,8 +1,8 @@
 # Layer 03: Elevation
 
-**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 formally accepted; E3 complete Elevation
+**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 formally accepted; E3 complete Elevation and ocean-color FIX01
 implemented, pending architectural review, independent audit and owner acceptance.
-**Branch:** world-elevation. **Delivery:** v0.0.86. Accepted progress: 62.5%.
+**Branch:** world-elevation. **Delivery:** v0.0.87 (E3-FIX01). Accepted progress: 62.5%.
 **Accepted base:** v0.0.85 / 80e3c85b0b4169d1e3494e3c18cb266d895d3df5.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
@@ -1624,3 +1624,24 @@ exhaustive individual region correspondence). INFO-E2-03 requires the separate
 historical executions above. MINOR-B3-01 stays residual accepted, strict assertions
 unchanged and reopened on recurrence. No developer execution substitutes for
 independent audit or owner acceptance.
+
+
+## E3-FIX01: final ocean color
+
+ARCH-E3-01 corrects only the final Laboratory Elevation color mapping: published
+byte 0 uses explicit Ocean blue, while positive bytes keep the unchanged land
+HeightColor transfer function. The original E3 expectation reused HeightColor
+for zero and therefore mirrored the rendering defect. An independent RGB oracle
+now reproduces that failure on the old branch and checks oceans plus all 99 land
+heights after correction. Its synthetic palette fixture stays test-only.
+
+The accepted real Small/Pangea/seed-0 payload retains SHA-256
+8529F244EB853925D3016082D2A755849E31FB4992DD5A77E8B8A71D589B5572 before/after
+rendering. Native OpenGL checks all 11,754 ocean and 8,246 land cell colors and
+records 201,773 visible ocean-blue pixels in a real framebuffer capture. Engine,
+profiles, quantization, binary data contracts, geometry and all other views have
+no changes. Debug/Release builds and complete Elevation/Laboratory checks are
+recorded under ignored output/elevation-e3-fix01, including the expected failing
+regression before correction. ARCH-E3-01 is technically addressed pending
+independent confirmation/visual review. No E3 acceptance or F/G authorization is
+inferred; formal accepted progress remains 62.5%.
