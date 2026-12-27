@@ -1,0 +1,103 @@
+﻿// Measures actual Laboratory CPU recoloring, OpenGL uploads, frame queries and programmatic interaction through EvolveWindow.
+// This diagnostic executable uses reflection instead of changing production visibility; it claims no physical-input or driver-memory proof.
+using System.Reflection;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Runtime.CompilerServices;
+using System.Security.Cryptography;
+using System.Buffers.Binary;
+using System.IO.Compression;
+using Evolve.Definitions.WorldGeneration;
+using Evolve.Engine.WorldGeneration;
+using Evolve.Engine.WorldGeneration.Layers.Grid;
+using Evolve.Engine.WorldGeneration.Layers.Elevation;
+using Evolve.Engine.WorldGeneration.Layers.Tectonics;
+using OpenTK.Graphics.OpenGL4;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+var target=args.Length==1?args[0]:"output/elevation-f2/native-results";
+Directory.CreateDirectory(target);if(File.Exists(Path.Combine(target,"native.csv")))throw new IOException("Use a fresh native destination.");
+var assembly=Assembly.Load("Evolve.Game");const BindingFlags flags=BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic;
+object? Call(object o,string method,params object?[] values)=>o.GetType().GetMethod(method,flags)!.Invoke(o,values);
+object Get(object o,string property)=>o.GetType().GetProperty(property,flags)!.GetValue(o)!;
+object Field(object o,string field)=>o.GetType().GetField(field,flags)!.GetValue(o)!;
+var type=assembly.GetType("Evolve.Game.EvolveWindow")!;using var window=(GameWindow)Activator.CreateInstance(type)!;
+window.IsVisible=false;window.Context.MakeCurrent();Call(window,"OnLoad");window.VSync=VSyncMode.Off;
+var session=Field(window,"laboratory");var ui=Field(window,"laboratoryUi");var camera=Get(window,"MapCamera");var renderer=Field(window,"gridRenderer");
+var pixelsRenderer=Field(window,"renderer");
+using var log=new StreamWriter(Path.Combine(target,"native.csv"));log.WriteLine("type,size,view,operation,iteration,cpu_ms,gpu_query_ms,completion_wait_ms,thread_allocated,managed_bytes,color_buffer_bytes");
+var resources=new Dictionary<string,object?> { ["gpu"]=GL.GetString(StringName.Renderer),["vendor"]=GL.GetString(StringName.Vendor),["version"]=GL.GetString(StringName.Version),["runtime"]=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,["os"]=System.Runtime.InteropServices.RuntimeInformation.OSDescription,["processor"]=Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),["framebuffer"]=window.FramebufferSize.ToString(),["vsync"]="Off",["hiddenWindow"]=true,["warmupFrames"]=5,["steadyFrames"]=30,["operationWarmups"]=2,["operationRepetitions"]=9,["notes"]="CPU includes reflection harness overhead, measured separately. GPU timer is elapsed device timeline, may include idle/synchronization; upload CPU is submission, completion wait is GL.Finish, not dedicated DMA time. Programmatic controls are not human/native-event latency. Buffer sizes are logical OpenGL storage, not physical VRAM."};
+File.WriteAllText(Path.Combine(target,"environment.json"),JsonSerializer.Serialize(resources,new JsonSerializerOptions{WriteIndented=true}));
+void Frame(){GL.Viewport(0,0,window.FramebufferSize.X,window.FramebufferSize.Y);Call(window,"OnRenderFrame",new FrameEventArgs(1d/60));}
+int BufferId()=>(int)Field(renderer,"colorBuffer");
+int BufferSize(){GL.BindBuffer(BufferTarget.ArrayBuffer,BufferId());GL.GetBufferParameter(BufferTarget.ArrayBuffer,BufferParameterName.BufferSize,out int bytes);return bytes;}
+void Write(string wt,string size,int view,string operation,int i,double cpu,double gpu,double wait,long allocated){log.WriteLine(string.Join(',',wt,size,view,operation,i,cpu.ToString("G17",System.Globalization.CultureInfo.InvariantCulture),gpu.ToString("G17",System.Globalization.CultureInfo.InvariantCulture),wait.ToString("G17",System.Globalization.CultureInfo.InvariantCulture),allocated,GC.GetTotalMemory(false),BufferSize()));log.Flush();}
+void Timed(string wt,string size,int view,string operation,int i,Action body,bool gpuQuery=false)
+{
+    GL.Finish();int query=gpuQuery?GL.GenQuery():0;if(gpuQuery)GL.BeginQuery(QueryTarget.TimeElapsed,query);
+    long allocated=GC.GetAllocatedBytesForCurrentThread(),start=Stopwatch.GetTimestamp();body();double cpu=Stopwatch.GetElapsedTime(start).TotalMilliseconds;long bytes=GC.GetAllocatedBytesForCurrentThread()-allocated;
+    if(gpuQuery)GL.EndQuery(QueryTarget.TimeElapsed);start=Stopwatch.GetTimestamp();GL.Finish();double wait=Stopwatch.GetElapsedTime(start).TotalMilliseconds;long ns=0;if(gpuQuery){GL.GetQueryObject(query,GetQueryObjectParam.QueryResult,out ns);GL.DeleteQuery(query);}
+    if(GL.GetError()!=ErrorCode.NoError)throw new Exception("OpenGL error in "+operation);Write(wt,size,view,operation,i,cpu,ns/1e6,wait,bytes);
+}
+void Capture(string name){int w=window.FramebufferSize.X,h=window.FramebufferSize.Y;var bytes=new byte[w*h*3];GL.ReadBuffer(ReadBufferMode.Front);GL.PixelStore(PixelStoreParameter.PackAlignment,1);GL.ReadPixels(0,0,w,h,PixelFormat.Rgb,PixelType.UnsignedByte,bytes);Png(Path.Combine(target,name+".png"),w,h,bytes);}
+var weakSnapshots=new List<WeakReference>();var bufferSizes=new List<object>();
+try {
+Call(session,"Open");
+foreach(var wt in new[]{WorldType.Pangea,WorldType.Continents,WorldType.Archipelagos})foreach(var size in Enum.GetValues<MapSize>())
+{
+    string world=wt.ToString(),sizeName=size.ToString();Call(session,"SetWorldType",wt);Call(session,"SetSize",size);Call(session,"SetSeedText","0");Call(session,"CreateSession");
+    for(int stage=0;stage<3;stage++)if(!(bool)Call(session,"RunNextStage")!)throw new Exception("Real prerequisite failed");
+    Timed(world,sizeName,14,"first-elevation-and-diagnostics",0,()=>{if(!(bool)Call(session,"RunNextStage")!)throw new Exception("Elevation failed");Frame();},true);
+    var context=(GenerationContext)Get(session,"Context");var publication=(LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!;string digest=Convert.ToHexString(SHA256.HashData(publication.ToArray()));
+    var grid=(HexGridData)Get(session,"Grid");var tectonics=(TectonicData)Get(session,"Tectonics");var elevation=(ElevationData)Get(session,"Elevation");
+    int startOption=(int)session.GetType().GetField("DiagnosticOptionStart")!.GetRawConstantValue()!;
+    int bufferId=BufferId();
+    foreach(int view in Enumerable.Range(startOption,11))
+    {
+        Call(camera,"Fit");Call(session,"SelectViewOption",view);Timed(world,sizeName,view,"first-view-sync",0,()=>Call(renderer,"Synchronize",session));
+        Timed(world,sizeName,view,"first-view-frame",0,Frame,true);
+        var starts=(int[])Field(renderer,"starts");uint[] colors=[];
+        Action recolor=()=>{colors=(uint[])(view==startOption?assembly.GetType("Evolve.Game.ContinentalBaseDisplay")!.GetMethod("Colors")!.Invoke(null,new object?[]{Get(session,"ContinentalBase"),Enum.ToObject(assembly.GetType("Evolve.Game.ContinentalBaseView")!,0),tectonics,starts}):assembly.GetType("Evolve.Game.TectonicReliefDisplay")!.GetMethod("Colors")!.Invoke(null,new object?[]{Get(session,"Relief"),Get(session,"ReliefView"),tectonics,starts,Get(session,"Terrain"),Get(session,"Elevation")}))!;};
+        for(int warm=0;warm<2;warm++)recolor();
+        for(int i=0;i<9;i++)Timed(world,sizeName,view,"CPU-recolor",i,recolor);
+        for(int i=0;i<9;i++)Timed(world,sizeName,view,"GPU-upload",i,()=>{GL.BindBuffer(BufferTarget.ArrayBuffer,bufferId);GL.BufferData(BufferTarget.ArrayBuffer,colors.Length*sizeof(uint),colors,BufferUsageHint.DynamicDraw);},true);
+        for(int i=0;i<5;i++)Frame();
+        for(int i=0;i<30;i++)Timed(world,sizeName,view,"steady-frame",i,Frame,true);
+        for(int i=0;i<9;i++)
+        {
+            Timed(world,sizeName,view,"pan-zoom-select-frame",i,()=>{Call(camera,"Pan",i%2==0?35d:-35d,0d);Call(camera,"Zoom",i%2==0?1d:-1d,700d,400d);Call(session,"Select",grid.CellCount/2+i);Frame();},true);
+            Timed(world,sizeName,view,"reflection-harness",i,()=>Get(session,"ViewName"));
+        }
+        if(wt==WorldType.Pangea&&size==MapSize.Small||wt==WorldType.Archipelagos&&size==MapSize.Large||view==14)Capture($"{world}-{sizeName}-view{view}");
+        if(bufferId!=BufferId()||!ReferenceEquals(publication,context.GetLayerData(GenerationStage.Elevation)))throw new Exception("View changed mesh/publication identity.");
+    }
+    var runner=(WorldGenerationOrchestrator)Field(session,"orchestrator");
+    publication=null!;elevation=null!;
+    for(int i=0;i<4;i++)
+    {
+        weakSnapshots.Add(new WeakReference(context.GetLayerData(GenerationStage.Elevation)!));
+        Timed(world,sizeName,14,"rebuild-release-and-frame",i,()=>{runner.RebuildFrom(context,GenerationStage.Elevation);Call(session,"RefreshPublishedData");Call(renderer,"Synchronize",session);if(GetNullable(session,"Elevation") is not null)throw new Exception("Invalidated Elevation cache retained");if(!(bool)Call(session,"RunNextStage")!)throw new Exception("Rebuild failed");Frame();},true);
+        string rebuilt=Convert.ToHexString(SHA256.HashData(((LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!).ToArray()));if(rebuilt!=digest)throw new Exception("Rebuilt native payload changed");
+    }
+    GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
+    bufferSizes.Add(new{type=world,size=sizeName,bytes=BufferSize(),aliveHistorical=weakSnapshots.Count(x=>x.IsAlive)});
+    Console.WriteLine($"PASS F2 native {world}/{sizeName}: 11 views, real CPU/GPU/frame measurements, programmatic controls, immutable rebuilds.");
+}
+// Drop the last Large world and establish actual Small logical storage replacement on the same OpenGL object.
+Call(session,"SetSize",MapSize.Small);Call(session,"CreateSession");for(int i=0;i<4;i++)Call(session,"RunNextStage");Frame();
+bufferSizes.Add(new{type="Archipelagos",size="Small-after-Large",bytes=BufferSize(),aliveHistorical=weakSnapshots.Count(x=>x.IsAlive)});
+File.WriteAllText(Path.Combine(target,"buffer-retention.json"),JsonSerializer.Serialize(bufferSizes,new JsonSerializerOptions{WriteIndented=true}));
+var ids=new[]{"vertexBuffer","overlayBuffer","fillBuffer","boundaryBuffer","arrowBuffer","colorBuffer","boundaryColorBuffer"}.Select(name=>(int)Field(renderer,name)).ToArray();
+Call(window,"OnUnload");GL.Finish();if(ids.Any(GL.IsBuffer))throw new Exception("OpenGL buffers remain after OnUnload");
+Console.WriteLine("PASS F2 native disposal: seven buffers deleted; physical driver memory release is not inferred.");
+} catch {Call(window,"OnUnload");throw;}
+object? GetNullable(object o,string p)=>o.GetType().GetProperty(p,flags)!.GetValue(o);
+static void Png(string path,int w,int h,byte[] pixels)
+{
+    using var file=File.Create(path);file.Write(new byte[]{137,80,78,71,13,10,26,10});var header=new byte[13];BinaryPrimitives.WriteInt32BigEndian(header,w);BinaryPrimitives.WriteInt32BigEndian(header.AsSpan(4),h);header[8]=8;header[9]=2;Chunk(file,"IHDR",header);
+    using var stream=new MemoryStream();using(var zip=new ZLibStream(stream,CompressionLevel.Fastest,true))for(int row=h-1;row>=0;row--){zip.WriteByte(0);zip.Write(pixels,row*w*3,w*3);}Chunk(file,"IDAT",stream.ToArray());Chunk(file,"IEND",[]);
+}
+static void Chunk(Stream output,string name,byte[] data)
+{
+    Span<byte> word=stackalloc byte[4];BinaryPrimitives.WriteInt32BigEndian(word,data.Length);output.Write(word);byte[] key=System.Text.Encoding.ASCII.GetBytes(name);output.Write(key);output.Write(data);uint crc=0xffffffff;foreach(byte b in key.Concat(data)){crc^=b;for(int bit=0;bit<8;bit++)crc=(crc>>1)^((crc&1)!=0?0xedb88320u:0);}BinaryPrimitives.WriteUInt32BigEndian(word,~crc);output.Write(word);
+}

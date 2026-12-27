@@ -1,0 +1,49 @@
+﻿// Isolates native rebuild ownership from the long performance harness's JIT-local lifetimes.
+// Exercises actual session/cache invalidation and returns only weak references before forcing collection.
+using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using Evolve.Definitions.WorldGeneration;
+using Evolve.Engine.WorldGeneration;
+using OpenTK.Graphics.OpenGL4;
+using OpenTK.Windowing.Common;
+using OpenTK.Windowing.Desktop;
+var target=args.Length==1?args[0]:"output/elevation-f2/native-retention";Directory.CreateDirectory(target);
+using var window=(GameWindow)Activator.CreateInstance(Assembly.Load("Evolve.Game").GetType("Evolve.Game.EvolveWindow")!)!;
+window.IsVisible=false;window.Context.MakeCurrent();NativeRetention.Call(window,"OnLoad");window.VSync=VSyncMode.Off;
+// Exercise the explicit zero-vertex upload before any normal UI batch.
+var batch=NativeRetention.Field(window,"renderer");NativeRetention.Call(batch,"Begin",window.FramebufferSize.X,window.FramebufferSize.Y);NativeRetention.Call(batch,"End");GL.Finish();if(GL.GetError()!=ErrorCode.NoError)throw new Exception("Empty batch upload failed.");
+var session=NativeRetention.Field(window,"laboratory");var renderer=NativeRetention.Field(window,"gridRenderer");NativeRetention.Call(session,"Open");
+try {
+    NativeRetention.Call(session,"SetWorldType",WorldType.Archipelagos);NativeRetention.Call(session,"SetSize",MapSize.Large);NativeRetention.Call(session,"SetSeedText","0");NativeRetention.Call(session,"CreateSession");
+    for(int i=0;i<4;i++)NativeRetention.Call(session,"RunNextStage");
+    var weak=NativeRetention.Exercise(window,session,renderer);
+    GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
+    int alive=weak.Count(x=>x.IsAlive);var result=new{cycles=weak.Length,aliveHistoricalSnapshots=alive,method="NoInlining scope returns only weak references; full GC after helper returns",note="Functional ownership check under concurrent regressions, not a performance measurement."};
+    File.WriteAllText(Path.Combine(target,"retention.json"),JsonSerializer.Serialize(result,new JsonSerializerOptions{WriteIndented=true}));
+    if(alive!=0)throw new Exception("Isolated native historical publications still retained: "+alive);
+    Console.WriteLine("PASS isolated native retention: "+weak.Length+"/"+weak.Length+" replaced historical publications collected.");
+} finally {NativeRetention.Call(window,"OnUnload");}
+internal static class NativeRetention
+{
+    private const BindingFlags Flags=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+    internal static object? Call(object o,string method,params object?[] args)=>o.GetType().GetMethod(method,Flags)!.Invoke(o,args);
+    internal static object Field(object o,string name)=>o.GetType().GetField(name,Flags)!.GetValue(o)!;
+    private static object? Get(object o,string p)=>o.GetType().GetProperty(p,Flags)!.GetValue(o);
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    internal static WeakReference[] Exercise(GameWindow window,object session,object renderer)
+    {
+        var runner=(WorldGenerationOrchestrator)Field(session,"orchestrator");var context=(GenerationContext)Get(session,"Context")!;var result=new WeakReference[24];
+        // Reproduce the long harness route through every diagnostic before isolating rebuild lifetimes.
+        for(int view=12;view<23;view++){Call(session,"SelectViewOption",view);Call(window,"OnRenderFrame",new FrameEventArgs(1d/60));GL.Finish();}
+        for(int i=0;i<result.Length;i++)
+        {
+            result[i]=new WeakReference(context.GetLayerData(GenerationStage.Elevation)!);runner.RebuildFrom(context,GenerationStage.Elevation);
+            Call(session,"RefreshPublishedData");Call(renderer,"Synchronize",session);
+            if(Get(session,"Elevation") is not null||FieldNullable(renderer,"coloredElevation") is not null)throw new Exception("Invalidated elevation still cached.");
+            if(!(bool)Call(session,"RunNextStage")!)throw new Exception("Real native rebuild failed.");Call(window,"OnRenderFrame",new FrameEventArgs(1d/60));GL.Finish();
+        }
+        return result;
+    }
+    private static object? FieldNullable(object o,string p)=>o.GetType().GetField(p,Flags)!.GetValue(o);
+}

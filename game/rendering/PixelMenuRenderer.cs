@@ -1,6 +1,7 @@
 // Renders colored rectangles and bitmap text in one OpenGL batch.
 // Shares its shader with instanced cylindrical map drawing and owns resources managed by EvolveWindow.
 
+using System.Runtime.InteropServices;
 using OpenTK.Graphics.OpenGL4;
 using OpenTK.Mathematics;
 
@@ -143,10 +144,14 @@ internal sealed class PixelMenuRenderer : IDisposable
     // Upload the composed menu once and preserve submission order for borders and shadows.
     public void End()
     {
-        float[] data = vertices.ToArray();
+        // Borrow the existing batch only for the synchronous upload; do not resize/mutate the list until it returns.
+        Span<float> data = CollectionsMarshal.AsSpan(vertices);
         GL.BindVertexArray(vertexArray);
         GL.BindBuffer(BufferTarget.ArrayBuffer, vertexBuffer);
-        GL.BufferData(BufferTarget.ArrayBuffer, data.Length * sizeof(float), data, BufferUsageHint.StreamDraw);
+        if (data.IsEmpty)
+            GL.BufferData(BufferTarget.ArrayBuffer, 0, IntPtr.Zero, BufferUsageHint.StreamDraw);
+        else
+            GL.BufferData(BufferTarget.ArrayBuffer, data.Length * sizeof(float), ref MemoryMarshal.GetReference(data), BufferUsageHint.StreamDraw);
         GL.DrawArrays(PrimitiveType.Triangles, 0, data.Length / VertexSize);
     }
 

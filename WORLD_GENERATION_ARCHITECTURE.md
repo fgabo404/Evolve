@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E formally closed (75%), including E3/FIX01 and ARCH-E3-01. F1 numerical/morphological validation implemented, developer checks passed; F2/F3/G pending.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E formally closed (75%), including E3/FIX01 and ARCH-E3-01. F1 formally accepted; F2 performance/memory evaluation implemented, pending review; F3/G pending.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 

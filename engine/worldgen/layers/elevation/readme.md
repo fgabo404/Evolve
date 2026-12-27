@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
 **Status:** 00/A/B/C/D/E formally owner-accepted and closed, including E3/FIX01.
-F1 numerical/morphological validation is implemented, pending review/audit/acceptance.
-**Branch:** world-elevation. **Delivery:** v0.0.88 (F1). Accepted progress: 75%.
-**Accepted base:** v0.0.87 / c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc.
+F1 is formally owner-accepted. F2 performance/memory evaluation is implemented, pending review.
+**Branch:** world-elevation. **Delivery:** v0.0.89 (F2). Accepted progress: 75%.
+**Accepted base:** v0.0.88 / 8af656bb584b6e4b30bdae9d682bb888a8b63fe7.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -1807,3 +1807,126 @@ references from a later optimized engine is not evidence of historical identity.
 The local capture recipe overlays only the test adapter/CLI on an isolated
 accepted-source worktree. Raw manifests may differ by transport newlines;
 complete decompressed payload digests and intervals are definitive.
+
+## F2 performance and memory (v0.0.89)
+
+The owner accepts F1 and closes INFO-E3-01, INFO-E2-01 and INFO-E2-02. This
+supersedes earlier pending statements. F2 is implemented pending independent
+review/acceptance; main progress stays 75%, and F3/G have not started.
+
+The [independent archive auditor](../../../../tests/worldgen/elevation/verify-elevation-payloads.cjs)
+uses Node/libbrotli and explicit little-endian headers, without the productive
+.NET reader/generator. All 90 payloads, intervals, metadata, lengths and SHA-256
+pass, including four negative controls. The 707,640-byte archive still decompresses
+to 4,352,160 bytes; no reference is regenerated. Exact original F1 consoles are
+retained locally with copy/source SHA-256. This supplies reproducible evidence;
+it does not claim independent Auditor execution or closure of INFO-F1-01/02.
+
+[ElevationPerformanceChecks](../../../../tests/worldgen/elevation/ElevationPerformanceChecks.cs)
+measures 17 phases in nine fresh processes (type/size, seed 0): two warm-ups and
+nine repetitions per phase, 1,377 rows. Construction/sampling B/T/M/D, quantization,
+encoding/validation/copy, reader validation, generator, layer, actual CORE execution,
+rebuild and a prevalidated-candidate CORE envelope are separate. Upstream geography
+is excluded. Inputs/checksums are consumed and full historical bytes checked.
+P95 is linearly interpolated from nine observations, not a rare-tail guarantee.
+
+| Case | Generator median ms | P95 ms | CORE rebuild median ms | P95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| Archipelagos-Large | 90.60 | 100.95 | 254.71 | 265.60 |
+| Archipelagos-Medium | 46.78 | 50.03 | 127.22 | 150.29 |
+| Archipelagos-Small | 22.30 | 23.36 | 50.75 | 65.94 |
+| Continents-Large | 72.76 | 80.38 | 235.64 | 252.39 |
+| Continents-Medium | 38.98 | 48.79 | 105.47 | 114.36 |
+| Continents-Small | 18.95 | 19.73 | 43.01 | 57.39 |
+| Pangea-Large | 66.64 | 67.06 | 211.27 | 223.98 |
+| Pangea-Medium | 42.88 | 43.68 | 105.40 | 117.27 |
+| Pangea-Small | 19.31 | 20.74 | 44.98 | 57.59 |
+
+The real layer includes prerequisite decoding/validation. The isolated CORE
+candidate envelope median is .038-.050 ms; it includes rebuild bookkeeping.
+Caller-thread allocation is exact and separate from approximate global allocation
+including a 2 ms observer. Warm-up/full-GC boundaries, natural GC counts, empty
+harness overhead, environment and raw samples are recorded. Sampled peaks are
+lower bounds on instantaneous peaks, not ownership measurements. Observed peaks:
+managed 59,111,528 bytes; private 84,955,136; working 110,034,944. Maximum observed
+managed peak-minus-start is 23,968,552 bytes. All 72 replaced engine snapshots are
+collectible; whole-harness full-GC retention deltas range -7,944 to +280 bytes.
+Fixed input/readers and test-only scalar arrays already exist at the baseline.
+No numerical/earlier-layer production code is optimized.
+
+The [native runner](../../../../tests/laboratory/performance/run-performance.ps1)
+builds an isolated helper from checked-in templates under ignored output/. It
+uses actual EvolveWindow, all eleven live options (ten diagnostics plus final),
+all nine worlds and fixed 1280x720. Before/after each have 6,777 rows; steady
+frames have five warm-ups then thirty samples, recolor/upload/interaction nine
+samples after two operation warm-ups. Cold views have one sample per case.
+Camera is refitted between views; no publication changes during view switching.
+
+INFO-E2-04 is technically evaluated: CPU recolor, GL upload submission, elapsed
+GPU queries, explicit completion waits and programmatic controls are separated.
+CPU/GPU intervals overlap; generation-time GPU queries can include idle CPU gaps.
+Upload queries are not isolated DMA bandwidth. The hidden window uses VSync Off;
+forced completion changes pipelining. Physical input, DPI, compositor/default-VSync
+latency and physical VRAM release remain outside the evidence.
+
+One localized optimization removes PixelMenuRenderer.End's temporary vertex-array
+copy, borrowing the existing list span only during GL.BufferData. Empty batches
+retain zero-byte upload behavior. Order/count/float bytes and existing storage are
+unchanged; no persistent world/GPU buffer or dependency is added. All 29 paired
+native PNGs are byte-identical. The mean of 99 steady allocation medians drops
+2,192,240 -> 10,457 bytes/frame (99.523%); after medians span 8,632-12,008 bytes.
+Worst per-group steady CPU P95 changes 15.72 -> 13.66 ms, but interactive CPU P95
+worsens 16.80 -> 18.79 ms (completion P95 16.88 -> 19.07 ms). Unfavorable samples
+remain visible; no universal FPS/latency speedup or statistical significance is
+claimed. Recolor allocation remains 1.44-5.76 MB; no world cache/pooling is added.
+
+The long instrumentation scope still observes two old publications, without
+accumulation; a separate NoInlining all-view/24-rebuild probe collects 24/24 after
+its scope returns. Exact root attribution of those two instrumented references
+is not claimed. Both observations are retained. Large-to-Small color storage
+shrinks 5,760,000 -> 1,440,000 bytes on the same buffer. Seven buffer names are
+confirmed deleted on unload; logical storage/deletion is not physical VRAM proof.
+Native row-observed managed maxima are 137,432,408 before and 139,170,280 after:
+whole-harness garbage/JIT/GC scheduling differs, so peak-memory reduction is not
+established by the allocation improvement.
+
+Proposed budgets for Architect/owner review on this local hardware class, not
+approved assertions or hardware-independent SLAs: Large Elevation CORE rebuild
+P95 <=350 ms; cold stage/diagnostics/frame <=500 ms; diagnostic response <=100 ms;
+upload/completion P95 <=15 ms; serialized steady/interactive P95 <=33.3 ms (30 Hz);
+managed sampled increment <=64 MiB over the fixed cohort; steady UI allocation
+<=128 KiB/frame; native sampled managed high-water <=256 MiB. Stronger tracing/longer runs are needed for strict memory/tail
+budgets. No sample/profile is changed to satisfy a proposed target.
+
+Execution: F1 historical 90/90 + new 270/270 (17,400,000 cells); Elevation 70/70,
+Laboratory 42/42, Tectonics 38/38, Menu 16/16; Grid's two 1,160,000 BFS sets and V07;
+E2 270 principal +108 factorials; E3 90/90; fresh Mantle audit 15 buffers/60 bindings/
+2,900,000 words/29 fingerprints; strict Debug/Release cameras without recurrence.
+ARCH-E1-03 and MINOR-B3-01 remain residual; reopen the latter on recurrence.
+Environment: .NET 10.0.13/X64, 16 logical processors, Intel64 Family 6 Model 154
+Stepping 3, Windows OS string Microsoft Windows 10.0.26300; RTX 3050 Laptop,
+OpenGL 3.3/NVIDIA 592.00. No concurrent regression load during timed runs; clocks,
+power, affinity/background OS activity were not fixed, and tiered JIT defaults
+remain enabled. Do not generalize the short seed-0 benchmark to all hardware/seeds.
+
+From the repository root (Node and .NET 10; fresh destinations):
+
+```powershell
+node tests/worldgen/elevation/verify-elevation-payloads.cjs tests/worldgen/elevation output/elevation-f2-audit
+dotnet build Evolve.sln -c Release
+foreach ($type in @('Pangea','Continents','Archipelagos')) {
+    foreach ($size in @('Small','Medium','Large')) {
+        dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --elevation-performance $type $size output/elevation-f2-engine
+    }
+}
+& tests/laboratory/performance/run-performance.ps1 -Destination output/elevation-f2-native
+& tests/laboratory/performance/run-performance.ps1 -Destination output/elevation-f2-ownership -RetentionOnly
+```
+
+Local output/elevation-f2 retains raw CSV/environment JSON, both native runs,
+29 paired captures in one gallery, comparisons, original F1 consoles, ownership
+probes, failures/reruns, summary.md, SHA-256 inventory and full commands.ps1.
+The optional baseline recipe overlays only diagnostic templates on a detached
+8af656bb584b6e4b30bdae9d682bb888a8b63fe7 worktree; production stays historical.
+Local tools are convenience evidence; checked-in auditor/CLI/native templates
+allow clean-clone reproduction. No independent acceptance is inferred.

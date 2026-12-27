@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** F1, v0.0.88, implemented; developer validation complete; independent audit and owner acceptance pending.
-**Accepted base:** E3-FIX01, v0.0.87, c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc. E3, FIX01 and WG-03-E formally owner-accepted in F1 authorization.
-**Commit:** `test(worldgen): validate final elevation morphology`.
+**Current delivery:** F2, v0.0.89, performance/memory evaluation implemented; independent review pending.
+**Accepted base:** F1, v0.0.88, 8af656bb584b6e4b30bdae9d682bb888a8b63fe7. F1 formally accepted in F2 authorization.
+**Commit:** `perf(worldgen): evaluate elevation performance and memory`.
 
 ## Progress
 
@@ -25,8 +25,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | E1 | Terrain Detail Generation | Formally accepted with observations in E2 authorization |
 | E2 | Laboratory & Calibration | Formally owner-accepted in E3 authorization; BALANCED selected for all three types |
 | E3 / FIX01 / E | Consolidation, ocean correction and integration | Formally accepted/closed in F1 authorization; ARCH-E3-01 closed |
-| F1 | Final Morphological & Numerical Validation | Authorized; v0.0.88 implemented; developer validation complete, pending review/acceptance |
-| F2 | Reserved graphical/performance follow-up | Pending separate authorization; INFO-E2-04 remains reserved |
+| F1 | Final Morphological & Numerical Validation | Formally accepted by owner in F2 authorization |
+| F2 | Performance & Memory Evaluation | Authorized; v0.0.89 implemented, pending review |
 | F3 | Final validation follow-up | Pending separate authorization and scope instructions |
 | G | Cleanup & Consolidation | Pending |
 
@@ -713,3 +713,29 @@ remains limited by 120 qualifying occurrences; INFO-E2-04 stays reserved for F2.
 No production source or earlier lock changed. No numerical failure was suppressed.
 F1 awaits independent audit and owner acceptance; F stays open at 75%.
 F2/F3/G have not started.
+
+## F2 authorization
+
+The owner formally accepts F1 and closes INFO-E3-01, INFO-E2-01 and INFO-E2-02.
+These decisions supersede earlier pending-acceptance statements. Accepted main
+progress remains 75% until F is formally closed. F2 alone is authorized; F3/G
+and merges remain outside scope. ARCH-E1-03 and MINOR-B3-01 remain accepted
+residual limitations; reopen the latter on recurrence. No profile recalibration
+is authorized. Existing locks must not be regenerated.
+
+## F2 delivered for review
+
+Nine engine cases/1,377 raw rows and two native runs of 6,777 rows cover all eleven
+views. Independent Node/libbrotli verifies the 90 complete payloads and four
+negative controls; original F1 consoles are preserved with SHA-256 provenance.
+One UI batch upload avoids its temporary copy: 99.523% lower mean steady allocation
+median and 29/29 byte-identical native PNG pairs. Interactive tail timing worsens
+in some groups; all raw results remain visible. No Engine/earlier-layer source,
+profile, domain, contract or frozen lock changes. The guide records complete
+methodology, budgets proposed for review and limitations.
+
+F1 360/360, Elevation 70/70, Laboratory 42/42, Tectonics 38/38, Menu 16/16, Grid
+BFS, historical E2/E3, fresh Mantle audit and strict camera checks pass. INFO-E2-04
+is technically evaluated, pending independent review; physical-input/default-VSync
+and driver-memory limitations remain. ARCH-E1-03/MINOR-B3-01 stay residual.
+F2 awaits audit/owner acceptance, F stays open at 75%, and F3/G are not started.

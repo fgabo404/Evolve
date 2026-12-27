@@ -627,3 +627,20 @@ FIX01 developer verification: Elevation 67/67 and Laboratory 42/42 PASS; the ind
 ## F1 owner acceptance record
 
 The F1 authorization formally accepts E3, E3-FIX01 and WG-03-E and closes ARCH-E3-01. This supersedes earlier pending-review statements. Accepted Elevation roadmap progress is 75%. F1 performs headless numerical/morphological validation without changing Laboratory; graphical performance remains reserved for F2. No new native-input/DPI/driver-memory approval is inferred.
+
+## F2 performance evaluation
+
+F1 is formally owner-accepted; accepted Elevation progress remains 75%. F2
+measures all eleven Elevation options on real data, with separate CPU recolor,
+OpenGL submission/query/completion and programmatic interaction observations.
+The existing pixel batch now uploads a borrowed list span instead of allocating
+a full copy; order, bytes and storage stay unchanged. All 29 native before/after
+PNG pairs are identical; mean steady allocation medians drop 99.523%. Some
+interactive tail measurements worsen, so no blanket FPS improvement is claimed.
+The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#f2-performance-and-memory-v0089)
+records raw-methodology/results, proposed budgets and ownership limitations.
+The [native runner](../../tests/laboratory/performance/run-performance.ps1)
+reproduces from templates without changing Game visibility or normal dependencies.
+Hidden-window/VSync-Off programmatic tests do not establish human input/DPI,
+compositor latency or physical driver VRAM release. INFO-E2-04 is technically
+evaluated pending independent review; F2 is not formally accepted here.
