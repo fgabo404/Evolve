@@ -53,6 +53,7 @@ internal static class ElevationGenerationChecks
     internal static void Matrix(string directory)
     {
         Controls();Directory.CreateDirectory(directory);var historical=TerrainConsolidationChecks.Read();
+        var completeReferences=ElevationPayloadReferences.Read();
         using var metrics=new StreamWriter(Path.Combine(directory,"worlds.csv"));using var hist=new StreamWriter(Path.Combine(directory,"histograms.csv"));
         metrics.WriteLine("type,size,seed,land,bytes,sha256,detail_floor,lower,upper,integer_changed,lost_detail,absolute_double,individual_retained,compose_ms,compose_bytes,quantize_ms,quantize_bytes,candidate_ms,candidate_bytes,layer_ms,layer_bytes,core_ms,core_bytes,publication_return_ms,publication_return_bytes");
         hist.WriteLine("type,size,seed,height,cells");int worlds=0;
@@ -93,6 +94,10 @@ internal static class ElevationGenerationChecks
             double firstLayerMs=layerMs;long firstLayerBytes=layerBytes;
             Require(context.GetProgress().GetStatus(GenerationStage.Elevation)==GenerationStageStatus.Completed,"Elevation execution failed.");
             var published=(LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!;
+            // Complete pre-F1 bytes protect later optimizations independently of recomputed candidates.
+            var frozen=completeReferences.Entries[TerrainDetailReferences.Key(w)];
+            Require(published.SequenceEqual(completeReferences.Bytes.AsSpan(frozen.Offset,frozen.Length).ToArray()),"Complete v0.0.87 publication changed.");
+            Require(w.Publications.Select(TerrainDetailReferences.Publication).SequenceEqual(new[]{frozen.Grid,frozen.Tectonics,frozen.Landmass}),"Frozen prerequisite identity changed.");
             var data=ElevationData.FromLayerData(published,w.Request,w.Grid,w.Landmass);
             Require(published.SequenceEqual(candidate)&&published.Count==24+w.Grid.CellCount,"Wrong binary candidate or length.");
             var history=published.ToArray();runner.RebuildFrom(context,GenerationStage.Elevation);runner.RunNext(context);

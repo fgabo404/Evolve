@@ -623,3 +623,7 @@ review; formal progress remains 62.5%. Native evidence is local under
 output/elevation-e3-fix01; synthetic palette fixtures remain test-only.
 
 FIX01 developer verification: Elevation 67/67 and Laboratory 42/42 PASS; the independent ocean regression fails on the original code and passes after correction. Debug and Release solution builds pass with zero warnings/errors. Native OpenGL verifies 11,754 ocean cells, 8,246 land cells and 201,773 visible blue pixels, with the original E3 payload SHA-256 unchanged. All 131 relative documentation references and git diff --check pass. ARCH-E3-01 is technically addressed pending review; formal progress remains 62.5%.
+
+## F1 owner acceptance record
+
+The F1 authorization formally accepts E3, E3-FIX01 and WG-03-E and closes ARCH-E3-01. This supersedes earlier pending-review statements. Accepted Elevation roadmap progress is 75%. F1 performs headless numerical/morphological validation without changing Laboratory; graphical performance remains reserved for F2. No new native-input/DPI/driver-memory approval is inferred.

@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
-**Status:** 00/A/B/C/D and E1 formally owner-accepted. E2 formally accepted; E3 complete Elevation and ocean-color FIX01
-implemented, pending architectural review, independent audit and owner acceptance.
-**Branch:** world-elevation. **Delivery:** v0.0.87 (E3-FIX01). Accepted progress: 62.5%.
-**Accepted base:** v0.0.85 / 80e3c85b0b4169d1e3494e3c18cb266d895d3df5.
+**Status:** 00/A/B/C/D/E formally owner-accepted and closed, including E3/FIX01.
+F1 numerical/morphological validation is implemented, pending review/audit/acceptance.
+**Branch:** world-elevation. **Delivery:** v0.0.88 (F1). Accepted progress: 75%.
+**Accepted base:** v0.0.87 / c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -1645,3 +1645,165 @@ recorded under ignored output/elevation-e3-fix01, including the expected failing
 regression before correction. ARCH-E3-01 is technically addressed pending
 independent confirmation/visual review. No E3 acceptance or F/G authorization is
 inferred; formal accepted progress remains 62.5%.
+
+## F1 developer validation (v0.0.88)
+
+Implemented in v0.0.88, pending independent review and owner acceptance. E3,
+E3-FIX01 and WG-03-E are formally accepted; ARCH-E3-01 is owner-closed. Accepted
+progress remains 75%. F2/F3/G are not started. No production source changed. The existing E3 matrix now also compares full frozen
+bytes and prerequisite hashes on every ordinary historical execution.
+
+### References and chronology
+
+The unchanged v0.0.87 engine at c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc
+produced 90 complete payloads before VERSION changed. Permanent test fixtures:
+- f1-elevation-payloads.br: 707,640 bytes, 4,352,160 decompressed bytes.
+- Archive SHA-256: EC485803E17CC40E7F075D750DD14A59FD4F72ADBBAC4754CA9F8A8BA7EB9253.
+- f1-elevation-lock.csv: WorldType, MapSize, Seed, intervals, lengths, revision,
+  complete payload SHA-256 and the three preceding publication hashes.
+- f1-new-seeds.csv: thirty exact signed seeds, disjoint from the historical ten.
+
+Capture occurred 2026-12-27 04:19:34 to 04:21:17 UTC; new seeds were registered
+04:21:23 UTC, before matrix execution. This is local developer chronology,
+not independently authenticated temporal evidence. Seeds use the first eight
+SHA-256 bytes as signed Int64 little-endian of UTF8 EVOLVE/WG-03-F1/new/00 through
+/29. No coefficients were adjusted after seeing outputs. Earlier locks remain
+unchanged. Prior publication hashes retain the existing explicit LE encoding.
+
+### Numerical results
+
+| Set | Worlds | Cell occurrences | Result |
+| --- | ---: | ---: | --- |
+| Historical | 90 | 4,350,000 | All complete bytes and prerequisite hashes preserved |
+| New | 270 | 13,050,000 | All checks passed |
+| Total | 360 | 17,400,000 | No failing world |
+
+The actual ElevationLayer runs under CORE, using real immutable upstream data
+replayed by test-only executors. Independent Base, tectonic graph/noise, Mantle
+and Terrain oracles reconstruct B+T+M+D. Independent Q uses floor(clamp(H,1,99)+.5),
+with oceans explicitly zero. Preregistered absolute tolerance: 3e-8; observed
+maximum discrepancy: 4.973799150320701e-14. Every final byte agrees exactly.
+Rebuilds preserve prior identities and historical snapshots. No partial/failing
+candidate is accepted. All geography identities, finite/range checks, periodic
+field samples, seam edge counts and open-polar checks pass.
+
+There are 6,960,932 land and 10,439,068 ocean cell occurrences; land spans 1-76.
+Limit activations: Base lower 1,075/upper 0 (independent raw oracle), T floor 610,
+M cap 0/floor 119, D floor 348, final lower/upper 0/0.
+
+Counterfactual integer visibility compares Q(after) to Q(before) for each term;
+production never quantizes intermediate stages. Individual absolute-contribution
+retention: T 97.8433%, M 57.1136%, D 65.4826%. D changes 2,684,476 land bytes;
+4,276,417 nonzero contributions have zero integer delta. Final signed mean
+rounding error is -0.0001441842; mean absolute error .2498265370; maximum
+.499999955745. Aggregate absolute retention is not individual visibility.
+
+### Morphology
+
+Each type/size group contains forty requests. Quantiles pool terrestrial cells;
+RMS uses accepted land-only neighbors. All minimum terrestrial heights are 1.
+
+| Type | Size | Mean height | Median | P95 | Mean RMS |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Pangea | Small | 22.878 | 21 | 42 | 2.014 |
+| Pangea | Medium | 22.453 | 21 | 41 | 1.342 |
+| Pangea | Large | 22.483 | 21 | 40 | 1.019 |
+| Continents | Small | 22.157 | 21 | 40 | 2.029 |
+| Continents | Medium | 22.212 | 21 | 40 | 1.423 |
+| Continents | Large | 21.912 | 20 | 39 | 1.071 |
+| Archipelagos | Small | 21.523 | 19 | 43 | 4.285 |
+| Archipelagos | Medium | 21.335 | 19 | 41 | 2.892 |
+| Archipelagos | Large | 21.176 | 19 | 40 | 2.188 |
+
+INFO-E2-01: seven cutoffs 0, 1e-12, 1e-8, 1e-5, .001, .01, .1 gate both
+nonzero magnitudes, in abstract height units per Grid radius. Previous-to-double
+rotation changes 1.5381 degrees/4,550,904 eligible samples to 1.3765/4,440,467
+at .1. Double-to-final changes 5.3477/4,355,201 to 5.1085/4,320,227;
+relief-to-final changes 9.2866/4,355,196 to 8.9798/4,314,474. Full threshold,
+alignment, longitudinal/transverse and eligibility CSVs are retained. No
+productive epsilon is selected. Rank-deficient neighborhoods are excluded;
+empty populations are not evidence of zero rotation.
+
+INFO-E2-02: every positive overlap creates an edge in a complete correspondence
+graph. Previous-to-double high40 regions: 7,584 -> 7,591; 5,224 one-to-one
+(1,732 exact), 453 split-before, 470 merged-after, 828 new, 787 vanished.
+Double-to-final: 7,591 -> 7,606; 5,757 one-to-one (2,006 exact), 0 splits,
+784 merges, 1,065 new, 0 vanished. Rounding adds 25,123 cells to the >=40 mask
+by crossing 39.5: it is not morphologically neutral at that threshold. Many-to-many
+cases count both split and merge; categories are not a partition. Nonempty links
+include sizes and fractions. The local analyzer reconstructs all 2,160 summary
+rows independently from links and label counts. Low8, compressed-high40 and
+high-smooth correspondences are also exported.
+
+Tectonic continuity uses overlap, gradient alignment, crests and components,
+not semantic mountain-chain identities. Relief-to-final high40 retains 356,143
+of 370,424 original cells. Across 20,198,023 land edges, mean absolute difference
+changes 1.374605 before D to 1.375299 after quantization. Seam/polar edge differences
+retain natural geography; periodicity does not imply equal neighboring heights.
+
+ARCH-E1-03: retaining H_previous>=40 and RMS_previous<=.25 finds 23 historical
+plus 97 new qualifying occurrences (120 cells, 100 regions, largest 5).
+Pangea/Continents/Archipelagos contribute 57/50/13; final RMS .316/.287/.352.
+This remains sparse evidence. Final high-smooth has 206 cells, partly from
+quantized flatness, and must not replace the historical definition. Coast bands,
+components under 100 cells, roughness bands and tectonic signs are reported
+separately. Coastal mean absolute D: .176/.155/.147 by type. Heights and ocean
+identity remain unchanged by diagnostics.
+
+Strict/weak land-neighbor minima are proxies, not hydrological basins. High40,
+low8 and compressed-high masks are not productive Landforms. Earth is only a
+conceptual reference for lowlands, coherent high belts, coasts and depressions;
+abstract height is not meters and these results do not prove physical realism.
+Shared root seeds create correlations. Size differences mix geography and spacing,
+not an isolated resolution experiment. No production defect requiring correction
+was identified by these checks; no acceptance threshold was invented.
+
+INFO-E3-01 and INFO-E2-01/02 are technically addressed, pending independent review.
+ARCH-E1-03 retains sparse-sample limitations. INFO-E2-04 is reserved for F2.
+MINOR-B3-01 remains an accepted residual; strict cameras passed 216 sections per
+configuration without recurrence and the observation must reopen on recurrence.
+
+### Execution evidence
+
+- Elevation Release 70/70; Laboratory 42/42; Tectonics 38/38; Menu 16/16.
+- Grid V01-V06: both independent BFS sets of 1,160,000 comparisons pass; V07 runs.
+- Specific E2 training/reserved: all 270 principal evaluations plus 108 factorials.
+- Specific E3 integration: 90/90; all old B/C/D/E locks remain intact.
+- Fresh Mantle audit: 15 buffers, 60 bindings, 2,900,000 words, 29 source fingerprints.
+- Solution Debug and Release: zero warnings/errors; final Release controls include
+  many-to-many overlap and both-gradient gating. Strict cameras pass in both builds.
+- A final sandboxed build attempt was blocked by external NuGet.Config permissions;
+  the authorized rerun passed. No numerical failure was suppressed.
+
+All raw run/failure logs and completion sentinels remain local. output/elevation-f1
+contains per-world CSVs, aggregate.json, preregistration, freeze metadata, one
+gallery with 108 fixed-scale CPU maps (18 worlds, six fields), this report,
+commands.ps1, capture-reproduction.ps1 and SHA-256 inventory. Maps are headless CPU
+evidence, not native GUI captures or F2 performance validation. No new GPU/input,
+DPI or driver-memory approval is claimed. Full test and matrix commands reproduce
+from a clean clone; local analysis/gallery helpers are convenience evidence.
+
+### F1 clean-clone commands
+
+Run from the repository root; use fresh output directories. These checks do not
+require the local evidence directory or any graphical context.
+
+```powershell
+dotnet build Evolve.sln --configuration Debug
+dotnet build Evolve.sln --configuration Release
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --final-controls
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --final-elevation historical output/elevation-f1-replay/historical
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --final-elevation new output/elevation-f1-replay/new
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration training output/elevation-f1-replay/history-e2
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --terrain-calibration reserved output/elevation-f1-replay/history-e2
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release --no-build -- --elevation-integration output/elevation-f1-replay/history-e3
+git diff --check
+```
+
+The capture-only command is `--freeze-elevation <fresh-output-directory>`; it
+must run against the accepted source identified in its manifest. Regenerating
+references from a later optimized engine is not evidence of historical identity.
+The local capture recipe overlays only the test adapter/CLI on an isolated
+accepted-source worktree. Raw manifests may differ by transport newlines;
+complete decompressed payload digests and intervals are definitive.

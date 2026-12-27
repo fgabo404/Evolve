@@ -1,13 +1,13 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** E3-FIX01, v0.0.87, implemented; independent verification and owner visual acceptance pending.
-**Implementation base:** E3, v0.0.86, 79c5aa6eac09fdf55711341fcd3bb258b4fbf714; E3 acceptance remains pending.
-**Commit:** `fix(laboratory): restore ocean color in elevation view`.
+**Current delivery:** F1, v0.0.88, implemented; developer validation complete; independent audit and owner acceptance pending.
+**Accepted base:** E3-FIX01, v0.0.87, c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc. E3, FIX01 and WG-03-E formally owner-accepted in F1 authorization.
+**Commit:** `test(worldgen): validate final elevation morphology`.
 
 ## Progress
 
-Accepted main increments: **5/8 (62.5%)**. C and D are formally closed by the owner.
+Accepted main increments: **6/8 (75%)**. B/C/D/E are formally closed by the owner. F remains open.
 The owner accepts C2 and definitively selects BALANCED for all three implemented
 WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, closes C and accepts MINOR-C1-01 as a residual limitation.
 
@@ -24,11 +24,13 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | D3 | Consolidation & Validation | Formally accepted; D closed in E1 authorization |
 | E1 | Terrain Detail Generation | Formally accepted with observations in E2 authorization |
 | E2 | Laboratory & Calibration | Formally owner-accepted in E3 authorization; BALANCED selected for all three types |
-| E3 | Consolidation & Integration | Implemented v0.0.86; review/audit/acceptance pending |
-| F | Calibration & Final Validation | Pending |
+| E3 / FIX01 / E | Consolidation, ocean correction and integration | Formally accepted/closed in F1 authorization; ARCH-E3-01 closed |
+| F1 | Final Morphological & Numerical Validation | Authorized; v0.0.88 implemented; developer validation complete, pending review/acceptance |
+| F2 | Reserved graphical/performance follow-up | Pending separate authorization; INFO-E2-04 remains reserved |
+| F3 | Final validation follow-up | Pending separate authorization and scope instructions |
 | G | Cleanup & Consolidation | Pending |
 
-C, D and E each consist of the three deliveries listed above.
+C, D and E each consist of the three deliveries listed above. F1/F2/F3 remain within main increment F; its closure is not implied by this authorization.
 
 ## Permanent boundaries
 
@@ -648,3 +650,66 @@ Formal progress remains 62.5%; F/G are not started. Developer validation and the
 native capture are recorded in the module guide and ignored local evidence.
 
 FIX01 developer verification: Elevation 67/67 and Laboratory 42/42 PASS; the independent ocean regression fails on the original code and passes after correction. Debug and Release solution builds pass with zero warnings/errors. Native OpenGL verifies 11,754 ocean cells, 8,246 land cells and 201,773 visible blue pixels, with the original E3 payload SHA-256 unchanged. All 131 relative documentation references and git diff --check pass. ARCH-E3-01 is technically addressed pending review; formal progress remains 62.5%.
+
+
+## F1 authorization and immutable baseline
+
+The owner formally accepts E3, E3-FIX01 and WG-03-E and closes ARCH-E3-01.
+This supersedes earlier delivery-time pending-acceptance statements. Main accepted
+progress is 75% and must stay there until F is formally closed. Only F1 is
+authorized; F2/F3/G, optimizations and merges remain outside this delivery.
+
+INFO-E3-01 is addressed by capturing all 90 complete v0.0.87 ElevationData payloads
+before the version increment, from c9e7b31127e7957f973c9ab5ed0aa6cc3647e1dc.
+The lossless f1-elevation-payloads.br contains 4,352,160 decompressed bytes;
+f1-elevation-lock.csv records exact intervals, revision, per-payload SHA-256,
+WorldType/MapSize/Seed and prior-publication references. Earlier locks are intact.
+Normal checks verify complete bytes, not only summary metrics. Local capture
+chronology and reproduction helpers live in output/elevation-f1, without claiming
+independent timestamp authentication.
+
+Thirty new signed seeds were registered before matrix execution using the first
+eight SHA-256 bytes (Int64 little-endian) of fixed UTF8 domains
+EVOLVE/WG-03-F1/new/00 through /29. f1-new-seeds.csv protects the exact list and
+derivation. It is disjoint from the ten historical seeds. No coefficients are
+adjusted in response to results. Historical 90 plus new 270 worlds total 360
+unique requests and 17,400,000 cell occurrences, excluding separate regressions.
+
+F1 uses independent Base, tectonic graph/noise/composition, selected Mantle and
+Terrain oracles plus independent final rounding, complete byte replay and prior
+identity checks. Diagnostic low<=8/high>=40, historical high-smooth H_previous>=40
+and RMS_previous<=.25, coast bands and component sizes are not Landforms. Region
+correspondences use every positive cell overlap; one-to-one overlap conservation
+is distinguished from exact membership, and many-to-many graphs can contribute
+to both split-before and merged-after counts.
+
+| Observation | F1 treatment; formal closure not assumed unless stated |
+| --- | --- |
+| ARCH-E3-01 | Formally closed by owner in F1 authorization. |
+| INFO-E3-01 | Complete payload freeze and permanent replay protection implemented; independent audit pending. |
+| INFO-E2-01 | Registered gradient cutoffs 0, 1e-12, 1e-8, 1e-5, .001, .01, .1 in abstract height units per Grid radius; report eligibility/rotation/alignment sensitivity. |
+| INFO-E2-02 | Exact cell-overlap graph records conserved, exact, split, merged, new and vanished regions, with all nonempty links and fractions. |
+| ARCH-E1-03 | Expand real high-smooth evidence over 360 worlds, retaining the historical definition and sparse-sample limitations. |
+| INFO-E2-04 | Graphical performance explicitly reserved for F2; no graphical optimization or new GPU claim in F1. |
+| MINOR-B3-01 | Accepted residual, original strict allocation/origin assertions retained; reopen and record any recurrence. |
+
+Earth motivates qualitative questions about lowlands, coherent high belts,
+coasts and depressions; the abstract 0-99 scale is not physical altitude and
+these diagnostics neither establish physical realism nor introduce numerical
+Earth-equivalence acceptance thresholds. Any defect must be documented and
+proposed for separate review before changing production behavior.
+
+## F1 delivered for review
+
+Historical 90/90 and new 270/270 pass: 17,400,000 cell occurrences, all 90 full
+v0.0.87 payloads identical. Independent oracle maximum error 4.973799150320701e-14;
+all final bytes agree. Elevation 70/70, Laboratory 42/42, Tectonics 38/38, Menu
+16/16, Grid V01-V07, fresh Mantle audit, E2 270+108 and E3 90/90 pass. Solution
+Debug/Release builds have zero warnings/errors. Strict cameras pass 216 sections
+per configuration without recurrence. The module guide records full metrics,
+quantization effects, overlap graphs, threshold sensitivity and reproduction.
+INFO-E3-01 and INFO-E2-01/02 are technically addressed, pending review. ARCH-E1-03
+remains limited by 120 qualifying occurrences; INFO-E2-04 stays reserved for F2.
+No production source or earlier lock changed. No numerical failure was suppressed.
+F1 awaits independent audit and owner acceptance; F stays open at 75%.
+F2/F3/G have not started.
