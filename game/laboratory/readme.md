@@ -644,3 +644,20 @@ reproduces from templates without changing Game visibility or normal dependencie
 Hidden-window/VSync-Off programmatic tests do not establish human input/DPI,
 compositor latency or physical driver VRAM release. INFO-E2-04 is technically
 evaluated pending independent review; F2 is not formally accepted here.
+
+## F3 acceptance and final regression record
+
+F2, INFO-E2-04 closure and the eight conditional performance references are
+formally accepted by the owner in F3 authorization; PixelMenuRenderer stays
+unchanged from accepted F2. F3 native validation covers ten diagnostics and
+published Elevation across all nine type/size combinations; 29 captures match
+F2 exactly and publication/buffer identities remain stable across views. Four
+new conditional timing deviations remain visible (rebuild, first display, upload
+and frame); allocations and sampled memory remain within observed targets.
+No optimization, recalibration or UI change is made in F3. The
+[Elevation guide](../../engine/worldgen/layers/elevation/readme.md#f3-final-regression-and-conditional-acceptance-v0090)
+records full numerical/native outcomes, scope/statistical/retention limits,
+original consoles and independent-replay material. Physical input, DPI,
+compositor/default-VSync latency and physical VRAM release are not established
+by the hidden programmatic probe. F3/F acceptance is pending; progress stays
+75% and G is inventory only, not implemented.

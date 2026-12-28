@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
 **Status:** 00/A/B/C/D/E formally owner-accepted and closed, including E3/FIX01.
-F1 is formally owner-accepted. F2 performance/memory evaluation is implemented, pending review.
-**Branch:** world-elevation. **Delivery:** v0.0.89 (F2). Accepted progress: 75%.
-**Accepted base:** v0.0.88 / 8af656bb584b6e4b30bdae9d682bb888a8b63fe7.
+F1/F2 are formally owner-accepted. F3 final validation is implemented with four conditional performance deviations, pending review/acceptance.
+**Branch:** world-elevation. **Delivery:** v0.0.90 (F3). Accepted progress: 75%.
+**Accepted base:** v0.0.89 / 6604f61ddfa62f0c2064e389baadcc18bce2964e.
 
 Elevation preserves Landmass geography: ocean is exactly 0 and land is 1-99.
 There is no bathymetry, negative height or independent meter field. Pangea,
@@ -1930,3 +1930,131 @@ The optional baseline recipe overlays only diagnostic templates on a detached
 8af656bb584b6e4b30bdae9d682bb888a8b63fe7 worktree; production stays historical.
 Local tools are convenience evidence; checked-in auditor/CLI/native templates
 allow clean-clone reproduction. No independent acceptance is inferred.
+
+## F3 final regression and conditional acceptance (v0.0.90)
+
+The owner formally accepts F2, closes INFO-E2-04, accepts the eight F2 budgets
+conditionally and preserves PixelMenuRenderer's existing upload optimization.
+This supersedes earlier pending F2 statements. F3/F await independent review and
+explicit owner acceptance; progress stays 75%. G is not started.
+
+All full regression commands execute from the verified clean local/remote
+6604f61ddfa62f0c2064e389baadcc18bce2964e v0.0.89 base, before tracked changes.
+All 257 recorded source/project/reference fingerprints remain exact. F3 changes
+only version, documentation and test-only reporting/reproduction tools; no C#
+producer, formula, BALANCED coefficient, domain, quantization, earlier layer,
+contract, reference or accepted renderer optimization changes.
+
+Functional results: F1 historical 90/90 plus new 270/270 (17,400,000 cell
+occurrences), including exact complete payloads, prior references, independent
+B+T+M+D and quantization; Elevation 70/70; Laboratory 42/42; Tectonics 38/38;
+Menu 16/16; Grid V01-V07 (both 1,160,000 independent BFS sets plus diagnostic
+performance execution). B3 270 evaluations preserve B2's 27 locks/189 hashes;
+C2/C3 270 evaluations preserve C1 and automatic BALANCED; D1/D2/D3 verify all
+90 cohorts/270 variants and the selected automatic gain. Explicit D training/
+reserved exports pass 81+189 variants. E training/reserved passes 270 principal
+plus 108 factorial checks, with E1/E2 locks intact; E3 real integration passes
+90/90. The actual CORE remains authoritative for atomic failure/retry, suffix
+invalidation, reconstruction and historical immutable publication checks.
+
+Fresh Node/libbrotli audit verifies all 90 complete payloads, headers, intervals,
+lengths/SHA-256 and four negative controls. Fresh Mantle Binary Audit verifies
+15 original buffers, 60 bindings, 2,900,000 words and 29 source fingerprints.
+Original strict Debug/Release camera assertions pass without MINOR-B3-01
+recurrence. Actual OpenGL runs all eleven live options (ten diagnostics and final
+Elevation) in nine real worlds; 29 PNGs are byte-identical to accepted F2.
+Source integrity and frozen intermediate locks are preserved independently of
+final quantization, so compensating term changes cannot hide behind byte equality.
+
+### Accepted conditional budgets: actual F3 observations
+
+A single unchanged F2 protocol cohort measures nine Engine cases (1,377 rows)
+and nine native cases/eleven options (6,777 rows), before regression loads.
+Recorded hardware/protocol metadata match F2; clocks, power, temperature and
+background OS activity are not pinned, and deviation causes are not established.
+No performance rerun or calibration replaces unfavorable observations.
+
+| Indicator | Owner-accepted objective | F3 worst observation | Disposition |
+| --- | ---: | ---: | --- |
+| Large CORE rebuild P95 | 350 ms | 487.03 ms | Deviation retained |
+| First Elevation visualization | 500 ms | 571.56 ms | Deviation retained |
+| Diagnostic response | 100 ms | 84.97 ms | Within observed objective |
+| Upload and completion P95 | 15 ms | 25.32 ms | Deviation retained |
+| Frame P95 | 33.3 ms | 41.56 ms | Deviation retained |
+| Stable UI caller-thread allocations | 128 KiB | 16.77 KiB | Within observed objective |
+| Sampled Engine managed increment | 64 MiB | 22.89 MiB | Within observed objective |
+| Sampled graphical managed memory | 256 MiB | 132.75 MiB | Within observed objective |
+
+Four targets deviate and four are within the observed objective. This is not
+universal performance approval. Large rebuild's worst witness is Continents/Large
+(nine samples); first display is Pangea/Small (one observation). Upload and steady
+frame worst groups are Pangea/Medium/view19; frame maximum is 58.72 ms. P95 uses
+linear interpolation (nine operation / thirty steady samples). Cold observations
+are not tail estimates; shared seed-0 cohorts are correlated.
+
+The [conditional reporter](../../../../tests/worldgen/elevation/evaluate-elevation-budgets.cjs)
+validates complete raw protocols and reports every objective/worst witness.
+Timing deviations exit successfully as reports; malformed evidence fails. It
+adds no rigid CI budget assertions. Diagnostic response uses F2's measured sync
+plus first-frame proxy, excluding preceding selection/fit and physical input.
+CPU plus subsequent completion wait is a serialized end-to-end interval; GPU
+queries overlap and are not added independently. Hidden 1280x720/VSync-Off,
+forced completion and programmatic interaction do not establish compositor,
+physical input, default-VSync or DPI latency. Engine 2 ms and native row memory
+samples are lower bounds, not exact owned/instantaneous peaks or physical VRAM.
+
+### Residual evidence and preparation of G
+
+INFO-F1-01: correct original F1 full consoles are preserved byte-for-byte with
+SHA-256/source provenance, including qualifications; no favorable rewrite.
+INFO-F1-02: the local standalone audit-ready ZIP packages the 90 payloads,
+manifest, Node reader, original consoles and full unfavorable F2 records; fresh
+extraction, all package hashes and decoder replay pass. Developer execution of
+an independently implemented reader is distinct from independent Auditor
+reproduction, which remains pending. Raw local chronology is not independent
+timestamp authentication. A normal full Git clone also carries the definitive
+fixture and auditor; abbreviated connector blobs are not binary evidence.
+
+INFO-F2-01 retains full unfavorable F2/F3 timings, including all four deviations.
+INFO-F2-02 retains the instrumented scope's two historical references and the
+separate all-view NoInlining probe: 24/24 old publications collected after scope
+exit. Precise GC-root attribution is not claimed. Logical Large-to-Small color
+storage replacement and seven deleted OpenGL names do not prove physical VRAM
+reclamation. INFO-F2-03 short-sample/cold/correlation/qualification limits remain.
+ARCH-E1-03 stays a sparse-plateau residual; MINOR-B3-01 stays accepted residual
+and must reopen upon recurrence. No independent Auditor execution is asserted.
+
+Reserved D initially stopped on an omitted replay registration file. The original
+failure and reserved-only rerun with the exact accepted historical registration
+are retained; no parameters change. A wrapper unit-command quoting failure and
+transport console-path lookup correction are recorded with successful checks.
+No productive defect is repaired or concealed. Performance deviations are not
+retried away. Full logs and completion sentinels remain under output/elevation-f3.
+
+G proposal only: review optional CSV/PNG exporters, obsolete capture CLI portions,
+phase instrumentation and repeated documentation chronology while preserving
+all twelve active binary/intermediate/protocol/seed references and their
+assertion/oracle/reader dependencies. Production Engine diagnostic facades are
+live Laboratory dependencies. Budget/native reproduction needs a minimal retained
+path before instrumentation retires. Current evidence identifies 785 build-file
+candidates (136,740,897 bytes) and 58 duplicate visual copies (15,141,370 bytes)
+at its snapshot; these are conditional estimates, not a deletion allowlist.
+No file is removed/moved, worktree pruned or roadmap retired. Refresh dependencies,
+SDK/project/CLI links and inventory before any separate G authorization.
+
+Clean-clone replay (requires Node, .NET 10 and native OpenGL for GUI checks):
+
+```powershell
+& tests/worldgen/elevation/run-final-validation.ps1
+# Or inspect/replay individual raw metrics without changing references:
+node tests/worldgen/elevation/evaluate-elevation-budgets.cjs --self-test
+node tests/worldgen/elevation/evaluate-elevation-budgets.cjs output/elevation-f3/engine output/elevation-f3/native-results output/elevation-f3-budget-replay
+```
+
+The runner preserves full command logs and stops on command failures, while
+retaining conditional budget deviations as reports. It registers the required
+frozen D marker before the historical reserved command. Individual commands
+were executed during F3; the assembled runner is syntax/argument-routing checked
+rather than claimed as an additional full regression run. Local summary.md,
+budgets/, original-consoles/, audit transport, native captures, G inventories,
+command logs and SHA-256 inventory document reproducible evidence and limits.

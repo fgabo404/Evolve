@@ -1,9 +1,9 @@
 # WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** F2, v0.0.89, performance/memory evaluation implemented; independent review pending.
-**Accepted base:** F1, v0.0.88, 8af656bb584b6e4b30bdae9d682bb888a8b63fe7. F1 formally accepted in F2 authorization.
-**Commit:** `perf(worldgen): evaluate elevation performance and memory`.
+**Current delivery:** F3, v0.0.90, final validation implemented; four conditional performance deviations retained; review/acceptance pending.
+**Accepted base:** F2, v0.0.89, 6604f61ddfa62f0c2064e389baadcc18bce2964e. F2 formally accepted in F3 authorization.
+**Commit:** `test(worldgen): complete final elevation validation`.
 
 ## Progress
 
@@ -26,8 +26,8 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | E2 | Laboratory & Calibration | Formally owner-accepted in E3 authorization; BALANCED selected for all three types |
 | E3 / FIX01 / E | Consolidation, ocean correction and integration | Formally accepted/closed in F1 authorization; ARCH-E3-01 closed |
 | F1 | Final Morphological & Numerical Validation | Formally accepted by owner in F2 authorization |
-| F2 | Performance & Memory Evaluation | Authorized; v0.0.89 implemented, pending review |
-| F3 | Final validation follow-up | Pending separate authorization and scope instructions |
+| F2 | Performance & Memory Evaluation | Formally owner-accepted in F3 authorization; INFO-E2-04 closed; eight conditional budgets accepted |
+| F3 | Final Regression & Acceptance | Implemented; functional regressions pass, four performance deviations; independent review and owner acceptance pending |
 | G | Cleanup & Consolidation | Pending |
 
 C, D and E each consist of the three deliveries listed above. F1/F2/F3 remain within main increment F; its closure is not implied by this authorization.
@@ -739,3 +739,42 @@ BFS, historical E2/E3, fresh Mantle audit and strict camera checks pass. INFO-E2
 is technically evaluated, pending independent review; physical-input/default-VSync
 and driver-memory limitations remain. ARCH-E1-03/MINOR-B3-01 stay residual.
 F2 awaits audit/owner acceptance, F stays open at 75%, and F3/G are not started.
+
+## F3 authorization and delivery
+
+The owner formally accepts F2, closes INFO-E2-04, accepts all eight budgets
+conditionally on F2 hardware/methodology and retains the PixelMenuRenderer
+optimization. These decisions supersede earlier pending F2 statements; they do
+not imply an independent Auditor execution during F3. F and F3 remain open at
+75% until explicit owner acceptance. G is inventory/proposal only, not started.
+
+All full commands run from the clean 6604f61ddfa62f0c2064e389baadcc18bce2964e
+base before changing tracked documentation/version. All 257 recorded source,
+project and reference fingerprints remain exact; no C# producer, formula,
+BALANCED profile, PRNG domain, contract or frozen reference changes. Full F1
+passes 360/360 (17,400,000 cell occurrences), with 90/90 complete payloads exact.
+Elevation 70/70, Laboratory 42/42, Tectonics 38/38, Menu 16/16, Grid BFS/regressions,
+B/C/D/E historical matrices, E3 90/90, fresh Mantle audit and strict Debug/Release
+cameras pass. No MINOR-B3-01 recurrence. All eleven native options run in nine
+real worlds; 29 PNGs match accepted F2 exactly. Binary transport and original
+console provenance support Auditor reproduction; developer execution is separate.
+
+The unchanged F2 performance protocol observes four deviations: Large rebuild
+P95 487.03 ms (>350), first visualization 571.56 ms (>500), upload/completion P95
+25.32 ms (>15), frame P95 41.56 ms (>33.3). Diagnostic response 84.97 ms, stable UI
+17,176 bytes/frame, sampled Engine increment 24,006,208 bytes and graphical
+managed sample 139,198,176 bytes are within the accepted observed objectives.
+These are conditional observations, not rigid CI assertions or universal
+guarantees. No performance rerun, optimization or recalibration hides deviations.
+
+INFO-F1-01/02 original consoles/complete binary package are provided, with
+independent Auditor reproduction pending. INFO-F2-01 unfavorable latencies,
+INFO-F2-02 instrumented retention and INFO-F2-03 statistical limits remain
+explicit. ARCH-E1-03 and MINOR-B3-01 remain residual; reopen the latter on
+recurrence. The reserved D invocation initially lacked its required frozen
+registration marker; the original failure and corrected reserved-only rerun are
+retained. No numerical configuration changes. G proposal identifies exporters,
+instrumentation, build/visual duplicates and documentation chronology while
+protecting all definitive references and dependencies. No file is removed.
+The module guide and local output/elevation-f3 report record methods, raw
+evidence, residual dispositions, reproduction commands and acceptance limits.
