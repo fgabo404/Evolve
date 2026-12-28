@@ -670,3 +670,13 @@ G preserves all production Laboratory facades, the renderer optimization and the
 strict camera controls. Byte-identical F2 capture copies are replaced by links to
 the retained F3 capture set; original raw timings and unfavorable observations
 remain available. No new native-input, DPI or physical GPU-memory claim is made.
+
+
+## HOTFIX-01 elevation inspector formatting
+
+The owner accepts G and closes MINOR-F3-01. All eight WG-03 stages are accepted;
+WG-03 remains open for the owner's manual validations. HOTFIX-01 (v0.0.92) rounds
+height/contribution text to the nearest integer, midpoint ties away from zero.
+RMS, noise, adaptation, factors and amplitudes retain decimals. Internal doubles,
+colors and generation are unchanged; final height still reads the published byte.
+No new view or automatic overall WG-03 closure is introduced.

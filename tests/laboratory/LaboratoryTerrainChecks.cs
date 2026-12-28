@@ -7,6 +7,89 @@ using Evolve.Engine.WorldGeneration.Layers.Elevation;
 internal static class LaboratoryTerrainChecks
 {
     private static void Require(bool value,string text){if(!value)throw new InvalidOperationException(text);}
+
+    // Test signed/midpoint formatting separately from independent integration checks on actual inspector text.
+    internal static void DisplayRounding()
+    {
+        (double Value, string Text)[] cases =
+        [
+            (0, "0"), (-0d, "0"), (.49, "0"), (-.49, "0"), (.5, "1"), (-.5, "-1"),
+            (2.49, "2"), (-2.49, "-2"), (2.5, "3"), (-2.5, "-3"),
+            (2.51, "3"), (-2.51, "-3"), (3.5, "4"), (-3.5, "-4"),
+            (Math.BitDecrement(2.5), "2"), (Math.BitIncrement(-2.5), "-2"), (99, "99")
+        ];
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            foreach (string locale in new[] { "en-US", "es-ES", "ar-EG" })
+            {
+                System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.GetCultureInfo(locale);
+                foreach (var item in cases)
+                    Require(ElevationVisualGeometry.FormatHeight(item.Value) == item.Text, "Signed/midpoint rounding or invariant formatting changed.");
+
+                var baseSample = new ContinentalBaseSample(7, 1, 3, .12345, .123456789, -.987654321,
+                    2.5, -2.5, 3.49, -3.51, 15.5, 16.5, 0);
+                Lines(ContinentalBaseDisplay.Describe(baseSample),
+                    ("L0", "3"), ("C", "-3"), ("G", "3"), ("R", "-4"), ("PRECLAMP", "16"), ("FINAL", "17"),
+                    ("PRIMARY", Number(baseSample.Primary)), ("SECONDARY", Number(baseSample.Secondary)));
+                var reliefSample = new TectonicReliefSample(7, 0, 1, 15.5, 1.25f, 2.25f, 3.25f, 0, 0, 0, 0,
+                    2.5, -2.5, .49, -.5, -3.51, -3.49, 12.5);
+                Lines(TectonicReliefDisplay.Describe(reliefSample),
+                    ("BASE", "16"), ("LEVANTAMIENTO", "3"), ("DEPRESION", "-3"), ("FLANCOS", "0"),
+                    ("APORTE CIZALLA", "-1"), ("RELIEVE BRUTO", "-4"), ("RELIEVE APLICADO", "-3"),
+                    ("ALTURA PROVISIONAL", "13"), ("COMPRESION", "1.25"), ("EXTENSION", "2.25"));
+            }
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = culture; }
+
+        var session = new LaboratorySession(); session.SetSize(MapSize.Small); session.SetWorldType(WorldType.Pangea); session.SetSeedText("0");
+        Require(session.CreateSession(), "Formatting session failed.");
+        for (int stage = 0; stage < 4; stage++) Require(session.RunNextStage(), "Formatting world failed.");
+        var publication = (LayerData<byte>)session.Context!.GetLayerData(GenerationStage.Elevation)!;
+        var bytes = publication.ToArray();
+        var mantle = session.Relief!.CreateMantleAdjustment();
+        foreach (int cell in Enumerable.Range(0, session.Grid!.CellCount).Where(i => session.Landmass!.IsLand(i)).Take(32))
+        {
+            var relief = session.Relief.GetSample(cell); var m = mantle.GetSample(cell); var sample = session.Terrain!.GetSample(cell);
+            string mantleText = TectonicReliefDisplay.DescribeMantle(relief, session.Relief, cell);
+            Heights(mantleText, ("BASE", relief.ContinentalBase), ("RELIEVE", relief.Applied), ("B+T", m.Previous),
+                ("M BASE", m.Base), ("M ESCALADO", m.Scaled), ("M BRUTO", m.Raw), ("M APLICADO", m.Applied), ("B+T+M", m.Provisional));
+            Lines(mantleText, ("NORMALIZADO", Number(m.Normalized)));
+            string detailText = TerrainDetailDisplay.Describe(relief, session.Relief, session.Terrain, cell, session.Elevation!.GetElevation(cell));
+            Heights(detailText, ("BASE", relief.ContinentalBase), ("RELIEVE", relief.Applied), ("MANTO", m.Applied),
+                ("H PREVIO B+T+M", sample.Previous), ("D REGIONAL", sample.Regional), ("D INTERMEDIO", sample.Intermediate),
+                ("D LOCAL", sample.Local), ("D BRUTO", sample.Raw), ("D APLICADO", sample.Applied), ("DIAGNOSTICO DOUBLE B+T+M+D", sample.Provisional));
+            Lines(detailText, ("RMS", Number(sample.Roughness)), ("N REGIONAL", Number(sample.Fields.Regional)),
+                ("N INTERMEDIO", Number(sample.Fields.Intermediate)), ("N LOCAL", Number(sample.Fields.Local)),
+                ("h", Number(sample.Response.Height)), ("r", Number(sample.Response.Roughness)), ("t", Number(sample.Response.Tectonics)),
+                ("c", Number(sample.Response.Coast)), ("Fr", Number(sample.Response.Regional)),
+                ("Fi", Number(sample.Response.Intermediate)), ("Fl", Number(sample.Response.Local)),
+                ("AMP. EFECTIVA R", Number(sample.RegionalAmplitude)), ("AMP. EFECTIVA I", Number(sample.IntermediateAmplitude)),
+                ("AMP. EFECTIVA L", Number(sample.LocalAmplitude)), ("ALTURA FINAL ENTERA", session.Elevation.GetElevation(cell).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            Require(sample == session.Terrain.GetSample(cell) && m == mantle.GetSample(cell) && relief == session.Relief.GetSample(cell), "Formatting changed internal double results.");
+            // An intentionally different test-only argument proves the formatter uses the published-byte input, not rounded diagnostics.
+            Lines(TerrainDetailDisplay.Describe(relief, session.Relief, session.Terrain, cell, 99), ("ALTURA FINAL ENTERA", "99"));
+            Lines(TerrainDetailDisplay.Describe(relief, session.Relief, session.Terrain, cell), ("ALTURA FINAL ENTERA", "NO PUBLICADA"));
+        }
+        Require(ReferenceEquals(publication, session.Context.GetLayerData(GenerationStage.Elevation)) && bytes.SequenceEqual(publication), "Inspection replaced or changed the published payload.");
+
+        static string Number(double value) => value.ToString("G17", System.Globalization.CultureInfo.InvariantCulture);
+        static void Lines(string text, params (string Label, string Value)[] expected)
+        {
+            var lines = text.Split('\n').ToHashSet(StringComparer.Ordinal);
+            foreach (var item in expected) Require(lines.Contains(item.Label + ": " + item.Value), "Wrong displayed field: " + item.Label);
+        }
+        static void Heights(string text, params (string Label, double Value)[] expected)
+        {
+            // Independent oracle: split integral/fractional parts rather than calling the production rounding method.
+            Lines(text, expected.Select(item =>
+            {
+                double integer = Math.Truncate(item.Value);
+                if (Math.Abs(item.Value - integer) >= .5) integer += Math.Sign(item.Value);
+                return (item.Label, ((long)integer).ToString(System.Globalization.CultureInfo.InvariantCulture));
+            }).ToArray());
+        }
+    }
     internal static void Lifecycle()
     {
         foreach(var type in new[]{WorldType.Pangea,WorldType.Continents,WorldType.Archipelagos})foreach(var size in Enum.GetValues<MapSize>())

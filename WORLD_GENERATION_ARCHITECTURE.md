@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E/F formally closed (87.5%), including E3/FIX01 and ARCH-E3-01. F3 and four conditional performance deviations are owner-accepted; G consolidation is implemented pending independent audit and owner acceptance.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E/F/G accepted (8/8 increments; WG-03 open for owner manual validation), including E3/FIX01 and ARCH-E3-01. F3 and four conditional performance deviations are owner-accepted; G is owner-accepted and MINOR-F3-01 is closed; HOTFIX-01 changes displayed height formatting only.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 

@@ -1,10 +1,11 @@
 ﻿# Layer 03: Elevation
 
-**Branch:** `world-elevation`. **Delivery:** WG-03-G, v0.0.91.
-**Accepted base:** v0.0.90 / `7990cd82ac0e835abbd3ac060b5d0ddecc3404c8`.
+**Branch:** `world-elevation`. **Delivery:** HOTFIX-01, v0.0.92.
+**Accepted base:** v0.0.91 / `ec8c0c7cc740bb501f973ff8ed48d7f85f41e132`.
 The owner formally accepts F3 and WG-03-F, including the four documented
-conditional performance deviations. Accepted progress is **7/8 (87.5%)**.
-G is implemented for review; its independent audit and owner acceptance remain pending.
+conditional performance deviations. G is subsequently owner-accepted in HOTFIX-01
+authorization and MINOR-F3-01 is closed. All eight increments are accepted;
+WG-03 remains open for owner manual validation.
 The [temporary roadmap](roadmap.md) records acceptance provenance and residuals.
 
 ## Architecture and authority
@@ -228,8 +229,8 @@ Base plus ten TectonicReliefView options, totaling ten diagnostics and final
 Elevation (live indices 12..22). These include relief, alignment, Mantle
 adjustment/alignment, total/regional/intermediate/local detail and adaptation.
 Changing views does not generate or publish. Tectonic Alignment retains B+T;
-Mantle Alignment retains original SignedVertical. G17 inspection uses actual
-contributions. No experimental profile selector exists in normal Laboratory.
+Mantle Alignment retains original SignedVertical. Inspection reads actual
+contributions, with rounded height text and full-precision technical fields. No experimental profile selector exists in normal Laboratory.
 
 Camera, horizontal repetitions, zoom/pan/picking and shared GPU meshes remain
 unchanged. E3-FIX01 maps ocean byte zero to ElevationVisualGeometry.Ocean; land
@@ -244,6 +245,16 @@ seven GL names do not prove physical VRAM reclamation. Managed allocations must
 not be described as GPU storage. The separate all-view NoInlining probe collected
 24/24 old publications after scope exit; the longer instrumented scope retained
 two historical references. Precise root attribution remains unclaimed.
+
+### Inspector number formatting
+
+HOTFIX-01 formats height/contribution text as nearest integers, with midpoint
+ties away from zero (2.5 to 3; -2.5 to -3). Negative rounded zero displays as 0.
+Continental Base terms, relief terms, Mantle contributions, previous/provisional
+heights and Terrain Detail contributions use this presentation-only formatter.
+Factors, RMS, noise, adaptation and nominal/effective amplitudes retain decimals.
+The final height remains the actual published byte; doubles and map colors are
+untouched. No rounded diagnostic substitutes for the published height.
 
 ## Conditional performance budgets
 
@@ -370,4 +381,5 @@ helpers are locally removed. Productive facades, measurement paths and oracles
 are preserved. The prior 2,050-line chronology and all original measurements
 remain available in the
 [v0.0.90 guide](https://github.com/fgabo404/Evolve/blob/7990cd82ac0e835abbd3ac060b5d0ddecc3404c8/engine/worldgen/layers/elevation/readme.md).
-G does not retire the roadmap, close WG-03 or authorize Landforms.
+HOTFIX-01 records formal acceptance of G and closure of MINOR-F3-01 without
+closing WG-03, retiring the roadmap or authorizing Landforms.

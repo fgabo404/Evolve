@@ -21,6 +21,7 @@ if(args.Length==1 && args[0]=="--elevation-ocean")
 
 (string Name, Action Check)[] checks =
 [
+    ("HOTFIX-01 rounded signed heights, technical precision and unchanged published bytes", LaboratoryTerrainChecks.DisplayRounding),
     ("ARCH-E3-01 independent ocean and full land palette with unchanged data", LaboratoryTerrainChecks.OceanColors),
     ("E3 real final Elevation, retained diagnostics and invalidation", LaboratoryTerrainChecks.Lifecycle),
     ("E3 fixed scales, ocean identity and retired selector", LaboratoryTerrainChecks.Scales),

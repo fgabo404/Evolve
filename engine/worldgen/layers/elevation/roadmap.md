@@ -1,13 +1,13 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** G, v0.0.91, consolidation implemented for review; independent audit and formal owner acceptance pending.
-**Accepted base:** F3 / WG-03-F, v0.0.90, 7990cd82ac0e835abbd3ac060b5d0ddecc3404c8. Formally accepted by the owner in G authorization, including four conditional performance deviations.
-**Commit:** `chore(worldgen): consolidate elevation and remove obsolete artifacts`.
+**Current delivery:** HOTFIX-01, v0.0.92, display-only rounding implemented for review. WG-03 remains open for owner manual validation.
+**Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
+**Commit:** `fix(laboratory): round displayed elevation values`.
 
 ## Progress
 
-Accepted main increments: **7/8 (87.5%)**. B/C/D/E/F are formally closed by the owner. G remains open. Later authorization records supersede earlier delivery-time pending statements below; their historical provenance is retained.
+Accepted main increments: **8/8 (100% of the eight increments)**. G is now formally accepted; WG-03 itself remains open for the owner's manual validations. Hotfixes are records, not additional main stages. Later authorization records supersede earlier delivery-time pending statements below; their historical provenance is retained.
 The owner accepts C2 and definitively selects BALANCED for all three implemented
 WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, closes C and accepts MINOR-C1-01 as a residual limitation.
 
@@ -28,9 +28,9 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | F1 | Final Morphological & Numerical Validation | Formally accepted by owner in F2 authorization |
 | F2 | Performance & Memory Evaluation | Formally owner-accepted in F3 authorization; INFO-E2-04 closed; eight conditional budgets accepted |
 | F3 / F | Final Regression & Acceptance | Formally owner-accepted in G authorization, including four conditional performance deviations |
-| G | Cleanup & Consolidation | Implemented for independent audit and owner acceptance; not formally closed |
+| G | Cleanup & Consolidation | Formally owner-accepted in HOTFIX-01 authorization; MINOR-F3-01 closed |
 
-C, D, E and F each consist of the three deliveries listed above. G authorization closes F explicitly; it does not close G, retire this roadmap or authorize Landforms.
+C, D, E and F each consist of the three deliveries listed above. HOTFIX-01 acceptance of G does not close WG-03, retire this roadmap or authorize Landforms.
 
 ## Permanent boundaries
 
@@ -826,3 +826,25 @@ release. The four timing deviations, INFO-F1-02 independent replay qualification
 INFO-F2-01/02/03 and ARCH-E1-03/MINOR-B3-01 residual limits remain visible. No
 camera recurrence occurs; the mandatory reopening rule is retained. G and the
 overall WG-03 acceptance remain pending; progress stays 87.5%.
+
+
+## Hotfixes
+
+### HOTFIX-01: Elevation display formatting
+
+- Version: v0.0.92. Commit: `fix(laboratory): round displayed elevation values`.
+- Base: v0.0.91 / ec8c0c7cc740bb501f973ff8ed48d7f85f41e132.
+- Owner authorization formally accepts G and closes MINOR-F3-01. This supersedes
+  the historical pending G statements above; all eight accepted stages are retained.
+- Height/contribution inspector text rounds to nearest integer, midpoint ties
+  away from zero, with invariant formatting and no negative zero. Technical
+  factors, RMS, noise, adaptation and amplitudes keep their decimal precision.
+  Final height still reads the published byte; internal doubles, formulas,
+  BALANCED, quantization, payloads, fixtures and view identities are unchanged.
+- Status: implemented, pending owner manual review; WG-03 stays open.
+- Developer validation: Laboratory 43/43 (including signed/midpoint/culture and
+  real inspector checks), Elevation 70/70 and 90/90 complete integration payloads
+  PASS. The independent Node/Brotli decoder verifies all 90 frozen payloads;
+  engine/profile/reference fingerprints are unchanged. Debug/Release builds
+  pass with zero warnings/errors; documentation links and git diff --check pass.
+  Native/manual presentation validation remains with the owner.

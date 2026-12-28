@@ -2,6 +2,7 @@
 // Shares the existing fill mesh and published boundary order; no generation or permanent inspection buffers belong here.
 using System.Numerics;
 using Evolve.Engine.WorldGeneration.Layers.Elevation;
+using static Evolve.Game.ElevationVisualGeometry;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Game;
@@ -123,9 +124,9 @@ internal static class TectonicReliefDisplay
         var adjustment = data.CreateMantleAdjustment();
         var s = adjustment.GetSample(cell);
         return FormattableString.Invariant(
-            $"CELLID: {cell} | PLATEID: {relief.PlateId}\nLANDMASSID: {relief.LandmassId}\nBASE: {relief.ContinentalBase:G17}\nRELIEVE: {relief.Applied:G17}\nB+T: {s.Previous:G17}\nSIGNEDVERTICAL: {s.SignedVertical:G9}\nNORMALIZADO: {s.Normalized:G17}\nMANTO: BALANCED | GAIN: {adjustment.Gain:G}\nLIMITES: -{adjustment.SubsidenceAmplitude:G} / +{adjustment.UpliftAmplitude:G}\nM BASE: {s.Base:G17}\nM ESCALADO: {s.Scaled:G17}\nM BRUTO: {s.Raw:G17}\nM APLICADO: {s.Applied:G17}\nLIMITE: {(s.Scaled != s.Raw ? "SI" : "NO")} | SUELO: {(s.Raw != s.Applied ? "SI" : "NO")}\nB+T+M: {s.Provisional:G17}");
+            $"CELLID: {cell} | PLATEID: {relief.PlateId}\nLANDMASSID: {relief.LandmassId}\nBASE: {FormatHeight(relief.ContinentalBase)}\nRELIEVE: {FormatHeight(relief.Applied)}\nB+T: {FormatHeight(s.Previous)}\nSIGNEDVERTICAL: {s.SignedVertical:G9}\nNORMALIZADO: {s.Normalized:G17}\nMANTO: BALANCED | GAIN: {adjustment.Gain:G}\nLIMITES: -{adjustment.SubsidenceAmplitude:G} / +{adjustment.UpliftAmplitude:G}\nM BASE: {FormatHeight(s.Base)}\nM ESCALADO: {FormatHeight(s.Scaled)}\nM BRUTO: {FormatHeight(s.Raw)}\nM APLICADO: {FormatHeight(s.Applied)}\nLIMITE: {(s.Scaled != s.Raw ? "SI" : "NO")} | SUELO: {(s.Raw != s.Applied ? "SI" : "NO")}\nB+T+M: {FormatHeight(s.Provisional)}");
     }
 
     public static string Describe(TectonicReliefSample s) => FormattableString.Invariant(
-        $"CELLID: {s.CellId} | PLATEID: {s.PlateId}\nLANDMASSID: {s.LandmassId}\nBASE: {s.ContinentalBase:G17}\nINFLUENCIA PUBLICADA\nCOMPRESION: {s.Compression:G9}\nEXTENSION: {s.Extension:G9}\nCIZALLA: {s.Shear:G9}\nDIST. CUALQUIER LIMITE: {s.BoundaryDistance}\nGUIAS APROXIMADAS C/E/S\nDIST: {s.CompressionGuideDistance}/{s.ExtensionGuideDistance}/{s.ShearGuideDistance}\nLEVANTAMIENTO: {s.Uplift:G17}\nDEPRESION: {s.Depression:G17}\nFLANCOS: {s.Shoulder:G17}\nAPORTE CIZALLA: {s.ShearContribution:G17}\nRELIEVE BRUTO: {s.Raw:G17}\nRELIEVE APLICADO: {s.Applied:G17}\nALTURA PROVISIONAL: {s.Provisional:G17}");
+        $"CELLID: {s.CellId} | PLATEID: {s.PlateId}\nLANDMASSID: {s.LandmassId}\nBASE: {FormatHeight(s.ContinentalBase)}\nINFLUENCIA PUBLICADA\nCOMPRESION: {s.Compression:G9}\nEXTENSION: {s.Extension:G9}\nCIZALLA: {s.Shear:G9}\nDIST. CUALQUIER LIMITE: {s.BoundaryDistance}\nGUIAS APROXIMADAS C/E/S\nDIST: {s.CompressionGuideDistance}/{s.ExtensionGuideDistance}/{s.ShearGuideDistance}\nLEVANTAMIENTO: {FormatHeight(s.Uplift)}\nDEPRESION: {FormatHeight(s.Depression)}\nFLANCOS: {FormatHeight(s.Shoulder)}\nAPORTE CIZALLA: {FormatHeight(s.ShearContribution)}\nRELIEVE BRUTO: {FormatHeight(s.Raw)}\nRELIEVE APLICADO: {FormatHeight(s.Applied)}\nALTURA PROVISIONAL: {FormatHeight(s.Provisional)}");
 }

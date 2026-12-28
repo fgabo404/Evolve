@@ -2,6 +2,7 @@
 // Retains historical palette helpers for regression only; the live selector exposes the base view alone.
 using System.Numerics;
 using Evolve.Engine.WorldGeneration.Layers.Elevation;
+using static Evolve.Game.ElevationVisualGeometry;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Game;
@@ -74,5 +75,5 @@ internal static class ContinentalBaseDisplay
     }
 
     public static string Describe(ContinentalBaseSample s) => FormattableString.Invariant(
-        $"CELLID: {s.CellId}\nLANDMASSID: {s.LandmassId}\nCOAST: {s.CoastalDistance} ({s.RelativeCoastalDistance:G9})\nPRIMARY: {s.Primary:G17}\nSECONDARY: {s.Secondary:G17}\nL0: {s.Initial:G17}\nC: {s.Coastal:G17}\nG: {s.Component:G17}\nR: {s.Regional:G17}\nPRECLAMP: {s.Raw:G17}\nFINAL: {s.Final:G17}");
+        $"CELLID: {s.CellId}\nLANDMASSID: {s.LandmassId}\nCOAST: {s.CoastalDistance} ({s.RelativeCoastalDistance:G9})\nPRIMARY: {s.Primary:G17}\nSECONDARY: {s.Secondary:G17}\nL0: {FormatHeight(s.Initial)}\nC: {FormatHeight(s.Coastal)}\nG: {FormatHeight(s.Component)}\nR: {FormatHeight(s.Regional)}\nPRECLAMP: {FormatHeight(s.Raw)}\nFINAL: {FormatHeight(s.Final)}");
 }
