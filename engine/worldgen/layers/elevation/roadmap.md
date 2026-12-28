@@ -1,13 +1,13 @@
-# WG-03 Elevation roadmap
+﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** F3, v0.0.90, final validation implemented; four conditional performance deviations retained; review/acceptance pending.
-**Accepted base:** F2, v0.0.89, 6604f61ddfa62f0c2064e389baadcc18bce2964e. F2 formally accepted in F3 authorization.
-**Commit:** `test(worldgen): complete final elevation validation`.
+**Current delivery:** G, v0.0.91, consolidation implemented for review; independent audit and formal owner acceptance pending.
+**Accepted base:** F3 / WG-03-F, v0.0.90, 7990cd82ac0e835abbd3ac060b5d0ddecc3404c8. Formally accepted by the owner in G authorization, including four conditional performance deviations.
+**Commit:** `chore(worldgen): consolidate elevation and remove obsolete artifacts`.
 
 ## Progress
 
-Accepted main increments: **6/8 (75%)**. B/C/D/E are formally closed by the owner. F remains open.
+Accepted main increments: **7/8 (87.5%)**. B/C/D/E/F are formally closed by the owner. G remains open. Later authorization records supersede earlier delivery-time pending statements below; their historical provenance is retained.
 The owner accepts C2 and definitively selects BALANCED for all three implemented
 WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, closes C and accepts MINOR-C1-01 as a residual limitation.
 
@@ -27,10 +27,10 @@ WorldTypes in the C3 authorization. The D1 authorization formally accepts C3, cl
 | E3 / FIX01 / E | Consolidation, ocean correction and integration | Formally accepted/closed in F1 authorization; ARCH-E3-01 closed |
 | F1 | Final Morphological & Numerical Validation | Formally accepted by owner in F2 authorization |
 | F2 | Performance & Memory Evaluation | Formally owner-accepted in F3 authorization; INFO-E2-04 closed; eight conditional budgets accepted |
-| F3 | Final Regression & Acceptance | Implemented; functional regressions pass, four performance deviations; independent review and owner acceptance pending |
-| G | Cleanup & Consolidation | Pending |
+| F3 / F | Final Regression & Acceptance | Formally owner-accepted in G authorization, including four conditional performance deviations |
+| G | Cleanup & Consolidation | Implemented for independent audit and owner acceptance; not formally closed |
 
-C, D and E each consist of the three deliveries listed above. F1/F2/F3 remain within main increment F; its closure is not implied by this authorization.
+C, D, E and F each consist of the three deliveries listed above. G authorization closes F explicitly; it does not close G, retire this roadmap or authorize Landforms.
 
 ## Permanent boundaries
 
@@ -115,7 +115,7 @@ From the repository root, with the .NET 10 SDK:
 
 ```powershell
 dotnet build .\Evolve.sln --configuration Release
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build -- --tectonic-consolidation .\output\elevation-c3
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\laboratory\Evolve.Laboratory.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\worldgen\grid\Evolve.WorldGeneration.Grid.Checks.csproj --configuration Release --no-build
 dotnet run --project .\tests\worldgen\tectonics\Evolve.WorldGeneration.Tectonics.Checks.csproj --configuration Release --no-build
@@ -131,7 +131,7 @@ The consolidation flag executes the full Elevation suite and exports C3 evidence
 No-argument execution exercises the same contracts/hashes without export. C2's
 historical training/registration/reserved commands and fixtures remain for regression,
 not as live Laboratory alternatives. Evidence stays ignored under output/elevation-c3/.
-The [module guide](readme.md#c3-selected-balanced-relief) records metrics, residual
+The [module guide](readme.md#selected-tectonic-relief) records metrics, residual
 analysis and technical decisions. Final results are recorded after execution.
 C3 and WG-03-C are formally accepted. The commands above document historical C3 reproduction.
 
@@ -154,7 +154,7 @@ C3 and WG-03-C are formally accepted. The commands above document historical C3 
 
 Selected geometry/output creation spans 18.508..248.986 ms and 918,104..3,311,168
 current-thread managed bytes, under concurrent load. It is not a peak-memory,
-universal budget or isolated F benchmark. The [module evaluation](readme.md#c3-balanced-residual-evaluation)
+universal budget or isolated F benchmark. The [module evaluation](readme.md#selected-tectonic-relief)
 records the complete measurement scope and residual statistics.
 
 MINOR-C1-01 proposed resolution is to retain the existing approximation with the
@@ -466,7 +466,7 @@ E1 introduces a private immutable TerrainDetail reader and provisional profiles;
 no ElevationData is published and normal Laboratory still shows B+T+M.
 
 E1 validation, provisional frequencies, formulas and storage/performance scopes
-are maintained in the [module guide](readme.md#e1-adaptive-multiscale-terrain-detail).
+are maintained in the [module guide](readme.md#selected-terrain-detail-and-final-composition).
 MINOR-B3-01 remains an accepted residual limitation with indeterminate cause;
 any recurrence reopens it and must retain original bytes/origin diagnostics.
 GridCamera changes still require separate authorization. All earlier ARCH/INFO
@@ -537,7 +537,7 @@ configurations, a shared readonly diagnostics facade and six new Laboratory
 views. Baseline stays automatic until explicit E3 selection. No full Elevation
 publication, new CORE stage, frozen-layer change or G cleanup is included.
 
-The [module guide](readme.md#e2-terrain-detail-calibration-and-laboratory) records
+The [module guide](readme.md#selected-terrain-detail-and-final-composition) records
 exact tables, chronology/encoding, methodology, results, performance, recommendations
 and limitations. The 90-world E1 lock was captured before engine edits and every
 Baseline row matches. Training 27/81 plus reserved 63/189 principal evaluations
@@ -778,3 +778,51 @@ instrumentation, build/visual duplicates and documentation chronology while
 protecting all definitive references and dependencies. No file is removed.
 The module guide and local output/elevation-f3 report record methods, raw
 evidence, residual dispositions, reproduction commands and acceptance limits.
+
+
+## G authorization and consolidation
+
+The owner formally accepts F3 and WG-03-F, including all four conditional
+performance deviations. Accepted progress is now **7/8 (87.5%)**; this supersedes
+the historical pending statements above. G alone is authorized. It remains
+implemented pending independent audit and owner acceptance; this roadmap is not
+retired and Landforms is not authorized. Base: v0.0.90 /
+7990cd82ac0e835abbd3ac060b5d0ddecc3404c8, verified clean locally and remotely.
+
+Delivery v0.0.91: `chore(worldgen): consolidate elevation and remove obsolete artifacts`.
+The current guide consolidates final architecture, formulas/BALANCED coefficients,
+byte contract, conditioned budgets, permanent regressions and limitations.
+All 103 productive/project fingerprints and twelve historical reference files
+remain exact. Engine diagnostic facades, oracles/readers, Node auditor, strict
+cameras, native measurement templates, budget procedure and PixelMenuRenderer
+optimization remain. No earlier layer or productive numerical policy changes.
+
+MINOR-F3-01 is technically corrected, subject to independent audit: exact
+engine phases and CSV schemas, complete iteration/view groups, finite nonempty
+nonnegative numerics, safe integer indices/counters and valid operation/storage
+lengths. Two valid protocols and 50 negative controls pass; three malformed CLI
+cases exit 1. All eight F3 budget records/witnesses are identical, including
+rebuild/first-display/upload/frame deviations. Budgets remain conditional reports.
+
+Dependency-reviewed retirement removes one optional C3 counterfactual exporter
+and three capture methods/CLI routes. The exporter's numerical guard remains
+in the permanent C matrix. Local cleanup removes 942 ignored files:
+881 regenerable builds, 58 hash-identical images and three superseded helpers
+(168,908,342 logical bytes). Canonical images, gallery links, original consoles,
+unfavorable metrics/failures and the complete audit transport are preserved.
+No preliminary inventory entry alone justified deletion. Historical source and
+full prior documentation remain in Git at the accepted base.
+
+Post-cleanup execution passes F1 360/360 (17,400,000 cells), exact 90/90 payloads,
+Elevation 70/70, explicit D 81+189 variants, E 270+108 evaluations, E3 90/90,
+Laboratory 42/42, Tectonics 38/38, Menu 16/16 and both Grid BFS sets. Fresh Node
+and Mantle audits and strict Debug/Release camera assertions pass. Debug and
+Release solution builds have zero warnings/errors. Full commands, original logs,
+hash inventories, actual removals and dependency/gallery checks remain under
+output/elevation-g. This is developer execution, not independent Auditor approval.
+
+G does not repeat native GPU/manual input/DPI validation or infer physical VRAM
+release. The four timing deviations, INFO-F1-02 independent replay qualification,
+INFO-F2-01/02/03 and ARCH-E1-03/MINOR-B3-01 residual limits remain visible. No
+camera recurrence occurs; the mandatory reopening rule is retained. G and the
+overall WG-03 acceptance remain pending; progress stays 87.5%.

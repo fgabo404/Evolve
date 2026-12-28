@@ -574,7 +574,7 @@ window routes for nine real type/size worlds, three variants and twelve views
 old Alignment color-buffer content stays identical across variant switches.
 Physical input, physical DPI, driver memory lifetime and owner visual acceptance
 are not established by these programmatic probes. CPU maps are separate evidence.
-The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#e2-terrain-detail-calibration-and-laboratory)
+The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#selected-terrain-detail-and-final-composition)
 records configuration tables, replay commands, recommendations and limitations.
 E2 is pending review/audit/selection; no final profile is selected and no
 ElevationData is published. Existing navigation and unavailable INICIAR remain.
@@ -605,7 +605,7 @@ rebuilding. Native OpenGL probes verify every final uploaded vertex color agains
 published bytes, fixed buffer identity and actual window stage-button rebuilding.
 Developer captures are programmatic evidence; physical input/DPI, driver memory
 release and owner visual acceptance remain distinct. Recolor performance stays
-an F observation. The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#e3-selected-terrain-detail-and-complete-elevation)
+an F observation. The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#selected-terrain-detail-and-final-composition)
 contains exact contracts, results and replay commands. E3 awaits review/audit/
 acceptance; accepted roadmap progress remains 62.5% and F/G are not started.
 
@@ -637,7 +637,7 @@ The existing pixel batch now uploads a borrowed list span instead of allocating
 a full copy; order, bytes and storage stay unchanged. All 29 native before/after
 PNG pairs are identical; mean steady allocation medians drop 99.523%. Some
 interactive tail measurements worsen, so no blanket FPS improvement is claimed.
-The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#f2-performance-and-memory-v0089)
+The [Elevation guide](../../engine/worldgen/layers/elevation/readme.md#conditional-performance-budgets)
 records raw-methodology/results, proposed budgets and ownership limitations.
 The [native runner](../../tests/laboratory/performance/run-performance.ps1)
 reproduces from templates without changing Game visibility or normal dependencies.
@@ -655,9 +655,18 @@ F2 exactly and publication/buffer identities remain stable across views. Four
 new conditional timing deviations remain visible (rebuild, first display, upload
 and frame); allocations and sampled memory remain within observed targets.
 No optimization, recalibration or UI change is made in F3. The
-[Elevation guide](../../engine/worldgen/layers/elevation/readme.md#f3-final-regression-and-conditional-acceptance-v0090)
+[Elevation guide](../../engine/worldgen/layers/elevation/readme.md#conditional-performance-budgets)
 records full numerical/native outcomes, scope/statistical/retention limits,
 original consoles and independent-replay material. Physical input, DPI,
 compositor/default-VSync latency and physical VRAM release are not established
-by the hidden programmatic probe. F3/F acceptance is pending; progress stays
-75% and G is inventory only, not implemented.
+by the hidden programmatic probe. The owner subsequently accepts F3/F and all
+four conditional performance deviations in G authorization; progress is 87.5%.
+G consolidation remains subject to independent audit and owner acceptance.
+
+
+## G consolidation
+
+G preserves all production Laboratory facades, the renderer optimization and the
+strict camera controls. Byte-identical F2 capture copies are replaced by links to
+the retained F3 capture set; original raw timings and unfavorable observations
+remain available. No new native-input, DPI or physical GPU-memory claim is made.

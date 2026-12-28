@@ -47,7 +47,7 @@ Write-Output "Conditional budget deviations: $deviations; no timings are hidden 
 foreach ($set in @('historical','new')) {
     Invoke-FinalStep "f1-$set" 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--final-elevation',$set,"$target/f1-$set")
 }
-Invoke-FinalStep 'elevation-BCD' 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--tectonic-consolidation',"$target/history-C")
+Invoke-FinalStep 'elevation-BCD' 'dotnet' @('run','--project',$check,'-c','Release','--no-build')
 # The historical reserved D command requires this exact frozen registration; it is not a new calibration choice.
 New-Item -ItemType Directory -Force (Join-Path $target 'history-D') | Out-Null
 'gains=1,8,16; caps=8/12,7/10,5/8' | Set-Content -Encoding utf8 (Join-Path $target 'history-D/registered.txt')

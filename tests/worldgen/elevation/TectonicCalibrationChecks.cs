@@ -17,7 +17,6 @@ namespace Evolve.WorldGeneration.Elevation.Checks;
 internal static class TectonicCalibrationChecks
 {
     internal static string? MantleDirectory { get; set; }
-    internal static string? ConsolidationDirectory { get; set; }
     internal static string? DirectoryPath { get; set; }
     internal static string Split { get; set; } = "all";
     private static readonly WorldType[] Types = [WorldType.Pangea, WorldType.Continents, WorldType.Archipelagos];
@@ -47,7 +46,6 @@ internal static class TectonicCalibrationChecks
         Require(c2.RootElement.GetProperty("sourceCommit").GetString() == "6aa1616b4b470728e7386464f25ffac2e5eaa5fe", "Wrong C2 lock provenance.");
         var c2Locks = c2.RootElement.GetProperty("worlds").EnumerateArray().ToDictionary(r => $"{r.GetProperty("type").GetString()}/{r.GetProperty("size").GetString()}/{r.GetProperty("seed").GetString()}/{r.GetProperty("variant").GetString()}");
         Require(c2Locks.Count == 270, "C2 lock is incomplete.");
-        using var consolidation = new TectonicConsolidationDiagnostics(ConsolidationDirectory);
         using var report = new TectonicCalibrationDiagnostics(DirectoryPath, Split);
         using var calibration = new MantleCalibrationChecks(Split);
         using var mantle = new MantleAdjustmentChecks.Evidence(MantleDirectory);
@@ -89,13 +87,16 @@ internal static class TectonicCalibrationChecks
                         reference.GetProperty("relief_sha256").GetString() == TectonicReliefChecks.Hash(baselineValues) &&
                         reference.GetProperty("combined_sha256").GetString() == TectonicReliefChecks.Hash(Enumerable.Range(0, grid.CellCount).Select(baseline.GetProvisionalHeight).ToArray()), "C2 changed a locked C1 value.");
                 }
-                var productiveTimer = new Stopwatch(); long productiveBefore = GC.GetAllocatedBytesForCurrentThread(); productiveTimer.Start();
-                var productive = ConsolidationDirectory is null ? selected : TectonicRelief.Create(request, grid, tectonics, landmass, baseData); productiveTimer.Stop();
-                long productiveBytes = GC.GetAllocatedBytesForCurrentThread() - productiveBefore;
+                var productive = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
                 Require(productive.Profile == TectonicReliefProfile.ForVariant(type, TectonicReliefVariant.Balanced) && facade.Variant == TectonicReliefVariant.Balanced, "Productive selection is not exact C2 BALANCED.");
                 CheckLock(productive, c2Locks[$"{type}/{size}/{seed}/Balanced"]);
                 if (name == "training") mantle.Check(request, grid, tectonics, landmass, productive, oracle);
-                consolidation.Record(request, grid, tectonics, landmass, baseData, productive, oracle, productiveTimer.Elapsed.TotalMilliseconds, productiveBytes);
+                // Preserve the former exporter's counterfactual range check as a permanent assertion.
+                for (int cell = 0; cell < grid.CellCount; cell++) if (landmass.IsLand(cell))
+                {
+                    double height = oracle.Evaluate(cell, productive.Profile, baseData.GetBaseHeight(cell), true).Height;
+                    Require(double.IsFinite(height) && height >= 1, "Invalid diagnostic counterfactual.");
+                }
                 report.SourceAnalysis(request, grid, tectonics, landmass, baseData, baseline, oracle);
                 foreach (var variant in Enum.GetValues<TectonicReliefVariant>())
                 {

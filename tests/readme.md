@@ -172,9 +172,23 @@ dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.
 git diff --check
 ```
 
-Menu expects 16/16; Laboratory 35/35; Tectonics 38/38. Grid retains V01-V06,
+Menu expects 16/16; Laboratory 42/42; Tectonics 38/38. Grid retains V01-V06,
 including 2,320,000 independent BFS comparisons, and its separate --performance
 mode (V07). Headless coverage is not native mouse/keyboard/DPI/GPU evidence.
 Historical reports/captures are retired after acceptance; permanent fixtures,
 locks, checks and measurement modes remain. Use fresh ignored output directories
 for optional measurements; do not overwrite references or commit generated data.
+
+
+## Permanent Elevation verification
+
+The [Elevation guide](../engine/worldgen/layers/elevation/readme.md#permanent-regressions-and-references)
+consolidates the twelve immutable references, 70 default groups, explicit B/C/D/E/F
+matrices, independent Node/Brotli reader and strict camera checks. The complete
+[replay procedure](worldgen/elevation/run-final-validation.ps1) preserves native/engine
+measurement and ownership tooling. Historical reference-creation commands and an
+optional C3 map exporter are retired; their original source remains in Git at
+7990cd82ac0e835abbd3ac060b5d0ddecc3404c8. All locks/readers/oracles remain.
+The [budget evaluator](worldgen/elevation/evaluate-elevation-budgets.cjs) rejects
+malformed protocols and has 50 negative controls. Its conditional timing
+deviations remain nonblocking reports; G does not change accepted budgets.

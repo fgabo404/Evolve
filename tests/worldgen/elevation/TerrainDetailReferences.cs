@@ -1,5 +1,5 @@
-// Captures and checks exact pre-E2 E1 outputs using canonical little-endian scalar and identifier encodings.
-// Reference creation is explicit; normal regressions only read the committed lock and never overwrite it.
+// Checks exact pre-E2 E1 outputs using canonical little-endian scalar and identifier encodings.
+// Regressions read accepted locks only; historical capture implementations remain in Git.
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 using Evolve.Definitions.WorldGeneration;
@@ -66,23 +66,6 @@ internal static class TerrainDetailReferences
             DoubleHash(Enumerable.Range(0,w.Grid.CellCount).Select(i=>w.Mantle.GetSample(i).Applied)),
             WordHash([model.Seeds.Regional,model.Seeds.Intermediate,model.Seeds.Local]),
             IntegerHash(samples.Select(s=>(long)s.CoastalDistance)), ..Channels.Select(channel=>DoubleHash(samples.Select(channel.Read)))];
-    }
-    internal static void Capture(string directory)
-    {
-        Directory.CreateDirectory(directory);
-        string path = Path.Combine(directory,"e1-terrain-lock.csv");
-        if (File.Exists(path)) throw new IOException("Refusing to overwrite an existing E1 reference capture.");
-        using var writer = new StreamWriter(path);
-        writer.WriteLine("# " + Source);
-        writer.WriteLine("type,size,seed,grid,grid_publication,tectonics,landmass,base,relief_raw,relief_applied,mantle_applied,seeds,coast,"+string.Join(',',Channels.Select(c=>c.Name)));
-        int worlds=0;
-        foreach(var type in TerrainDetailChecks.Types) foreach(var size in Enum.GetValues<MapSize>()) foreach(long seed in Training.Concat(Reserved))
-        {
-            var w=TerrainDetailChecks.Create(type,size,seed); var model=w.Detail();
-            var samples=Enumerable.Range(0,w.Grid.CellCount).Select(model.GetSample).ToArray();
-            writer.WriteLine(Key(w)+","+string.Join(',',Digests(w,model,samples)));writer.Flush();worlds++;
-            Console.WriteLine($"E1 CAPTURE {Key(w)} {worlds}/90");
-        }
     }
     internal static Dictionary<string,string[]> Read()
     {

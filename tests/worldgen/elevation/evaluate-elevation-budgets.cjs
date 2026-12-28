@@ -5,27 +5,92 @@ const types=['Pangea','Continents','Archipelagos'],sizes=['Small','Medium','Larg
 const expected={runtime:'.NET 10.0.13',processor:'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel',gpu:'NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2',version:'3.3.0 NVIDIA 592.00',framebuffer:'(1280, 720)',vsync:'Off',hiddenWindow:true};
 function requireValid(ok,message){if(!ok)throw Error(message);}
 function quantile(values,p){requireValid(values.length>0,'Empty sample');const a=[...values].sort((x,y)=>x-y),z=(a.length-1)*p,i=Math.floor(z);return a[i]+(a[Math.min(i+1,a.length-1)]-a[i])*(z-i);}
-function csv(file){const lines=fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/),header=lines.shift().split(',');requireValid(new Set(header).size===header.length,'Duplicate CSV header');return lines.map(line=>{const cells=line.split(',');requireValid(cells.length===header.length,'Incomplete CSV row: '+file);return Object.fromEntries(cells.map((value,i)=>[header[i],['phase','type','size','operation','seed'].includes(header[i])?value:Number(value)]));});}
+// Schemas describe the unchanged measurement protocol; every numeric cell is checked, even unused columns.
+const enginePhases=['harness-empty','B-construct','B-sample','T-construct','T-sample','M-construct','M-sample','D-construct','D-sample','quantization','encoding-validation-copy','reader-validation','complete-generator','layer-validation-generation','CORE-candidate-envelope','CORE-first-execution','CORE-rebuild'];
+const engineHeader='phase,iteration,operations,ms,thread_allocated,total_allocated,gc0,gc1,gc2,managed_before,managed_after,managed_sampled_peak,private_before,private_after,private_sampled_peak,working_before,working_after,working_sampled_peak,layer_ms,layer_thread_allocated'.split(',');
+const nativeHeader='type,size,view,operation,iteration,cpu_ms,gpu_query_ms,completion_wait_ms,thread_allocated,managed_bytes,color_buffer_bytes'.split(',');
+const nativeRepetitions={'first-view-sync':1,'first-view-frame':1,'CPU-recolor':9,'GPU-upload':9,'steady-frame':30,'pan-zoom-select-frame':9,'reflection-harness':9,'first-elevation-and-diagnostics':1,'rebuild-release-and-frame':4};
+const timeFields=new Set(['ms','layer_ms','cpu_ms','gpu_query_ms','completion_wait_ms']);
+function parseCsv(text,kind,origin){
+    const schema=kind==='engine'?engineHeader:nativeHeader,labels=kind==='engine'?new Set(['phase']):new Set(['type','size','operation']);
+    const lines=text.replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/),header=lines.shift().split(',');
+    requireValid(header.length===schema.length&&header.every((name,i)=>name===schema[i]),'Unexpected '+kind+' CSV header: '+origin);
+    return lines.map((line,index)=>{
+        const cells=line.split(',');requireValid(cells.length===header.length,'Incomplete CSV row: '+origin+':'+(index+2));
+        return Object.fromEntries(cells.map((value,i)=>{
+            const name=header[i];requireValid(value.trim().length>0,'Empty '+name+' cell: '+origin+':'+(index+2));
+            if(labels.has(name))return[name,value];
+            const number=Number(value);requireValid(Number.isFinite(number)&&number>=0,'Invalid nonnegative finite '+name+': '+origin+':'+(index+2));
+            if(!timeFields.has(name))requireValid(Number.isSafeInteger(number),'Expected safe integer '+name+': '+origin+':'+(index+2));
+            return[name,number];
+        }));
+    });
+}
+function csv(file,kind){return parseCsv(fs.readFileSync(file,'utf8'),kind,file);}
+function checkIterations(group,count,label){requireValid(group.length===count&&new Set(group.map(x=>x.iteration)).size===count&&group.every(x=>Number.isSafeInteger(x.iteration)&&x.iteration>=0&&x.iteration<count),'Invalid iteration coverage: '+label);}
+function validateEngineRows(rows,key,size){
+    requireValid(rows.length===153,'Expected 17x9 engine rows: '+key);
+    const phases=new Set(rows.map(x=>x.phase));requireValid(phases.size===enginePhases.length&&enginePhases.every(x=>phases.has(x)),'Unexpected exact engine phase set: '+key);
+    const cells={Small:20000,Medium:45000,Large:80000}[size];requireValid(cells!==undefined,'Unknown engine size');
+    for(const phase of enginePhases){const group=rows.filter(x=>x.phase===phase);checkIterations(group,9,key+'/'+phase);const operations=phase.endsWith('-sample')||['quantization','encoding-validation-copy','reader-validation'].includes(phase)?cells:1;requireValid(group.every(x=>x.operations===operations),'Wrong operation count: '+key+'/'+phase);}
+    for(const row of rows)for(const prefix of ['managed','private','working'])requireValid(row[prefix+'_sampled_peak']>=row[prefix+'_before']&&row[prefix+'_sampled_peak']>=row[prefix+'_after'],'Sampled peak below its endpoints: '+key+'/'+prefix);
+}
+function validateNativeRows(rows){
+    requireValid(rows.length===6777,'Expected complete 6,777-row native protocol');const groups=new Map();
+    for(const row of rows){const count=nativeRepetitions[row.operation];requireValid(types.includes(row.type)&&sizes.includes(row.size)&&Object.hasOwn(nativeRepetitions,row.operation),'Unknown native case/operation');
+        const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(row.operation);requireValid(Number.isSafeInteger(row.view)&&(lifecycle?row.view===14:row.view>=12&&row.view<=22),'Invalid native view index');
+        requireValid(Number.isSafeInteger(row.iteration)&&row.iteration>=0&&row.iteration<count,'Invalid native iteration index');
+        requireValid(row.color_buffer_bytes==={Small:20000,Medium:45000,Large:80000}[row.size]*18*4,'Invalid logical color buffer length');
+        const key=[row.type,row.size,row.view,row.operation].join('/');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);
+    }
+    for(const type of types)for(const size of sizes){for(let view=12;view<=22;view++)for(const [op,count]of Object.entries(nativeRepetitions)){const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(op);if(lifecycle&&view!==14)continue;checkIterations(groups.get([type,size,view,op].join('/'))||[],count,[type,size,view,op].join('/'));}}
+    return groups;
+}
 function maximum(samples){requireValid(samples.length>0,'Missing budget evidence');return samples.reduce((best,next)=>next.value>best.value?next:best);}
 function describe(value,limit){return value<=limit?'OBSERVED_WITHIN_TARGET':'OBSERVED_DEVIATION';}
-function selfTest(){requireValid(quantile([20,10],.95)===19.5&&quantile([7],.95)===7,'Quantile control');requireValid(describe(128,128)==='OBSERVED_WITHIN_TARGET'&&describe(129,128)==='OBSERVED_DEVIATION','Conditional decision control');const best=maximum([{value:1},{value:3},{value:2}]);requireValid(best.value===3,'Unfavorable maximum must be retained');console.log('PASS conditional budget reporting controls; deviations do not create CI timing failures.');}
+function selfTest(){
+    requireValid(quantile([20,10],.95)===19.5&&quantile([7],.95)===7,'Quantile control');
+    requireValid(describe(128,128)==='OBSERVED_WITHIN_TARGET'&&describe(129,128)==='OBSERVED_DEVIATION','Deviations remain nonblocking observations');
+    requireValid(maximum([{value:1},{value:3},{value:2}]).value===3,'Keep unfavorable maximum');
+    const make=(header,labels)=>Object.fromEntries(header.map(name=>[name,labels[name]??(timeFields.has(name)?1:0)]));
+    const engine=enginePhases.flatMap(phase=>Array.from({length:9},(_,iteration)=>make(engineHeader,{phase,iteration,operations:phase.endsWith('-sample')||['quantization','encoding-validation-copy','reader-validation'].includes(phase)?20000:1})));
+    const native=types.flatMap(type=>sizes.flatMap(size=>Array.from({length:11},(_,i)=>i+12).flatMap(view=>Object.entries(nativeRepetitions).flatMap(([operation,count])=>['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(operation)&&view!==14?[]:Array.from({length:count},(_,iteration)=>make(nativeHeader,{type,size,view,operation,iteration,color_buffer_bytes:{Small:20000,Medium:45000,Large:80000}[size]*72}))))));
+    const serialize=(header,rows)=>header.join(',')+'\n'+rows.map(row=>header.map(key=>row[key]).join(',')).join('\n')+'\n';
+    const check=(kind,rows)=>{const parsed=parseCsv(serialize(kind==='engine'?engineHeader:nativeHeader,rows),kind,'synthetic control');if(kind==='engine')validateEngineRows(parsed,'control','Small');else validateNativeRows(parsed);};
+    check('engine',engine);check('native',native);let negatives=0;
+    function reject(kind,source,mutate){const rows=source.map(x=>({...x}));mutate(rows);let rejected=false;try{check(kind,rows);}catch{rejected=true;}requireValid(rejected,'Malformed '+kind+' evidence accepted');negatives++;}
+    reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='unrecognized-phase';});
+    reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='T-sample';});
+    for(const value of ['', '  ','NaN','Infinity','-Infinity',-1])reject('engine',engine,r=>r[0].ms=value);
+    reject('engine',engine,r=>r[0].layer_thread_allocated='');
+    reject('engine',engine,r=>r[0].managed_after=Infinity);
+    for(const key of ['iteration','operations','thread_allocated','total_allocated','gc0','gc1','gc2','managed_before','managed_after','managed_sampled_peak','private_before','private_after','private_sampled_peak','working_before','working_after','working_sampled_peak','layer_thread_allocated'])reject('engine',engine,r=>r[0][key]=.5);
+    reject('engine',engine,r=>r[0].iteration=9);reject('engine',engine,r=>r[1].iteration=0);reject('engine',engine,r=>r[0].operations=0);
+    reject('engine',engine,r=>r[0].managed_before=2);reject('engine',engine,r=>r[0].thread_allocated=Number.MAX_SAFE_INTEGER+1);
+    for(const value of ['', '  ','NaN','Infinity',-1])reject('native',native,r=>r[0].gpu_query_ms=value);
+    for(const key of ['view','iteration','thread_allocated','managed_bytes','color_buffer_bytes'])reject('native',native,r=>r[0][key]=.5);
+    reject('native',native,r=>r[0].view=23);reject('native',native,r=>r[0].operation='unknown');reject('native',native,r=>r[0].type='Unknown');
+    reject('native',native,r=>r[0].color_buffer_bytes=0);
+    reject('native',native,r=>r.find(x=>x.operation==='rebuild-release-and-frame').iteration=4);
+    reject('native',native,r=>r.find(x=>x.operation==='first-elevation-and-diagnostics').iteration=1);
+    reject('native',native,r=>r.find(x=>x.operation==='first-view-sync').iteration=-1);
+    let badHeader=false;try{parseCsv('phase,phase\n0,0','engine','control');}catch{badHeader=true;}requireValid(badHeader,'Malformed header accepted');negatives++;
+    console.log('PASS budget parser: 2 complete synthetic protocols, '+negatives+' negative controls, unchanged percentile/budget/nonblocking-deviation controls.');
+}
 if(process.argv[2]==='--self-test'){selfTest();process.exit(0);}
 try{
     const [engineDirectory,nativeDirectory,destination]=process.argv.slice(2);requireValid(engineDirectory&&nativeDirectory&&destination,'Use <engine-directory> <native-directory> <fresh-report-directory>');requireValid(!fs.existsSync(destination),'Use a fresh report directory');
-    const differences=[],engine=[],native=csv(path.join(nativeDirectory,'native.csv')),env=JSON.parse(fs.readFileSync(path.join(nativeDirectory,'environment.json'),'utf8'));
+    const differences=[],engine=[],native=csv(path.join(nativeDirectory,'native.csv'),'native'),env=JSON.parse(fs.readFileSync(path.join(nativeDirectory,'environment.json'),'utf8'));
     for(const [key,value]of Object.entries(expected))if(env[key]!==value)differences.push('Native '+key+': '+JSON.stringify(env[key]));
-    for(const type of types)for(const size of sizes){const key=type+'-'+size,rows=csv(path.join(engineDirectory,key+'.csv')),metadata=JSON.parse(fs.readFileSync(path.join(engineDirectory,key+'-environment.json'),'utf8'));
-        requireValid(rows.length===153&&new Set(rows.map(x=>x.phase)).size===17,'Expected 17x9 engine rows: '+key);
+    for(const type of types)for(const size of sizes){const key=type+'-'+size,rows=csv(path.join(engineDirectory,key+'.csv'),'engine'),metadata=JSON.parse(fs.readFileSync(path.join(engineDirectory,key+'-environment.json'),'utf8'));
+        validateEngineRows(rows,key,size);
         requireValid(metadata.type===type&&metadata.size===size&&metadata.seed==='0'&&metadata.warmups===2&&metadata.repetitions===9,'Engine protocol changed: '+key);
         for(const field of ['runtime','processor'])if(metadata[field]!==expected[field])differences.push(key+' '+field+': '+metadata[field]);
         if(metadata.architecture!=='X64'||metadata.processors!==16||metadata.serverGC!==false)differences.push(key+' CPU/GC qualification differs');
-        for(const phase of new Set(rows.map(x=>x.phase))){const group=rows.filter(x=>x.phase===phase);requireValid(group.length===9&&new Set(group.map(x=>x.iteration)).size===9&&group.every(x=>x.iteration>=0&&x.iteration<9),'Incomplete engine group '+key+'/'+phase);}
-        for(const row of rows){requireValid(Number.isFinite(row.ms)&&row.ms>=0&&Number.isFinite(row.managed_sampled_peak)&&Number.isFinite(row.managed_before),'Invalid engine observation');engine.push({...row,type,size});}
+        for(const row of rows)engine.push({...row,type,size});
     }
-    requireValid(native.length===6777,'Expected complete 6,777-row native protocol');requireValid(env.operationWarmups===2&&env.operationRepetitions===9&&env.warmupFrames===5&&env.steadyFrames===30,'Native warmup protocol differs');
-    const groups=new Map();for(const row of native){requireValid(types.includes(row.type)&&sizes.includes(row.size)&&Number.isFinite(row.cpu_ms)&&row.cpu_ms>=0&&Number.isFinite(row.completion_wait_ms)&&row.completion_wait_ms>=0&&Number.isFinite(row.managed_bytes)&&Number.isFinite(row.thread_allocated),'Invalid native observation');const key=[row.type,row.size,row.view,row.operation].join('/');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);}
-    const repetitions={'first-view-sync':1,'first-view-frame':1,'CPU-recolor':9,'GPU-upload':9,'steady-frame':30,'pan-zoom-select-frame':9,'reflection-harness':9};
-    for(const type of types)for(const size of sizes){for(let view=12;view<=22;view++)for(const [op,n]of Object.entries(repetitions)){const g=groups.get([type,size,view,op].join('/'));requireValid(g&&g.length===n&&new Set(g.map(x=>x.iteration)).size===n&&g.every(x=>x.iteration>=0&&x.iteration<n),'Incomplete native group '+[type,size,view,op].join('/'));}for(const [op,n]of [['first-elevation-and-diagnostics',1],['rebuild-release-and-frame',4]]){const g=groups.get([type,size,14,op].join('/'));requireValid(g&&g.length===n&&new Set(g.map(x=>x.iteration)).size===n,'Incomplete lifecycle observations');}}
+    requireValid(env.operationWarmups===2&&env.operationRepetitions===9&&env.warmupFrames===5&&env.steadyFrames===30,'Native warmup protocol differs');
+    const groups=validateNativeRows(native);
     const end=x=>x.cpu_ms+x.completion_wait_ms,budgets=[];
     function budget(id,label,unit,limit,samples,method,limitations){const worst=maximum(samples);budgets.push({id,label,unit,limit,observed:worst.value,decision:describe(worst.value,limit),qualification:differences.length?'CONDITION_DIFFERENCE_REVIEW_REQUIRED':'MATCHES_RECORDED_F2_HARDWARE_AND_PROTOCOL',groups:samples.length,worst,method,limitations,samples});}
     const large=types.map(type=>{const r=engine.filter(x=>x.type===type&&x.size==='Large'&&x.phase==='CORE-rebuild');return{case:type+'/Large',value:quantile(r.map(x=>x.ms),.95),n:r.length,maximum:Math.max(...r.map(x=>x.ms))};});

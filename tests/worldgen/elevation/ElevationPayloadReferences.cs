@@ -1,8 +1,7 @@
-﻿// Freezes and reads complete pre-F1 Elevation byte publications with immutable request and prerequisite identities.
+﻿// Reads complete pre-F1 Elevation byte publications with immutable request and prerequisite identities.
 // The compressed fixture is lossless, ordered by its manifest; normal regressions read it and never rewrite references.
 using System.IO.Compression;
 using System.Security.Cryptography;
-using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Elevation;
 namespace Evolve.WorldGeneration.Elevation.Checks;
@@ -25,22 +24,6 @@ internal static class ElevationPayloadReferences
         TerrainDetailChecks.Require(context.GetProgress().GetStatus(GenerationStage.Elevation)==GenerationStageStatus.Completed,
             context.GetProgress().GetFailure(GenerationStage.Elevation)??"Elevation did not complete.");
         return (LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!;
-    }
-    internal static void Capture(string directory)
-    {
-        Directory.CreateDirectory(directory);string manifest=Path.Combine(directory,"f1-elevation-lock.csv"),binary=Path.Combine(directory,"f1-elevation-payloads.br");
-        if(File.Exists(manifest)||File.Exists(binary))throw new IOException("Refusing to overwrite complete Elevation references.");
-        using var writer=new StreamWriter(manifest);writer.WriteLine("# "+Source);writer.WriteLine("type,size,seed,offset,length,revision,sha256,grid,tectonics,landmass");
-        using var file=new FileStream(binary,FileMode.CreateNew);using var compressed=new BrotliStream(file,CompressionLevel.SmallestSize);
-        int offset=0,count=0;
-        foreach(var type in TerrainDetailChecks.Types)foreach(var size in Enum.GetValues<MapSize>())foreach(long seed in TerrainDetailReferences.Training.Concat(TerrainDetailReferences.Reserved))
-        {
-            var w=TerrainDetailChecks.Create(type,size,seed);var published=Publish(w,out _,out _);var data=ElevationData.FromLayerData(published,w.Request,w.Grid,w.Landmass);
-            byte[] bytes=published.ToArray();compressed.Write(bytes);
-            writer.WriteLine(TerrainDetailReferences.Key(w)+","+offset+","+bytes.Length+","+data.GenerationRevision+","+Convert.ToHexString(SHA256.HashData(bytes))+","+string.Join(',',w.Publications.Select(TerrainDetailReferences.Publication)));
-            offset+=bytes.Length;writer.Flush();Console.WriteLine($"F1 FREEZE {++count}/90 {TerrainDetailReferences.Key(w)}: {bytes.Length} complete bytes.");
-        }
-        TerrainDetailChecks.Require(count==90&&offset==4352160,"Incomplete payload capture.");
     }
     internal static (Dictionary<string,Entry> Entries,byte[] Bytes) Read()
     {
