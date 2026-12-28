@@ -1,5 +1,5 @@
 // Checks actual immutable Grid, complete frozen Tectonics and Landmass prerequisites for Elevation.
-// Executes the accepted B/T/M/D composition atomically as one candidate; CORE alone controls lifecycle/publication.
+// Executes B/T/M/D plus provisional localized P as one candidate; CORE alone controls lifecycle/publication.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;
@@ -9,6 +9,10 @@ namespace Evolve.Engine.WorldGeneration.Layers.Elevation;
 
 public sealed class ElevationLayer : IWorldGenerationLayer
 {
+    private readonly bool historical;
+    public ElevationLayer() { }
+    // Restricted compatibility execution used only by the friend regression assembly.
+    internal ElevationLayer(bool historical) => this.historical = historical;
     public GenerationStage Stage => GenerationStage.Elevation;
 
     public LayerExecutionResult Execute(GenerationLayerInputs inputs)
@@ -30,7 +34,7 @@ public sealed class ElevationLayer : IWorldGenerationLayer
             phase = "Landmass";
             var landmass = LandmassData.FromLayerData(inputs.GetLayerData(GenerationStage.Landmasses), grid);
             phase = "generation";
-            return LayerExecutionResult.Success(ElevationGenerator.Generate(inputs.Request, grid, tectonics, landmass));
+            return LayerExecutionResult.Success(historical ? ElevationGenerator.GenerateHistorical(inputs.Request, grid, tectonics, landmass) : ElevationGenerator.Generate(inputs.Request, grid, tectonics, landmass));
         }
         catch (Exception exception) when (exception is ArgumentException or OverflowException or NotSupportedException)
         {

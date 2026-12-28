@@ -81,9 +81,12 @@ if(process.argv[2]==='--self-test'){selfTest();process.exit(0);}
 try{
     const [engineDirectory,nativeDirectory,destination]=process.argv.slice(2);requireValid(engineDirectory&&nativeDirectory&&destination,'Use <engine-directory> <native-directory> <fresh-report-directory>');requireValid(!fs.existsSync(destination),'Use a fresh report directory');
     const differences=[],engine=[],native=csv(path.join(nativeDirectory,'native.csv'),'native'),env=JSON.parse(fs.readFileSync(path.join(nativeDirectory,'environment.json'),'utf8'));
+    // Current native generation may include P; historical F2 budgets must not imply numerical-policy equivalence.
+    function generationCondition(metadata,label){const revision=Object.hasOwn(metadata,'generationRevision')?metadata.generationRevision:1;requireValid(Number.isSafeInteger(revision)&&revision>=1,'Invalid generation revision metadata');if(revision!==1)differences.push(label+' generation revision '+revision+' differs from historical F2 revision 1');}
+    generationCondition(env,"Native");
     for(const [key,value]of Object.entries(expected))if(env[key]!==value)differences.push('Native '+key+': '+JSON.stringify(env[key]));
     for(const type of types)for(const size of sizes){const key=type+'-'+size,rows=csv(path.join(engineDirectory,key+'.csv'),'engine'),metadata=JSON.parse(fs.readFileSync(path.join(engineDirectory,key+'-environment.json'),'utf8'));
-        validateEngineRows(rows,key,size);
+        validateEngineRows(rows,key,size);generationCondition(metadata,key);
         requireValid(metadata.type===type&&metadata.size===size&&metadata.seed==='0'&&metadata.warmups===2&&metadata.repetitions===9,'Engine protocol changed: '+key);
         for(const field of ['runtime','processor'])if(metadata[field]!==expected[field])differences.push(key+' '+field+': '+metadata[field]);
         if(metadata.architecture!=='X64'||metadata.processors!==16||metadata.serverGC!==false)differences.push(key+' CPU/GC qualification differs');

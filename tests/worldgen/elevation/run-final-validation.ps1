@@ -1,4 +1,4 @@
-﻿# Replays F3 from a clean repository checkout. Writes only ignored output; never changes numerical references or source.
+﻿# Replays historical Elevation and current mountain checks from a clean checkout. Writes only ignored output; never changes numerical references or source.
 # Performance observations precede regression loads; conditional budget deviations are reported, not CI assertions.
 param([string] $Destination = ('output/elevation-f3-replay-' + [Guid]::NewGuid().ToString('N')))
 $ErrorActionPreference = 'Stop'
@@ -56,6 +56,7 @@ foreach ($set in @('training','reserved')) {
     Invoke-FinalStep "history-E-$set" 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--terrain-calibration',$set,"$target/history-E")
 }
 Invoke-FinalStep 'history-E3' 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--elevation-integration',"$target/history-E3")
+Invoke-FinalStep 'exceptional-mountains' 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--exceptional-mountains',"$target/exceptional-mountains")
 foreach ($name in @('Laboratory','Tectonics','Grid','Menu')) {
     $project = switch ($name) {
         'Laboratory' { 'tests/laboratory/Evolve.Laboratory.Checks.csproj' }

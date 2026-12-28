@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-01, v0.0.92, display-only rounding implemented for review. WG-03 remains open for owner manual validation.
+**Current delivery:** HOTFIX-02, v0.0.93, exceptional mountain systems implemented pending visual review, technical audit and owner acceptance. WG-03 remains open.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `fix(laboratory): round displayed elevation values`.
+**Commit:** `feat(worldgen): enhance exceptional mountain systems`.
 
 ## Progress
 
@@ -848,3 +848,41 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   engine/profile/reference fingerprints are unchanged. Debug/Release builds
   pass with zero warnings/errors; documentation links and git diff --check pass.
   Native/manual presentation validation remains with the owner.
+
+
+### HOTFIX-02: Exceptional mountain systems
+
+- Version: v0.0.93. Base: v0.0.92 / 5a79848eae7f0128f93dbfaca5326aafda1b29e4.
+- Commit: `feat(worldgen): enhance exceptional mountain systems`.
+- Status: implemented, pending visual review, independent technical audit and
+  formal owner acceptance. WG-03 stays open; all eight main stages are retained.
+- Adds localized nonnegative P to unchanged B+T+M+D. Natural maxima and graph
+  key saddles distinguish peaks; compression-oriented compact envelopes blend
+  by maximum, with exact outside-support preservation and no global scaling.
+- Conceptual scale: 40 m/unit; theoretical 100=4,000 m is not encoded. Ocean 0,
+  land 1-99, schema 1 and 24-byte header retained. Producer revision advances
+  to 2; reader keeps revision 1. Historical execution/locks remain explicit.
+- Small selects 1 exceptional summit, Medium 1-2, Large 2-3; ranks target
+  88-99 / 78-87 / 70-77. No rigid distance constraint separates summits.
+- Adds the gated Exceptional Mountain Systems view, shared buffers/camera,
+  categorical colors and rounded previous/P/final inspection from real data.
+- New evaluation: 36/36 worlds, seeds 0/17/-1/4, three types and three sizes;
+  54 selected peaks, independent saddle floods and three measured P batches.
+  New revision-2 payloads are provisional; all twelve historical references
+  are preserved. Original unfavorable records and development failures remain
+  in output/elevation-hotfix-02 alongside metrics, gallery and commands.
+- Support .496-4.247% of land; mean rise .046-.249; affected compression ratio
+  2.21-7.09. P construction median 14.67-125.42 ms, mean thread allocations
+  2.05-12.70 MB on the recorded environment. These are descriptive observations.
+- Final developer checks: Elevation 71/71, Laboratory 44/44, Tectonics 38/38,
+  Grid (both 1,160,000 BFS sets) and Menu 16/16 PASS. All 90 historical
+  revision-1 complete payloads remain exact; independent Node/Brotli audit
+  and the separate 36-candidate revision-2 reader (seven negative controls)
+  PASS. A historical F2 Small replay preserves its frozen payload.
+- Native OpenGL captures cover Small/Medium/Large, both final and P views,
+  selection/pan/zoom, stable publications and seven GL buffer deletions.
+  Physical input, DPI, physical VRAM release and owner aesthetic approval
+  are not inferred. Initial view-count test and development build failures
+  remain in raw logs with successful final runs; no historical lock changes.
+- Debug/Release builds pass without warnings/errors. Reproduction, source
+  inventory and final scope/link checks are under output/elevation-hotfix-02.

@@ -60,14 +60,17 @@ internal static class LaboratoryPresentation
         if (session.ShowingRelief)
         {
             Card(renderer, new(view.X + 8, view.Y + 8, Math.Min(570 * layout.Scale, view.Width - 16), 92 * layout.Scale));
-            Lines(renderer, "BALANCED" + "\n" + TectonicReliefDisplay.Legend(session.ReliefView),
+            Lines(renderer, (session.ReliefView == TectonicReliefView.ExceptionalMountains
+                    ? TectonicReliefDisplay.Name(session.ReliefView) : "BALANCED") + "\n" + TectonicReliefDisplay.Legend(session.ReliefView),
                 new(view.X + 12, view.Y + 12, view.Width - 24, 80 * layout.Scale), layout.Scale);
             double barWidth = Math.Min(540 * layout.Scale, view.Width - 32);
-            // The legend samples the same fixed transfer function as the shared mesh colors.
+            // Mountain categories use swatches; the other views sample their fixed mesh transfer functions.
             for (int index = 0; index < 32; index++)
             {
                 double fraction = index / 31d;
-                var color = TectonicReliefDisplay.UsesTerrain(session.ReliefView) && session.ReliefView != TectonicReliefView.Elevation
+                var color = session.ReliefView == TectonicReliefView.ExceptionalMountains
+                    ? index < 10 ? new System.Numerics.Vector3(.25f,.3f,.3f) : index < 21 ? new System.Numerics.Vector3(1f,.8f,.15f) : new System.Numerics.Vector3(1f,.15f,.8f)
+                    : TectonicReliefDisplay.UsesTerrain(session.ReliefView) && session.ReliefView != TectonicReliefView.Elevation
                     ? TectonicReliefDisplay.Signed(session.ReliefView==TectonicReliefView.TerrainAdaptation?fraction:(2*fraction-1)*TectonicReliefDisplay.Limit(session.ReliefView),TectonicReliefDisplay.Limit(session.ReliefView))
                     : session.ReliefView == TectonicReliefView.Relief
                     ? TectonicReliefDisplay.Signed((2 * fraction - 1) * 60, 60)

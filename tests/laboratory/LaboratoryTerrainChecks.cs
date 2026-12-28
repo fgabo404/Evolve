@@ -8,6 +8,39 @@ internal static class LaboratoryTerrainChecks
 {
     private static void Require(bool value,string text){if(!value)throw new InvalidOperationException(text);}
 
+    // The P view is gated by actual revision-2 publication and shares the existing camera, mesh and inspector.
+    internal static void ExceptionalMountains()
+    {
+        var session = new LaboratorySession(); session.SetSize(MapSize.Small); session.SetWorldType(WorldType.Pangea); session.SetSeedText("0");
+        int option = LaboratorySession.ViewOptionCount - 1;
+        Require(!session.CanSelectViewOption(option), "Mountain diagnostics available without a world.");
+        Require(session.CreateSession(), "Mountain session failed.");
+        for (int i=0;i<3;i++) Require(session.RunNextStage(), "Mountain prerequisites failed.");
+        Require(!session.SelectViewOption(option), "P view available before completed Elevation.");
+        Require(session.RunNextStage() && session.Elevation!.GenerationRevision == 2 && session.SelectViewOption(option), "Published P view unavailable.");
+        var terrain = session.Terrain!; var mountains = terrain.ExceptionalMountains;
+        var publication = (LayerData<byte>)session.Context!.GetLayerData(GenerationStage.Elevation)!; var bytes = publication.ToArray();
+        var viewport = new LaboratoryViewport(); viewport.Synchronize(session,1280,720,0,1);
+        viewport.Camera.Pan(73,17);viewport.Camera.Zoom(1.2,300,300);
+        var camera=(viewport.Camera.CenterX,viewport.Camera.CenterY,viewport.Camera.Scale);
+        int peak=mountains.Summits[0].CellId;session.Select(peak);
+        string text=session.DescribeSelection();
+        Require(text.Contains("AJUSTE P: "+ElevationVisualGeometry.FormatHeight(mountains.GetAdjustment(peak))) &&
+            text.Contains("ALTURA PREVIA B+T+M+D: "+ElevationVisualGeometry.FormatHeight(mountains.GetPreviousHeight(peak))) &&
+            text.Contains("ALTURA FINAL ENTERA: "+session.Elevation!.GetElevation(peak)) && text.Contains("CUMBRE EXCEPCIONAL #1"), "Mountain inspection does not read the real contributions/published byte.");
+        int[] starts=new int[14],counts=new int[14];for(int i=0;i<session.Grid!.CellCount;i++)counts[session.Tectonics!.GetPlateId(i)]+=18;
+        for(int p=1;p<14;p++)starts[p]=starts[p-1]+counts[p-1];
+        var colors=TectonicReliefDisplay.Colors(session.Relief!,TectonicReliefView.ExceptionalMountains,session.Tectonics!,starts,terrain,session.Elevation);
+        int peakOffset=starts[session.Tectonics!.GetPlateId(peak)]+18*Enumerable.Range(0,peak).Count(i=>session.Tectonics.GetPlateId(i)==session.Tectonics.GetPlateId(peak));
+        Require(colors[peakOffset]==TectonicReliefDisplay.Pack(new(1f,.15f,.8f)), "Selected exceptional summit marker missing.");
+        Require(session.SelectViewOption(LaboratorySession.FinalElevationOption)&&session.SelectViewOption(option),"View switching failed.");viewport.Synchronize(session,1280,720,0,1);
+        Require(camera==(viewport.Camera.CenterX,viewport.Camera.CenterY,viewport.Camera.Scale)&&session.SelectedCell==peak&&ReferenceEquals(mountains,terrain.ExceptionalMountains),"Viewing regenerated P or reset camera/selection.");
+        var runner=(WorldGenerationOrchestrator)typeof(LaboratorySession).GetField("orchestrator",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!.GetValue(session)!;
+        runner.RebuildFrom(session.Context,GenerationStage.Elevation);session.RefreshPublishedData();
+        Require(!session.CanSelectViewOption(option)&&!session.ShowingRelief&&publication.SequenceEqual(bytes),"Invalidation retained P capability or mutated history.");
+        Require(session.RunNextStage()&&session.SelectViewOption(option)&&bytes.SequenceEqual((LayerData<byte>)session.Context.GetLayerData(GenerationStage.Elevation)!),"P rebuild changed deterministic bytes.");
+    }
+
     // Test signed/midpoint formatting separately from independent integration checks on actual inspector text.
     internal static void DisplayRounding()
     {
@@ -102,7 +135,7 @@ internal static class LaboratoryTerrainChecks
             var previous=Enumerable.Range(0,3).Select(i=>s.Context!.GetLayerData((GenerationStage)i)).ToArray();
             Require(s.RunNextStage()&&s.Elevation is not null&&s.ReliefView==TectonicReliefView.Elevation,"Manual Elevation did not publish/show final data.");
             var publication=(LayerData<byte>)s.Context!.GetLayerData(GenerationStage.Elevation)!;var snapshot=publication.ToArray();
-            for(int view=12;view<23;view++)
+            for(int view=12;view<LaboratorySession.ViewOptionCount;view++)
             {
                 Require(s.SelectViewOption(view),"Retained Elevation diagnostic unavailable.");controller.Synchronize(s,1280,720,0,1);
                 Require(camera==(controller.Camera.CenterX,controller.Camera.CenterY,controller.Camera.Scale)&&s.SelectedCell==s.Grid.CellCount/2,"View switch changed camera or selection.");
@@ -139,8 +172,11 @@ internal static class LaboratoryTerrainChecks
         var grid=session.Grid!;var tectonics=session.Tectonics!;var landmass=session.Landmass!;
         var publication=(LayerData<byte>)session.Context!.GetLayerData(GenerationStage.Elevation)!;
         string hash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(publication.ToArray()));
-        Require(hash=="8529F244EB853925D3016082D2A755849E31FB4992DD5A77E8B8A71D589B5572","Accepted E3 Small/Pangea/0 Elevation bytes changed.");
-        Console.WriteLine("ARCH-E3-01 original E3 Elevation SHA256="+hash);
+        byte[] historical=ElevationData.CreateCandidate(session.Context.Request,grid,landmass,Enumerable.Range(0,grid.CellCount).Select(i=>landmass.IsOcean(i)?(byte)0:(byte)Math.Floor(Math.Clamp(session.Terrain!.GetSample(i).Provisional,1,99)+.5))).ToArray();
+        System.Buffers.Binary.BinaryPrimitives.WriteUInt32LittleEndian(historical.AsSpan(8,4),1);
+        string historicalHash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(historical));
+        Require(historicalHash=="8529F244EB853925D3016082D2A755849E31FB4992DD5A77E8B8A71D589B5572","Accepted E3 Small/Pangea/0 Elevation bytes changed.");
+        Console.WriteLine("ARCH-E3-01 original E3 Elevation SHA256="+historicalHash);
         int[] starts=new int[14],counts=new int[14];for(int i=0;i<grid.CellCount;i++)counts[tectonics.GetPlateId(i)]+=18;
         for(int i=1;i<14;i++)starts[i]=starts[i-1]+counts[i-1];
         uint Expected(byte height)
@@ -179,7 +215,7 @@ internal static class LaboratoryTerrainChecks
 
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount==23&&LaboratorySession.ViewOptionName(LaboratorySession.FinalElevationOption)=="ELEVATION","Wrong consolidated selector.");
+        Require(LaboratorySession.ViewOptionCount==24&&LaboratorySession.ViewOptionName(LaboratorySession.FinalElevationOption)=="ELEVATION","Wrong consolidated selector.");
         Require(!Enum.GetNames<LaboratoryAction>().Contains("TerrainProfile")&&!Enum.GetNames<TectonicReliefView>().Contains("DetailDifference")&&typeof(LaboratorySession).GetMethod("SelectTerrainVariant")is null,"Retired controls remain public.");
         Require(typeof(TerrainDetailDiagnostics).GetMethod("WithVariant")is null&&typeof(TerrainDetailDiagnostics).GetProperty("Variant")is null,"Historical selection escaped engine tests.");
         foreach(var view in new[]{TectonicReliefView.TerrainDetail,TectonicReliefView.RegionalDetail,TectonicReliefView.IntermediateDetail,TectonicReliefView.LocalDetail,TectonicReliefView.TerrainAdaptation})

@@ -680,3 +680,19 @@ height/contribution text to the nearest integer, midpoint ties away from zero.
 RMS, noise, adaptation, factors and amplitudes retain decimals. Internal doubles,
 colors and generation are unchanged; final height still reads the published byte.
 No new view or automatic overall WG-03 closure is introduced.
+
+
+## HOTFIX-02 exceptional mountain systems
+
+The 24-option selector retains existing identities and appends Exceptional Mountain
+Systems (option 23). It requires completed revision-2 Elevation. Muted untouched
+terrain, yellow intervention regions and magenta selected summits share the
+existing mesh/buffers and cylindrical camera. The legend is categorical; 40 m/unit
+is conceptual. The panel reads prior B+T+M+D, P and the final published byte, with
+HOTFIX-01 integer formatting. No stage runs on view switching; the diagnostic P
+cache is derived once from the same immutable cohort and cleared on replacement.
+Missing/historical revision-1 data disables this option. Generation, publication,
+retry and invalidation remain owned exclusively by CORE. Real Small/Medium/Large
+OpenGL captures and programmatic pan/zoom/selection checks are under
+output/elevation-hotfix-02; manual input/DPI, physical VRAM release and final
+visual acceptance are not inferred. The overall WG-03 remains open.

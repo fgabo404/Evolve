@@ -11,7 +11,7 @@ public sealed class ElevationData
 {
     public const int HeaderByteCount = 24;
     public const uint SupportedSchemaVersion = 1;
-    public const uint SupportedGenerationRevision = 1;
+    public const uint SupportedGenerationRevision = 2;
     private const uint Magic = 0x56454C45;
     private readonly LayerData<byte> bytes;
 
@@ -26,11 +26,17 @@ public sealed class ElevationData
     // A candidate is never automatically published; LayerData owns the mandatory defensive copy.
     public static LayerData<byte> CreateCandidate(GenerationRequest request, HexGridData grid,
         LandmassData landmass, IEnumerable<byte> elevations)
+        => CreateCandidate(request, grid, landmass, elevations, SupportedGenerationRevision);
+
+    // Compatibility capture is internal; the public encoder always emits the current revision.
+    internal static LayerData<byte> CreateCandidate(GenerationRequest request, HexGridData grid,
+        LandmassData landmass, IEnumerable<byte> elevations, uint revision)
     {
+        if (revision is not (1 or SupportedGenerationRevision)) throw new ArgumentOutOfRangeException(nameof(revision));
         ValidateInputs(request, grid, landmass);
         ArgumentNullException.ThrowIfNull(elevations);
         var packed = new byte[checked(HeaderByteCount + grid.CellCount)];
-        uint[] header = [Magic, SupportedSchemaVersion, SupportedGenerationRevision,
+        uint[] header = [Magic, SupportedSchemaVersion, revision,
             (uint)request.Settings.MapSize, (uint)grid.CellCount, (uint)request.Settings.WorldType];
         for (int word = 0; word < header.Length; word++)
             BinaryPrimitives.WriteUInt32LittleEndian(packed.AsSpan(word * 4, 4), header[word]);
@@ -84,7 +90,7 @@ public sealed class ElevationData
         HexGridData grid, LandmassData landmass)
     {
         if (packed.Count != HeaderByteCount + grid.CellCount || Read(packed, 0) != Magic ||
-            Read(packed, 4) != SupportedSchemaVersion || Read(packed, 8) != SupportedGenerationRevision ||
+            Read(packed, 4) != SupportedSchemaVersion || Read(packed, 8) is not (1 or SupportedGenerationRevision) ||
             Read(packed, 12) != (uint)request.Settings.MapSize || Read(packed, 16) != (uint)grid.CellCount ||
             Read(packed, 20) != (uint)request.Settings.WorldType)
             throw new ArgumentException("Invalid Elevation header, revision, metadata or exact length.", nameof(packed));

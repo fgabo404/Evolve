@@ -7,7 +7,7 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Game;
 
-internal enum TectonicReliefView { Relief, Elevation, Alignment, MantleAdjustment, MantleAlignment, TerrainDetail, RegionalDetail, IntermediateDetail, LocalDetail, TerrainAdaptation }
+internal enum TectonicReliefView { Relief, Elevation, Alignment, MantleAdjustment, MantleAlignment, TerrainDetail, RegionalDetail, IntermediateDetail, LocalDetail, TerrainAdaptation, ExceptionalMountains }
 
 internal static class TectonicReliefDisplay
 {
@@ -18,6 +18,7 @@ internal static class TectonicReliefDisplay
 
     public static string Name(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.ExceptionalMountains => "EXCEPTIONAL MOUNTAIN SYSTEMS",
         TectonicReliefView.TerrainDetail => "TERRAIN DETAIL",
         TectonicReliefView.RegionalDetail => "REGIONAL DETAIL",
         TectonicReliefView.IntermediateDetail => "INTERMEDIATE DETAIL",
@@ -32,6 +33,7 @@ internal static class TectonicReliefDisplay
     };
     public static string Legend(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.ExceptionalMountains => $"P: REGIONES AMARILLAS | CUMBRES MAGENTA\nOSCURO: SIN P | {ExceptionalMountainSystems.ConceptualMetersPerUnit} M/UNIDAD CONCEPTUAL",
         TectonicReliefView.TerrainDetail => "DETALLE APLICADO -10 / 0 / +10",
         TectonicReliefView.RegionalDetail => "REGIONAL -5 / 0 / +5",
         TectonicReliefView.IntermediateDetail => "INTERMEDIO -4 / 0 / +4",
@@ -75,6 +77,8 @@ internal static class TectonicReliefDisplay
         if (data.CellCount != tectonics.CellCount || starts.Length != 14) throw new ArgumentException("Relief colors require the published mesh.");
         var colors = new uint[checked(data.CellCount * 18)]; int[] cursor = starts.ToArray();
         var mantle = !UsesTerrain(view) && UsesMantle(view) ? data.CreateMantleAdjustment() : null;
+        var mountains = view == TectonicReliefView.ExceptionalMountains ? terrain?.ExceptionalMountains : null;
+        var summitIds = mountains?.Summits.Select(s => s.CellId).ToHashSet();
         for (int cell = 0; cell < data.CellCount; cell++)
         {
             Vector3 color;
@@ -83,6 +87,15 @@ internal static class TectonicReliefDisplay
                 if(elevation is null)throw new ArgumentException("Elevation view requires a completed published result.");
                 byte height = elevation.GetElevation(cell);
                 color = height == 0 ? ElevationVisualGeometry.Ocean : HeightColor(height);
+            }
+            else if (view == TectonicReliefView.ExceptionalMountains)
+            {
+                if (terrain is null || elevation is null || elevation.GenerationRevision < 2) throw new ArgumentException("Mountain view requires revision-2 Elevation.");
+                double previous = mountains!.GetPreviousHeight(cell), adjustment = mountains.GetAdjustment(cell);
+                color = previous == 0 ? ElevationVisualGeometry.Ocean :
+                    summitIds!.Contains(cell) ? new Vector3(1f,.15f,.8f) :
+                    adjustment > 0 ? Vector3.Lerp(HeightColor(previous + adjustment),new(1f,.8f,.15f),.45f) :
+                    HeightColor(previous) * .65f;
             }
             else if (UsesTerrain(view))
             {

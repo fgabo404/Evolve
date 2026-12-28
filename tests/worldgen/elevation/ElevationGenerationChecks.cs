@@ -77,12 +77,12 @@ internal static class ElevationGenerationChecks
                 TerrainDetailChecks.CheckSample(samples[cell],expected);
                 Require(bytes[cell]==Oracle(expected.Provisional,!land),"Independent final composition/quantization mismatch.");
             }
-            allocated=GC.GetAllocatedBytesForCurrentThread();start=Stopwatch.GetTimestamp();var candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,bytes);
+            allocated=GC.GetAllocatedBytesForCurrentThread();start=Stopwatch.GetTimestamp();var candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,bytes,1);
             double candidateMs=Stopwatch.GetElapsedTime(start).TotalMilliseconds;long candidateBytes=GC.GetAllocatedBytesForCurrentThread()-allocated;
             double layerMs=0;long layerBytes=0,callbackEnd=0,callbackBytes=0;GenerationContext? context=null;
             var runner=Runner(w,new Probe(GenerationStage.Elevation,input=>
             {
-                long count=GC.GetAllocatedBytesForCurrentThread(),time=Stopwatch.GetTimestamp();var result=new ElevationLayer().Execute(input);
+                long count=GC.GetAllocatedBytesForCurrentThread(),time=Stopwatch.GetTimestamp();var result=new ElevationLayer(true).Execute(input);
                 layerMs=Stopwatch.GetElapsedTime(time).TotalMilliseconds;layerBytes=GC.GetAllocatedBytesForCurrentThread()-count;
                 Require(context!.GetLayerData(GenerationStage.Elevation)is null,"Private candidate became visible early.");callbackEnd=Stopwatch.GetTimestamp();callbackBytes=GC.GetAllocatedBytesForCurrentThread();return result;
             }));

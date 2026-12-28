@@ -13,6 +13,11 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if (args.Length == 2 && args[0] == "--exceptional-mountains")
+        {
+            try { ExceptionalMountainChecks.Matrix(CalibrationDirectory(args[1])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL exceptional mountains: " + error); return 1; }
+        }
         if(args.Length==4 && args[0]=="--elevation-performance")
         {
             try { ElevationPerformanceChecks.Run(Enum.Parse<Evolve.Definitions.WorldGeneration.WorldType>(args[1]),Enum.Parse<Evolve.Definitions.WorldGeneration.MapSize>(args[2]),CalibrationDirectory(args[3]));return 0; }
@@ -100,9 +105,10 @@ internal static class ElevationCheckEntryPoint
             else if (args[0] == "--tectonic-relief-diagnostics") TectonicReliefChecks.DiagnosticDirectory = target;
             else ContinentalBaseCalibrationChecks.DiagnosticDirectory = target;
         }
-        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --elevation-performance <WorldType> <MapSize> <output-directory>; --final-elevation historical|new|smoke <directory>; --final-controls; --elevation-integration <output-directory>; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
+        else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --exceptional-mountains <output-directory>; --elevation-performance <WorldType> <MapSize> <output-directory>; --final-elevation historical|new|smoke <directory>; --final-controls; --elevation-integration <output-directory>; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("HOTFIX-02 natural peaks, independent saddles and localized revision-2 composition", ExceptionalMountainChecks.Controls),
             ("F1-01 complete frozen payloads and preregistered seeds", ElevationFinalValidationChecks.Controls),
             ("F1-02 exact region overlap, split, merge and seam controls", ElevationRegionCorrespondence.Controls),
             ("F1-03 near-zero gradient threshold controls", ElevationMorphologyMetrics.Controls),

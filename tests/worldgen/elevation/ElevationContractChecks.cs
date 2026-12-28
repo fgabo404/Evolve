@@ -48,7 +48,7 @@ internal static class ElevationContractChecks
         var fixture = Synthetic(); var view = fixture.View;
         Require(fixture.Buffer.Count == fixture.Grid.CellCount + 24 &&
             fixture.Buffer.Take(4).SequenceEqual(new byte[] { 69, 76, 69, 86 }), "Wrong header or payload length.");
-        Require(view.SchemaVersion == 1 && view.GenerationRevision == 1 &&
+        Require(view.SchemaVersion == 1 && view.GenerationRevision == ElevationData.SupportedGenerationRevision &&
             BinaryPrimitives.ReadUInt32LittleEndian(fixture.Buffer.ToArray().AsSpan(16, 4)) == fixture.Grid.CellCount, "Metadata encoding.");
         Require(Enumerable.Range(0, view.CellCount).Select(view.GetElevation).Distinct().Order().SequenceEqual(Enumerable.Range(0,100).Select(i => (byte)i)), "Incomplete height domain.");
         foreach (byte invalid in new byte[] { 100, 127, 255 })
@@ -267,7 +267,7 @@ internal static class ElevationContractChecks
 
     public static void RandomDomains()
     {
-        ulong[] tags = [0x3145534142564C45UL,0x3154434554564C45UL,0x31544E414D564C45UL,0x314C544544564C45UL];
+        ulong[] tags = [0x3145534142564C45UL,0x3154434554564C45UL,0x31544E414D564C45UL,0x314C544544564C45UL,0x31544E4D58564C45UL];
         foreach (long seed in new[] { 0L, -1L, long.MinValue, long.MaxValue })
         {
             var request = new GenerationRequest(seed, new WorldGenerationSettings(WorldType.Pangea, MapSize.Small));
@@ -282,7 +282,7 @@ internal static class ElevationContractChecks
                     Require(ElevationGenerator.CreateProcessRandom(request, other).NextUInt64() ==
                         new DeterministicStageRandom(DeterministicStageRandom.DeriveSeed(seed, GenerationStage.Elevation) ^ tags[(int)other]).NextUInt64(), "Process draw coupling.");
             }
-            Require(first.Distinct().Count() == 4, "Duplicate process state.");
+            Require(first.Distinct().Count() == 5, "Duplicate process state.");
             var live = Enum.GetValues<ElevationProcess>().Select(process => ElevationGenerator.CreateProcessRandom(request, process)).ToArray();
             for (int draw = 0; draw < 10000; draw++) _ = live[0].NextUInt64();
             for (int process = 1; process < live.Length; process++)

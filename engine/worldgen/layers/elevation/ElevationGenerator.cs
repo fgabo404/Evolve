@@ -1,4 +1,4 @@
-// Composes the four accepted double-precision contributions and creates one complete immutable Elevation candidate.
+// Composes accepted B/T/M/D and localized exceptional mountain systems in double precision and creates one complete immutable Elevation candidate.
 // Quantizes only the final height; CORE retains exclusive publication, progress and reconstruction authority.
 using Evolve.Engine.WorldGeneration.Layers.Elevation.Generation;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
@@ -6,23 +6,31 @@ using Evolve.Engine.WorldGeneration.Layers.Landmass;
 using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 namespace Evolve.Engine.WorldGeneration.Layers.Elevation;
 
-public enum ElevationProcess { ContinentalBase = 0, TectonicRelief = 1, MantleAdjustment = 2, TerrainDetail = 3 }
+public enum ElevationProcess { ContinentalBase = 0, TectonicRelief = 1, MantleAdjustment = 2, TerrainDetail = 3, ExceptionalMountains = 4 }
 
 public static class ElevationGenerator
 {
     // Stream byte values directly into the existing encoder; no permanent double world buffer is introduced.
     public static LayerData<byte> Generate(GenerationRequest request, HexGridData grid, TectonicData tectonics, LandmassData landmass)
+        => Generate(request, grid, tectonics, landmass, false);
+
+    // Explicit compatibility route protects revision-1 references; normal generation always includes P.
+    internal static LayerData<byte> GenerateHistorical(GenerationRequest request, HexGridData grid, TectonicData tectonics, LandmassData landmass)
+        => Generate(request, grid, tectonics, landmass, true);
+
+    private static LayerData<byte> Generate(GenerationRequest request, HexGridData grid, TectonicData tectonics, LandmassData landmass, bool historical)
     {
         var baseData = ContinentalBase.Create(request, grid, landmass);
         var relief = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
         var mantle = new MantleAdjustment(request, grid, tectonics, landmass, relief);
         var detail = new TerrainDetail(request, grid, tectonics, landmass, baseData, relief, mantle);
+        var mountains = historical ? null : new ExceptionalMountainSystems(request, grid, tectonics, landmass, detail, relief);
         IEnumerable<byte> Heights()
         {
             for (int cell = 0; cell < grid.CellCount; cell++)
-                yield return Quantize(detail.GetSample(cell).Provisional, landmass.IsOcean(cell));
+                yield return Quantize(detail.GetSample(cell).Provisional + (mountains?.GetAdjustment(cell) ?? 0), landmass.IsOcean(cell));
         }
-        return ElevationData.CreateCandidate(request, grid, landmass, Heights());
+        return ElevationData.CreateCandidate(request, grid, landmass, Heights(), historical ? 1u : ElevationData.SupportedGenerationRevision);
     }
 
     // Validate even ocean inputs before applying the single approved final clamp/round operation.
@@ -42,6 +50,7 @@ public static class ElevationGenerator
             ElevationProcess.TectonicRelief => 0x3154434554564C45UL, // ELVTECT1
             ElevationProcess.MantleAdjustment => 0x31544E414D564C45UL, // ELVMANT1
             ElevationProcess.TerrainDetail => 0x314C544544564C45UL, // ELVDETL1
+            ElevationProcess.ExceptionalMountains => 0x31544E4D58564C45UL, // ELVXMNT1
             _ => throw new ArgumentOutOfRangeException(nameof(process))
         };
         return new DeterministicStageRandom(DeterministicStageRandom.DeriveSeed(request.Seed, GenerationStage.Elevation) ^ domain);

@@ -27,7 +27,7 @@ internal sealed class LaboratorySession
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
     public const int FinalElevationOption = DiagnosticOptionStart + 1 + (int)TectonicReliefView.Elevation;
-    public const int ViewOptionCount = DiagnosticOptionStart + 11;
+    public const int ViewOptionCount = DiagnosticOptionStart + 12;
     public TectonicReliefDiagnostics? Relief { get; private set; }
     public TerrainDetailDiagnostics? Terrain { get; private set; }
     public ElevationData? Elevation { get; private set; }
@@ -196,7 +196,7 @@ internal sealed class LaboratorySession
         return true;
     }
 
-    public bool CanSelectViewOption(int option) => option == FinalElevationOption ? Elevation is not null && IsCompleted(GenerationStage.Elevation) : option >= DiagnosticOptionStart && option < ViewOptionCount
+    public bool CanSelectViewOption(int option) => option == ViewOptionCount - 1 ? Elevation?.GenerationRevision >= 2 && IsCompleted(GenerationStage.Elevation) : option == FinalElevationOption ? Elevation is not null && IsCompleted(GenerationStage.Elevation) : option >= DiagnosticOptionStart && option < ViewOptionCount
         ? Landmass is not null && IsCompleted(GenerationStage.Landmasses) : option == 0 ? IsCompleted(GenerationStage.Grid) :
         option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
         option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) && Display?.IsAvailable((TectonicView)(option - 1)) == true;
@@ -285,7 +285,8 @@ internal sealed class LaboratorySession
                 try { Elevation=ElevationData.FromLayerData(published,Context.Request,Grid!,Landmass!); }
                 catch(ArgumentException) { Notice="RESULTADO ELEVATION INVALIDO."; }
             }
-            if(Elevation is null && ShowingRelief && ReliefView==TectonicReliefView.Elevation)
+            if(ShowingRelief && (Elevation is null && ReliefView == TectonicReliefView.Elevation ||
+                (Elevation is null || Elevation.GenerationRevision < 2) && ReliefView == TectonicReliefView.ExceptionalMountains))
             { ShowingRelief=false;SelectedView=GenerationStage.Landmasses; }
         }
         return Elevation is not null;
@@ -317,7 +318,7 @@ internal sealed class LaboratorySession
             {
                 var sample = Relief.GetSample(reliefCell);
                 reliefSelectionText = TectonicReliefDisplay.UsesTerrain(ReliefView)
-                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell,Elevation?.GetElevation(reliefCell))
+                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell,Elevation?.GetElevation(reliefCell), Elevation?.GenerationRevision >= 2 ? Terrain!.ExceptionalMountains : null)
                     : TectonicReliefDisplay.UsesMantle(ReliefView)
                     ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell)
                     : TectonicReliefDisplay.Describe(sample);

@@ -16,7 +16,7 @@ internal static class ElevationPayloadReferences
     }
     // Reuses real upstream publications in a fresh context; the real Elevation layer still runs under the actual CORE coordinator.
     internal static WorldGenerationOrchestrator Runner(TerrainDetailChecks.World w)=>new(new WorldGenerationLayerRegistry(
-        Enum.GetValues<GenerationStage>().Select(stage=>stage==GenerationStage.Elevation?(IWorldGenerationLayer)new ElevationLayer():
+        Enum.GetValues<GenerationStage>().Select(stage=>stage==GenerationStage.Elevation?(IWorldGenerationLayer)new ElevationLayer(true):
             new Replay(stage,stage<GenerationStage.Elevation?w.Publications[(int)stage]:null))));
     internal static LayerData<byte> Publish(TerrainDetailChecks.World w,out WorldGenerationOrchestrator runner,out GenerationContext context)
     {

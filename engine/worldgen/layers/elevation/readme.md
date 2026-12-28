@@ -1,7 +1,7 @@
 ﻿# Layer 03: Elevation
 
-**Branch:** `world-elevation`. **Delivery:** HOTFIX-01, v0.0.92.
-**Accepted base:** v0.0.91 / `ec8c0c7cc740bb501f973ff8ed48d7f85f41e132`.
+**Branch:** `world-elevation`. **Delivery:** HOTFIX-02, v0.0.93.
+**Base:** v0.0.92 / `5a79848eae7f0128f93dbfaca5326aafda1b29e4`.
 The owner formally accepts F3 and WG-03-F, including the four documented
 conditional performance deviations. G is subsequently owner-accepted in HOTFIX-01
 authorization and MINOR-F3-01 is closed. All eight increments are accepted;
@@ -11,7 +11,9 @@ The [temporary roadmap](roadmap.md) records acceptance provenance and residuals.
 ## Architecture and authority
 
 Elevation preserves the published Landmass geography: ocean is exactly 0 and
-land is 1-99. Heights are normalized game units, not meters. There is no
+land is 1-99. HOTFIX-02 adds a conceptual 40 meters per unit: 50 = 2,000 m,
+75 = 3,000 m; 100 = 4,000 m is theoretical and is not representable (99 =
+3,960 m). This is a design scale, not a physically calibrated altitude field. There is no
 bathymetry, world-maximum rescaling or productive Landforms classification.
 Pangea, Continents and Archipelagos share the selected BALANCED engine;
 RealEarth remains unavailable.
@@ -60,7 +62,7 @@ trailing bytes, coast mask, coordinates or component IDs are stored.
 | --- | --- | --- |
 | 0 | Magic | `0x56454C45`, ASCII ELEV. |
 | 4 | SchemaVersion | 1. |
-| 8 | GenerationRevision | 1. |
+| 8 | GenerationRevision | Producer 2; reader accepts historical 1 and current 2. |
 | 12 | MapSize | Existing Definitions identity; exact request/Grid match. |
 | 16 | CellCount | Exact approved Grid count. |
 | 20 | WorldType | Exact request match; three supported types only. |
@@ -68,6 +70,8 @@ trailing bytes, coast mask, coordinates or component IDs are stored.
 
 Lengths are exactly **20,024 / 45,024 / 80,024 bytes** for Small/Medium/Large.
 Schema/revision are independent of root VERSION and assembly display metadata.
+HOTFIX-02 preserves schema 1 and the exact 24-byte header/length, while
+advancing generation revision from 1 (B+T+M+D) to 2 (B+T+M+D+P).
 Intentional future numerical-policy changes require compatibility/revision review;
 unknown schema/revision is never silently interpreted.
 
@@ -104,6 +108,7 @@ is independent of stream creation order, type/size and other-stage consumption.
 | Tectonic Relief | `0x3154434554564C45` | ELVTECT1 | 2 words |
 | Mantle Adjustment | `0x31544E414D564C45` | ELVMANT1 | 0; stable reserved domain |
 | Terrain Detail | `0x314C544544564C45` | ELVDETL1 | 3 words |
+| Exceptional mountains | `0x31544E4D58564C45` | ELVXMNT1 | Isolated count/jitter/target draws |
 
 No ambient random state, order-dependent parent draws or new PRNG exists.
 Unknown process identities are rejected. Deterministic isolation is not a
@@ -212,7 +217,8 @@ Multiply each selected amplitude by its factor, coast and field, sum raw D,
 and apply max(raw D,1-previous). This distinguishes smooth elevated surfaces
 from rough tectonic relief without adding productive terrain categories.
 
-Only after B+T+M+D is complete, finite-check all terms and encode:
+Revision 1 encodes B+T+M+D. Current revision 2 first adds localized P as
+described below, then applies the same finite check and single quantizer:
 
 ```csharp
 (byte)Math.Round(Math.Clamp(height, 1, 99), MidpointRounding.AwayFromZero)
@@ -222,13 +228,122 @@ Ocean bypasses the land formula and remains exactly zero. Intermediate doubles
 are not quantized. Final Elevation reads the actual published byte, including
 the E3-FIX01 blue-ocean correction; decimal diagnostics are not substituted.
 
+## Exceptional mountain systems: HOTFIX-02
+
+The same P algorithm serves all three WorldTypes. Himalaya, Andes and Tibet are
+conceptual design analogues, not fitted geography or proof of physical realism.
+B/T/M/D formulas, selected profiles, domains and all twelve historical references
+are unchanged. Current production returns one revision-2 Elevation candidate
+through the existing CORE stage; there is no separate P stage or publisher.
+
+| MapSize | Selected exceptional summits | Height bands by rank |
+| --- | --- | --- |
+| Small | 1 | Principal 88-99 |
+| Medium | 1-2 | Principal 88-99; secondary 78-87 |
+| Large | 2-3 | Principal 88-99; secondary 78-87; tertiary 70-77 |
+
+These are selected exceptional summits, not the complete local-maximum census.
+Count uses the isolated P stream (one draw for Medium/Large, none for Small).
+Existing land maxima with pre-P height >=8 and prominence >=.5 are ranked in
+canonical CellId order using .55*Compression/(Compression+8), .30*height/99,
+.15*min(1,prominence/20), plus .025 uniform jitter. One draw per candidate and
+one per target rank are isolated from all four historical streams. No random
+draw occurs during graph growth or rejected geometric proposals.
+
+[MountainProminence](generation/MountainProminence.cs) joins descending land
+superlevel components on real Grid neighbors. Elder summits survive; ties use
+CellId. The merge level is the losing summit's key saddle; disconnected component
+roots use ocean level 0. This supports nearby peaks separated by genuine saddles,
+including seam connections, without a minimum geographic separation constraint.
+
+[ExceptionalMountainSystems](generation/ExceptionalMountainSystems.cs) grows
+weighted graph-distance envelopes from the ranked natural maxima. For peak RMS r,
+radius=Rows*(.065+.025/(1+r)). Per-edge direction uses the local published
+compression guide normal; missing guides are isotropic. With across equal to
+the normalized dot product of the edge direction and that normal:
+
+~~~text
+anisotropy = 1 + 2*r/(r+2)*across^2
+edge cost = (.65 + .35*anisotropy)
+          * (1 - .3*Compression(next)/(Compression(next)+8))
+          * (1 + .025*abs(previous(cell)-previous(next)))
+t = weighted_distance/radius
+F = (1-t)^4*(1+4*t), only for 0 <= t < 1
+shape = clamp(.65 + .35*previous(cell)/previous(peak), .35, 1)
+proposal = max(0,target-previous(cell))*F*shape
+P(cell) = maximum of accepted proposals, never their sum
+H(cell) = B+T+M+D+P
+~~~
+
+The compact C2 envelope vanishes with zero slope at its support boundary;
+terrain modulation and rotating compression guides avoid a perfect radial cone.
+Smooth elevated regions permit broader support; rough regions follow narrower
+tectonic structures. Oceans are never traversed or modified. Proposals cannot
+raise previous selected targets beyond their bands; a prospective summit must
+remain a distinct maximum with >=1 unit of saddle prominence after blending,
+as must the previous selected summits. Candidates rejected by these conditions
+are tried in fixed ranked order; exhaustion fails atomically, with no artificial
+peak, global normalization, seed exception or partial publication.
+
+Construction uses temporary dense sampling/forest/distance arrays; only a sparse
+private adjustment dictionary and <=3 read-only summit records survive. The
+published payload stores final bytes only. The shared TerrainDetailDiagnostics
+facade lazily reproduces P from the same immutable cohort; it cannot publish or
+change CORE state. Outside P's support, previous doubles and final height bytes
+are exactly unchanged. No plateau cap, island elevation cap or post-cut exists.
+
+Historical execution is explicit and internal: GenerateHistorical and the friend
+check assembly's historical ElevationLayer route emit revision 1. Frozen F1/E3
+matrices and the F2 engine benchmark retain this path and their exact old hashes.
+Normal Game execution always uses revision 2. The reader accepts both revisions;
+P's Laboratory option is unavailable for missing or revision-1 publications.
+The frozen Node archive reader remains revision-1-specific and unchanged. The
+budget reporter marks newer native generation as a condition difference rather
+than claiming numerical equivalence to accepted F2 budgets.
+
+The new permanent controlled checks include independent widest-path saddle
+flooding, a seam case, original maxima, target bands/counts, nonnegative sparse
+support, exact outside equality, deterministic P and final byte composition.
+The [independent revision-2 reader](../../../../tests/worldgen/elevation/verify-mountain-candidates.cjs)
+checks all 36 provisional payloads/header fields, ranges, lengths and digests,
+with seven negative controls; it does not call the productive decoder.
+The separate evaluation registers seeds 0,17,-1,4 before terrain generation;
+seed 4 is chosen using the PRNG alone to exercise 2/3 summits. Its 36 real worlds
+produce 54 selected peaks, with three measured P batches after one warm-up.
+Raw CSV, provisional revision-2 payloads/SHA-256, fixed-scale before/after/P maps
+and real native captures remain under output/elevation-hotfix-02. No old lock is
+regenerated. The new candidates await visual review, audit and owner acceptance.
+
+Observed support spans .496-4.247% of land; land means rise .0460-.2490 units.
+Affected compression means are 2.21-7.09 times the corresponding land mean.
+P construction medians span 14.67-125.42 ms and mean caller-thread allocations
+2.05-12.70 MB; generator-only candidate observations span 35.15-299.95 ms (excluding upstream
+generation and CORE prerequisite validation) on the
+recorded local environment. Three batches do not establish a reliable tail or
+hardware-independent budget. At most one additional height-99 cell appears in
+any evaluated world; the maximum P95/P99 height rises are .537/3.639 units.
+Existing four performance deviations remain visible.
+Maximum neighbor slopes reach 42.94 units in this cohort; the independent
+neighborhood diagnostic finds each selected summit has an adjacent height within
+0-8 integer units. This is ridge/coast morphology evidence, not a new physical
+slope criterion or an aesthetic approval. Native GPU memory ownership is not
+inferred from managed allocations or deletion of GL names.
+
+~~~powershell
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --exceptional-mountains output/elevation-hotfix-02-replay
+~~~
+
 ## Laboratory and graphical limitations
 
 Manual generation remains under CORE. The existing selector exposes Continental
-Base plus ten TectonicReliefView options, totaling ten diagnostics and final
-Elevation (live indices 12..22). These include relief, alignment, Mantle
+Base plus eleven TectonicReliefView options, totaling eleven diagnostics and final
+Elevation (live indices 12..23). These include relief, alignment, Mantle
 adjustment/alignment, total/regional/intermediate/local detail and adaptation.
-Changing views does not generate or publish. Tectonic Alignment retains B+T;
+Changing views does not execute or publish a generation stage. Exceptional Mountain
+Systems lazily builds its read-only diagnostic once from the shared cohort;
+its yellow intervention regions and magenta summit markers reuse the existing
+mesh/color buffers. The categorical legend and cell panel expose previous
+B+T+M+D, P and the actual final byte, using HOTFIX-01 integer formatting. Tectonic Alignment retains B+T;
 Mantle Alignment retains original SignedVertical. Inspection reads actual
 contributions, with rounded height text and full-precision technical fields. No experimental profile selector exists in normal Laboratory.
 
@@ -300,7 +415,9 @@ Keep all twelve reference files under tests/worldgen/elevation unchanged:
 | e1-terrain-lock.csv, e2-terrain-lock.csv | IEEE754 little-endian detail fields, adaptation and historical outputs. |
 | f1-elevation-lock.csv, f1-elevation-payloads.br, f1-new-seeds.csv | Ninety complete byte payloads and pre-registered new seed set. |
 
-The full default suite retains 70 groups and B/C/D history. Explicit historical
+The full default suite retains 71 groups and B/C/D history. Historical E3/F1
+commands explicitly validate revision 1, while --exceptional-mountains validates
+revision 2 and produces provisional new references. Explicit historical
 E checks cover 270 principal plus 108 factorial evaluations; D exports cover
 81 training plus 189 reserved variants; E3 compares 90 complete payloads.
 F1 covers 90 historical plus 270 new worlds: **17,400,000 cell occurrences**.
