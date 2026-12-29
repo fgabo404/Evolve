@@ -1,4 +1,4 @@
-// Owns shared Grid/tectonic meshes, published field/private Elevation colors and selection overlays.
+// Owns shared Grid/tectonic meshes, field/Elevation colors, selection overlays and published cell labels.
 // Repeats the same GPU buffers with cylindrical instances; camera navigation never rebuilds world meshes.
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration;
@@ -220,8 +220,27 @@ internal sealed class HexGridRenderer : IDisposable
                 Tint(new Color4(1f, 0.82f, 0.25f, 1));
                 GL.DrawArraysInstanced(PrimitiveType.Lines, 0, 12, copies.Count);
             }
+            DrawElevationLabels(renderer, camera, width, height, session);
         }
         finally { GL.Disable(EnableCap.ScissorTest); }
+    }
+
+    // Share the existing bitmap renderer and a bounded batch instead of retaining per-world text meshes.
+    // Labels stay inside the map scissor and leave hex edges/selection outlines unobstructed.
+    private static void DrawElevationLabels(PixelMenuRenderer renderer, GridCamera camera, int width, int height, LaboratorySession session)
+    {
+        if (!ElevationCellLabels.IsVisible(session) || session.Grid is null || camera.Scale < ElevationCellLabels.MinimumScale) return;
+        int batch = 0;
+        foreach (var label in ElevationCellLabels.Enumerate(session.Grid, session.Elevation!, camera))
+        {
+            if (batch == 0) renderer.Begin(width, height);
+            renderer.Rectangle((float)label.Left - 1, (float)label.Top - 1, label.Width + 2, label.HeightPixels + 2,
+                new Color4(.025f, .045f, .065f, .80f));
+            renderer.CenteredText(ElevationCellLabels.Text(label.Height), (float)(label.Left + label.Width / 2d),
+                (float)label.Top, label.Pixel, new Color4(1f, 1f, 1f, 1f));
+            if (++batch == 256) { renderer.End(); batch = 0; }
+        }
+        if (batch != 0) renderer.End();
     }
 
     private static void Tint(Color4 color) => GL.VertexAttrib4(1, color.R, color.G, color.B, color.A);

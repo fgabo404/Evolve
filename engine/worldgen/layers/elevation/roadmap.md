@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-02-FIX02, v0.0.95, result-preserving exceptional mountain optimization pending technical audit and owner acceptance. WG-03 remains open.
+**Current delivery:** HOTFIX-03, v0.0.96, visual-only published Elevation cell labels pending owner review. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `perf(worldgen): optimize exceptional mountain systems`.
+**Commit:** `feat(laboratory): display elevation cell labels`.
 
 ## Progress
 
@@ -1001,3 +1001,50 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   GPU timeline, completion waits and two live historical weak targets; physical
   VRAM release/full managed ownership are not inferred. No threshold relaxation,
   discarded unfavorable sample, new world cache or definitive reference freeze.
+
+### HOTFIX-03 — Published Elevation cell labels (v0.0.96)
+
+- Authorized visual-only delivery from v0.0.95,
+  `24a57708b524e65f1066e9813002657aba488900`.
+  Commit: `feat(laboratory): display elevation cell labels`.
+  Implementation remains pending owner visual review; WG-03 stays open.
+- Final Elevation alone displays its published byte, including ocean 0, at
+  cell centers. Camera scale below 18 framebuffer pixels/world unit hides
+  labels. Existing bitmap digits use integer 2-4 pixel scales, snapped origins
+  and dark backplates; no selector, numerical calculation or payload changes.
+- Viewport row/column culling and canonical coordinates cover cylindrical
+  images. Cached 0-99 strings and a value enumerator avoid frame allocations;
+  existing GPU/text resources are reused in batches of at most 256 labels.
+  Camera, picking, engine source and frozen references are unchanged.
+- Three added headless groups check exhaustive visible-label equivalence,
+  Small/Medium/Large, seams, repeated copies, poles, zoom limits, framebuffer
+  scaling, minimized/nonperiodic viewports, published bytes, all 24 views and
+  zero warmed enumeration allocations in Large.
+- Native OpenGL captures cover Small/Medium/Large Pangea and Large Continents/
+  Archipelagos, readable scales 18/36/72, fit hiding, seam selection, 1,000
+  complete turns and diagnostic-view exclusion. All five complete native
+  payload hashes match the provisional frozen baseline; navigation/view
+  changes retain publication identity. Existing seven Grid buffer names are
+  deleted on unload; labels add no GPU objects.
+- Large, 1280x720, 828 labels at scale 18: full-frame CPU medians/P95 (ms)
+  Pangea 4.49/5.38, Continents 2.80/3.52, Archipelagos 3.20/5.77. Label-only
+  medians/P95: 2.36/3.04, 1.02/2.18, 0.86/1.03. Warmed label-only passes
+  allocate 0 managed bytes; full UI frames retain their existing allocations.
+  All raw samples/outliers, including fit-hidden P95 9.87 ms, are preserved.
+- Local methodology: .NET 10.0.13, Windows 10.0.26300, NVIDIA RTX 3050 Laptop,
+  OpenGL 3.3 NVIDIA 592.00; VSync off, 12 warm-up and 60 measured samples per
+  phase. CPU, GPU timeline and completion waits are separate; the isolated
+  label-pass probe excludes map scissoring, while full-frame samples exercise
+  the actual production scissor. These are hardware-conditioned observations,
+  not universal budgets or independent Auditor approval.
+- Evidence and native reproduction source: `output/elevation-hotfix-03/`
+  (local ignored artifacts). Physical input, real monitor-DPI transitions and
+  final owner visual acceptance remain manual. No physical VRAM-release claim
+  or closure of earlier hotfix observations is inferred.
+- Final validation PASS: Laboratory 47/47 (including all three new groups),
+  Elevation 73/73, Tectonics 38/38, Menu 16/16, Grid's 1,160,000 geometry and
+  1,160,000 API BFS comparisons, strict camera diagnostics, Node/Brotli 90/90
+  historical payloads with four negative controls, Mantle 15/15 buffers and
+  60/60 bindings. Debug/Release solution builds: zero warnings/errors.
+  All five native seam frames are identical after 1,000 turns. The changed
+  documents' 19 relative links/anchors and git diff --check pass.

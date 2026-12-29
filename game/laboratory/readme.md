@@ -41,6 +41,13 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
 - Wheel over the map zooms at the pointer; right drag/arrows pan; AJUSTAR/F fits.
   Click a hex to select its canonical CellId; seam neighbors keep original IDs.
   B toggles tectonic boundaries and V the existing vector overlay.
+- Final Elevation alone shows the published integer height at each visible cell
+  center when camera scale reaches 18 framebuffer pixels per world unit. Zooming
+  out hides labels automatically. Cached 0-99 bitmap strings, integer pixel
+  origins and dark backplates preserve contrast; no extra selector is added.
+  `ElevationCellLabels` culls visible rows/columns and cylindrical images without
+  frame allocations. `HexGridRenderer` shares the existing bitmap renderer in
+  batches of at most 256 labels, without persistent per-cell text geometry.
 
 ## Continuous horizontal navigation (LAB-WRAP-01)
 
