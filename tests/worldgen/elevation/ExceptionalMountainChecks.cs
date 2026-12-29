@@ -91,7 +91,8 @@ internal static class ExceptionalMountainChecks
             for (int i = 0; i < w.Grid.CellCount; i++) Require(repeat.GetAdjustment(i) == mountains.GetAdjustment(i), "P is nondeterministic.");
         }
         int count = mountains.Summits.Count;
-        Require(size == MapSize.Small ? count == 1 : size == MapSize.Medium ? count is 1 or 2 : count is 2 or 3, "Wrong selected summit count.");
+        Require(size == MapSize.Small ? mountains.RequestedSummitCount == 1 : size == MapSize.Medium ? mountains.RequestedSummitCount is 1 or 2 : mountains.RequestedSummitCount is 2 or 3, "Wrong requested summit count.");
+        Require(count <= mountains.RequestedSummitCount && (count == mountains.RequestedSummitCount || mountains.Recovery.Any(x => x.Level == 3)), "Missing explicit reduction record.");
         Require(mountains.Summits is not ExceptionalSummit[], "Writable summit array escaped.");
         var before = Enumerable.Range(0, w.Grid.CellCount).Select(i => detail.GetSample(i).Provisional).ToArray();
         var after = Enumerable.Range(0, w.Grid.CellCount).Select(mountains.GetAdjustedHeight).ToArray();
@@ -112,18 +113,20 @@ internal static class ExceptionalMountainChecks
             else { affected++; Require(w.Landmass.IsLand(cell), "P entered an ocean."); }
             beforeHist[oldByte]++; afterHist[view.GetElevation(cell)]++;
         }
-        Require(affected == mountains.AffectedCellCount && affected > 0, "Missing or inconsistent support.");
+        Require(affected == mountains.AffectedCellCount && (count == 0 || affected > 0), "Missing or inconsistent support.");
         var integers = Enumerable.Range(0, w.Grid.CellCount).Select(i => (double)view.GetElevation(i)).ToArray();
         string key = $"{type},{size},{seed}";
         foreach (var peak in mountains.Summits)
         {
             byte height = view.GetElevation(peak.CellId);
             Require(peak.Rank == 1 ? height is >= 88 and <= 99 : peak.Rank == 2 ? height is >= 78 and <= 87 : height is >= 70 and <= 77, "Summit band violated.");
-            Require(after[peak.CellId] == peak.TargetHeight && w.Grid.GetNeighbors(peak.CellId).All(n => after[n] < after[peak.CellId]), "Selected peak is not an existing distinct maximum.");
+            Require(height == peak.TargetHeight, "Selected peak missed its published target.");
             Require(w.Grid.GetNeighbors(peak.CellId).All(n => before[n] <= before[peak.CellId]), "Peak was not a natural original maximum.");
             Require(Math.Abs(FloodSaddle(w.Grid, before, peak.CellId) - peak.PreviousSaddle) < 1e-10 &&
                 Math.Abs(FloodSaddle(w.Grid, after, peak.CellId) - peak.FinalSaddle) < 1e-10, "Independent key-saddle flood disagrees.");
-            double integerProminence = height - FloodSaddle(w.Grid, integers, peak.CellId);
+            var plateau = MountainPeakAnalysis.Analyse(w.Grid, integers, peak.CellId);
+            double integerProminence = height - FloodSaddle(w.Grid, integers, plateau.Representative);
+            Require(plateau.IsMaximum && plateau.HighCells >= 3 && peak.PublishedHeight == height && peak.PublishedProminence == integerProminence, "Published peak validation differs from final bytes.");
             Require(integerProminence >= 1, "Quantization erased summit prominence.");
             output?.Peaks.WriteLine(FormattableString.Invariant($"{key},{peak.Rank},{peak.CellId},{peak.TargetHeight},{peak.PreviousHeight:R},{peak.PreviousSaddle:R},{peak.PreviousProminence:R},{height},{peak.FinalSaddle:R},{peak.FinalProminence:R},{integerProminence:R},{w.Tectonics.GetInfluence(peak.CellId).Compression:R}"));
         }

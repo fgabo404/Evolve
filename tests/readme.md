@@ -204,3 +204,15 @@ independent graph saddle floods/support/determinism/counts/bands and writes
 provisional new payloads, metrics and fixed-scale comparative maps. Historical
 F2 engine timing stays revision 1; native metadata reports the actual revision
 so the conditional budget reporter cannot silently equate P to the old model.
+
+HOTFIX-02-FIX01 adds `--mountain-controls`, `--mountain-robustness <directory>`,
+`--mountain-adverse <matrix-directory> <directory>` and `--mountain-memory <directory>`.
+The robustness matrix covers the 360 F1 worlds plus nine upper-count controls;
+its complete manifest pairs every candidate with actual Landmass bytes. The
+independent `verify-mountain-candidates.cjs <matrix-directory>` now requires all
+369 cases and cell-wise identity, replacing the old permissive CSV-subset audit.
+Use `--mountain-performance` instead of `--elevation-performance` for current
+revision-2 timing. Native measurement includes P (12 views, 7,389 rows); the
+budget evaluator preserves historical replay and has 52 negative controls.
+Sparse diagnostic retention and conditional budget observations remain distinct
+from physical GPU memory, independent Auditor execution and formal acceptance.

@@ -36,14 +36,14 @@ function validateEngineRows(rows,key,size){
     for(const row of rows)for(const prefix of ['managed','private','working'])requireValid(row[prefix+'_sampled_peak']>=row[prefix+'_before']&&row[prefix+'_sampled_peak']>=row[prefix+'_after'],'Sampled peak below its endpoints: '+key+'/'+prefix);
 }
 function validateNativeRows(rows){
-    requireValid(rows.length===6777,'Expected complete 6,777-row native protocol');const groups=new Map();
+    requireValid(rows.length===6777||rows.length===7389,'Expected complete 6,777-row historical or 7,389-row P native protocol');const lastView=rows.length===7389?23:22,groups=new Map();
     for(const row of rows){const count=nativeRepetitions[row.operation];requireValid(types.includes(row.type)&&sizes.includes(row.size)&&Object.hasOwn(nativeRepetitions,row.operation),'Unknown native case/operation');
-        const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(row.operation);requireValid(Number.isSafeInteger(row.view)&&(lifecycle?row.view===14:row.view>=12&&row.view<=22),'Invalid native view index');
+        const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(row.operation);requireValid(Number.isSafeInteger(row.view)&&(lifecycle?row.view===14:row.view>=12&&row.view<=lastView),'Invalid native view index');
         requireValid(Number.isSafeInteger(row.iteration)&&row.iteration>=0&&row.iteration<count,'Invalid native iteration index');
         requireValid(row.color_buffer_bytes==={Small:20000,Medium:45000,Large:80000}[row.size]*18*4,'Invalid logical color buffer length');
         const key=[row.type,row.size,row.view,row.operation].join('/');if(!groups.has(key))groups.set(key,[]);groups.get(key).push(row);
     }
-    for(const type of types)for(const size of sizes){for(let view=12;view<=22;view++)for(const [op,count]of Object.entries(nativeRepetitions)){const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(op);if(lifecycle&&view!==14)continue;checkIterations(groups.get([type,size,view,op].join('/'))||[],count,[type,size,view,op].join('/'));}}
+    for(const type of types)for(const size of sizes){for(let view=12;view<=lastView;view++)for(const [op,count]of Object.entries(nativeRepetitions)){const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(op);if(lifecycle&&view!==14)continue;checkIterations(groups.get([type,size,view,op].join('/'))||[],count,[type,size,view,op].join('/'));}}
     return groups;
 }
 function maximum(samples){requireValid(samples.length>0,'Missing budget evidence');return samples.reduce((best,next)=>next.value>best.value?next:best);}
@@ -57,8 +57,11 @@ function selfTest(){
     const native=types.flatMap(type=>sizes.flatMap(size=>Array.from({length:11},(_,i)=>i+12).flatMap(view=>Object.entries(nativeRepetitions).flatMap(([operation,count])=>['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(operation)&&view!==14?[]:Array.from({length:count},(_,iteration)=>make(nativeHeader,{type,size,view,operation,iteration,color_buffer_bytes:{Small:20000,Medium:45000,Large:80000}[size]*72}))))));
     const serialize=(header,rows)=>header.join(',')+'\n'+rows.map(row=>header.map(key=>row[key]).join(',')).join('\n')+'\n';
     const check=(kind,rows)=>{const parsed=parseCsv(serialize(kind==='engine'?engineHeader:nativeHeader,rows),kind,'synthetic control');if(kind==='engine')validateEngineRows(parsed,'control','Small');else validateNativeRows(parsed);};
-    check('engine',engine);check('native',native);let negatives=0;
+    const mountainNative=native.concat(types.flatMap(type=>sizes.flatMap(size=>Object.entries(nativeRepetitions).filter(([operation])=>!['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(operation)).flatMap(([operation,count])=>Array.from({length:count},(_,iteration)=>make(nativeHeader,{type,size,view:23,operation,iteration,color_buffer_bytes:{Small:20000,Medium:45000,Large:80000}[size]*72}))))));
+    check('engine',engine);check('native',native);check('native',mountainNative);let negatives=0;
     function reject(kind,source,mutate){const rows=source.map(x=>({...x}));mutate(rows);let rejected=false;try{check(kind,rows);}catch{rejected=true;}requireValid(rejected,'Malformed '+kind+' evidence accepted');negatives++;}
+    reject('native',mountainNative,r=>r.pop());
+    reject('native',mountainNative,r=>r.find(x=>x.view===23).view=24);
     reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='unrecognized-phase';});
     reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='T-sample';});
     for(const value of ['', '  ','NaN','Infinity','-Infinity',-1])reject('engine',engine,r=>r[0].ms=value);
@@ -75,7 +78,7 @@ function selfTest(){
     reject('native',native,r=>r.find(x=>x.operation==='first-elevation-and-diagnostics').iteration=1);
     reject('native',native,r=>r.find(x=>x.operation==='first-view-sync').iteration=-1);
     let badHeader=false;try{parseCsv('phase,phase\n0,0','engine','control');}catch{badHeader=true;}requireValid(badHeader,'Malformed header accepted');negatives++;
-    console.log('PASS budget parser: 2 complete synthetic protocols, '+negatives+' negative controls, unchanged percentile/budget/nonblocking-deviation controls.');
+    console.log('PASS budget parser: 3 complete synthetic protocols, '+negatives+' negative controls, unchanged percentile/budget/nonblocking-deviation controls.');
 }
 if(process.argv[2]==='--self-test'){selfTest();process.exit(0);}
 try{

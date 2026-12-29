@@ -1,4 +1,4 @@
-﻿// Measures historical revision-1 private Elevation components and CORE execution on a fixed immutable input cohort.
+﻿// Measures historical or current private Elevation components and CORE execution on a fixed immutable input cohort.
 // Test-only sampling records observer overhead, GC activity and sampled memory; it never rewrites production or references.
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
@@ -33,14 +33,16 @@ internal static class ElevationPerformanceChecks
         public GenerationStage Stage=>stage;
         public LayerExecutionResult Execute(GenerationLayerInputs inputs)=>data is null?LayerExecutionResult.Failed("Test-only unavailable stage."):LayerExecutionResult.Success(data);
     }
-    internal static void Run(WorldType type,MapSize size,string directory)
+    internal static void Run(WorldType type,MapSize size,string directory,bool current=false)
     {
         Directory.CreateDirectory(directory);string file=Path.Combine(directory,$"{type}-{size}.csv");if(File.Exists(file))throw new IOException("Use a fresh benchmark destination.");
         var w=TerrainDetailChecks.Create(type,size,0);int n=w.Grid.CellCount;
         var b=w.Base;var t=w.Relief;var m=w.Mantle;var d=new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,b,t,m);
-        var samples=Enumerable.Range(0,n).Select(i=>d.GetSample(i).Provisional).ToArray();var heights=Enumerable.Range(0,n).Select(i=>ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i))).ToArray();
+        var mountains=current?new ExceptionalMountainSystems(w.Request,w.Grid,w.Tectonics,w.Landmass,d,w.Relief):null;
+        var samples=Enumerable.Range(0,n).Select(i=>d.GetSample(i).Provisional+(mountains?.GetAdjustment(i)??0)).ToArray();var heights=Enumerable.Range(0,n).Select(i=>ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i))).ToArray();
+        LayerData<byte> Generate()=>current?ElevationGenerator.Generate(w.Request,w.Grid,w.Tectonics,w.Landmass):ElevationGenerator.GenerateHistorical(w.Request,w.Grid,w.Tectonics,w.Landmass);
         LayerData<byte>? candidate=null;long bodyTicks=0,bodyAllocated=0;
-        var probe=new Probe(new ElevationLayer(true),(ticks,allocated)=>{bodyTicks=ticks;bodyAllocated=allocated;});
+        var probe=new Probe(new ElevationLayer(!current),(ticks,allocated)=>{bodyTicks=ticks;bodyAllocated=allocated;});
         var runner=new WorldGenerationOrchestrator(new WorldGenerationLayerRegistry(Enum.GetValues<GenerationStage>().Select(stage=>stage==GenerationStage.Elevation?(IWorldGenerationLayer)probe:new Replay(stage,stage<GenerationStage.Elevation?w.Publications[(int)stage]:null))));
         var context=runner.CreateGeneration(w.Request);runner.RunUntil(context,GenerationStage.Landmasses);
         var inputs=new GenerationLayerInputs(context,GenerationStage.Elevation);
@@ -68,11 +70,11 @@ internal static class ElevationPerformanceChecks
         Measure("D-construct",1,()=>{d=new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,b,t,m);return d.CellCount;});
         Measure("D-sample",n,()=>{double sum=0;for(int i=0;i<n;i++)sum+=d.GetSample(i).Provisional;return sum;});
         Measure("quantization",n,()=>{double sum=0;for(int i=0;i<n;i++)sum+=ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i));return sum;});
-        Measure("encoding-validation-copy",n,()=>{candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,heights,1);return candidate.Count;});
-        candidate=ElevationGenerator.GenerateHistorical(w.Request,w.Grid,w.Tectonics,w.Landmass);
+        Measure("encoding-validation-copy",n,()=>{candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,heights,current?2u:1u);return candidate.Count;});
+        candidate=Generate();
         Measure("reader-validation",n,()=>ElevationData.FromLayerData(candidate,w.Request,w.Grid,w.Landmass).CellCount);
-        Measure("complete-generator",1,()=>{candidate=ElevationGenerator.GenerateHistorical(w.Request,w.Grid,w.Tectonics,w.Landmass);return candidate.Count;});
-        Measure("layer-validation-generation",1,()=>((LayerData<byte>)new ElevationLayer(true).Execute(inputs).Candidate!).Count);
+        Measure("complete-generator",1,()=>{candidate=Generate();return candidate.Count;});
+        Measure("layer-validation-generation",1,()=>((LayerData<byte>)new ElevationLayer(!current).Execute(inputs).Candidate!).Count);
         // Candidate generation is excluded here: this isolates the real CORE envelope on a prevalidated immutable candidate.
         var publicationRunner=new WorldGenerationOrchestrator(new WorldGenerationLayerRegistry(Enum.GetValues<GenerationStage>().Select(stage=>(IWorldGenerationLayer)new Replay(stage,stage==GenerationStage.Elevation?candidate:stage<GenerationStage.Elevation?w.Publications[(int)stage]:null))));
         var publicationContext=publicationRunner.CreateGeneration(w.Request);publicationRunner.RunUntil(publicationContext,GenerationStage.Landmasses);
@@ -80,11 +82,11 @@ internal static class ElevationPerformanceChecks
         Measure("CORE-first-execution",1,()=>{context=runner.CreateGeneration(w.Request);runner.RunUntil(context,GenerationStage.Landmasses);runner.RunNext(context);return ((LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!).Count;},true);
         Measure("CORE-rebuild",1,()=>{runner.RebuildFrom(context,GenerationStage.Elevation);runner.RunNext(context);return ((LayerData<byte>)context.GetLayerData(GenerationStage.Elevation)!).Count;},true);
         var historical=ElevationPayloadReferences.Read();var e=historical.Entries[$"{type},{size},0"];
-        TerrainDetailChecks.Require(candidate!.SequenceEqual(historical.Bytes.AsSpan(e.Offset,e.Length).ToArray()),"Benchmark changed complete historical result.");
+        TerrainDetailChecks.Require(candidate!.SequenceEqual(current?Generate():historical.Bytes.AsSpan(e.Offset,e.Length).ToArray()),"Benchmark changed the selected complete result.");
         Collect();long baseline=GC.GetTotalMemory(true);var released=Retention(runner,context);Collect();long retained=GC.GetTotalMemory(true);int alive=released.Count(x=>x.IsAlive);
         TerrainDetailChecks.Require(alive==0,"Rebuilt Elevation snapshots remain retained unexpectedly.");
-        File.WriteAllText(Path.Combine(directory,$"{type}-{size}-environment.json"),JsonSerializer.Serialize(new{generationRevision=1,type=type.ToString(),size=size.ToString(),seed="0",warmups=Warmups,repetitions=Repetitions,process=Environment.ProcessId,runtime=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,os=System.Runtime.InteropServices.RuntimeInformation.OSDescription,architecture=System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),processors=Environment.ProcessorCount,processor=Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),serverGC=System.Runtime.GCSettings.IsServerGC,latency=System.Runtime.GCSettings.LatencyMode.ToString(),stopwatchFrequency=Stopwatch.Frequency,baselineManaged=baseline,retainedManaged=retained,retentionDelta=retained-baseline,releasedSnapshots=released.Length,aliveSnapshots=alive,checksum=consumed,notes="Single case/process; real prerequisites excluded. Warmups per phase; no forced GC within measured calls. Observer runs outside caller thread allocations; total allocation includes observer. Sampled peaks are lower bounds; endpoint live memory is not owned retained memory. Empty harness is reported without subtraction. Retention test retains one current context, not old snapshots."},new JsonSerializerOptions{WriteIndented=true}));
-        Console.WriteLine($"PASS F2 engine {type}/{size}: {17*Repetitions} raw rows; exact historical payload; {released.Length} historical snapshots released.");
+        File.WriteAllText(Path.Combine(directory,$"{type}-{size}-environment.json"),JsonSerializer.Serialize(new{generationRevision=current?2:1,algorithm=current?ExceptionalMountainSystems.AlgorithmRevision:"historical",type=type.ToString(),size=size.ToString(),seed="0",warmups=Warmups,repetitions=Repetitions,process=Environment.ProcessId,runtime=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,os=System.Runtime.InteropServices.RuntimeInformation.OSDescription,architecture=System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),processors=Environment.ProcessorCount,processor=Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),serverGC=System.Runtime.GCSettings.IsServerGC,latency=System.Runtime.GCSettings.LatencyMode.ToString(),stopwatchFrequency=Stopwatch.Frequency,baselineManaged=baseline,retainedManaged=retained,retentionDelta=retained-baseline,releasedSnapshots=released.Length,aliveSnapshots=alive,checksum=consumed,notes="Single case/process; real prerequisites excluded. Warmups per phase; no forced GC within measured calls. Observer runs outside caller thread allocations; total allocation includes observer. Sampled peaks are lower bounds; endpoint live memory is not owned retained memory. Empty harness is reported without subtraction. Retention test retains one current context, not old snapshots."},new JsonSerializerOptions{WriteIndented=true}));
+        Console.WriteLine($"PASS F2 engine {type}/{size}: {17*Repetitions} raw rows; exact selected payload; {released.Length} historical snapshots released.");
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static WeakReference[] Retention(WorldGenerationOrchestrator runner,GenerationContext context)

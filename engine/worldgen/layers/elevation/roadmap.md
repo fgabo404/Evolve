@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-02, v0.0.93, exceptional mountain systems implemented pending visual review, technical audit and owner acceptance. WG-03 remains open.
+**Current delivery:** HOTFIX-02-FIX01, v0.0.94, exceptional mountain robustness pending visual review, technical audit and owner acceptance. WG-03 remains open.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `feat(worldgen): enhance exceptional mountain systems`.
+**Commit:** `fix(worldgen): strengthen exceptional mountain systems`.
 
 ## Progress
 
@@ -886,3 +886,56 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   remain in raw logs with successful final runs; no historical lock changes.
 - Debug/Release builds pass without warnings/errors. Reproduction, source
   inventory and final scope/link checks are under output/elevation-hotfix-02.
+
+### HOTFIX-02-FIX01: Exceptional mountain robustness
+
+- Version: v0.0.94; base v0.0.93 / 765c50c9f1eeefebb460ac6fec15b6c75e8ecf83.
+- Commit: `fix(worldgen): strengthen exceptional mountain systems`.
+- Status: implemented and developer-verified; pending
+  architectural review, independent audit and formal owner acceptance.
+- Uses >=60 for connected high-mountain regions, progressive compact shoulders
+  and the original rank bands/count targets. Preferred/expanded/adapted natural
+  candidates precede explicit count reduction. Real integrity errors still fail.
+- Quantized maximum/plateau, band, saddle and prominence checks protect every
+  selected summit against later overlapping proposals. No minimum-60 surface
+  clamp or global normalization is introduced.
+- MAJOR-H02-01 and MINOR-H02-01/02/03/04/05 plus INFO-H02-01 are addressed
+  through the recovery path, full-matrix/paired-manifest checks and revision-2
+  engine/native/diagnostic-memory measurements. Provisional revision-2 references are not
+  automatically accepted; all twelve historical fixtures remain protected.
+- Evidence: output/elevation-hotfix-02-fix01. WG-03 remains open; no merges,
+  Landforms or changes to B/T/M/D, BALANCED, CORE or quantization are authorized.
+- Final matrix: 369/369 worlds (360 F1 + nine upper-count controls),
+  17,835,000 cells, 606/606 requested summits, no actual count reductions.
+  Controlled tests exercise all recovery levels, explicit reduction, actual
+  CORE completion with insufficient candidates and atomic rejection of corrupt
+  prerequisites. Preferred targets and seed cells match all 42 comparable
+  v0.0.93 peak records.
+- Published >=60 area: 4,101 ->37,771 cells relative to B/T/M/D; selected high
+  regions contain 6-189 cells, prominence 6-99, maximum selected plateau 5.
+  One sampled world contains two selected peaks in one high region. Two new
+  nonselected maxima (65/67, prominence 1) are retained for review, not hidden.
+- Elevation 72/72, Laboratory 44/44, Tectonics 38/38, Menu 16/16 and Grid's
+  two 1,160,000 BFS sets PASS. Strict Debug/Release camera, 90/90 exact
+  historical payloads, independent Node/Brotli, full paired 369-case manifest
+  audit (16 negative controls), Mantle Binary Audit and builds PASS. All twelve
+  historical fixtures are unchanged; no reference was regenerated.
+- The retained quick mountain matrix also passes 36/36 worlds, including seed
+  17, three repeated P constructions per case and post-quantization plateau
+  assertions. Its outputs remain separate from the complete 369-case manifest.
+- Revision-2 measurement: 1,377 engine rows and 7,389 native rows, all twelve
+  diagnostic options. Five conditional timing targets are exceeded: Large
+  rebuild P95 545.87 ms; first visualization 1,102.26 ms; diagnostic response
+  363.14 ms; upload/completion P95 85.88 ms; frame P95 127.87 ms. Stable UI
+  allocation 12,352 B/frame, sampled engine increment 34.68 MiB and sampled
+  graphical managed memory 132.83 MiB are within their targets. These observations
+  require review; timings remain nonblocking reports, not universal guarantees.
+- Diagnostic P: nine actual facades, construction 19.23-107.90 ms, retained
+  managed delta 2,880-157,320 B; cached reference identity preserved. Four native
+  cold P activations take 133.41-251.44 ms including CPU and GL completion.
+  Native instrumentation reports two live historical weak targets; full
+  release is not inferred from this probe or from the seven deleted GL buffers.
+- Native captures cover final/P/inspection in Small, Medium, Large and a grouped
+  system. Camera/pan/zoom and publication identity checks PASS. Physical input,
+  DPI, physical driver memory release and aesthetic acceptance remain with the
+  owner/Auditor. Interrupted/development runs remain separately labelled.

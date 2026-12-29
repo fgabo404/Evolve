@@ -13,7 +13,7 @@ internal static class ElevationGenerationChecks
     private static void Require(bool value,string message)=>TerrainDetailChecks.Require(value,message);
     private sealed class Probe(GenerationStage stage,Func<GenerationLayerInputs,LayerExecutionResult> execute):IWorldGenerationLayer
     {public GenerationStage Stage=>stage;public LayerExecutionResult Execute(GenerationLayerInputs inputs)=>execute(inputs);}
-    private static WorldGenerationOrchestrator Runner(TerrainDetailChecks.World w,IWorldGenerationLayer layer)=>new(new WorldGenerationLayerRegistry(
+    internal static WorldGenerationOrchestrator Runner(TerrainDetailChecks.World w,IWorldGenerationLayer layer)=>new(new WorldGenerationLayerRegistry(
         Enum.GetValues<GenerationStage>().Select(stage=>stage==GenerationStage.Elevation?layer:new Probe(stage,_=>
             stage<GenerationStage.Elevation?LayerExecutionResult.Success(w.Publications[(int)stage]):LayerExecutionResult.Failed("Test-only unavailable future layer.")))));
     private static byte Oracle(double height,bool ocean)=>ocean?(byte)0:(byte)Math.Floor(Math.Min(99,Math.Max(1,height))+.5);

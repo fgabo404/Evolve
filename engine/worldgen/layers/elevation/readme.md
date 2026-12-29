@@ -1,4 +1,4 @@
-﻿# Layer 03: Elevation
+# Layer 03: Elevation
 
 **Branch:** `world-elevation`. **Delivery:** HOTFIX-02, v0.0.93.
 **Base:** v0.0.92 / `5a79848eae7f0128f93dbfaca5326aafda1b29e4`.
@@ -236,18 +236,21 @@ B/T/M/D formulas, selected profiles, domains and all twelve historical reference
 are unchanged. Current production returns one revision-2 Elevation candidate
 through the existing CORE stage; there is no separate P stage or publisher.
 
-| MapSize | Selected exceptional summits | Height bands by rank |
+| MapSize | Requested exceptional summits | Height bands by rank |
 | --- | --- | --- |
 | Small | 1 | Principal 88-99 |
 | Medium | 1-2 | Principal 88-99; secondary 78-87 |
 | Large | 2-3 | Principal 88-99; secondary 78-87; tertiary 70-77 |
 
-These are selected exceptional summits, not the complete local-maximum census.
+These are requested selected summits, not the complete local-maximum census.
+FIX01 permits an explicitly recorded reduction after deterministic recovery;
+insufficient natural candidates do not block completion of Elevation.
 Count uses the isolated P stream (one draw for Medium/Large, none for Small).
 Existing land maxima with pre-P height >=8 and prominence >=.5 are ranked in
 canonical CellId order using .55*Compression/(Compression+8), .30*height/99,
 .15*min(1,prominence/20), plus .025 uniform jitter. One draw per candidate and
-one per target rank are isolated from all four historical streams. No random
+one per target rank are isolated from all four historical streams. Reserve
+maxima do not consume this preferred stream. No random
 draw occurs during graph growth or rejected geometric proposals.
 
 [MountainProminence](generation/MountainProminence.cs) joins descending land
@@ -256,7 +259,8 @@ CellId. The merge level is the losing summit's key saddle; disconnected componen
 roots use ocean level 0. This supports nearby peaks separated by genuine saddles,
 including seam connections, without a minimum geographic separation constraint.
 
-[ExceptionalMountainSystems](generation/ExceptionalMountainSystems.cs) grows
+[ExceptionalMountainSystems](generation/ExceptionalMountainSystems.cs) delegates to
+[ExceptionalMountainBuilder](generation/ExceptionalMountainBuilder.cs), which grows
 weighted graph-distance envelopes from the ranked natural maxima. For peak RMS r,
 radius=Rows*(.065+.025/(1+r)). Per-edge direction uses the local published
 compression guide normal; missing guides are isotropic. With across equal to
@@ -268,7 +272,7 @@ edge cost = (.65 + .35*anisotropy)
           * (1 - .3*Compression(next)/(Compression(next)+8))
           * (1 + .025*abs(previous(cell)-previous(next)))
 t = weighted_distance/radius
-F = (1-t)^4*(1+4*t), only for 0 <= t < 1
+F = .35*(1-t)^4*(1+4*t) + .65*(1-t*t)^3, only for 0 <= t < 1
 shape = clamp(.65 + .35*previous(cell)/previous(peak), .35, 1)
 proposal = max(0,target-previous(cell))*F*shape
 P(cell) = maximum of accepted proposals, never their sum
@@ -280,17 +284,20 @@ terrain modulation and rotating compression guides avoid a perfect radial cone.
 Smooth elevated regions permit broader support; rough regions follow narrower
 tectonic structures. Oceans are never traversed or modified. Proposals cannot
 raise previous selected targets beyond their bands; a prospective summit must
-remain a distinct maximum with >=1 unit of saddle prominence after blending,
-as must the previous selected summits. Candidates rejected by these conditions
-are tried in fixed ranked order; exhaustion fails atomically, with no artificial
-peak, global normalization, seed exception or partial publication.
+remain a maximum plateau with >=1 unit of prominence after final quantization,
+as must the previous selected summits. A selected system needs at least three
+connected published cells >=60; height-99 plateaus are limited to seven cells.
+Rejected proposals lead to other natural maxima and local radius adaptation,
+then an explicit count reduction. Data-integrity errors still fail atomically;
+there is no artificial peak, global normalization or partial publication.
 
 Construction uses temporary dense sampling/forest/distance arrays; only a sparse
 private adjustment dictionary and <=3 read-only summit records survive. The
 published payload stores final bytes only. The shared TerrainDetailDiagnostics
 facade lazily reproduces P from the same immutable cohort; it cannot publish or
 change CORE state. Outside P's support, previous doubles and final height bytes
-are exactly unchanged. No plateau cap, island elevation cap or post-cut exists.
+are exactly unchanged. No minimum-60 surface clamp, island elevation cap or
+post-cut exists; the plateau guard rejects proposals rather than editing them.
 
 Historical execution is explicit and internal: GenerateHistorical and the friend
 check assembly's historical ElevationLayer route emit revision 1. Frozen F1/E3
@@ -305,16 +312,17 @@ The new permanent controlled checks include independent widest-path saddle
 flooding, a seam case, original maxima, target bands/counts, nonnegative sparse
 support, exact outside equality, deterministic P and final byte composition.
 The [independent revision-2 reader](../../../../tests/worldgen/elevation/verify-mountain-candidates.cjs)
-checks all 36 provisional payloads/header fields, ranges, lengths and digests,
-with seven negative controls; it does not call the productive decoder.
-The separate evaluation registers seeds 0,17,-1,4 before terrain generation;
+requires the complete 369-case FIX01 manifest, header fields, ranges, lengths,
+digests and cell-wise identity with actual Landmass publications, with sixteen
+negative controls; it does not call the productive decoder.
+The historical v0.0.93 evaluation registered seeds 0,17,-1,4 before generation;
 seed 4 is chosen using the PRNG alone to exercise 2/3 summits. Its 36 real worlds
-produce 54 selected peaks, with three measured P batches after one warm-up.
+produced 54 selected peaks, with three measured P batches after one warm-up.
 Raw CSV, provisional revision-2 payloads/SHA-256, fixed-scale before/after/P maps
 and real native captures remain under output/elevation-hotfix-02. No old lock is
 regenerated. The new candidates await visual review, audit and owner acceptance.
 
-Observed support spans .496-4.247% of land; land means rise .0460-.2490 units.
+Historical v0.0.93 support spans .496-4.247% of land; land means rise .0460-.2490 units.
 Affected compression means are 2.21-7.09 times the corresponding land mean.
 P construction medians span 14.67-125.42 ms and mean caller-thread allocations
 2.05-12.70 MB; generator-only candidate observations span 35.15-299.95 ms (excluding upstream
@@ -330,7 +338,7 @@ slope criterion or an aesthetic approval. Native GPU memory ownership is not
 inferred from managed allocations or deletion of GL names.
 
 ~~~powershell
-dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --exceptional-mountains output/elevation-hotfix-02-replay
+dotnet run --project .\tests\worldgen\elevation\Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --mountain-robustness output/elevation-hotfix-02-fix01-replay
 ~~~
 
 ## Laboratory and graphical limitations
@@ -500,3 +508,83 @@ remain available in the
 [v0.0.90 guide](https://github.com/fgabo404/Evolve/blob/7990cd82ac0e835abbd3ac060b5d0ddecc3404c8/engine/worldgen/layers/elevation/readme.md).
 HOTFIX-01 records formal acceptance of G and closure of MINOR-F3-01 without
 closing WG-03, retiring the roadmap or authorizing Landforms.
+
+## Exceptional mountain robustness (HOTFIX-02-FIX01)
+
+Revision-2 results remain provisional. The unchanged B/T/M/D composition feeds
+localized P; final quantization and the 24-byte schema-1 binary layout are
+unchanged. The policy identifier is `exceptional-mountains-fix01`; do not replace
+the twelve historical fixtures with new P results.
+
+High mountain means published height >=60 (conceptual 2,400 m). Envelopes use
+the original tectonic graph costs and radius, with compact shoulder
+`0.35*(1-t)^4*(1+4*t) + 0.65*(1-t*t)^3`, times the original relief factor.
+Overlaps take the maximum adjustment, never a sum. Outside support is exact;
+the tail remains progressive below 60, without a minimum-height surface clamp.
+
+Selection tries preferred natural maxima, other natural maxima, then local
+radius multipliers 1.35/0.8/1.8. Reserve scoring does not consume the original
+preferred-candidate or target-height PRNG stream. A specific regression adds a
+reserve maximum without changing the feasible preferred result. Each proposal
+must preserve all selected peaks
+after quantization: the original rank band/target, a connected maximum plateau,
+at least one unit of prominence at its canonical plateau representative, and
+at least three connected >=60 cells. A height-99 plateau is limited to seven
+cells (one hexagonal ring) to guard against saturation. These two local guards
+are implementation policies submitted for review, not physical classifications.
+No rigid distance separates peaks. Exhaustion records an explicit reduction,
+including zero peaks, instead of failing Elevation. Invalid dimensions, NaNs,
+incompatible Landmass and invalid guide normals still fail normally.
+
+`ExceptionalMountainBuilder` owns private candidate trials;
+`MountainPeakAnalysis` checks quantized plateaus/high regions;
+`ExceptionalMountainSystems` exposes immutable summits, requested count and
+recovery records. Laboratory displays a count-reduction notice and published
+integer prominence. No dense world field is retained by this facade.
+
+Permanent controls and provisional evidence can be reproduced from the root:
+
+```powershell
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --mountain-controls
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --mountain-robustness output/mountain-review/matrix
+node tests/worldgen/elevation/verify-mountain-candidates.cjs output/mountain-review/matrix
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --mountain-memory output/mountain-review/memory
+```
+
+The matrix preregisters 360 F1 worlds (17,400,000 cells), plus nine seed-4
+upper-count controls. A complete manifest binds each Elevation candidate to its
+actual little-endian Landmass publication. The independent Node reader requires
+all 369 cases and checks every CellId's zero/nonzero identity; merely matching
+the land count is insufficient. Hashes bind the captured pair; independent
+regeneration and owner aesthetic acceptance are distinct obligations.
+
+Use `--mountain-performance <WorldType> <MapSize> <directory>` for the current
+revision-2 engine, preserving `--elevation-performance` for historical revision
+1. The native probe now covers all twelve diagnostic options, including P.
+The budget evaluator accepts complete historical 6,777-row and P 7,389-row
+protocols, preserving all eight thresholds and nonblocking deviations. Its
+52 negative controls include missing/out-of-range P groups. Sampled managed
+retention is not physical GPU memory or a proof of a global maximum.
+
+The v0.0.94 developer evaluation records 369/369 worlds and 606 selected peaks;
+published >=60 area rises from 4,101 to 37,771 cells over B/T/M/D, with selected
+high regions of 6-189 cells. The 27 worlds shared with the original P evaluation
+rise from 1,949 to 2,628 high cells, while all 42 comparable peak targets/seed
+cells remain unchanged. Support is .247-4.992% of land; quantized mean rise is
+.040-.477 units. Support counts nonzero P, including changes below a byte step.
+Selected prominence is 6-99; plateau size is at most five cells. Two newly
+created nonselected maxima have heights 65/67 and prominence 1; these are
+distinct from the selected exceptional-peak census and remain visible for review.
+The adverse CSV's `cell` is a canonical published plateau representative;
+`was_maximum` describes that representative before P, not necessarily the
+original selected seed. Original seed IDs are in peaks.csv.
+
+All five conditional temporal targets are exceeded in the recorded revision-2
+run; the three memory/allocation targets are met. No threshold is relaxed and
+no unfavorable sample is discarded. Raw engine/native rows, eight-budget
+decisions, cold-P activation timings and environment are under
+output/elevation-hotfix-02-fix01. The native probe still observes two live
+historical weak targets; the sampled ownership limitations remain open.
+Full results, reproduction and inventory are in that folder's summary.md.
+Physical input/DPI, physical VRAM release, independent Auditor reproduction
+and formal aesthetic/technical acceptance are distinct pending obligations.
