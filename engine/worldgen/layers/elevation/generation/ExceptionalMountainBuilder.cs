@@ -18,10 +18,17 @@ internal static class ExceptionalMountainBuilder
         if (grid.Rows != preset.Rows || grid.Columns != preset.Columns || previous.Length != n || roughness.Length != n || compression.Length != n ||
             previous.Any(x=>!double.IsFinite(x)||x<0) || roughness.Any(x=>!double.IsFinite(x)||x<0) || compression.Any(x=>!double.IsFinite(x)||x<0))
             throw new ArgumentException("Invalid mountain input dimensions or finite nonnegative fields.");
-        var keys = MountainProminence.Saddles(grid, previous);
+        var workspace = new MountainProminence.Workspace(n);
+        var keys = new double[n]; MountainProminence.Calculate(grid, previous, workspace, keys);
         var random = ElevationGenerator.CreateProcessRandom(request,ElevationProcess.ExceptionalMountains);
         int requested = request.Settings.MapSize switch { MapSize.Small=>1,MapSize.Medium=>1+(int)(random.NextUInt64()%2),MapSize.Large=>2+(int)(random.NextUInt64()%2),_=>throw new ArgumentOutOfRangeException(nameof(request)) };
-        bool NaturalMaximum(int cell) => grid.GetNeighbors(cell).All(next=>previous[next]<previous[cell]||previous[next]==previous[cell]&&next>cell);
+        bool NaturalMaximum(int cell)
+        {
+            for (int direction = 0; direction < 6; direction++)
+                if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) &&
+                    (previous[next] > previous[cell] || previous[next] == previous[cell] && next < cell)) return false;
+            return true;
+        }
         double Strength(double x)=>x/(x+8);
         var natural=Enumerable.Range(0,n).Where(i=>previous[i]>0&&NaturalMaximum(i)).ToArray();
         bool Preferred(int cell)=>previous[cell]>=8&&previous[cell]-keys[cell]>=.5;
@@ -29,12 +36,22 @@ internal static class ExceptionalMountainBuilder
         // Preserve the existing preferred-candidate PRNG draws and target stream exactly.
         // Reserve candidates use deterministic score/CellId ties without consuming that stream.
         var preferred=natural.Where(Preferred).Select(i=>(Cell:i,Preferred:true,Score:Score(i)+.025*((random.NextUInt64()>>11)*(1d/(1UL<<53)))))
-            .OrderByDescending(x=>x.Score).ThenBy(x=>x.Cell);
-        var reserves=natural.Where(i=>!Preferred(i)).Select(i=>(Cell:i,Preferred:false,Score:Score(i)))
-            .OrderByDescending(x=>x.Score).ThenBy(x=>x.Cell);
-        var candidates=preferred.Concat(reserves).ToArray();
+            .OrderByDescending(x=>x.Score).ThenBy(x=>x.Cell).ToArray();
+        (int Cell, bool Preferred, double Score)[]? reserves = null;
+        IEnumerable<(int Cell, bool Preferred, double Score)> Candidates(int level)
+        {
+            if (level == 0) return preferred;
+            // Reserve scoring has no PRNG effects and is needed only by actual recovery.
+            reserves ??= natural.Where(i=>!Preferred(i)).Select(i=>(Cell:i,Preferred:false,Score:Score(i)))
+                .OrderByDescending(x=>x.Score).ThenBy(x=>x.Cell).ToArray();
+            return level == 1 ? reserves : preferred.Concat(reserves);
+        }
         var uplift=new double[n];var current=previous.ToArray();var quantized=new double[n];var distances=new double[n];
         var selected=new List<ExceptionalSummit>();var recovery=new List<MountainRecovery>();
+        for (int i = 0; i < n; i++) quantized[i] = ElevationGenerator.Quantize(previous[i], previous[i] == 0);
+        var publishedKeys = new double[n]; bool publishedKeysMatch = false;
+        MountainPeak[]? acceptedAnalyses = null;
+        double[] standardScales = [1], adaptedScales = [1.35, .8, 1.8];
         for(int rank=1;rank<=requested;rank++)
         {
             int low=rank==1?88:rank==2?78:70,high=rank==1?99:rank==2?87:77;
@@ -42,24 +59,41 @@ internal static class ExceptionalMountainBuilder
             for(int level=0;level<3&&!accepted;level++)
             {
                 int tried=0;
-                foreach(var candidate in candidates)
+                foreach(var candidate in Candidates(level))
                 {
                     if(level==0&&!candidate.Preferred||level==1&&candidate.Preferred)continue;
                     int peak=candidate.Cell;
                     if(selected.Any(x=>x.CellId==peak)||current[peak]>=target-1)continue;
-                    foreach(double scale in level<2?new[]{1d}:new[]{1.35,.8,1.8})
+                    foreach(double scale in level < 2 ? standardScales : adaptedScales)
                     {
                         tried++;
                         var proposed=Envelope(peak,target,scale);
-                        foreach(var pair in proposed)current[pair.Key]=previous[pair.Key]+pair.Value;
-                        for(int i=0;i<n;i++)quantized[i]=ElevationGenerator.Quantize(current[i],previous[i]==0);
+                        // Only proposed cells change; all other published bytes retain their already validated values.
+                        foreach(var pair in proposed)
+                        {
+                            current[pair.Key]=previous[pair.Key]+pair.Value;
+                            quantized[pair.Key]=ElevationGenerator.Quantize(current[pair.Key],previous[pair.Key]==0);
+                        }
+                        publishedKeysMatch = false;
                         var prospective=selected.Append(new ExceptionalSummit(peak,rank,target,previous[peak],keys[peak],previous[peak]-keys[peak],0,0)).ToArray();
                         var analyses=prospective.Select(x=>MountainPeakAnalysis.Analyse(grid,quantized,x.CellId)).ToArray();
                         // Three cells establish a connected region, rather than one isolated high-altitude cell. No surface is clamped to 60.
                         bool valid=analyses.Select((a,i)=>a.IsMaximum&&a.Height==prospective[i].TargetHeight&&a.HighCells>=3&&(a.Height<99||a.PlateauCells<=7)).All(x=>x);
-                        double[]? publishedKeys=null;
-                        if(valid){publishedKeys=MountainProminence.Saddles(grid,quantized);valid=analyses.All(a=>a.Height-publishedKeys[a.Representative]>=1);}
-                        if(!valid){foreach(var pair in proposed)current[pair.Key]=previous[pair.Key]+uplift[pair.Key];continue;}
+                        if(valid)
+                        {
+                            MountainProminence.Calculate(grid, quantized, workspace, publishedKeys); publishedKeysMatch = true;
+                            valid=analyses.All(a=>a.Height-publishedKeys[a.Representative]>=1);
+                        }
+                        if(!valid)
+                        {
+                            foreach(var pair in proposed)
+                            {
+                                current[pair.Key]=previous[pair.Key]+uplift[pair.Key];
+                                quantized[pair.Key]=ElevationGenerator.Quantize(current[pair.Key],previous[pair.Key]==0);
+                            }
+                            publishedKeysMatch = false; continue;
+                        }
+                        acceptedAnalyses = analyses;
                         foreach(var pair in proposed)uplift[pair.Key]=pair.Value;
                         selected.Add(prospective[^1] with{RecoveryLevel=level,EnvelopeScale=scale});accepted=true;break;
                     }
@@ -69,9 +103,11 @@ internal static class ExceptionalMountainBuilder
             }
             if(!accepted){recovery.Add(new(rank,3,0,false,$"Reduced by {requested-selected.Count}: exhausted natural maxima and local envelope adaptations."));break;}
         }
-        for(int i=0;i<n;i++)quantized[i]=ElevationGenerator.Quantize(current[i],previous[i]==0);
-        var finalKeys=MountainProminence.Saddles(grid,current);var integerKeys=MountainProminence.Saddles(grid,quantized);
-        var records=selected.Select(s=>{var a=MountainPeakAnalysis.Analyse(grid,quantized,s.CellId);return s with{
+        var finalKeys=new double[n]; MountainProminence.Calculate(grid, current, workspace, finalKeys);
+        // A rejected final trial invalidates the scratch saddle map, but leaves the accepted terrain/analysis unchanged.
+        if (!publishedKeysMatch) MountainProminence.Calculate(grid, quantized, workspace, publishedKeys);
+        var integerKeys = publishedKeys;
+        var records=selected.Select((s,index)=>{var a=acceptedAnalyses![index];return s with{
             FinalSaddle=finalKeys[s.CellId],FinalProminence=current[s.CellId]-finalKeys[s.CellId],PublishedHeight=(byte)a.Height,
             PublishedSaddle=(byte)integerKeys[a.Representative],PublishedProminence=(byte)(a.Height-integerKeys[a.Representative]),PlateauCells=a.PlateauCells,HighMountainCells=a.HighCells};}).ToArray();
         return new(Enumerable.Range(0,n).Where(i=>uplift[i]>0).ToDictionary(i=>i,i=>uplift[i]),records,recovery.ToArray(),requested);

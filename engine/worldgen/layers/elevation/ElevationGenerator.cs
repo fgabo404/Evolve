@@ -24,11 +24,12 @@ public static class ElevationGenerator
         var relief = TectonicRelief.Create(request, grid, tectonics, landmass, baseData);
         var mantle = new MantleAdjustment(request, grid, tectonics, landmass, relief);
         var detail = new TerrainDetail(request, grid, tectonics, landmass, baseData, relief, mantle);
-        var mountains = historical ? null : new ExceptionalMountainSystems(request, grid, tectonics, landmass, detail, relief);
+        double[]? previous = null;
+        var mountains = historical ? null : new ExceptionalMountainSystems(request, grid, tectonics, landmass, detail, relief, out previous);
         IEnumerable<byte> Heights()
         {
             for (int cell = 0; cell < grid.CellCount; cell++)
-                yield return Quantize(detail.GetSample(cell).Provisional + (mountains?.GetAdjustment(cell) ?? 0), landmass.IsOcean(cell));
+                yield return Quantize((previous is null ? detail.GetSample(cell).Provisional : previous[cell]) + (mountains?.GetAdjustment(cell) ?? 0), landmass.IsOcean(cell));
         }
         return ElevationData.CreateCandidate(request, grid, landmass, Heights(), historical ? 1u : ElevationData.SupportedGenerationRevision);
     }

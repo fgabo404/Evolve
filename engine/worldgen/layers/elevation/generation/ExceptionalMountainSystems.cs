@@ -28,9 +28,14 @@ public sealed class ExceptionalMountainSystems
 
     internal ExceptionalMountainSystems(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, TerrainDetail detail, TectonicRelief relief)
+        : this(request, grid, tectonics, landmass, detail, relief, out _) { }
+
+    // The producer consumes this already sampled temporary buffer; the diagnostic facade does not retain it.
+    internal ExceptionalMountainSystems(GenerationRequest request, HexGridData grid, TectonicData tectonics,
+        LandmassData landmass, TerrainDetail detail, TectonicRelief relief, out double[] previous)
     {
         this.detail = detail; cellCount = grid.CellCount;
-        var heights = new double[cellCount]; var roughness = new double[cellCount]; var compression = new double[cellCount];
+        var heights = new double[cellCount]; previous = heights; var roughness = new double[cellCount]; var compression = new double[cellCount];
         for (int cell = 0; cell < cellCount; cell++)
         {
             var sample = detail.GetSample(cell); heights[cell] = sample.Provisional; roughness[cell] = sample.Roughness;

@@ -216,3 +216,14 @@ revision-2 timing. Native measurement includes P (12 views, 7,389 rows); the
 budget evaluator preserves historical replay and has 52 negative controls.
 Sparse diagnostic retention and conditional budget observations remain distinct
 from physical GPU memory, independent Auditor execution and formal acceptance.
+
+HOTFIX-02-FIX02 adds `--mountain-snapshot-controls`,
+`--mountain-identity <frozen-directory> <current-directory>` and
+`--mountain-census <snapshot-directory> <fresh-directory>`. The robustness matrix
+also writes exact little-endian P/previous fields and complete immutable
+summit/recovery diagnostics. Identity requires all 369 payloads and 606 summits,
+without regenerating historical fixtures. The census checks all raw/published
+maximum plateaus, including low maxima and shifted plateau representatives.
+Temporary prominence workspace reuse is checked against independent saddle
+floods. P03 now includes option 23 and rejects incomplete response coverage;
+the budget evaluator has 53 negative controls, with unchanged limits.

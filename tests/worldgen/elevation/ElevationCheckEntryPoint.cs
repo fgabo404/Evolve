@@ -13,6 +13,21 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if (args.SequenceEqual(new[] { "--mountain-snapshot-controls" }))
+        {
+            try { MountainSnapshotChecks.CensusControls(); MountainRobustnessChecks.Controls(); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL mountain snapshot controls: " + error); return 1; }
+        }
+        if (args.Length == 3 && args[0] is "--mountain-identity" or "--mountain-census")
+        {
+            try
+            {
+                if (args[0] == "--mountain-identity") MountainSnapshotChecks.Identity(CalibrationDirectory(args[1]), CalibrationDirectory(args[2]));
+                else MountainSnapshotChecks.Census(CalibrationDirectory(args[1]), CalibrationDirectory(args[2]));
+                return 0;
+            }
+            catch (Exception error) { Console.Error.WriteLine("FAIL mountain snapshot/census: " + error); return 1; }
+        }
         if (args.Length == 3 && args[0] == "--mountain-adverse")
         {
             try { MountainRobustnessChecks.Adverse(CalibrationDirectory(args[1]), CalibrationDirectory(args[2])); return 0; }
@@ -128,6 +143,7 @@ internal static class ElevationCheckEntryPoint
         else if (args.Length != 0 && !laboratoryOnly && !consolidationOnly && !reliefOnly) throw new ArgumentException("Use no arguments; --exceptional-mountains <output-directory>; --elevation-performance <WorldType> <MapSize> <output-directory>; --final-elevation historical|new|smoke <directory>; --final-controls; --elevation-integration <output-directory>; --terrain-calibration training|reserved <output-directory>; --terrain-analytical <output-directory>; --terrain-detail <output-directory>; --terrain-detail-only <output-directory>; --terrain-detail-controls; --mantle-consolidation <output-directory>; --mantle-calibration training|reserved <output-directory>; --mantle-adjustment <output-directory>; --relief-oracle; --relief-calibration training|reserved <output-directory>; --register-relief-calibration <output-directory>; --tectonic-relief-controls; --tectonic-relief-diagnostics <output-directory>; --consolidation-controls; --laboratory-equivalence; --calibration-controls; or --diagnostics/--regional-diagnostics/--continental-calibration <output-directory>.");
         (string Name, Action Check)[] checks =
         [
+            ("HOTFIX-02-FIX02 complete maximum plateau census controls", MountainSnapshotChecks.CensusControls),
             ("HOTFIX-02-FIX01 quantized recovery, explicit reduction and integrity controls", MountainRobustnessChecks.Controls),
             ("HOTFIX-02 natural peaks, independent saddles and localized revision-2 composition", ExceptionalMountainChecks.Controls),
             ("F1-01 complete frozen payloads and preregistered seeds", ElevationFinalValidationChecks.Controls),

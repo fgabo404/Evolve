@@ -116,7 +116,7 @@ internal static class MountainRobustnessChecks
         }
         return (seen.Min(), seen.Count, maximum);
     }
-    private static double Saddle(HexGridData grid, double[] h, int peak)
+    internal static double Saddle(HexGridData grid, double[] h, int peak)
     {
         var best = new double[h.Length]; Array.Fill(best, -1); best[peak] = h[peak];
         var q = new PriorityQueue<int, (double, int)>(); q.Enqueue(peak, (-h[peak], peak));
@@ -177,8 +177,9 @@ internal static class MountainRobustnessChecks
                 var detail = new TerrainDetail(w.Request, w.Grid, w.Tectonics, w.Landmass, w.Base, w.Relief, w.Mantle);
                 var p = new ExceptionalMountainSystems(w.Request, w.Grid, w.Tectonics, w.Landmass, detail, w.Relief);
                 int n = w.Grid.CellCount;
-                var before = new double[n]; var after = new double[n]; var uplift = new double[n];
-                for (int i = 0; i < n; i++) { before[i] = ElevationGenerator.Quantize(p.GetPreviousHeight(i), w.Landmass.IsOcean(i)); after[i] = ElevationGenerator.Quantize(p.GetAdjustedHeight(i), w.Landmass.IsOcean(i)); uplift[i] = p.GetAdjustment(i); }
+                var before = new double[n]; var after = new double[n]; var uplift = new double[n]; var previous = new double[n];
+                for (int i = 0; i < n; i++) { previous[i] = p.GetPreviousHeight(i); before[i] = ElevationGenerator.Quantize(previous[i], w.Landmass.IsOcean(i)); after[i] = ElevationGenerator.Quantize(p.GetAdjustedHeight(i), w.Landmass.IsOcean(i)); uplift[i] = p.GetAdjustment(i); }
+                MountainSnapshotChecks.Write(directory, name, p, previous);
                 long start = Stopwatch.GetTimestamp(), allocated = GC.GetAllocatedBytesForCurrentThread();
                 var candidate = ElevationGenerator.Generate(w.Request, w.Grid, w.Tectonics, w.Landmass);
                 double elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds; long bytes = GC.GetAllocatedBytesForCurrentThread() - allocated;

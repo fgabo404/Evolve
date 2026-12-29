@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-02-FIX01, v0.0.94, exceptional mountain robustness pending visual review, technical audit and owner acceptance. WG-03 remains open.
+**Current delivery:** HOTFIX-02-FIX02, v0.0.95, result-preserving exceptional mountain optimization pending technical audit and owner acceptance. WG-03 remains open.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `fix(worldgen): strengthen exceptional mountain systems`.
+**Commit:** `perf(worldgen): optimize exceptional mountain systems`.
 
 ## Progress
 
@@ -939,3 +939,65 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   system. Camera/pan/zoom and publication identity checks PASS. Physical input,
   DPI, physical driver memory release and aesthetic acceptance remain with the
   owner/Auditor. Interrupted/development runs remain separately labelled.
+
+### HOTFIX-02-FIX02: Result-preserving optimization
+
+- Version: v0.0.95; base v0.0.94 / 57e09d09225e9251b9a490a0ab949a6b31e9a2e6.
+- Commit: `perf(worldgen): optimize exceptional mountain systems`.
+- Status: implementation/developer verification; pending independent audit and
+  formal acceptance. WG-03 stays open; the revision-2 references are provisional.
+- Before production changes, recaptured all 369 complete v0.0.94 payloads and
+  compared them with FIX01; froze exact IEEE754 little-endian P/previous fields,
+  complete summit metadata and recovery, with hashes. The twelve historical
+  fixtures and all unfavorable FIX01 measurements remain preserved.
+- Before optimization, measured separate P construction, resampling, double/
+  integer prominence, nine full engine cases and twelve native views. Large
+  component medians: P 93.23 ms, resampling 26.82 ms, double prominence 9.28 ms,
+  quantized prominence 10.94 ms. These are local observations, not fixed budgets.
+- Uses private temporary prominence workspaces and stable counting order for
+  integer heights; keeps exact descending height/ascending CellId order for
+  doubles. Quantizes only trial-modified cells, restores rejected bytes,
+  reuses accepted analyses/saddles, scores reserves only during recovery and
+  reuses the producer's sampled previous heights. No persistent world cache,
+  formula/PRNG/quantizer/envelope/threshold change or CORE change is introduced.
+- MINOR-H02F1-01: P03 includes all twelve views through option 23, with exact
+  response coverage and a negative omission control (53 negatives total).
+- MINOR-H02-02: complete raw/published plateau census uses full cell overlap,
+  not only the representative or >=60 maxima. Frozen terrain has 67 newly
+  created unselected raw maxima and 24 published maxima (22 below 60, two >=60,
+  none >=70); these are descriptive overlap classifications, not landforms.
+- FIX01 technical results retained: MAJOR-H02-01 recovery; MINOR-H02-01
+  quantized validation; MINOR-H02-03 matrix; MINOR-H02-04 paired manifest;
+  INFO-H02-01 construction/retention measurements. Complete census and
+  MINOR-H02-05 performance reevaluation continue in this delivery; no formal
+  observation closure or independent Auditor execution is inferred.
+- Evidence: output/elevation-hotfix-02-fix02. Final identity, regression and
+  comparable performance results are recorded after execution below.
+- Final identity PASS: 369/369 complete payloads, 17,835,000 exact IEEE754
+  P/previous pairs, all 606 complete summit records and all recovery records.
+  Elevation 73/73, Laboratory 44/44, Tectonics 38/38, Menu 16/16, both Grid
+  BFS sets, strict cameras, historical 90/90, Node/Brotli, Mantle audit and
+  Debug/Release builds PASS. The twelve historical references remain unchanged.
+- Large P-construction medians improve 33.1-50.9%; median allocations fall
+  from 20.64-22.17 MB to 7.52-7.65 MB. Full-generator medians improve
+  44.7-46.1%; Large CORE rebuild medians improve 15.2-44.0%.
+- Corrected comparable budgets (before ->after): rebuild P95 753.09 ->413.54 ms;
+  first visualization 732.93 ->725.44 ms; diagnostic response including view 23
+  127.71 ->192.99 ms; upload/completion P95 10.35 ->9.58 ms; frame P95
+  31.65 ->29.86 ms. The first three still exceed their unchanged targets;
+  the diagnostic-response deterioration is retained, not filtered out.
+- Stable UI allocations 21,248 B/frame, sampled engine increment 31,625,368 B
+  and graphical managed sample 149,706,728 B are within targets. Five of eight
+  conditioned indicators are within target. No universal or statistical
+  significance claim follows from the nine-repetition protocol.
+- Residual attribution: unchanged Tectonics validation measures 145-163 ms
+  per Large case; CORE's prevalidated candidate envelope is about .04 ms.
+  Supplemental real startup traces separate initial execution/mesh/first draw
+  and lazy P inspection. First selected-frame CPU 72-81 ms versus 5-6 ms
+  repeated, with about 6.1-7.6 MB versus 11-12 KB allocated. Initial GPU
+  completion spikes remain visible. These traces explain included work;
+  they do not establish a sole cause for every official outlier.
+- Game/rendering source is unchanged. Full native measurements retain CPU,
+  GPU timeline, completion waits and two live historical weak targets; physical
+  VRAM release/full managed ownership are not inferred. No threshold relaxation,
+  discarded unfavorable sample, new world cache or definitive reference freeze.

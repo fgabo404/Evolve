@@ -47,6 +47,19 @@ function validateNativeRows(rows){
     return groups;
 }
 function maximum(samples){requireValid(samples.length>0,'Missing budget evidence');return samples.reduce((best,next)=>next.value>best.value?next:best);}
+function diagnosticCoverage(groups,responses){
+    const last=groups.has('Pangea/Small/23/first-view-sync')?23:22;
+    const expected=new Set(types.flatMap(type=>sizes.flatMap(size=>Array.from({length:last-11},(_,i)=>[type,size,i+12].join('/')))));
+    requireValid(responses.length===expected.size&&responses.every(row=>expected.delete(row.case))&&expected.size===0,'Incomplete exact P03 view coverage');
+}
+function diagnosticResponses(groups){
+    const last=groups.has('Pangea/Small/23/first-view-sync')?23:22,responses=[];
+    for(const type of types)for(const size of sizes)for(let view=12;view<=last;view++){
+        const key=[type,size,view],a=groups.get([...key,'first-view-sync'].join('/'))[0],b=groups.get([...key,'first-view-frame'].join('/'))[0];
+        responses.push({case:key.join('/'),value:a.cpu_ms+a.completion_wait_ms+b.cpu_ms+b.completion_wait_ms,n:1});
+    }
+    diagnosticCoverage(groups,responses);return responses;
+}
 function describe(value,limit){return value<=limit?'OBSERVED_WITHIN_TARGET':'OBSERVED_DEVIATION';}
 function selfTest(){
     requireValid(quantile([20,10],.95)===19.5&&quantile([7],.95)===7,'Quantile control');
@@ -60,6 +73,12 @@ function selfTest(){
     const mountainNative=native.concat(types.flatMap(type=>sizes.flatMap(size=>Object.entries(nativeRepetitions).filter(([operation])=>!['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(operation)).flatMap(([operation,count])=>Array.from({length:count},(_,iteration)=>make(nativeHeader,{type,size,view:23,operation,iteration,color_buffer_bytes:{Small:20000,Medium:45000,Large:80000}[size]*72}))))));
     check('engine',engine);check('native',native);check('native',mountainNative);let negatives=0;
     function reject(kind,source,mutate){const rows=source.map(x=>({...x}));mutate(rows);let rejected=false;try{check(kind,rows);}catch{rejected=true;}requireValid(rejected,'Malformed '+kind+' evidence accepted');negatives++;}
+    const slowMountain=mountainNative.map(row=>({...row}));
+    slowMountain.find(row=>row.type==='Pangea'&&row.size==='Small'&&row.view===23&&row.operation==='first-view-sync').cpu_ms=500;
+    const mountainGroups=validateNativeRows(slowMountain),responses=diagnosticResponses(mountainGroups);
+    requireValid(maximum(responses).case==='Pangea/Small/23'&&maximum(responses).value>=500,'P03 ignored slow view 23');
+    let omitted=false;try{diagnosticCoverage(mountainGroups,responses.filter(row=>!row.case.endsWith('/23')));}catch{omitted=true;}
+    requireValid(omitted,'P03 accepted a report omitting view 23');negatives++;
     reject('native',mountainNative,r=>r.pop());
     reject('native',mountainNative,r=>r.find(x=>x.view===23).view=24);
     reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='unrecognized-phase';});
@@ -102,7 +121,7 @@ try{
     const large=types.map(type=>{const r=engine.filter(x=>x.type===type&&x.size==='Large'&&x.phase==='CORE-rebuild');return{case:type+'/Large',value:quantile(r.map(x=>x.ms),.95),n:r.length,maximum:Math.max(...r.map(x=>x.ms))};});
     budget('P01','Large CORE rebuild P95','ms',350,large,'Worst per-WorldType P95; linear interpolation','Nine repetitions after two warmups; seed 0; real prerequisites prebuilt, not full world generation.');
     budget('P02','First Elevation visualization','ms',500,native.filter(x=>x.operation==='first-elevation-and-diagnostics').map(x=>({case:x.type+'/'+x.size,value:end(x),n:1})),'Maximum observed CPU plus subsequent completion wait','One cold observation per world; stage/diagnostics/frame, not application startup or a cold-tail guarantee.');
-    const responses=[];for(const type of types)for(const size of sizes)for(let view=12;view<=22;view++){const key=[type,size,view],a=groups.get([...key,'first-view-sync'].join('/'))[0],b=groups.get([...key,'first-view-frame'].join('/'))[0];responses.push({case:key.join('/'),value:end(a)+end(b),n:1});}
+    const responses=diagnosticResponses(groups);
     budget('P03','Diagnostic response','ms',100,responses,'Maximum of sequential measured sync plus first-frame intervals','F2 proxy excludes the preceding selector/camera-fit call and physical input/compositor latency; one observation per view/world.');
     function groupP95(op){return [...groups.entries()].filter(([,g])=>g[0].operation===op).map(([key,g])=>({case:key,value:quantile(g.map(end),.95),n:g.length,maximum:Math.max(...g.map(end))}));}
     budget('P04','Upload and completion P95','ms',15,groupP95('GPU-upload'),'Worst per-view/world P95 of CPU submission plus following GL.Finish','GPU elapsed query is reported separately, not added as independent time or interpreted as pure DMA bandwidth.');
