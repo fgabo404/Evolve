@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-03-FIX01, v0.0.97, visual-only Elevation cell inspection clarity pending owner review. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
+**Current delivery:** HOTFIX-03-FIX01 font-size follow-up, v0.0.98, visual-only inspector text reduction requested by the owner. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `fix(laboratory): improve elevation cell inspection clarity`.
+**Commit:** `fix(laboratory): reduce elevation inspection font size`.
 
 ## Progress
 
@@ -1080,3 +1080,15 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   independent Node/Brotli 90-payload audit with four negative controls.
   Debug/Release solution builds: zero warnings/errors. Stable summary/wrapping
   cache reads allocate zero managed bytes in the headless regression.
+
+### HOTFIX-03-FIX01 font-size follow-up (v0.0.98)
+
+- Owner requests smaller inspector text after visual review of v0.0.97.
+  Summary headings, names and values now use the standard sidebar bitmap size;
+  the final published height retains only a modest two-pixel emphasis.
+  Layout, technical details, map labels and published data remain unchanged.
+- Commit: `fix(laboratory): reduce elevation inspection font size`.
+  WG-03 stays open for manual owner validation.
+- Validation: Laboratory 49/49, Debug/Release builds with zero warnings/errors,
+  real native captures for three world types/sizes and unchanged publications.
+  Evidence: output/elevation-inspection-font/ (local ignored artifacts).

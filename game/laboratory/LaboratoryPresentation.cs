@@ -195,20 +195,20 @@ internal static class LaboratoryPresentation
         LaboratoryLayout layout, LaboratoryUiState ui)
     {
         double top = LaboratoryLayout.InformationY, width = layout.SidebarClip.Width / layout.Scale;
-        Label(renderer, "ALTURA FINAL", layout.Card(top + 6, 20), 2 * layout.Scale, MainMenuStyle.HighlightedBorder);
-        Label(renderer, inspection.HeightText, layout.At(6, top + 30, 88, 34), 4 * layout.Scale);
-        RightValue(renderer, inspection.ConceptualMeters, layout.At(98, top + 30, width - 110, 24), 2 * layout.Scale);
+        Label(renderer, "ALTURA FINAL", layout.Card(top + 6, 20), layout.Scale, MainMenuStyle.HighlightedBorder);
+        Label(renderer, inspection.HeightText, layout.At(6, top + 30, 88, 34), 2 * layout.Scale);
+        RightValue(renderer, inspection.ConceptualMeters, layout.At(98, top + 30, width - 110, 24), layout.Scale);
         Label(renderer, "METROS CONCEPTUALES", layout.At(98, top + 56, width - 110, 12), layout.Scale, MainMenuStyle.VersionText);
         Label(renderer, "1 UNIDAD: 40 M CONCEPTUALES", layout.Card(top + 68, 10), layout.Scale, MainMenuStyle.VersionText);
         var divider = layout.At(8, top + 82, width - 16, 1);
         renderer.Rectangle((float)divider.X, (float)divider.Y, (float)divider.Width, (float)divider.Height, MainMenuStyle.Border);
-        Label(renderer, "COMPOSICION DE ALTURA", layout.Card(top + 90, 22), 2 * layout.Scale);
+        Label(renderer, "COMPOSICION DE ALTURA", layout.Card(top + 90, 22), layout.Scale);
         DrawInspectionRows(renderer, inspection.Composition, layout, 118, 48);
-        Label(renderer, "INFORMACION GENERAL", layout.Card(top + 326, 22), 2 * layout.Scale);
+        Label(renderer, "INFORMACION GENERAL", layout.Card(top + 326, 22), layout.Scale);
         DrawInspectionRows(renderer, inspection.General, layout, 352, Math.Min(100, (width - 24) * .45));
         var control = layout.Control(LaboratoryAction.TechnicalDetails);
         Card(renderer, control, ui.TechnicalDetailsExpanded);
-        Label(renderer, ui.TechnicalDetailsExpanded ? "- DATOS TECNICOS" : "+ DATOS TECNICOS", control, 2 * layout.Scale);
+        Label(renderer, ui.TechnicalDetailsExpanded ? "- DATOS TECNICOS" : "+ DATOS TECNICOS", control, layout.Scale);
         if (!ui.TechnicalDetailsExpanded) return;
         var lines = inspection.TechnicalLines(ElevationCellInspection.TechnicalColumns(width));
         for (int index = 0; index < lines.Count; index++)
@@ -223,10 +223,10 @@ internal static class LaboratoryPresentation
         foreach (var item in items)
         {
             double top = LaboratoryLayout.InformationY + y;
-            Label(renderer, item.Name, layout.At(6, top + 2, nameWidth, item.Continuation.Length == 0 ? item.Height - 4 : 16), 2 * layout.Scale);
+            Label(renderer, item.Name, layout.At(6, top + 2, nameWidth, item.Continuation.Length == 0 ? item.Height - 4 : 16), layout.Scale);
             if (item.Continuation.Length != 0)
-                Label(renderer, item.Continuation, layout.At(6, top + 20, nameWidth, 16), 2 * layout.Scale);
-            RightValue(renderer, item.Value, layout.At(16 + nameWidth, top, valueWidth, item.Unit.Length == 0 ? item.Height : 24), 2 * layout.Scale);
+                Label(renderer, item.Continuation, layout.At(6, top + 20, nameWidth, 16), layout.Scale);
+            RightValue(renderer, item.Value, layout.At(16 + nameWidth, top, valueWidth, item.Unit.Length == 0 ? item.Height : 24), layout.Scale);
             if (item.Unit.Length != 0)
                 RightValue(renderer, item.Unit, layout.At(16 + nameWidth, top + 26, valueWidth, 10), layout.Scale, MainMenuStyle.VersionText);
             y += item.Height;
