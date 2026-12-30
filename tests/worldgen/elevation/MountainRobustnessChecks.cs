@@ -181,9 +181,9 @@ internal static class MountainRobustnessChecks
                 for (int i = 0; i < n; i++) { previous[i] = p.GetPreviousHeight(i); before[i] = ElevationGenerator.Quantize(previous[i], w.Landmass.IsOcean(i)); after[i] = ElevationGenerator.Quantize(p.GetAdjustedHeight(i), w.Landmass.IsOcean(i)); uplift[i] = p.GetAdjustment(i); }
                 MountainSnapshotChecks.Write(directory, name, p, previous);
                 long start = Stopwatch.GetTimestamp(), allocated = GC.GetAllocatedBytesForCurrentThread();
-                var candidate = ElevationGenerator.Generate(w.Request, w.Grid, w.Tectonics, w.Landmass);
+                var candidate = ElevationGenerator.GenerateMountainHistorical(w.Request, w.Grid, w.Tectonics, w.Landmass);
                 double elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds; long bytes = GC.GetAllocatedBytesForCurrentThread() - allocated;
-                var repeat = ElevationGenerator.Generate(w.Request, w.Grid, w.Tectonics, w.Landmass);
+                var repeat = ElevationGenerator.GenerateMountainHistorical(w.Request, w.Grid, w.Tectonics, w.Landmass);
                 Require(candidate.SequenceEqual(repeat), "Nondeterministic complete candidate.");
                 Require(prior.SequenceEqual(w.Publications.Select(TerrainDetailReferences.Publication)), "Mutated upstream publication.");
                 var view = ElevationData.FromLayerData(candidate, w.Request, w.Grid, w.Landmass);

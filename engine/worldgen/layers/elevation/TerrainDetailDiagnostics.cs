@@ -16,8 +16,21 @@ public sealed class TerrainDetailDiagnostics
     private readonly TectonicData tectonics;
     private readonly LandmassData landmass;
     private readonly TectonicRelief relief;
+    private readonly ContinentalGeometry geometry;
     private ExceptionalMountainSystems? mountains;
+    private AdaptiveCoastalTransition? coast;
     public ExceptionalMountainSystems ExceptionalMountains => mountains ??= new(request, grid, tectonics, landmass, selected, relief);
+    public AdaptiveCoastalTransition CoastalTransition
+    {
+        get
+        {
+            if (coast is not null) return coast;
+            var existing = ExceptionalMountains;
+            var heights = new double[grid.CellCount];
+            for (int cell = 0; cell < heights.Length; cell++) heights[cell] = selected.GetSample(cell).Provisional + existing.GetAdjustment(cell);
+            return coast = new(request, grid, tectonics, landmass, geometry, selected, existing, heights);
+        }
+    }
     public WorldType WorldType => selected.Profile.WorldType;
     public int CellCount => selected.CellCount;
     public (int Regional,int Intermediate,int Local) Frequencies => (selected.Profile.RegionalFrequency,selected.Profile.IntermediateFrequency,selected.Profile.LocalFrequency);
@@ -25,7 +38,7 @@ public sealed class TerrainDetailDiagnostics
     internal TerrainDetailDiagnostics(GenerationRequest request,HexGridData grid,TectonicData tectonics,LandmassData landmass,
         ContinentalBase baseData,TectonicRelief relief)
     {
-        this.request = request; this.grid = grid; this.tectonics = tectonics; this.landmass = landmass; this.relief = relief;
+        this.request = request; this.grid = grid; this.tectonics = tectonics; this.landmass = landmass; this.relief = relief; geometry = baseData.Geometry;
         selected=new(request,grid,tectonics,landmass,baseData,relief,new MantleAdjustment(request,grid,tectonics,landmass,relief));
     }
     public TerrainDetailSample GetSample(int cell)=>selected.GetSample(cell);

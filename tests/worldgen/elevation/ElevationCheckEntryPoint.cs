@@ -13,6 +13,26 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if (args.Length == 4 && args[0] == "--coastal-morphology")
+        {
+            try { CoastalMorphologyChecks.Run(args[1], args[2], CalibrationDirectory(args[3])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal morphology: " + error); return 1; }
+        }
+        if (args.Length == 2 && args[0] == "--coastal-performance")
+        {
+            try { CoastalTransitionChecks.MemoryAndPerformance(CalibrationDirectory(args[1])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal performance: " + error); return 1; }
+        }
+        if (args.SequenceEqual(new[] { "--coastal-controls" }))
+        {
+            try { CoastalTransitionChecks.Smoke(); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal controls: " + error); return 1; }
+        }
+        if (args.Length == 3 && args[0] == "--coastal-matrix")
+        {
+            try { CoastalTransitionChecks.Matrix(args[1], CalibrationDirectory(args[2])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal matrix: " + error); return 1; }
+        }
         if (args.SequenceEqual(new[] { "--mountain-snapshot-controls" }))
         {
             try { MountainSnapshotChecks.CensusControls(); MountainRobustnessChecks.Controls(); return 0; }
@@ -146,6 +166,7 @@ internal static class ElevationCheckEntryPoint
             ("HOTFIX-02-FIX02 complete maximum plateau census controls", MountainSnapshotChecks.CensusControls),
             ("HOTFIX-02-FIX01 quantized recovery, explicit reduction and integrity controls", MountainRobustnessChecks.Controls),
             ("HOTFIX-02 natural peaks, independent saddles and localized revision-2 composition", ExceptionalMountainChecks.Controls),
+            ("COAST-01 controlled coastal protection and real revision-3 publications", CoastalTransitionChecks.Smoke),
             ("F1-01 complete frozen payloads and preregistered seeds", ElevationFinalValidationChecks.Controls),
             ("F1-02 exact region overlap, split, merge and seam controls", ElevationRegionCorrespondence.Controls),
             ("F1-03 near-zero gradient threshold controls", ElevationMorphologyMetrics.Controls),

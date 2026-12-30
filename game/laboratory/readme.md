@@ -56,6 +56,12 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   for a new publication or after leaving the view, retains the preference across
   cell selection, and scrolls within the existing sidebar. `ElevationCellInspection`
   caches this read-only projection; layout/hit detection share the toggle bounds.
+- Revision-3 Elevation adds Coastal Transition as option 24, preserving every
+  previous view ID. Its fixed -60..0 scale shows real engine C diagnostics over
+  the same published cohort; legacy revisions keep the option unavailable.
+  Final Elevation shows previous B/T/M/D/P height and signed C alongside its
+  published final byte. The approved small fonts, zoom, picking, cylindrical
+  navigation and final-view-only cell labels remain unchanged.
 
 ## Continuous horizontal navigation (LAB-WRAP-01)
 

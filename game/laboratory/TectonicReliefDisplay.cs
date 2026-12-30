@@ -7,17 +7,18 @@ using Evolve.Engine.WorldGeneration.Layers.Tectonics;
 
 namespace Evolve.Game;
 
-internal enum TectonicReliefView { Relief, Elevation, Alignment, MantleAdjustment, MantleAlignment, TerrainDetail, RegionalDetail, IntermediateDetail, LocalDetail, TerrainAdaptation, ExceptionalMountains }
+internal enum TectonicReliefView { Relief, Elevation, Alignment, MantleAdjustment, MantleAlignment, TerrainDetail, RegionalDetail, IntermediateDetail, LocalDetail, TerrainAdaptation, ExceptionalMountains, CoastalTransition }
 
 internal static class TectonicReliefDisplay
 {
     public static bool UsesTerrain(TectonicReliefView view) => view == TectonicReliefView.Elevation || view >= TectonicReliefView.TerrainDetail;
-    public static double Limit(TectonicReliefView view) => view switch { TectonicReliefView.TerrainDetail=>10, TectonicReliefView.RegionalDetail=>5,
+    public static double Limit(TectonicReliefView view) => view switch { TectonicReliefView.CoastalTransition=>60,TectonicReliefView.TerrainDetail=>10, TectonicReliefView.RegionalDetail=>5,
         TectonicReliefView.IntermediateDetail=>4,TectonicReliefView.LocalDetail=>3,TectonicReliefView.TerrainAdaptation=>1,_=>99 };
     public static bool UsesMantle(TectonicReliefView view) => view is TectonicReliefView.Elevation or TectonicReliefView.MantleAdjustment or TectonicReliefView.MantleAlignment;
 
     public static string Name(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.CoastalTransition => "COASTAL TRANSITION",
         TectonicReliefView.ExceptionalMountains => "EXCEPTIONAL MOUNTAIN SYSTEMS",
         TectonicReliefView.TerrainDetail => "TERRAIN DETAIL",
         TectonicReliefView.RegionalDetail => "REGIONAL DETAIL",
@@ -33,6 +34,7 @@ internal static class TectonicReliefDisplay
     };
     public static string Legend(TectonicReliefView view) => view switch
     {
+        TectonicReliefView.CoastalTransition => "C: AJUSTE COSTERO | -60 AZUL / 0 NEUTRO\nALCANCE ADAPTATIVO; CUMBRES PROTEGIDAS",
         TectonicReliefView.ExceptionalMountains => $"P: REGIONES AMARILLAS | CUMBRES MAGENTA\nOSCURO: SIN P | {ExceptionalMountainSystems.ConceptualMetersPerUnit} M/UNIDAD CONCEPTUAL",
         TectonicReliefView.TerrainDetail => "DETALLE APLICADO -10 / 0 / +10",
         TectonicReliefView.RegionalDetail => "REGIONAL -5 / 0 / +5",
@@ -82,7 +84,12 @@ internal static class TectonicReliefDisplay
         for (int cell = 0; cell < data.CellCount; cell++)
         {
             Vector3 color;
-            if (view == TectonicReliefView.Elevation)
+            if (view == TectonicReliefView.CoastalTransition)
+            {
+                if (terrain is null || elevation?.GenerationRevision < 3 || elevation is null) throw new ArgumentException("Coastal view requires revision-3 Elevation.");
+                color = elevation.IsOcean(cell) ? ElevationVisualGeometry.Ocean : Signed(terrain.CoastalTransition.GetAdjustment(cell), 60);
+            }
+            else if (view == TectonicReliefView.Elevation)
             {
                 if(elevation is null)throw new ArgumentException("Elevation view requires a completed published result.");
                 byte height = elevation.GetElevation(cell);

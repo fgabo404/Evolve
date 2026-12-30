@@ -70,6 +70,8 @@ internal static class LaboratoryPresentation
                 double fraction = index / 31d;
                 var color = session.ReliefView == TectonicReliefView.ExceptionalMountains
                     ? index < 10 ? new System.Numerics.Vector3(.25f,.3f,.3f) : index < 21 ? new System.Numerics.Vector3(1f,.8f,.15f) : new System.Numerics.Vector3(1f,.15f,.8f)
+                    : session.ReliefView == TectonicReliefView.CoastalTransition
+                    ? TectonicReliefDisplay.Signed((fraction - 1) * 60, 60)
                     : TectonicReliefDisplay.UsesTerrain(session.ReliefView) && session.ReliefView != TectonicReliefView.Elevation
                     ? TectonicReliefDisplay.Signed(session.ReliefView==TectonicReliefView.TerrainAdaptation?fraction:(2*fraction-1)*TectonicReliefDisplay.Limit(session.ReliefView),TectonicReliefDisplay.Limit(session.ReliefView))
                     : session.ReliefView == TectonicReliefView.Relief
@@ -200,12 +202,13 @@ internal static class LaboratoryPresentation
         RightValue(renderer, inspection.ConceptualMeters, layout.At(98, top + 30, width - 110, 24), layout.Scale);
         Label(renderer, "METROS CONCEPTUALES", layout.At(98, top + 56, width - 110, 12), layout.Scale, MainMenuStyle.VersionText);
         Label(renderer, "1 UNIDAD: 40 M CONCEPTUALES", layout.Card(top + 68, 10), layout.Scale, MainMenuStyle.VersionText);
-        var divider = layout.At(8, top + 82, width - 16, 1);
+        Label(renderer, "ALTURA PREVIA: " + inspection.PreviousHeightText, layout.Card(top + 80, 12), layout.Scale);
+        var divider = layout.At(8, top + 96, width - 16, 1);
         renderer.Rectangle((float)divider.X, (float)divider.Y, (float)divider.Width, (float)divider.Height, MainMenuStyle.Border);
-        Label(renderer, "COMPOSICION DE ALTURA", layout.Card(top + 90, 22), layout.Scale);
-        DrawInspectionRows(renderer, inspection.Composition, layout, 118, 48);
-        Label(renderer, "INFORMACION GENERAL", layout.Card(top + 326, 22), layout.Scale);
-        DrawInspectionRows(renderer, inspection.General, layout, 352, Math.Min(100, (width - 24) * .45));
+        Label(renderer, "COMPOSICION DE ALTURA", layout.Card(top + 104, 22), layout.Scale);
+        DrawInspectionRows(renderer, inspection.Composition, layout, 132, 48);
+        Label(renderer, "INFORMACION GENERAL", layout.Card(top + 378, 22), layout.Scale);
+        DrawInspectionRows(renderer, inspection.General, layout, 404, Math.Min(100, (width - 24) * .45));
         var control = layout.Control(LaboratoryAction.TechnicalDetails);
         Card(renderer, control, ui.TechnicalDetailsExpanded);
         Label(renderer, ui.TechnicalDetailsExpanded ? "- DATOS TECNICOS" : "+ DATOS TECNICOS", control, layout.Scale);

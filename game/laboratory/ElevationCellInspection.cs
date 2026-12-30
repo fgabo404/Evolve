@@ -12,6 +12,7 @@ internal sealed class ElevationCellInspection
     public byte FinalHeight { get; }
     public string HeightText { get; }
     public string ConceptualMeters { get; }
+    public string PreviousHeightText { get; }
     public IReadOnlyList<Item> Composition { get; }
     public IReadOnlyList<Item> General { get; }
     public string TechnicalText { get; }
@@ -28,12 +29,16 @@ internal sealed class ElevationCellInspection
         FinalHeight = session.Elevation.GetElevation(cell);
         HeightText = FinalHeight.ToString(CultureInfo.InvariantCulture);
         ConceptualMeters = (FinalHeight * 40).ToString(CultureInfo.InvariantCulture) + " M";
+        double previousHeight = terrain.Provisional + mountain;
+        double coastal = session.Elevation.GenerationRevision >= 3 ? session.Terrain.CoastalTransition.GetAdjustment(cell) : 0;
+        PreviousHeightText = ElevationVisualGeometry.FormatHeight(previousHeight);
         Composition = Array.AsReadOnly<Item>([
             new("BASE", "CONTINENTAL", SignedHeight(relief.ContinentalBase), 38),
             new("RELIEVE", "TECTONICO", SignedHeight(relief.Applied), 38),
             new("AJUSTE DEL", "MANTO", SignedHeight(mantle.Applied), 38),
             new("DETALLE DEL", "TERRENO", SignedHeight(terrain.Applied), 38),
-            new("MONTANAS", "EXCEPCIONALES", SignedHeight(mountain), 38)]);
+            new("MONTANAS", "EXCEPCIONALES", SignedHeight(mountain), 38),
+            new("AJUSTE", "COSTERO C", SignedHeight(coastal), 38)]);
         General = Array.AsReadOnly<Item>([
             new("CELLID", "", cell.ToString(CultureInfo.InvariantCulture), 24),
             new("PLATEID", "", relief.PlateId.ToString(CultureInfo.InvariantCulture), 24),

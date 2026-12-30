@@ -64,7 +64,7 @@ internal static class LaboratoryReliefChecks
     }
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount == 24 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
+        Require(LaboratorySession.ViewOptionCount == 25 && TectonicReliefDisplay.Signed(-60, 60) != TectonicReliefDisplay.Signed(60, 60), "Fixed relief scale collapsed.");
         Require(TectonicReliefDisplay.HeightColor(99) == TectonicReliefDisplay.HeightColor(120), "Display saturation changed numeric scale.");
         foreach (var view in Enum.GetValues<TectonicReliefView>()) Require(TectonicReliefDisplay.Color(view, 0, 0) == ElevationVisualGeometry.Ocean, "Ocean identity changed.");
         Require(TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Convergent) != TectonicReliefDisplay.BoundaryColor(TectonicInteractionKind.Divergent), "Alignment types indistinguishable.");

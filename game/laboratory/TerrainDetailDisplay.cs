@@ -5,11 +5,22 @@ using static Evolve.Game.ElevationVisualGeometry;
 namespace Evolve.Game;
 internal static class TerrainDetailDisplay
 {
-    public static string Describe(TectonicReliefSample relief,TectonicReliefDiagnostics previous,TerrainDetailDiagnostics detail,int cell,byte? finalHeight=null, ExceptionalMountainSystems? mountains=null)
+    public static string DescribeCoast(TectonicReliefSample relief, AdaptiveCoastalTransition coast, byte finalHeight)
+    {
+        var sample = coast.GetSample(relief.CellId);
+        return FormattableString.Invariant($"CELLID: {relief.CellId} | PLATEID: {relief.PlateId}\nLANDMASSID: {relief.LandmassId}\nALTURA PREVIA AL AJUSTE COSTERO: {FormatHeight(sample.Previous)}\nAJUSTE COSTERO C: {FormatHeight(sample.Adjustment)}\nALTURA FINAL ENTERA: {finalHeight}\nDIST. COSTERA: {sample.CoastalDistance}\nALCANCE: {sample.Width:G17} PASOS\nRUGOSIDAD: {sample.Roughness:G17}\nCOMPRESION: {sample.Compression:G9}\nVARIACION: {sample.Variation:G17}\nPROTECCION DE COLLADO: {sample.Protection:G17}");
+    }
+
+    public static string Describe(TectonicReliefSample relief,TectonicReliefDiagnostics previous,TerrainDetailDiagnostics detail,int cell,byte? finalHeight=null, ExceptionalMountainSystems? mountains=null, AdaptiveCoastalTransition? coast=null)
     {
         var read=detail.Read(cell);var s=read.Sample;var m=previous.CreateMantleAdjustment().GetSample(cell);
         var a=detail.Amplitudes;var f=detail.Frequencies;
         string mountainText = mountains is null ? "" : FormattableString.Invariant($"\nALTURA PREVIA B+T+M+D: {FormatHeight(s.Provisional)}\nAJUSTE P: {FormatHeight(mountains.GetAdjustment(cell))}");
+        if (coast is not null)
+        {
+            var coastal = coast.GetSample(cell);
+            mountainText += FormattableString.Invariant($"\nALTURA PREVIA AL AJUSTE COSTERO: {FormatHeight(coastal.Previous)}\nAJUSTE COSTERO C: {FormatHeight(coastal.Adjustment)}\nALCANCE COSTERO: {coastal.Width:G17}\nPROTECCION DE COLLADO: {coastal.Protection:G17}");
+        }
         if (mountains is not null && mountains.ReductionCount > 0)
             mountainText += FormattableString.Invariant($"\nCUMBRES: {mountains.Summits.Count}/{mountains.RequestedSummitCount} (REDUCCION POR CANDIDATOS)");
         if (mountains is not null && mountains.Summits.FirstOrDefault(x=>x.CellId==cell) is { Rank: > 0 } summit)

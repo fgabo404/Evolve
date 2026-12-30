@@ -12,12 +12,12 @@ internal static class LaboratoryTerrainChecks
     internal static void ExceptionalMountains()
     {
         var session = new LaboratorySession(); session.SetSize(MapSize.Small); session.SetWorldType(WorldType.Pangea); session.SetSeedText("0");
-        int option = LaboratorySession.ViewOptionCount - 1;
+        int option = LaboratorySession.ExceptionalMountainsOption;
         Require(!session.CanSelectViewOption(option), "Mountain diagnostics available without a world.");
         Require(session.CreateSession(), "Mountain session failed.");
         for (int i=0;i<3;i++) Require(session.RunNextStage(), "Mountain prerequisites failed.");
         Require(!session.SelectViewOption(option), "P view available before completed Elevation.");
-        Require(session.RunNextStage() && session.Elevation!.GenerationRevision == 2 && session.SelectViewOption(option), "Published P view unavailable.");
+        Require(session.RunNextStage() && session.Elevation!.GenerationRevision == 3 && session.SelectViewOption(option), "Published P view unavailable.");
         var terrain = session.Terrain!; var mountains = terrain.ExceptionalMountains;
         var publication = (LayerData<byte>)session.Context!.GetLayerData(GenerationStage.Elevation)!; var bytes = publication.ToArray();
         var viewport = new LaboratoryViewport(); viewport.Synchronize(session,1280,720,0,1);
@@ -215,7 +215,7 @@ internal static class LaboratoryTerrainChecks
 
     internal static void Scales()
     {
-        Require(LaboratorySession.ViewOptionCount==24&&LaboratorySession.ViewOptionName(LaboratorySession.FinalElevationOption)=="ELEVATION","Wrong consolidated selector.");
+        Require(LaboratorySession.ViewOptionCount==25&&LaboratorySession.ViewOptionName(LaboratorySession.FinalElevationOption)=="ELEVATION","Wrong consolidated selector.");
         Require(!Enum.GetNames<LaboratoryAction>().Contains("TerrainProfile")&&!Enum.GetNames<TectonicReliefView>().Contains("DetailDifference")&&typeof(LaboratorySession).GetMethod("SelectTerrainVariant")is null,"Retired controls remain public.");
         Require(typeof(TerrainDetailDiagnostics).GetMethod("WithVariant")is null&&typeof(TerrainDetailDiagnostics).GetProperty("Variant")is null,"Historical selection escaped engine tests.");
         foreach(var view in new[]{TectonicReliefView.TerrainDetail,TectonicReliefView.RegionalDetail,TectonicReliefView.IntermediateDetail,TectonicReliefView.LocalDetail,TectonicReliefView.TerrainAdaptation})

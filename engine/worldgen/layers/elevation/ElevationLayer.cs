@@ -1,5 +1,5 @@
 // Checks actual immutable Grid, complete frozen Tectonics and Landmass prerequisites for Elevation.
-// Executes B/T/M/D plus provisional localized P as one candidate; CORE alone controls lifecycle/publication.
+// Executes B/T/M/D/P plus provisional adaptive coastal C as one candidate; CORE alone controls publication.
 using Evolve.Definitions.WorldGeneration;
 using Evolve.Engine.WorldGeneration.Layers.Grid;
 using Evolve.Engine.WorldGeneration.Layers.Landmass;

@@ -97,7 +97,7 @@ internal static class ExceptionalMountainChecks
         var before = Enumerable.Range(0, w.Grid.CellCount).Select(i => detail.GetSample(i).Provisional).ToArray();
         var after = Enumerable.Range(0, w.Grid.CellCount).Select(mountains.GetAdjustedHeight).ToArray();
         long startGeneration = Stopwatch.GetTimestamp(), allocatedGeneration = GC.GetAllocatedBytesForCurrentThread();
-        var candidate = ElevationGenerator.Generate(w.Request, w.Grid, w.Tectonics, w.Landmass);
+        var candidate = ElevationGenerator.GenerateMountainHistorical(w.Request, w.Grid, w.Tectonics, w.Landmass);
         double generationMs = Stopwatch.GetElapsedTime(startGeneration).TotalMilliseconds;
         long generationBytes = GC.GetAllocatedBytesForCurrentThread() - allocatedGeneration;
         var view = ElevationData.FromLayerData(candidate, w.Request, w.Grid, w.Landmass);

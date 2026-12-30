@@ -1,4 +1,4 @@
-﻿// Reports the eight owner-accepted F2 budgets from complete raw observations without imposing CI timing assertions.
+// Reports the eight owner-accepted F2 budgets from complete raw observations without imposing CI timing assertions.
 // Keeps deviations and qualification limits visible; malformed/incomplete evidence is an error, slower hardware is not.
 const fs=require('node:fs'),path=require('node:path');
 const types=['Pangea','Continents','Archipelagos'],sizes=['Small','Medium','Large'];
@@ -36,7 +36,7 @@ function validateEngineRows(rows,key,size){
     for(const row of rows)for(const prefix of ['managed','private','working'])requireValid(row[prefix+'_sampled_peak']>=row[prefix+'_before']&&row[prefix+'_sampled_peak']>=row[prefix+'_after'],'Sampled peak below its endpoints: '+key+'/'+prefix);
 }
 function validateNativeRows(rows){
-    requireValid(rows.length===6777||rows.length===7389,'Expected complete 6,777-row historical or 7,389-row P native protocol');const lastView=rows.length===7389?23:22,groups=new Map();
+    requireValid([6777,7389,8001].includes(rows.length),'Expected complete historical, P or P/C native protocol');const lastView=rows.length===8001?24:rows.length===7389?23:22,groups=new Map();
     for(const row of rows){const count=nativeRepetitions[row.operation];requireValid(types.includes(row.type)&&sizes.includes(row.size)&&Object.hasOwn(nativeRepetitions,row.operation),'Unknown native case/operation');
         const lifecycle=['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(row.operation);requireValid(Number.isSafeInteger(row.view)&&(lifecycle?row.view===14:row.view>=12&&row.view<=lastView),'Invalid native view index');
         requireValid(Number.isSafeInteger(row.iteration)&&row.iteration>=0&&row.iteration<count,'Invalid native iteration index');
@@ -48,12 +48,12 @@ function validateNativeRows(rows){
 }
 function maximum(samples){requireValid(samples.length>0,'Missing budget evidence');return samples.reduce((best,next)=>next.value>best.value?next:best);}
 function diagnosticCoverage(groups,responses){
-    const last=groups.has('Pangea/Small/23/first-view-sync')?23:22;
+    const last=groups.has('Pangea/Small/24/first-view-sync')?24:groups.has('Pangea/Small/23/first-view-sync')?23:22;
     const expected=new Set(types.flatMap(type=>sizes.flatMap(size=>Array.from({length:last-11},(_,i)=>[type,size,i+12].join('/')))));
     requireValid(responses.length===expected.size&&responses.every(row=>expected.delete(row.case))&&expected.size===0,'Incomplete exact P03 view coverage');
 }
 function diagnosticResponses(groups){
-    const last=groups.has('Pangea/Small/23/first-view-sync')?23:22,responses=[];
+    const last=groups.has('Pangea/Small/24/first-view-sync')?24:groups.has('Pangea/Small/23/first-view-sync')?23:22,responses=[];
     for(const type of types)for(const size of sizes)for(let view=12;view<=last;view++){
         const key=[type,size,view],a=groups.get([...key,'first-view-sync'].join('/'))[0],b=groups.get([...key,'first-view-frame'].join('/'))[0];
         responses.push({case:key.join('/'),value:a.cpu_ms+a.completion_wait_ms+b.cpu_ms+b.completion_wait_ms,n:1});
@@ -81,6 +81,12 @@ function selfTest(){
     requireValid(omitted,'P03 accepted a report omitting view 23');negatives++;
     reject('native',mountainNative,r=>r.pop());
     reject('native',mountainNative,r=>r.find(x=>x.view===23).view=24);
+    const coastalNative=mountainNative.concat(types.flatMap(type=>sizes.flatMap(size=>Object.entries(nativeRepetitions).filter(([op])=>!['first-elevation-and-diagnostics','rebuild-release-and-frame'].includes(op)).flatMap(([operation,count])=>Array.from({length:count},(_,iteration)=>make(nativeHeader,{type,size,view:24,operation,iteration,color_buffer_bytes:{Small:20000,Medium:45000,Large:80000}[size]*72}))))));
+    check('native',coastalNative);
+    const coastalGroups=validateNativeRows(coastalNative),coastalResponses=diagnosticResponses(coastalGroups);
+    let omittedCoast=false;try{diagnosticCoverage(coastalGroups,coastalResponses.filter(row=>!row.case.endsWith('/24')));}catch{omittedCoast=true;}
+    requireValid(omittedCoast,'P03 accepted a report omitting coastal view 24');negatives++;
+    reject('native',coastalNative,r=>r.find(x=>x.view===24).view=25);
     reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='unrecognized-phase';});
     reject('engine',engine,r=>{for(const x of r)if(x.phase==='B-sample')x.phase='T-sample';});
     for(const value of ['', '  ','NaN','Infinity','-Infinity',-1])reject('engine',engine,r=>r[0].ms=value);
@@ -97,7 +103,7 @@ function selfTest(){
     reject('native',native,r=>r.find(x=>x.operation==='first-elevation-and-diagnostics').iteration=1);
     reject('native',native,r=>r.find(x=>x.operation==='first-view-sync').iteration=-1);
     let badHeader=false;try{parseCsv('phase,phase\n0,0','engine','control');}catch{badHeader=true;}requireValid(badHeader,'Malformed header accepted');negatives++;
-    console.log('PASS budget parser: 3 complete synthetic protocols, '+negatives+' negative controls, unchanged percentile/budget/nonblocking-deviation controls.');
+    console.log('PASS budget parser: 4 complete synthetic protocols, '+negatives+' negative controls, unchanged percentile/budget/nonblocking-deviation controls.');
 }
 if(process.argv[2]==='--self-test'){selfTest();process.exit(0);}
 try{

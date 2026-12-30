@@ -11,7 +11,7 @@ public sealed class ElevationData
 {
     public const int HeaderByteCount = 24;
     public const uint SupportedSchemaVersion = 1;
-    public const uint SupportedGenerationRevision = 2;
+    public const uint SupportedGenerationRevision = 3;
     private const uint Magic = 0x56454C45;
     private readonly LayerData<byte> bytes;
 
@@ -32,7 +32,7 @@ public sealed class ElevationData
     internal static LayerData<byte> CreateCandidate(GenerationRequest request, HexGridData grid,
         LandmassData landmass, IEnumerable<byte> elevations, uint revision)
     {
-        if (revision is not (1 or SupportedGenerationRevision)) throw new ArgumentOutOfRangeException(nameof(revision));
+        if (revision is not (1 or 2 or SupportedGenerationRevision)) throw new ArgumentOutOfRangeException(nameof(revision));
         ValidateInputs(request, grid, landmass);
         ArgumentNullException.ThrowIfNull(elevations);
         var packed = new byte[checked(HeaderByteCount + grid.CellCount)];
@@ -90,7 +90,7 @@ public sealed class ElevationData
         HexGridData grid, LandmassData landmass)
     {
         if (packed.Count != HeaderByteCount + grid.CellCount || Read(packed, 0) != Magic ||
-            Read(packed, 4) != SupportedSchemaVersion || Read(packed, 8) is not (1 or SupportedGenerationRevision) ||
+            Read(packed, 4) != SupportedSchemaVersion || Read(packed, 8) is not (1 or 2 or SupportedGenerationRevision) ||
             Read(packed, 12) != (uint)request.Settings.MapSize || Read(packed, 16) != (uint)grid.CellCount ||
             Read(packed, 20) != (uint)request.Settings.WorldType)
             throw new ArgumentException("Invalid Elevation header, revision, metadata or exact length.", nameof(packed));

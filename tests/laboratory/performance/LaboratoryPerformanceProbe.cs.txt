@@ -1,4 +1,4 @@
-﻿// Measures actual Laboratory CPU recoloring, OpenGL uploads, frame queries and programmatic interaction through EvolveWindow.
+// Measures actual Laboratory CPU recoloring, OpenGL uploads, frame queries and programmatic interaction through EvolveWindow.
 // This diagnostic executable uses reflection instead of changing production visibility; it claims no physical-input or driver-memory proof.
 using System.Reflection;
 using System.Diagnostics;
@@ -52,7 +52,7 @@ foreach(var wt in new[]{WorldType.Pangea,WorldType.Continents,WorldType.Archipel
     var grid=(HexGridData)Get(session,"Grid");var tectonics=(TectonicData)Get(session,"Tectonics");var elevation=(ElevationData)Get(session,"Elevation");
     int startOption=(int)session.GetType().GetField("DiagnosticOptionStart")!.GetRawConstantValue()!;
     int bufferId=BufferId();
-    foreach(int view in Enumerable.Range(startOption,12))
+    foreach(int view in Enumerable.Range(startOption,13))
     {
         Call(camera,"Fit");Call(session,"SelectViewOption",view);Timed(world,sizeName,view,"first-view-sync",0,()=>Call(renderer,"Synchronize",session));
         Timed(world,sizeName,view,"first-view-frame",0,Frame,true);
@@ -81,7 +81,7 @@ foreach(var wt in new[]{WorldType.Pangea,WorldType.Continents,WorldType.Archipel
     }
     GC.Collect();GC.WaitForPendingFinalizers();GC.Collect();
     bufferSizes.Add(new{type=world,size=sizeName,bytes=BufferSize(),aliveHistorical=weakSnapshots.Count(x=>x.IsAlive)});
-    Console.WriteLine($"PASS revision-2 native {world}/{sizeName}: 12 views including P, real CPU/GPU/frame measurements, programmatic controls, immutable rebuilds.");
+    Console.WriteLine($"PASS revision-{ElevationData.SupportedGenerationRevision} native {world}/{sizeName}: 13 views including P/C, real CPU/GPU/frame measurements, programmatic controls, immutable rebuilds.");
 }
 // Drop the last Large world and establish actual Small logical storage replacement on the same OpenGL object.
 Call(session,"SetSize",MapSize.Small);Call(session,"CreateSession");for(int i=0;i<4;i++)Call(session,"RunNextStage");Frame();

@@ -27,8 +27,8 @@ internal sealed class LaboratoryLayout
     public bool HasElevationInspection { get; }
     private const double ConfigurationY = 280;
     public const double InformationY = 610;
-    public const int ElevationInformationHeight = 536;
-    public const int ElevationTechnicalToggleY = 500;
+    public const int ElevationInformationHeight = 588;
+    public const int ElevationTechnicalToggleY = 552;
     public const int TechnicalLineHeight = 12;
     public double StatisticsY => InformationY + 10 + InformationHeight;
 

@@ -27,7 +27,9 @@ internal sealed class LaboratorySession
     private LayerData? landmassPublication;
     public const int DiagnosticOptionStart = TectonicDisplay.OptionCount + 3;
     public const int FinalElevationOption = DiagnosticOptionStart + 1 + (int)TectonicReliefView.Elevation;
-    public const int ViewOptionCount = DiagnosticOptionStart + 12;
+    public const int ExceptionalMountainsOption = DiagnosticOptionStart + 1 + (int)TectonicReliefView.ExceptionalMountains;
+    public const int CoastalTransitionOption = DiagnosticOptionStart + 1 + (int)TectonicReliefView.CoastalTransition;
+    public const int ViewOptionCount = DiagnosticOptionStart + 13;
     public TectonicReliefDiagnostics? Relief { get; private set; }
     public TerrainDetailDiagnostics? Terrain { get; private set; }
     public ElevationData? Elevation { get; private set; }
@@ -196,7 +198,7 @@ internal sealed class LaboratorySession
         return true;
     }
 
-    public bool CanSelectViewOption(int option) => option == ViewOptionCount - 1 ? Elevation?.GenerationRevision >= 2 && IsCompleted(GenerationStage.Elevation) : option == FinalElevationOption ? Elevation is not null && IsCompleted(GenerationStage.Elevation) : option >= DiagnosticOptionStart && option < ViewOptionCount
+    public bool CanSelectViewOption(int option) => option == CoastalTransitionOption ? Elevation?.GenerationRevision >= 3 && IsCompleted(GenerationStage.Elevation) : option == ExceptionalMountainsOption ? Elevation?.GenerationRevision >= 2 && IsCompleted(GenerationStage.Elevation) : option == FinalElevationOption ? Elevation is not null && IsCompleted(GenerationStage.Elevation) : option >= DiagnosticOptionStart && option < ViewOptionCount
         ? Landmass is not null && IsCompleted(GenerationStage.Landmasses) : option == 0 ? IsCompleted(GenerationStage.Grid) :
         option >= TectonicDisplay.OptionCount && option < DiagnosticOptionStart ? IsCompleted(GenerationStage.Landmasses) && Landmass is not null :
         option > 0 && option < TectonicDisplay.OptionCount && IsCompleted(GenerationStage.Tectonics) && Display?.IsAvailable((TectonicView)(option - 1)) == true;
@@ -317,8 +319,11 @@ internal sealed class LaboratorySession
             if (!ReferenceEquals(describedRelief, Relief) || describedReliefCell != reliefCell)
             {
                 var sample = Relief.GetSample(reliefCell);
-                reliefSelectionText = TectonicReliefDisplay.UsesTerrain(ReliefView)
-                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell,Elevation?.GetElevation(reliefCell), Elevation?.GenerationRevision >= 2 ? Terrain!.ExceptionalMountains : null)
+                reliefSelectionText = ReliefView == TectonicReliefView.CoastalTransition
+                    ? TerrainDetailDisplay.DescribeCoast(sample, Terrain!.CoastalTransition, Elevation!.GetElevation(reliefCell))
+                    : TectonicReliefDisplay.UsesTerrain(ReliefView)
+                    ? TerrainDetailDisplay.Describe(sample,Relief,Terrain!,reliefCell,Elevation?.GetElevation(reliefCell), Elevation?.GenerationRevision >= 2 ? Terrain!.ExceptionalMountains : null,
+                        Elevation?.GenerationRevision >= 3 && ReliefView is TectonicReliefView.Elevation or TectonicReliefView.CoastalTransition ? Terrain!.CoastalTransition : null)
                     : TectonicReliefDisplay.UsesMantle(ReliefView)
                     ? TectonicReliefDisplay.DescribeMantle(sample, Relief, reliefCell)
                     : TectonicReliefDisplay.Describe(sample);

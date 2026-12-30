@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-03-FIX01 font-size follow-up, v0.0.98, visual-only inspector text reduction requested by the owner. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
+**Current delivery:** HOTFIX-04 candidate, v0.0.99, adaptive coastal transition pending independent audit and owner visual acceptance. WG-03 remains open.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `fix(laboratory): reduce elevation inspection font size`.
+**Commit:** `feat(worldgen): implement adaptive coastal transition`.
 
 ## Progress
 
@@ -1092,3 +1092,56 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
 - Validation: Laboratory 49/49, Debug/Release builds with zero warnings/errors,
   real native captures for three world types/sizes and unchanged publications.
   Evidence: output/elevation-inspection-font/ (local ignored artifacts).
+
+### HOTFIX-04 - Adaptive Coastal Transition (v0.0.99 candidate)
+
+- Actual verified base: v0.0.98 / 40158c8b7317c53257865ca602ae5523ca76afff,
+  world-elevation. The planned v0.0.98 was consumed by the owner's font change;
+  this task increments the effective version without overwriting that work.
+- Revision 3: H=B+T+M+D+P+C with localized C<=0. B/T/M/D/P, BALANCED, old
+  streams, CORE and prior layers are unchanged. Reader preserves revisions 1/2;
+  schema 1 and the 24-byte header/lengths remain unchanged. Internal historical
+  execution preserves the exact revision-2 mountain candidates and checks.
+- Distance, previous height, existing RMS, compression,
+  component extent and independent coherent periodic variation shape C.
+  All quantized >=60 cells are unchanged. Raw and quantized saddle witness
+  paths protect selected summit prominence; no global normalization, minimum
+  mountain clamp, coastline change, terrain cut or new geographic stage exists.
+- Laboratory appends Coastal Transition (24), gated by completed revision 3.
+  Its fixed negative scale uses the existing mesh/buffers. Final Elevation
+  retains small-font clarity, actual final bytes and exclusive cell labels;
+  the inspector adds previous height and C without summing rounded terms.
+- Numerical matrix PASS: 369/369, 17,835,000 exact frozen previous/P IEEE754
+  pairs, 606 complete summit/recovery records, independent raw/published
+  saddles/prominences, all high cells and uninfluenced interiors preserved.
+  Separate Node/Brotli validation checks all 369 complete payloads against
+  frozen Landmass and old candidate hashes, with five negative controls.
+- Ocean-land edges with jump >=20: 327,965 ->7,555 (-97.70%). All nine strata
+  have predominantly low coasts; their 1-3 shares are 71.49-89.83%, rocky 4-10
+  shares 9.86-25.50%, and 11+ shares .31-3.10%. These are observations, not quotas.
+- Residual visual risk: Archipelagos' raw C footprint covers about 67-69% of
+  land, including sub-byte changes; <=10 land grows from 9.10% to 43.19%.
+  Complete slope, seam, shore-run, low-region and C-gradient results retain
+  unfavorable changes. No physical-geology or aesthetic acceptance is inferred.
+- Original eight budgets are unchanged. Five are observed within target.
+  Rebuild P95 621.79 ms >350; first visualization 577.28 ms >500; diagnostic
+  response 167.16 ms >100. Upload/completion P95 7.00 ms, frame P95 30.96 ms,
+  stable UI 15,928 B, sampled engine increment 33,467,584 B and graphical
+  sample 147,298,056 B are within their original conditional targets.
+  No matched contemporaneous old-engine run establishes sole attribution to C.
+- Evidence: output/elevation-hotfix-04/; provisional payloads and all unfavorable
+  logs retained, fixed-scale CPU gallery plus actual native revision-2/3/C
+  comparisons. Native protocol covers all thirteen views and unchanged buffers;
+  physical input/DPI and physical VRAM remain unverified. WG-03 stays open.
+- Final executable regressions PASS: Elevation 74/74 (including historical
+  matrices/locks), Laboratory 50/50, Tectonics 38/38, Menu 16/16, both
+  1,160,000-comparison Grid BFS sets, strict camera checks, historical
+  90-payload Node/Brotli audit and new-directory Mantle Binary Audit.
+  Debug/Release solution builds report zero warnings/errors. Budget parser
+  passes all 55 negative controls across four protocols, including views 23/24.
+- Original failed runs are retained: two Laboratory assertions still expected
+  24 selector entries and the domain regression expected five streams. Their
+  test expectations now include the appended view/domain, preserving all old
+  identities. The final complete reruns pass; no failure log was overwritten.
+- Candidate delivery remains pending independent audit and owner visual
+  acceptance. This hotfix does not close WG-03 or authorize Landforms.
