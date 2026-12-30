@@ -6,6 +6,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../../game/rendering/LegacyBitmapFont.cs" Link="Production/LegacyBitmapFont.cs" />
     <None Update="f1-elevation-lock.csv" CopyToOutputDirectory="PreserveNewest" />
     <None Update="f1-elevation-payloads.br" CopyToOutputDirectory="PreserveNewest" />
     <None Update="f1-new-seeds.csv" CopyToOutputDirectory="PreserveNewest" />

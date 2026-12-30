@@ -319,7 +319,7 @@ internal sealed class EvolveWindow : GameWindow
     {
         double scale = ClientSize.X > 0 && ClientSize.Y > 0
             ? Math.Min(FramebufferSize.X / (double)ClientSize.X, FramebufferSize.Y / (double)ClientSize.Y) : 1;
-        return laboratoryViewport.Synchronize(laboratory, FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale);
+        return laboratoryViewport.Synchronize(laboratory, FramebufferSize.X, FramebufferSize.Y, laboratoryUi.Scroll, scale, laboratoryUi);
     }
 
     // All Laboratory interaction uses the same physical coordinates as rendering, including high DPI.
@@ -352,6 +352,10 @@ internal sealed class EvolveWindow : GameWindow
             case LaboratoryAction.Create: laboratory.CreateSession(); break;
             case LaboratoryAction.Configure: laboratory.ClearSession(); laboratoryUi.Reset(); break;
             case LaboratoryAction.Back: ReturnToMenu(); break;
+            case LaboratoryAction.TechnicalDetails:
+                laboratoryUi.ToggleTechnicalDetails();
+                laboratoryUi.ScrollBy(0, CurrentLaboratoryLayout());
+                break;
             case LaboratoryAction.Stage:
                 var stage = (Evolve.Engine.WorldGeneration.GenerationStage)hit.Index;
                 if (laboratory.IsCompleted(stage)) laboratory.SelectView(stage);

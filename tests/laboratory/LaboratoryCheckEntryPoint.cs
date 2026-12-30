@@ -21,6 +21,8 @@ if(args.Length==1 && args[0]=="--elevation-ocean")
 
 (string Name, Action Check)[] checks =
 [
+    ("HOTFIX-03-FIX01 published summary, signed contributions and complete precise diagnostics", LaboratoryElevationInspectionChecks.Values),
+    ("HOTFIX-03-FIX01 collapsed defaults, scroll/DPI hit bounds and invalidation", LaboratoryElevationInspectionChecks.LayoutAndLifecycle),
     ("HOTFIX-03 exact visible bytes, centering and cylindrical culling", LaboratoryElevationLabelChecks.Layout),
     ("HOTFIX-03 allocation-free Large labels and automatic zoom threshold", LaboratoryElevationLabelChecks.Allocations),
     ("HOTFIX-03 labels exclusive to published final Elevation", LaboratoryElevationLabelChecks.Views),

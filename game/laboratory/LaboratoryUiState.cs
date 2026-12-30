@@ -6,6 +6,29 @@ namespace Evolve.Game;
 
 internal sealed class LaboratoryUiState
 {
+    private Evolve.Engine.WorldGeneration.Layers.Elevation.ElevationData? inspectedElevation;
+    private int? inspectedCell;
+    private ElevationCellInspection? elevationInspection;
+    public bool TechnicalDetailsExpanded { get; private set; }
+
+    // Expansion is transient UI state. New publications or leaving final Elevation restore the collapsed default.
+    public ElevationCellInspection? InspectElevation(LaboratorySession session)
+    {
+        if (!ElevationCellInspection.IsAvailable(session))
+        {
+            inspectedElevation = null; inspectedCell = null; elevationInspection = null; TechnicalDetailsExpanded = false;
+            return null;
+        }
+        if (!ReferenceEquals(inspectedElevation, session.Elevation)) TechnicalDetailsExpanded = false;
+        if (!ReferenceEquals(inspectedElevation, session.Elevation) || inspectedCell != session.SelectedCell)
+        {
+            elevationInspection = ElevationCellInspection.Create(session);
+            inspectedElevation = session.Elevation; inspectedCell = session.SelectedCell;
+        }
+        return elevationInspection;
+    }
+
+    public void ToggleTechnicalDetails() { if (elevationInspection is not null) TechnicalDetailsExpanded = !TechnicalDetailsExpanded; }
     public bool EditingSeed { get; set; }
     public LaboratoryAction? Dropdown { get; private set; }
     public double Scroll { get; private set; }
@@ -30,7 +53,7 @@ internal sealed class LaboratoryUiState
     }
 
     public void CloseTransient() { Dropdown = null; EditingSeed = false; HighlightedOption = 0; FirstOption = 0; }
-    public void Reset() { CloseTransient(); Scroll = 0; }
+    public void Reset() { CloseTransient(); Scroll = 0; TechnicalDetailsExpanded = false; }
     public void MoveOption(int direction, LaboratoryLayout? layout = null)
     {
         if (OptionCount > 0) HighlightedOption = (HighlightedOption + direction % OptionCount + OptionCount) % OptionCount;

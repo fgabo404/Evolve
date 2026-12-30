@@ -110,7 +110,7 @@ internal static class LaboratoryPresentation
             renderer.Begin(width, height);
             DrawConfiguration(renderer, session, layout, ui);
             DrawStageProgress(renderer, session, layout);
-            DrawSelectionInformation(renderer, session, layout);
+            DrawSelectionInformation(renderer, session, layout, ui);
             DrawLandmassStatistics(renderer, session, layout);
             DrawDropdown(renderer, session, layout, ui);
             renderer.End();
@@ -177,12 +177,68 @@ internal static class LaboratoryPresentation
         }
     }
 
-    // The information card delegates text formatting through the unchanged session API.
-    private static void DrawSelectionInformation(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout)
+    // Final Elevation has a readable summary; other views retain their original inspection text.
+    private static void DrawSelectionInformation(PixelMenuRenderer renderer, LaboratorySession session, LaboratoryLayout layout, LaboratoryUiState ui)
     {
         Card(renderer, layout.Card(LaboratoryLayout.InformationY, layout.InformationHeight));
+        if (ui.InspectElevation(session) is { } inspection)
+        {
+            DrawElevationInspection(renderer, inspection, layout, ui);
+            return;
+        }
         Label(renderer, "INFORMACION DE CELDA", layout.Card(LaboratoryLayout.InformationY + 4, 12), layout.Scale);
         Lines(renderer, session.DescribeSelection(), layout.Card(LaboratoryLayout.InformationY + 22, layout.InformationHeight - 28), layout.Scale);
+    }
+
+    // Contribution rows are individually rounded for display; the highlighted height is the published byte.
+    private static void DrawElevationInspection(PixelMenuRenderer renderer, ElevationCellInspection inspection,
+        LaboratoryLayout layout, LaboratoryUiState ui)
+    {
+        double top = LaboratoryLayout.InformationY, width = layout.SidebarClip.Width / layout.Scale;
+        Label(renderer, "ALTURA FINAL", layout.Card(top + 6, 20), 2 * layout.Scale, MainMenuStyle.HighlightedBorder);
+        Label(renderer, inspection.HeightText, layout.At(6, top + 30, 88, 34), 4 * layout.Scale);
+        RightValue(renderer, inspection.ConceptualMeters, layout.At(98, top + 30, width - 110, 24), 2 * layout.Scale);
+        Label(renderer, "METROS CONCEPTUALES", layout.At(98, top + 56, width - 110, 12), layout.Scale, MainMenuStyle.VersionText);
+        Label(renderer, "1 UNIDAD: 40 M CONCEPTUALES", layout.Card(top + 68, 10), layout.Scale, MainMenuStyle.VersionText);
+        var divider = layout.At(8, top + 82, width - 16, 1);
+        renderer.Rectangle((float)divider.X, (float)divider.Y, (float)divider.Width, (float)divider.Height, MainMenuStyle.Border);
+        Label(renderer, "COMPOSICION DE ALTURA", layout.Card(top + 90, 22), 2 * layout.Scale);
+        DrawInspectionRows(renderer, inspection.Composition, layout, 118, 48);
+        Label(renderer, "INFORMACION GENERAL", layout.Card(top + 326, 22), 2 * layout.Scale);
+        DrawInspectionRows(renderer, inspection.General, layout, 352, Math.Min(100, (width - 24) * .45));
+        var control = layout.Control(LaboratoryAction.TechnicalDetails);
+        Card(renderer, control, ui.TechnicalDetailsExpanded);
+        Label(renderer, ui.TechnicalDetailsExpanded ? "- DATOS TECNICOS" : "+ DATOS TECNICOS", control, 2 * layout.Scale);
+        if (!ui.TechnicalDetailsExpanded) return;
+        var lines = inspection.TechnicalLines(ElevationCellInspection.TechnicalColumns(width));
+        for (int index = 0; index < lines.Count; index++)
+            Label(renderer, lines[index], layout.At(6, top + ElevationCellInspection.CollapsedHeight +
+                index * ElevationCellInspection.TechnicalLineHeight, width - 18, ElevationCellInspection.TechnicalLineHeight), layout.Scale);
+    }
+
+    private static void DrawInspectionRows(PixelMenuRenderer renderer, IReadOnlyList<ElevationCellInspection.Item> items,
+        LaboratoryLayout layout, double y, double valueWidth)
+    {
+        double nameWidth = layout.SidebarClip.Width / layout.Scale - 28 - valueWidth;
+        foreach (var item in items)
+        {
+            double top = LaboratoryLayout.InformationY + y;
+            Label(renderer, item.Name, layout.At(6, top + 2, nameWidth, item.Continuation.Length == 0 ? item.Height - 4 : 16), 2 * layout.Scale);
+            if (item.Continuation.Length != 0)
+                Label(renderer, item.Continuation, layout.At(6, top + 20, nameWidth, 16), 2 * layout.Scale);
+            RightValue(renderer, item.Value, layout.At(16 + nameWidth, top, valueWidth, item.Unit.Length == 0 ? item.Height : 24), 2 * layout.Scale);
+            if (item.Unit.Length != 0)
+                RightValue(renderer, item.Unit, layout.At(16 + nameWidth, top + 26, valueWidth, 10), layout.Scale, MainMenuStyle.VersionText);
+            y += item.Height;
+        }
+    }
+
+    private static void RightValue(PixelMenuRenderer renderer, string text, LaboratoryBounds bounds, double pixel, Color4? color = null)
+    {
+        double actual = Math.Min(pixel, Math.Max(1, Math.Floor(bounds.Width / Math.Max(1, text.Length * LegacyBitmapFont.Advance))));
+        double textWidth = (text.Length * LegacyBitmapFont.Advance - 1) * actual;
+        renderer.CenteredText(text, (float)(bounds.X + bounds.Width - textWidth / 2),
+            (float)(bounds.Y + (bounds.Height - LegacyBitmapFont.Height * actual) / 2), (float)actual, color ?? MainMenuStyle.Text);
     }
 
     // Dropdown options draw after the underlying cards inside the same sidebar clip.

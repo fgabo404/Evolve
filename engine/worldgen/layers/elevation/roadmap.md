@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-03, v0.0.96, visual-only published Elevation cell labels pending owner review. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
+**Current delivery:** HOTFIX-03-FIX01, v0.0.97, visual-only Elevation cell inspection clarity pending owner review. WG-03 remains open; this record does not imply acceptance of earlier hotfixes.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `feat(laboratory): display elevation cell labels`.
+**Commit:** `fix(laboratory): improve elevation cell inspection clarity`.
 
 ## Progress
 
@@ -1048,3 +1048,35 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   60/60 bindings. Debug/Release solution builds: zero warnings/errors.
   All five native seam frames are identical after 1,000 turns. The changed
   documents' 19 relative links/anchors and git diff --check pass.
+
+### HOTFIX-03-FIX01 - Elevation cell inspection clarity (v0.0.97)
+
+- Authorized visual-only delivery from v0.0.96,
+  `da31d35f0c59dd654f3696b733de8264886a20bb`.
+  Commit: `fix(laboratory): improve elevation cell inspection clarity`.
+  WG-03 remains open; visual review and formal acceptance remain with the owner.
+- Final Elevation alone shows the published byte and its conceptual 40 m/unit
+  equivalent, followed by aligned signed rounded B/T/M/D/P contributions and
+  CellId/PlateId/LandmassId/coastal steps/profile. Rounded terms never determine
+  the final value. Existing blue styling and map labels are preserved.
+- DATOS TECNICOS starts collapsed for a new publication or after leaving this
+  view. It retains the complete previous diagnostic string and its G9/G17
+  formats; expanded height and scroll bounds include every wrapped line.
+  Selection retains the expansion preference; rebuild discards stale summaries.
+- A small cached read-only inspection model separates content from UI state,
+  layout and drawing. Shared layout/hit bounds route the toggle through the
+  existing window. Only a plus bitmap glyph is added; all ten digit glyphs,
+  map-label/renderer source, engine algorithms and binary fixtures are unchanged.
+  Elevation checks link the existing bitmap metrics needed by shared layout.
+- Native OpenGL captures cover Pangea Small, Continents Medium and Archipelagos
+  Large with collapsed/expanded/scrolled/collapsed-again panels. Three complete
+  payload hashes match the frozen provisional baseline, and three complete
+  frames are identical before/after expansion, scrolling and collapse.
+- Evidence/reproduction: `output/elevation-hotfix-03-fix01/` (local ignored
+  artifacts). Native routing is programmatic, not proof of physical mouse input
+  or real monitor-DPI transitions. Owner manual validation remains pending.
+- Validation PASS: Laboratory 49/49, Elevation 73/73 (including historical
+  matrices/locks), Menu 16/16, both 1,160,000-case Grid BFS sets and the
+  independent Node/Brotli 90-payload audit with four negative controls.
+  Debug/Release solution builds: zero warnings/errors. Stable summary/wrapping
+  cache reads allocate zero managed bytes in the headless regression.

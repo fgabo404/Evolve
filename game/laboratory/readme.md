@@ -48,6 +48,14 @@ The approved blue sidebar/map design, bitmap font and controls are unchanged.
   `ElevationCellLabels` culls visible rows/columns and cylindrical images without
   frame allocations. `HexGridRenderer` shares the existing bitmap renderer in
   batches of at most 256 labels, without persistent per-cell text geometry.
+- Selecting a cell in final Elevation shows its published byte and conceptual
+  40 m/unit equivalent first, then signed rounded B/T/M/D/P contributions and
+  general identifiers/coastal distance/profile. The final value never comes
+  from adding rounded display values. DATOS TECNICOS expands the complete
+  existing diagnostics with their unchanged G9/G17 formats; it starts collapsed
+  for a new publication or after leaving the view, retains the preference across
+  cell selection, and scrolls within the existing sidebar. `ElevationCellInspection`
+  caches this read-only projection; layout/hit detection share the toggle bounds.
 
 ## Continuous horizontal navigation (LAB-WRAP-01)
 

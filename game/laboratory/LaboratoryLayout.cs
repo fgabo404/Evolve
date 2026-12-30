@@ -4,7 +4,7 @@ using Evolve.Engine.WorldGeneration;
 
 namespace Evolve.Game;
 
-internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, Fit, Create, Configure, Back, Stage, Option }
+internal enum LaboratoryAction { Size, WorldType, Seed, Randomize, View, Fit, Create, Configure, Back, Stage, Option, TechnicalDetails }
 internal readonly record struct LaboratoryHit(LaboratoryAction Action, int Index = -1);
 internal readonly record struct LaboratoryBounds(double X, double Y, double Width, double Height)
 {
@@ -24,18 +24,32 @@ internal sealed class LaboratoryLayout
     public LaboratoryBounds Viewport { get; }
     public double InformationHeight { get; }
     public double StatisticsHeight { get; }
+    public bool HasElevationInspection { get; }
     private const double ConfigurationY = 280;
     public const double InformationY = 610;
+    public const int ElevationInformationHeight = 536;
+    public const int ElevationTechnicalToggleY = 500;
+    public const int TechnicalLineHeight = 12;
     public double StatisticsY => InformationY + 10 + InformationHeight;
 
     public LaboratoryLayout(int width, int height, double scroll = 0, double scale = 1, bool tectonicInformation = false,
-        bool landmassInformation = false, bool landmassStatistics = false, bool reliefInformation = false)
+        bool landmassInformation = false, bool landmassStatistics = false, bool reliefInformation = false,
+        bool elevationInspection = false, string? elevationTechnicalText = null)
     {
         Scale = Math.Clamp(scale, 1, 3);
         SidebarWidth = Math.Min(width - 80 * Scale, Math.Clamp(width / Scale * 0.23, 200, 280) * Scale);
         SidebarWidth = Math.Max(1, SidebarWidth);
         SidebarClip = new(8 * Scale, 8 * Scale, SidebarWidth - 16 * Scale, Math.Max(1, height - 56 * Scale));
         InformationHeight = reliefInformation ? 650 : landmassInformation ? 390 : tectonicInformation ? 310 : 106;
+        HasElevationInspection = elevationInspection;
+        if (elevationInspection)
+        {
+            int lines = 0, columns = TechnicalColumns(SidebarClip.Width / Scale);
+            if (elevationTechnicalText is not null)
+                foreach (var paragraph in elevationTechnicalText.AsSpan().EnumerateLines())
+                    lines += Math.Max(1, (paragraph.Length + columns - 1) / columns);
+            InformationHeight = ElevationInformationHeight + (elevationTechnicalText is not null ? lines * TechnicalLineHeight + 16 : 0);
+        }
         StatisticsHeight = landmassStatistics ? 170 : 0;
         MaximumScroll = Math.Max(0, (StatisticsY + (landmassStatistics ? StatisticsHeight + 10 : 0)) * Scale - SidebarClip.Height);
         Scroll = Math.Clamp(scroll, 0, MaximumScroll);
@@ -59,10 +73,13 @@ internal sealed class LaboratoryLayout
         LaboratoryAction.Configure => At(0, ConfigurationY, SidebarClip.Width / Scale * 0.67 - 3, 24),
         LaboratoryAction.Fit => At(SidebarClip.Width / Scale * 0.67 + 3, ConfigurationY, SidebarClip.Width / Scale * 0.33 - 3, 24),
         LaboratoryAction.Back => new(SidebarClip.X, SidebarClip.Y + SidebarClip.Height + 8 * Scale, SidebarClip.Width, 28 * Scale),
+        LaboratoryAction.TechnicalDetails => HasElevationInspection ? Card(InformationY + ElevationTechnicalToggleY, 28) : default,
         _ => throw new ArgumentOutOfRangeException(nameof(action))
     };
 
     public LaboratoryBounds Stage(GenerationStage stage) => Card(380 + (int)stage * 27, 24);
+
+    public static int TechnicalColumns(double logicalWidth) => Math.Max(1, (int)((logicalWidth - 24) / LegacyBitmapFont.Advance));
 
     public int VisibleOptions(int count) => Math.Max(1, Math.Min(count, (int)(SidebarClip.Height / (26 * Scale))));
 
@@ -91,6 +108,7 @@ internal sealed class LaboratoryLayout
             if (action != LaboratoryAction.Back && Control(action).Contains(x, y)) return new(action);
         foreach (var stage in Enum.GetValues<GenerationStage>())
             if (Stage(stage).Contains(x, y)) return new(LaboratoryAction.Stage, (int)stage);
+        if (Control(LaboratoryAction.TechnicalDetails).Contains(x, y)) return new(LaboratoryAction.TechnicalDetails);
         return null;
     }
 
