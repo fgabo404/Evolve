@@ -24,13 +24,14 @@ internal sealed class ElevationCellInspection
         var relief = session.Relief!.GetSample(cell);
         var terrain = session.Terrain!.Read(cell).Sample;
         var mantle = session.Relief.CreateMantleAdjustment().GetSample(cell);
+        // Initialize C first so its facade can reuse P's temporary sampled cohort before it is discarded.
+        double coastal = session.Elevation!.GenerationRevision >= 3 ? session.Terrain.CoastalTransition.GetAdjustment(cell) : 0;
         double mountain = session.Elevation!.GenerationRevision >= 2 ? session.Terrain.ExceptionalMountains.GetAdjustment(cell) : 0;
         // Read the published byte independently of the rounded contribution strings.
         FinalHeight = session.Elevation.GetElevation(cell);
         HeightText = FinalHeight.ToString(CultureInfo.InvariantCulture);
         ConceptualMeters = (FinalHeight * 40).ToString(CultureInfo.InvariantCulture) + " M";
         double previousHeight = terrain.Provisional + mountain;
-        double coastal = session.Elevation.GenerationRevision >= 3 ? session.Terrain.CoastalTransition.GetAdjustment(cell) : 0;
         PreviousHeightText = ElevationVisualGeometry.FormatHeight(previousHeight);
         Composition = Array.AsReadOnly<Item>([
             new("BASE", "CONTINENTAL", SignedHeight(relief.ContinentalBase), 38),

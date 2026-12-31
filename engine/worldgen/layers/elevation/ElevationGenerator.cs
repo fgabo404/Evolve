@@ -28,12 +28,14 @@ public static class ElevationGenerator
         var mantle = new MantleAdjustment(request, grid, tectonics, landmass, relief);
         var detail = new TerrainDetail(request, grid, tectonics, landmass, baseData, relief, mantle);
         double[]? previous = null;
-        var mountains = revision == 1 ? null : new ExceptionalMountainSystems(request, grid, tectonics, landmass, detail, relief, out previous);
+        double[]? roughness = null, compression = null;
+        var mountains = revision == 1 ? null : new ExceptionalMountainSystems(request, grid, tectonics, landmass, detail, relief,
+            out previous, out roughness, out compression);
         AdaptiveCoastalTransition? coast = null;
         if (revision >= 3)
         {
             for (int cell = 0; cell < grid.CellCount; cell++) previous![cell] += mountains!.GetAdjustment(cell);
-            coast = new(request, grid, tectonics, landmass, baseData.Geometry, detail, mountains!, previous!);
+            coast = new(request, grid, tectonics, landmass, baseData.Geometry, detail, mountains!, previous!, roughness, compression);
         }
         IEnumerable<byte> Heights()
         {

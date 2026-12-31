@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-04 candidate, v0.0.99, adaptive coastal transition pending independent audit and owner visual acceptance. WG-03 remains open.
+**Current delivery:** HOTFIX-04-FIX01 candidate, v0.0.100, numerical-identity performance optimization pending independent audit and owner acceptance. WG-03 remains open.
 **Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `feat(worldgen): implement adaptive coastal transition`.
+**Commit:** `perf(worldgen): optimize adaptive coastal transition`.
 
 ## Progress
 
@@ -1145,3 +1145,50 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   identities. The final complete reruns pass; no failure log was overwritten.
 - Candidate delivery remains pending independent audit and owner visual
   acceptance. This hotfix does not close WG-03 or authorize Landforms.
+
+### HOTFIX-04-FIX01 - exact-identity performance optimization (v0.0.100 candidate)
+
+- Verified base f573e2b2f640d218b0f91ac49374ca9be1df90c7 / v0.0.99,
+  world-elevation, clean local/remote state. Commit:
+  `perf(worldgen): optimize adaptive coastal transition`.
+- Pre-edit freeze and post-edit comparison: 369/369 complete revision-3 payloads,
+  107,010,000 IEEE754 B/T/M/D/P/C values and all 606 summit/prominence/saddle/
+  recovery records match exactly. Independent Node/Brotli checks bind complete
+  payloads, fields, Landmass and metadata. Twelve historical fixtures, the old
+  revision-2 manifest and its SHA inventories are preserved. No definitive
+  reference consolidation or revision/algorithm/profile/quantizer change occurs.
+- Sample pre-detail heights once, retain original neighbor order for RMS, and
+  borrow P's temporary roughness/compression for C. Diagnostic activation shares
+  the initial cohort; the inspector only changes initialization order, not text
+  or values. No complete world workspace survives construction. CORE, prior
+  layers, labels and renderer remain unchanged.
+- MINOR-H04-01 technically addressed: isolated phases include C and revision 3,
+  guarded by exact bytes and omitted-C/revision-only negatives. MINOR-H04-02:
+  eight independent synthetic alternative-path/plateau/seam/polar cases and
+  malformed metadata controls. Both remain subject to independent review.
+- Matched primary campaign: complete-generation medians improve in 7/9 cases;
+  coupled diagnostic medians improve 16.0-36.5%. Two generator medians worsen.
+  Primary original-budget results: rebuild P95 630.90 ms >350, first display
+  783.60 ms >500, diagnostic response 104.41 ms >100. These adverse results
+  remain visible. Upload/completion P95 7.60 ms, frame P95 15.82 ms, stable UI
+  16,560 B/frame, sampled Engine increment 33,495,608 B and graphical managed
+  sample 150,917,512 B remain within unchanged 15/33.3/128KiB/64MiB/256MiB limits.
+- Reverse-order native repetition uses the exact saved binaries, retaining the
+  original campaigns: first display 560.83 ->548.72 ms, diagnostic response
+  154.72 ->95.41 ms. Original Engine rows are reused, not remeasured there.
+  Do not replace the unfavorable primary samples or claim universal compliance.
+- INFO-H04-01: reader/generator/layer/CORE splits identify substantial unchanged
+  input validation cost; Large prevalidated CORE envelope medians are .04-.05 ms.
+  Adverse end-to-end timing variation has no uniquely established GC/JIT/driver
+  cause. MINOR-H02-05 remains open for budget review. INFO-H04-02: available
+  reference inventory integrity is verified; historical chronology is not
+  independently authenticated by hashes alone.
+- Final checks: Elevation 74/74, Laboratory 50/50, Tectonics 38/38, Menu 16/16;
+  both 1,160,000-case Grid BFS sets, strict camera, 90 historical Elevation
+  buffers and Mantle Binary Audit PASS. Debug/Release: zero warnings/errors.
+  Primary native before/after: 33/33 exact PNGs. Physical input/DPI, universal
+  latency, exact instantaneous peaks and physical VRAM remain unestablished.
+- Evidence/reproduction: output/elevation-hotfix-04-fix01/ (ignored local
+  provisional material), including raw unfavorable results, reverse-order runs,
+  inventories, report, gallery and commands. WG-03 remains open; independent
+  audit and owner acceptance are pending. No Landforms, merge or roadmap closure.

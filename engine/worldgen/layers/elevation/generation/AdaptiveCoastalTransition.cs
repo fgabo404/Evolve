@@ -30,10 +30,13 @@ public sealed class AdaptiveCoastalTransition
     // The full height array is borrowed during construction only; diagnostics retain sparse adjustments.
     internal AdaptiveCoastalTransition(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, ContinentalGeometry geometry, TerrainDetail detail,
-        ExceptionalMountainSystems mountains, double[] heights)
+        ExceptionalMountainSystems mountains, double[] heights,
+        ReadOnlySpan<double> roughness = default, ReadOnlySpan<double> compression = default)
     {
         if (heights.Length != grid.CellCount || heights.Any(h => !double.IsFinite(h) || h < 0))
             throw new ArgumentException("Coastal transition requires finite complete previous heights.");
+        if ((!roughness.IsEmpty && roughness.Length != grid.CellCount) || (!compression.IsEmpty && compression.Length != grid.CellCount))
+            throw new ArgumentException("Coastal workspaces must match the complete input cohort.");
         this.grid = grid; this.tectonics = tectonics; this.landmass = landmass; this.geometry = geometry;
         this.detail = detail; this.mountains = mountains;
         var random = ElevationGenerator.CreateProcessRandom(request, ElevationProcess.CoastalTransition);
@@ -46,7 +49,8 @@ public sealed class AdaptiveCoastalTransition
             if (landmass.IsOcean(cell) || heights[cell] >= 59.5) continue;
             int distance = geometry.GetCoastalDistance(cell);
             if (distance < 0 || distance >= grid.Rows * .061) continue;
-            var sample = Calculate(cell, heights[cell]);
+            var sample = Calculate(cell, heights[cell], roughness.IsEmpty ? detail.GetRoughness(cell) : roughness[cell],
+                compression.IsEmpty ? tectonics.GetInfluence(cell).Compression : compression[cell]);
             if (sample.Adjustment != 0) adjustments.Add(cell, sample.Adjustment);
         }
     }
@@ -60,12 +64,13 @@ public sealed class AdaptiveCoastalTransition
     public CoastalTransitionSample GetSample(int cell)
     {
         _ = grid.GetOffset(cell);
-        double previous = detail.GetSample(cell).Provisional + mountains.GetAdjustment(cell);
-        var sample = Calculate(cell, previous);
+        var terrain = detail.GetSample(cell);
+        double previous = terrain.Provisional + mountains.GetAdjustment(cell);
+        var sample = Calculate(cell, previous, terrain.Roughness, tectonics.GetInfluence(cell).Compression);
         return sample with { Adjustment = GetAdjustment(cell), Provisional = previous + GetAdjustment(cell) };
     }
 
-    private CoastalTransitionSample Calculate(int cell, double previous)
+    private CoastalTransitionSample Calculate(int cell, double previous, double roughness, double compression)
     {
         if (landmass.IsOcean(cell)) return new(0, 0, 0, -1, 0, 0, 0, 0, 1);
         int distance = geometry.GetCoastalDistance(cell);
@@ -73,7 +78,6 @@ public sealed class AdaptiveCoastalTransition
         double u = center.X / period, v = center.Y / period;
         double variation = .65 * PeriodicTectonicNoise.Sample(u, v, 1, 1, 2, broadSeed) +
             .35 * PeriodicTectonicNoise.Sample(u, v, 1, 1, 7, regionalSeed);
-        double roughness = detail.GetRoughness(cell), compression = tectonics.GetInfluence(cell).Compression;
         double protection = protectedDistances.TryGetValue(cell, out int steps) ? 1 - Smooth((double)steps / protectionRadius) : 0;
         var component = geometry.GetComponent(landmass.GetLandmassId(cell));
         var evaluated = Evaluate(previous, distance, roughness, compression, grid.Rows, component.CellCount, variation, protection);

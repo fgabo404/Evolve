@@ -25,10 +25,17 @@ public sealed class TerrainDetailDiagnostics
         get
         {
             if (coast is not null) return coast;
-            var existing = ExceptionalMountains;
-            var heights = new double[grid.CellCount];
-            for (int cell = 0; cell < heights.Length; cell++) heights[cell] = selected.GetSample(cell).Provisional + existing.GetAdjustment(cell);
-            return coast = new(request, grid, tectonics, landmass, geometry, selected, existing, heights);
+            double[] heights, roughness;
+            double[]? compression = null;
+            if (mountains is null)
+                mountains = new(request, grid, tectonics, landmass, selected, relief, out heights, out roughness, out compression);
+            else
+            {
+                heights = new double[grid.CellCount]; roughness = new double[grid.CellCount];
+                selected.SampleAll(heights, roughness);
+            }
+            for (int cell = 0; cell < heights.Length; cell++) heights[cell] += mountains.GetAdjustment(cell);
+            return coast = new(request, grid, tectonics, landmass, geometry, selected, mountains, heights, roughness, compression);
         }
     }
     public WorldType WorldType => selected.Profile.WorldType;

@@ -1,9 +1,9 @@
 # Layer 03: Elevation
 
-**Branch:** `world-elevation`. **Delivery:** HOTFIX-04 candidate, v0.0.99.
-**Base:** v0.0.98 / `40158c8b7317c53257865ca602ae5523ca76afff`.
-The planned v0.0.98 was already consumed by the owner's inspector-font follow-up;
-this delivery increments the effective version and preserves that work.
+**Branch:** `world-elevation`. **Delivery:** HOTFIX-04-FIX01 candidate, v0.0.100.
+**Base:** v0.0.99 / `f573e2b2f640d218b0f91ac49374ca9be1df90c7`.
+This optimization preserves revision 3 and the provisional HOTFIX-04 geography;
+it does not consolidate definitive numerical references or close WG-03.
 The owner formally accepts F3 and WG-03-F, including the four documented
 conditional performance deviations. G is subsequently owner-accepted in HOTFIX-01
 authorization and MINOR-F3-01 is closed. All eight increments are accepted;
@@ -731,3 +731,59 @@ explicitly uses the restricted revision-2 producer. Compare its original supplie
 manifest/hashes; do not overwrite original references. The eight-budget evaluator
 accepts complete historical/P/P+C native protocols, including the new 8,001-row
 protocol. Its 55 negative controls include omission of coastal view 24.
+
+## HOTFIX-04-FIX01: temporary workspace reuse
+
+The implementation keeps GenerationRevision 3, adaptive-coast-1, all formulas,
+profiles, PRNG domains and the single quantizer unchanged. TerrainDetail.SampleAll
+samples immutable B+T+M once, computes RMS in the original neighbor order, then
+evaluates D with the same scalar operations. P and C borrow already calculated
+roughness/compression during construction. Lazy C activation consumes P's sampled
+heights directly when both are first requested; otherwise it uses the same batch
+sampler. No full world workspace survives in a diagnostic or published result.
+The Laboratory inspector initializes C before reading P so the facade can share
+that temporary cohort. Its displayed values, formatting, cell labels and
+rendering buffers are unchanged.
+
+The isolated performance phases now include C before quantization and encode
+revision 3. Complete-byte checks and separate omitted-C/revision-only negative
+controls protect MINOR-H04-01. Synthetic saddle controls use independent
+widest-path oracles over alternative routes, quantized plateaus, the cylindrical
+seam and both open polar rows (MINOR-H04-02). Witness selection and protection
+policy themselves are unchanged; their measured cost did not justify replacing
+the deterministic search or adding a retained quantization cache.
+
+The pre-optimization freeze stores all 369 revision-3 payloads, six explicit
+IEEE754 little-endian contribution fields and complete 606 summit/recovery
+records. The original revision-2 manifest matches the copy inventoried in
+HOTFIX-04; SHA inventories and Node/Brotli verification bind payloads, Landmass,
+fields and metadata. These checks establish integrity and reproducibility of
+available artifacts, not independent authentication of their historical capture
+time (INFO-H04-02). All twelve historical fixtures remain authoritative and
+unchanged; current snapshots remain provisional.
+
+Run from the repository root, using fresh destinations:
+
+```powershell
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-freeze output/elevation-hotfix-04/matrix output/coastal-freeze-review
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-identity output/coastal-freeze-review output/coastal-identity-review
+node tests/worldgen/elevation/verify-coastal-identity.cjs output/coastal-freeze-review output/elevation-hotfix-02-fix02/baseline output/coastal-identity-audit output/coastal-identity-review
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-profile Pangea Large output/coastal-profile-review
+```
+
+Exact before/after comparison requires the base checkout and the saved provisional
+freeze. The reproduction scripts, raw observations (including unsuccessful runs),
+source/evidence inventories and results are local in
+`output/elevation-hotfix-04-fix01/`. The profile phase isolates immutable input
+readers from generator/CORE costs without bypassing prerequisite validation.
+
+Completed FIX01 developer evidence: 369/369 exact comparisons and 33/33 identical
+native PNGs; Elevation 74/74 and Laboratory 50/50. Complete-generation medians
+improve in 7/9 cases, coupled P+C diagnostic medians by 16.0-36.5%; unfavorable
+cases remain. Primary original-budget rebuild/first-display/diagnostic results
+are 630.90/783.60/104.41 ms and still exceed 350/500/100 ms. Reverse-order native
+repetition observes 548.72 ms first display and 95.41 ms diagnostic response,
+without replacing the unfavorable primary samples. Full raw results, memory,
+GC counters, statistical/ownership limits and remaining MINOR-H02-05 review are
+in the local FIX01 report. These observations do not establish universal latency,
+independent acceptance or a unique explanation for end-to-end timing variation.

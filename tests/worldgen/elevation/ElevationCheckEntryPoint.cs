@@ -13,6 +13,16 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
+        if (args.Length == 4 && args[0] == "--coastal-profile")
+        {
+            try { CoastalOptimizationChecks.Profile(Enum.Parse<Evolve.Definitions.WorldGeneration.WorldType>(args[1]), Enum.Parse<Evolve.Definitions.WorldGeneration.MapSize>(args[2]), CalibrationDirectory(args[3])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal profile: " + error); return 1; }
+        }
+        if (args.Length == 3 && args[0] is "--coastal-freeze" or "--coastal-identity")
+        {
+            try { CoastalOptimizationChecks.Run(args[0], args[1], CalibrationDirectory(args[2])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL coastal optimization identity: " + error); return 1; }
+        }
         if (args.Length == 4 && args[0] == "--coastal-morphology")
         {
             try { CoastalMorphologyChecks.Run(args[1], args[2], CalibrationDirectory(args[3])); return 0; }

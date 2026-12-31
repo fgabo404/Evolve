@@ -23,6 +23,7 @@ internal static class CoastalTransitionChecks
     internal static void Controls()
     {
         ElevationContractChecks.RandomDomains();
+        CoastalOptimizationChecks.SaddleControls();
         foreach (double height in new[] { 1d, 2, 20, 40, 55, 59.5, 70, 99 })
         foreach (double roughness in new[] { 0d, 4, 20 })
         foreach (double noise in new[] { -1d, 0, 1 })
@@ -72,6 +73,7 @@ internal static class CoastalTransitionChecks
     internal static void Smoke()
     {
         Controls();
+        ElevationPerformanceChecks.CurrentRevisionControl();
         foreach (var type in TerrainDetailChecks.Types) Verify(type, MapSize.Small, 0, null, null, null, null);
     }
 
@@ -126,6 +128,19 @@ internal static class CoastalTransitionChecks
         var w = TerrainDetailChecks.Create(type, size, seed); int n = w.Grid.CellCount;
         string name = $"{type}-{size}-{seed}";
         var detail = new TerrainDetail(w.Request, w.Grid, w.Tectonics, w.Landmass, w.Base, w.Relief, w.Mantle);
+        if (baseline is null)
+        {
+            var sampled = new double[n]; var roughness = new double[n]; detail.SampleAll(sampled, roughness);
+            for (int cell = 0; cell < n; cell++)
+            {
+                var scalar = detail.GetSample(cell);
+                Require(BitConverter.DoubleToInt64Bits(sampled[cell]) == BitConverter.DoubleToInt64Bits(scalar.Provisional) &&
+                    BitConverter.DoubleToInt64Bits(roughness[cell]) == BitConverter.DoubleToInt64Bits(scalar.Roughness), "Batch/scalar field bits differ.");
+            }
+            bool aliasRejected = false;
+            try { detail.SampleAll(sampled, sampled); } catch (ArgumentException) { aliasRejected = true; }
+            Require(aliasRejected, "Aliased sampling workspace accepted.");
+        }
         var mountains = new ExceptionalMountainSystems(w.Request, w.Grid, w.Tectonics, w.Landmass, detail, w.Relief, out var previous);
         var before = new double[n];
         for (int cell = 0; cell < n; cell++) before[cell] = previous[cell] + mountains.GetAdjustment(cell);

@@ -33,12 +33,18 @@ public sealed class ExceptionalMountainSystems
     // The producer consumes this already sampled temporary buffer; the diagnostic facade does not retain it.
     internal ExceptionalMountainSystems(GenerationRequest request, HexGridData grid, TectonicData tectonics,
         LandmassData landmass, TerrainDetail detail, TectonicRelief relief, out double[] previous)
+        : this(request, grid, tectonics, landmass, detail, relief, out previous, out _, out _) { }
+
+    // C can borrow these already computed workspaces within the same private construction only.
+    internal ExceptionalMountainSystems(GenerationRequest request, HexGridData grid, TectonicData tectonics,
+        LandmassData landmass, TerrainDetail detail, TectonicRelief relief, out double[] previous,
+        out double[] roughness, out double[] compression)
     {
         this.detail = detail; cellCount = grid.CellCount;
-        var heights = new double[cellCount]; previous = heights; var roughness = new double[cellCount]; var compression = new double[cellCount];
+        var heights = new double[cellCount]; previous = heights; roughness = new double[cellCount]; compression = new double[cellCount];
+        detail.SampleAll(heights, roughness);
         for (int cell = 0; cell < cellCount; cell++)
         {
-            var sample = detail.GetSample(cell); heights[cell] = sample.Provisional; roughness[cell] = sample.Roughness;
             compression[cell] = tectonics.GetInfluence(cell).Compression;
             if ((heights[cell] > 0) != landmass.IsLand(cell)) throw new ArgumentException("Mountain inputs disagree with Landmass.");
         }

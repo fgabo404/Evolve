@@ -39,7 +39,13 @@ internal static class ElevationPerformanceChecks
         var w=TerrainDetailChecks.Create(type,size,0);int n=w.Grid.CellCount;
         var b=w.Base;var t=w.Relief;var m=w.Mantle;var d=new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,b,t,m);
         var mountains=current?new ExceptionalMountainSystems(w.Request,w.Grid,w.Tectonics,w.Landmass,d,w.Relief):null;
-        var samples=Enumerable.Range(0,n).Select(i=>d.GetSample(i).Provisional+(mountains?.GetAdjustment(i)??0)).ToArray();var heights=Enumerable.Range(0,n).Select(i=>ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i))).ToArray();
+        var samples=Enumerable.Range(0,n).Select(i=>d.GetSample(i).Provisional+(mountains?.GetAdjustment(i)??0)).ToArray();
+        if(current)
+        {
+            var coast=new AdaptiveCoastalTransition(w.Request,w.Grid,w.Tectonics,w.Landmass,b.Geometry,d,mountains!,samples);
+            for(int cell=0;cell<n;cell++)samples[cell]+=coast.GetAdjustment(cell);
+        }
+        var heights=Enumerable.Range(0,n).Select(i=>ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i))).ToArray();
         LayerData<byte> Generate()=>current?ElevationGenerator.Generate(w.Request,w.Grid,w.Tectonics,w.Landmass):ElevationGenerator.GenerateHistorical(w.Request,w.Grid,w.Tectonics,w.Landmass);
         LayerData<byte>? candidate=null;long bodyTicks=0,bodyAllocated=0;
         var probe=new Probe(new ElevationLayer(!current),(ticks,allocated)=>{bodyTicks=ticks;bodyAllocated=allocated;});
@@ -70,7 +76,8 @@ internal static class ElevationPerformanceChecks
         Measure("D-construct",1,()=>{d=new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,b,t,m);return d.CellCount;});
         Measure("D-sample",n,()=>{double sum=0;for(int i=0;i<n;i++)sum+=d.GetSample(i).Provisional;return sum;});
         Measure("quantization",n,()=>{double sum=0;for(int i=0;i<n;i++)sum+=ElevationGenerator.Quantize(samples[i],w.Landmass.IsOcean(i));return sum;});
-        Measure("encoding-validation-copy",n,()=>{candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,heights,current?2u:1u);return candidate.Count;});
+        Measure("encoding-validation-copy",n,()=>{candidate=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,heights,current?ElevationData.SupportedGenerationRevision:1u);return candidate.Count;});
+        TerrainDetailChecks.Require(candidate!.SequenceEqual(Generate()),"Isolated quantization/encoding does not match the complete selected producer.");
         candidate=Generate();
         Measure("reader-validation",n,()=>ElevationData.FromLayerData(candidate,w.Request,w.Grid,w.Landmass).CellCount);
         Measure("complete-generator",1,()=>{candidate=Generate();return candidate.Count;});
@@ -87,6 +94,23 @@ internal static class ElevationPerformanceChecks
         TerrainDetailChecks.Require(alive==0,"Rebuilt Elevation snapshots remain retained unexpectedly.");
         File.WriteAllText(Path.Combine(directory,$"{type}-{size}-environment.json"),JsonSerializer.Serialize(new{generationRevision=current?ElevationData.SupportedGenerationRevision:1,algorithm=current?AdaptiveCoastalTransition.AlgorithmRevision:"historical",type=type.ToString(),size=size.ToString(),seed="0",warmups=Warmups,repetitions=Repetitions,process=Environment.ProcessId,runtime=System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription,os=System.Runtime.InteropServices.RuntimeInformation.OSDescription,architecture=System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString(),processors=Environment.ProcessorCount,processor=Environment.GetEnvironmentVariable("PROCESSOR_IDENTIFIER"),serverGC=System.Runtime.GCSettings.IsServerGC,latency=System.Runtime.GCSettings.LatencyMode.ToString(),stopwatchFrequency=Stopwatch.Frequency,baselineManaged=baseline,retainedManaged=retained,retentionDelta=retained-baseline,releasedSnapshots=released.Length,aliveSnapshots=alive,checksum=consumed,notes="Single case/process; real prerequisites excluded. Warmups per phase; no forced GC within measured calls. Observer runs outside caller thread allocations; total allocation includes observer. Sampled peaks are lower bounds; endpoint live memory is not owned retained memory. Empty harness is reported without subtraction. Retention test retains one current context, not old snapshots."},new JsonSerializerOptions{WriteIndented=true}));
         Console.WriteLine($"PASS F2 engine {type}/{size}: {17*Repetitions} raw rows; exact selected payload; {released.Length} historical snapshots released.");
+    }
+    // A complete-byte oracle catches omitted C and stale revision-2 encoding in isolated phase instrumentation.
+    internal static void CurrentRevisionControl()
+    {
+        var w=TerrainDetailChecks.Create(WorldType.Pangea,MapSize.Small,0);
+        var d=new TerrainDetail(w.Request,w.Grid,w.Tectonics,w.Landmass,w.Base,w.Relief,w.Mantle);
+        var p=new ExceptionalMountainSystems(w.Request,w.Grid,w.Tectonics,w.Landmass,d,w.Relief,out var previous);
+        for(int i=0;i<previous.Length;i++)previous[i]+=p.GetAdjustment(i);
+        var c=new AdaptiveCoastalTransition(w.Request,w.Grid,w.Tectonics,w.Landmass,w.Base.Geometry,d,p,previous);
+        var bytes=Enumerable.Range(0,previous.Length).Select(i=>ElevationGenerator.Quantize(previous[i]+c.GetAdjustment(i),w.Landmass.IsOcean(i))).ToArray();
+        var isolated=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,bytes,3);
+        TerrainDetailChecks.Require(isolated.SequenceEqual(ElevationGenerator.Generate(w.Request,w.Grid,w.Tectonics,w.Landmass)),"Revision-3 isolated phase differs.");
+        var omitted=ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,Enumerable.Range(0,previous.Length).Select(i=>ElevationGenerator.Quantize(previous[i],w.Landmass.IsOcean(i))),3);
+        TerrainDetailChecks.Require(!isolated.SequenceEqual(omitted),"Negative omitted-C body control was ineffective.");
+        TerrainDetailChecks.Require(!isolated.SequenceEqual(ElevationData.CreateCandidate(w.Request,w.Grid,w.Landmass,bytes,2)),"Negative revision-only control was ineffective.");
+        TerrainDetailChecks.Require(!isolated.SequenceEqual(ElevationGenerator.GenerateMountainHistorical(w.Request,w.Grid,w.Tectonics,w.Landmass)),"Negative missing-C/revision-2 control was ineffective.");
+        Console.WriteLine("PASS isolated revision-3 quantization/encoding identity and missing-C/revision-2 negative control.");
     }
     [MethodImpl(MethodImplOptions.NoInlining)]
     private static WeakReference[] Retention(WorldGenerationOrchestrator runner,GenerationContext context)

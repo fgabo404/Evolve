@@ -135,6 +135,29 @@ internal sealed class TerrainDetail
             geometry.GetCoastalDistance(cell), grid.Rows, GetFields(cell), true);
     }
 
+    // Sample each immutable pre-detail height once, then calculate RMS in the original neighbor order.
+    // Both arrays are caller-owned temporary workspace; no world cache survives construction.
+    internal void SampleAll(double[] heights, double[] roughness)
+    {
+        if (heights.Length != CellCount || roughness.Length != CellCount || ReferenceEquals(heights, roughness))
+            throw new ArgumentException("Terrain sampling requires two distinct complete workspaces.");
+        for (int cell = 0; cell < CellCount; cell++) heights[cell] = landmass.IsLand(cell) ? GetPrevious(cell) : 0;
+        Span<double> neighbors = stackalloc double[6];
+        for (int cell = 0; cell < CellCount; cell++)
+        {
+            if (landmass.IsOcean(cell)) { roughness[cell] = 0; continue; }
+            int count = 0;
+            for (int direction = 0; direction < 6; direction++)
+                if (grid.TryGetNeighbor(cell, (HexDirection)direction, out int next) && landmass.IsLand(next))
+                    neighbors[count++] = heights[next];
+            roughness[cell] = Roughness(heights[cell], neighbors[..count]);
+        }
+        // Overwrite previous heights only after every RMS value has read the unchanged cohort.
+        for (int cell = 0; cell < CellCount; cell++)
+            if (landmass.IsLand(cell)) heights[cell] = Evaluate(Profile, heights[cell], roughness[cell],
+                relief.GetContribution(cell), geometry.GetCoastalDistance(cell), grid.Rows, GetFields(cell), true).Provisional;
+    }
+
     private static double Smooth(double value, double low, double high)
     {
         double t = Math.Clamp((value - low) / (high - low), 0, 1);
