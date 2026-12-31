@@ -13,20 +13,15 @@ internal static class ElevationCheckEntryPoint
     }
     private static int Main(string[] args)
     {
-        if (args.Length == 4 && args[0] == "--coastal-profile")
+        if (args.Length > 0 && args[0] is "--coastal-profile" or "--coastal-freeze" or "--coastal-identity" or "--coastal-matrix" or "--coastal-morphology")
         {
-            try { CoastalOptimizationChecks.Profile(Enum.Parse<Evolve.Definitions.WorldGeneration.WorldType>(args[1]), Enum.Parse<Evolve.Definitions.WorldGeneration.MapSize>(args[2]), CalibrationDirectory(args[3])); return 0; }
-            catch (Exception error) { Console.Error.WriteLine("FAIL coastal profile: " + error); return 1; }
+            Console.Error.WriteLine("Temporary coastal commands are retired. Use --elevation-reference-identity; replay original experiments at fa8a066932de0277cc727b449fa95ef2929a74f5.");
+            return 2;
         }
-        if (args.Length == 3 && args[0] is "--coastal-freeze" or "--coastal-identity")
+        if (args.Length == 2 && args[0] == "--elevation-reference-identity")
         {
-            try { CoastalOptimizationChecks.Run(args[0], args[1], CalibrationDirectory(args[2])); return 0; }
-            catch (Exception error) { Console.Error.WriteLine("FAIL coastal optimization identity: " + error); return 1; }
-        }
-        if (args.Length == 4 && args[0] == "--coastal-morphology")
-        {
-            try { CoastalMorphologyChecks.Run(args[1], args[2], CalibrationDirectory(args[3])); return 0; }
-            catch (Exception error) { Console.Error.WriteLine("FAIL coastal morphology: " + error); return 1; }
+            try { ElevationReferenceChecks.Matrix(CalibrationDirectory(args[1])); return 0; }
+            catch (Exception error) { Console.Error.WriteLine("FAIL accepted Elevation references: " + error); return 1; }
         }
         if (args.Length == 2 && args[0] == "--coastal-performance")
         {
@@ -37,11 +32,6 @@ internal static class ElevationCheckEntryPoint
         {
             try { CoastalTransitionChecks.Smoke(); return 0; }
             catch (Exception error) { Console.Error.WriteLine("FAIL coastal controls: " + error); return 1; }
-        }
-        if (args.Length == 3 && args[0] == "--coastal-matrix")
-        {
-            try { CoastalTransitionChecks.Matrix(args[1], CalibrationDirectory(args[2])); return 0; }
-            catch (Exception error) { Console.Error.WriteLine("FAIL coastal matrix: " + error); return 1; }
         }
         if (args.SequenceEqual(new[] { "--mountain-snapshot-controls" }))
         {
@@ -176,6 +166,7 @@ internal static class ElevationCheckEntryPoint
             ("HOTFIX-02-FIX02 complete maximum plateau census controls", MountainSnapshotChecks.CensusControls),
             ("HOTFIX-02-FIX01 quantized recovery, explicit reduction and integrity controls", MountainRobustnessChecks.Controls),
             ("HOTFIX-02 natural peaks, independent saddles and localized revision-2 composition", ExceptionalMountainChecks.Controls),
+            ("REF-01 accepted complete revision-3/2 archive and provenance", ElevationReferenceChecks.Controls),
             ("COAST-01 controlled coastal protection and real revision-3 publications", CoastalTransitionChecks.Smoke),
             ("F1-01 complete frozen payloads and preregistered seeds", ElevationFinalValidationChecks.Controls),
             ("F1-02 exact region overlap, split, merge and seam controls", ElevationRegionCorrespondence.Controls),

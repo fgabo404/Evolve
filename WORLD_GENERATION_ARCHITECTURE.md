@@ -2,7 +2,7 @@
 
 **Repository:** `fgabo404/Evolve`
 **Working branch:** `world`
-**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E/F/G accepted (8/8 increments; WG-03 open for owner manual validation), including E3/FIX01 and ARCH-E3-01. F3 and four conditional performance deviations are owner-accepted; G is owner-accepted and MINOR-F3-01 is closed; HOTFIX-02 adds localized exceptional mountains (revision 2), pending visual/audit/owner acceptance.
+**Status:** WG-CORE, Grid, Tectonics and Landmass accepted; WG-02 administratively closed. WG-03-00/A/B/C/D/E/F/G accepted (8/8 increments; WG-03 open for owner manual validation), including E3/FIX01 and ARCH-E3-01. F3 and four conditional performance deviations are owner-accepted; G is owner-accepted and MINOR-F3-01 is closed; Current Elevation revision 3 is consolidated; HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01 are owner-accepted with three conditional timing deviations. WG-03 remains open until separate formal closure.
 **Design approved:** 2026-11-18
 **Relationship:** Extends the logical module boundaries in `architecture.MD` without replacing them.
 
@@ -295,4 +295,4 @@ Recommended design order:
 
 All future source code must follow root `AGENTS.md`, including English `//` file-purpose headers. Development prompts and project-owner communication remain in Spanish. Future authorized commits must increment root `VERSION`; `world` is the integration branch, and each layer will use a dedicated, separately authorized working branch. See `engine/worldgen/roadmap.md`.
 
-**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. WG-03-00/A/B/C are owner-accepted and formally closed on `world-elevation`. D1 adds private Mantle Adjustment over selected BALANCED Base and Relief. Complete Elevation remains gated.
+**Current outcome:** WG-CORE is implemented, audited, formally accepted and integrated into `world` and `develop`. Grid, Tectonics, the three Landmass generators and Laboratory are accepted. WG-02 is administratively closed. All eight WG-03 increments and HOTFIX-03/04/FIX01 are owner-accepted on `world-elevation`. Current Elevation composes B+T+M+D+P+C as one atomic revision-3 publication, with definitive 369-world references and conditioned performance acceptance. WG-03 remains open for separate owner closure; Landforms, later layers and branch merges remain unauthorized.

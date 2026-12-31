@@ -8,7 +8,7 @@ Release, not dotnet test. A failed assertion returns a nonzero exit code.
 | --- | --- |
 | [Menu](#menu-permanent-coverage) | Sixteen linked production interaction/layout checks, no OpenTK. |
 | [Laboratory](#laboratory-permanent-coverage) | Configuration, routing, manual stage execution, view/selection/camera logic; no GPU. |
-| [Elevation](../engine/worldgen/layers/elevation/readme.md) | 48 executable A/B1/B2/B3 groups: contracts, independent geometry/noise/composition oracle, 270 shared-engine calibration evaluations, domains/lifecycle and optional CPU diagnostics; no complete Elevation publication. |
+| [Elevation](../engine/worldgen/layers/elevation/readme.md) | 75 groups covering historical contributions, complete revision-3 publications, immutable reference archives, independent oracles and CORE lifecycle. |
 | [Grid](../engine/worldgen/layers/grid/readme.md) | Geometry, immutable API, CORE integration, independent BFS and performance. |
 | [Tectonics](worldgen/tectonics/readme.md) | R/M/Influence/Mantle, complete references, malformed data and atomic integration. |
 | [Independent Mantle auditor](worldgen/tectonics/audit/readme.md) | Framework-only complete binary verification and transport. |
@@ -172,7 +172,7 @@ dotnet run --project .\tests\worldgen\tectonics\audit\Evolve.Mantle.BinaryAudit.
 git diff --check
 ```
 
-Menu expects 16/16; Laboratory 44/44; Tectonics 38/38. Grid retains V01-V06,
+Menu expects 16/16; Laboratory 50/50; Tectonics 38/38. Grid retains V01-V06,
 including 2,320,000 independent BFS comparisons, and its separate --performance
 mode (V07). Headless coverage is not native mouse/keyboard/DPI/GPU evidence.
 Historical reports/captures are retired after acceptance; permanent fixtures,
@@ -183,47 +183,40 @@ for optional measurements; do not overwrite references or commit generated data.
 ## Permanent Elevation verification
 
 The [Elevation guide](../engine/worldgen/layers/elevation/readme.md#permanent-regressions-and-references)
-consolidates the twelve immutable references, 71 default groups, explicit B/C/D/E/F
-matrices, independent Node/Brotli reader and strict camera checks. The complete
-[replay procedure](worldgen/elevation/run-final-validation.ps1) preserves native/engine
-measurement and ownership tooling. Historical reference-creation commands and an
-optional C3 map exporter are retired; their original source remains in Git at
-7990cd82ac0e835abbd3ac060b5d0ddecc3404c8. All locks/readers/oracles remain.
-The [budget evaluator](worldgen/elevation/evaluate-elevation-budgets.cjs) rejects
-malformed protocols and has 50 negative controls. Its conditional timing
-deviations remain nonblocking reports; G does not change accepted budgets.
+documents 75 default groups, the twelve unchanged historical reference files,
+revision-1 byte archives, numerical oracles and CORE lifecycle checks.
+[references/](worldgen/elevation/references/) adds the owner-accepted 369 complete
+revision-3 payloads, matching revision-2 payloads, Landmass, full mountain metadata
+and six-field SHA locks. The replay never regenerates or overwrites these inputs.
 
-HOTFIX-01 adds signed, midpoint and culture-independent inspector checks: only
-height/contribution text is rounded, while technical decimals and productive
-double/byte values remain unchanged.
+```powershell
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --elevation-reference-identity output/elevation-reference-review
+node tests/worldgen/elevation/verify-coastal-identity.cjs --self-test
+node tests/worldgen/elevation/verify-coastal-identity.cjs --references tests/worldgen/elevation/references output/elevation-binary-review
+```
 
-HOTFIX-02 retains the complete revision-1 F1/E3 references through an explicit
-internal historical route. Current production emits revision 2 with P. The new
---exceptional-mountains mode registers 36 worlds before generation, validates
-independent graph saddle floods/support/determinism/counts/bands and writes
-provisional new payloads, metrics and fixed-scale comparative maps. Historical
-F2 engine timing stays revision 1; native metadata reports the actual revision
-so the conditional budget reporter cannot silently equate P to the old model.
+The reference matrix verifies 369 worlds / 17,835,000 cells, all 107,010,000
+IEEE754 B/T/M/D/P/C values, 606 summit/prominence/saddle/recovery records,
+real CORE publication, old revision-2 bytes and independent saddle witnesses.
+The Node/Brotli oracle verifies physical/logical lengths, exact hashes, intervals,
+headers, Landmass identity and summit bindings. Optional original field archives
+extend its complete-field audit; they are not required to replay from a clean clone.
+Midpoint controls explicitly require AwayFromZero (2.5 ->3); banker-rounding
+mutants fail. No production quantizer change is involved.
 
-HOTFIX-02-FIX01 adds `--mountain-controls`, `--mountain-robustness <directory>`,
-`--mountain-adverse <matrix-directory> <directory>` and `--mountain-memory <directory>`.
-The robustness matrix covers the 360 F1 worlds plus nine upper-count controls;
-its complete manifest pairs every candidate with actual Landmass bytes. The
-independent `verify-mountain-candidates.cjs <matrix-directory>` now requires all
-369 cases and cell-wise identity, replacing the old permissive CSV-subset audit.
-Use `--mountain-performance` instead of `--elevation-performance` for current
-revision-2 timing. Native measurement includes P (12 views, 7,389 rows); the
-budget evaluator preserves historical replay and has 52 negative controls.
-Sparse diagnostic retention and conditional budget observations remain distinct
-from physical GPU memory, independent Auditor execution and formal acceptance.
+Temporary coastal freeze/profile/morphology exporters and the redundant candidate
+auditor were retired during v0.0.101 consolidation. Source remains in Git at
+fa8a066932de0277cc727b449fa95ef2929a74f5; original favorable/adverse evidence is
+preserved, not silently rewritten. Permanent synthetic saddle controls and
+read-only reference identity replace those transient dependencies.
 
-HOTFIX-02-FIX02 adds `--mountain-snapshot-controls`,
-`--mountain-identity <frozen-directory> <current-directory>` and
-`--mountain-census <snapshot-directory> <fresh-directory>`. The robustness matrix
-also writes exact little-endian P/previous fields and complete immutable
-summit/recovery diagnostics. Identity requires all 369 payloads and 606 summits,
-without regenerating historical fixtures. The census checks all raw/published
-maximum plateaus, including low maxima and shifted plateau representatives.
-Temporary prominence workspace reuse is checked against independent saddle
-floods. P03 now includes option 23 and rejects incomplete response coverage;
-the budget evaluator has 53 negative controls, with unchanged limits.
+[run-final-validation.ps1](worldgen/elevation/run-final-validation.ps1) replays
+accepted/historical references, matrices, suites, strict camera checks and a fresh
+Mantle audit. The optional -MeasurePerformance switch runs current revision-3
+Engine/native/ownership probes before correctness loads. The unchanged
+[budget evaluator](worldgen/elevation/evaluate-elevation-budgets.cjs) enforces
+complete protocols (including all thirteen P/C views), with 55 negative controls.
+The owner accepts the 630.90/783.60/104.41 ms residual observations conditionally;
+350/500/100 ms targets and the five other budgets remain unchanged. Timings are
+reports with hardware/statistical qualifications, not universal CI limits.
+HOTFIX-03/04/FIX01 acceptance does not close WG-03 or authorize Landforms.

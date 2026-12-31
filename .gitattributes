@@ -1,0 +1,4 @@
+# Preserve immutable fixture bytes across Windows and Unix checkouts.
+tests/worldgen/elevation/references/*.br -text
+tests/worldgen/elevation/references/revision3-lock.json text eol=lf
+tests/worldgen/elevation/references/revision3-lock.sha256 text eol=lf

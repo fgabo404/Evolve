@@ -1,9 +1,9 @@
 ﻿# WG-03 Elevation roadmap
 
 **Repository:** fgabo404/Evolve. **Branch:** world-elevation.
-**Current delivery:** HOTFIX-04-FIX01 candidate, v0.0.100, numerical-identity performance optimization pending independent audit and owner acceptance. WG-03 remains open.
-**Accepted base:** G, v0.0.91, ec8c0c7cc740bb501f973ff8ed48d7f85f41e132. Formally accepted in HOTFIX-01 authorization; MINOR-F3-01 closed.
-**Commit:** `perf(worldgen): optimize adaptive coastal transition`.
+**Current delivery:** final consolidation, v0.0.101, prepared for review. WG-03 remains open.
+**Accepted base:** v0.0.100 / fa8a066932de0277cc727b449fa95ef2929a74f5. The owner formally accepts HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01, including three conditional latency deviations. Earlier G acceptance and all eight accepted increments remain unchanged.
+**Commit:** `chore(worldgen): finalize elevation consolidation`.
 
 ## Progress
 
@@ -1192,3 +1192,50 @@ overall WG-03 acceptance remain pending; progress stays 87.5%.
   provisional material), including raw unfavorable results, reverse-order runs,
   inventories, report, gallery and commands. WG-03 remains open; independent
   audit and owner acceptance are pending. No Landforms, merge or roadmap closure.
+
+### Final consolidation (v0.0.101)
+
+- Owner authorization formally accepts HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01.
+  Reconstruction 630.90/350 ms, first display 783.60/500 ms and diagnostic
+  response 104.41/100 ms are accepted conditionally. All eight original budgets
+  remain unchanged; accepted deviations are not reclassified as passing timings.
+  Earlier pending delivery statements are historical and superseded accordingly.
+- MINOR-H04F1-01: the independent Node oracle now uses AwayFromZero after
+  clamping. Positive/negative midpoint and adjacent-double controls, clamp/ocean
+  controls and deliberate banker-rounding payloads detect the former mistake.
+  The production quantizer and all productive source files remain unchanged.
+- Definitive references in tests/worldgen/elevation/references preserve 369 exact
+  revision-3 payloads, the matching 369 historical revision-2 payloads, complete
+  Landmass buffers and exact 606-summit/prominence/saddle/recovery metadata.
+  The manifest locks individual/combined B/T/M/D/P/C fields, historical P/previous,
+  complete physical/logical lengths and hashes, request identities and source
+  v0.0.100 / fa8a066932de0277cc727b449fa95ef2929a74f5.
+  All twelve earlier references, including revision 1, remain unchanged.
+- Verification from a clean clone uses the permanent --elevation-reference-identity
+  matrix and independent --references Node audit. It does not require local
+  provisional manifests. Original complete field archives, source inventories,
+  raw favorable/adverse observations and captures remain preserved locally;
+  content hashes alone do not independently authenticate capture chronology.
+- Retire only the obsolete coastal optimization snapshot/profiler, morphology
+  exporter and redundant candidate auditor, plus their temporary CLI routes.
+  Synthetic saddle controls migrate unchanged into CoastalSaddleChecks. Scalar
+  coast/quantization controls, measurement modes, all numerical oracles, strict
+  camera checks, budget evaluator and old revision readers remain. Original
+  experiment source is recoverable at fa8a066932de0277cc727b449fa95ef2929a74f5.
+- Preserve ARCH-E1-03, MINOR-B3-01 and previously recorded residuals. MINOR-H02-05
+  remains a conditionally accepted performance limitation; INFO-H04-01 retains
+  reader/timing attribution limits. INFO-H04-02's routine local-reference
+  dependency is removed, while its chronology limitation remains explicit.
+- No engine, Laboratory, morphology, profiles, quantization, CORE, earlier
+  layers or GenerationRevision change. This consolidation does not close WG-03,
+  retire this roadmap, merge branches or authorize Landforms.
+- Completed validation: permanent 369/369 replay (all six fields and 606 full
+  summit records), corrected Node/Brotli complete reference/field audit, 90
+  historical revision-1 payloads, Elevation 75/75, Laboratory 50/50, Tectonics
+  38/38, Menu 16/16, both 1,160,000-case Grid BFS sets, strict camera and fresh
+  Mantle Binary Audit PASS. Debug/Release: zero warnings/errors; displayed
+  version v0.0.101. All 2,270 original v0.0.100 evidence files and twelve old
+  fixtures retain their hashes. Relative links/anchors and whitespace pass.
+  Evidence and current reproduction commands: output/elevation-consolidation/.
+  This is developer verification, not a new independent Auditor approval or
+  authorization to close WG-03.

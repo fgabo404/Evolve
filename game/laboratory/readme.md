@@ -717,3 +717,16 @@ retry and invalidation remain owned exclusively by CORE. Real Small/Medium/Large
 OpenGL captures and programmatic pan/zoom/selection checks are under
 output/elevation-hotfix-02; manual input/DPI, physical VRAM release and final
 visual acceptance are not inferred. The overall WG-03 remains open.
+
+## Final Elevation consolidation
+
+The owner formally accepts HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01 in the
+v0.0.101 authorization. Laboratory source, all views, the inspector and labels
+are unchanged. Current Elevation data is locked by the accepted 369-world
+revision-3 archive; earlier revision readers remain compatible. The original
+eight performance objectives remain, including conditionally accepted primary
+630.90/783.60/104.41 ms rebuild/first-display/diagnostic deviations. Original raw
+favorable/adverse and reverse-order evidence is preserved; physical input/DPI,
+instantaneous memory and driver VRAM limits remain distinct from owner acceptance.
+See the [accepted reference and residual guide](../../engine/worldgen/layers/elevation/readme.md#definitive-reference-archive).
+WG-03 remains open until the owner separately authorizes closure.

@@ -1,6 +1,6 @@
 ﻿# Replays historical Elevation and current mountain checks from a clean checkout. Writes only ignored output; never changes numerical references or source.
 # Performance observations precede regression loads; conditional budget deviations are reported, not CI assertions.
-param([string] $Destination = ('output/elevation-f3-replay-' + [Guid]::NewGuid().ToString('N')))
+param([string] $Destination = ('output/elevation-validation-' + [Guid]::NewGuid().ToString('N')), [switch] $MeasurePerformance)
 $ErrorActionPreference = 'Stop'
 if ((git status --porcelain)) { throw 'Use a clean checkout; do not discard existing work.' }
 if ($LASTEXITCODE -ne 0) { throw 'Cannot inspect repository state.' }
@@ -33,9 +33,11 @@ $check = 'tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.cspro
 Invoke-FinalStep 'node-audit' 'node' @('tests/worldgen/elevation/verify-elevation-payloads.cjs','tests/worldgen/elevation',"$target/node-audit")
 Invoke-FinalStep 'debug' 'dotnet' @('build','Evolve.sln','-c','Debug')
 Invoke-FinalStep 'release' 'dotnet' @('build','Evolve.sln','-c','Release')
+$deviations = 'not remeasured; accepted conditional observations remain in the Elevation guide'
+if ($MeasurePerformance) {
 foreach ($type in @('Pangea','Continents','Archipelagos')) {
     foreach ($size in @('Small','Medium','Large')) {
-        Invoke-FinalStep "engine-$type-$size" 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--elevation-performance',$type,$size,"$target/engine")
+        Invoke-FinalStep "engine-$type-$size" 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--mountain-performance',$type,$size,"$target/engine")
     }
 }
 Invoke-FinalStep 'native' 'tests/laboratory/performance/run-performance.ps1' @() @{ Destination=$target }
@@ -44,6 +46,9 @@ Invoke-FinalStep 'budgets' 'node' @('tests/worldgen/elevation/evaluate-elevation
 $budgetResults = Get-Content (Join-Path $target 'budgets/budgets.json') -Raw | ConvertFrom-Json
 $deviations = @($budgetResults.budgets | Where-Object decision -EQ 'OBSERVED_DEVIATION').Count
 Write-Output "Conditional budget deviations: $deviations; no timings are hidden or used as rigid CI assertions."
+}
+Invoke-FinalStep 'accepted-binary-audit' 'node' @('tests/worldgen/elevation/verify-coastal-identity.cjs','--references','tests/worldgen/elevation/references',"$target/accepted-binary-audit")
+Invoke-FinalStep 'accepted-369-worlds' 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--elevation-reference-identity',"$target/accepted-369-worlds")
 foreach ($set in @('historical','new')) {
     Invoke-FinalStep "f1-$set" 'dotnet' @('run','--project',$check,'-c','Release','--no-build','--','--final-elevation',$set,"$target/f1-$set")
 }
@@ -71,8 +76,10 @@ foreach ($configuration in @('Debug','Release')) {
     Invoke-FinalStep "camera-$configuration" 'dotnet' @('run','--project','tests/laboratory/Evolve.Laboratory.Checks.csproj','-c',$configuration,'--no-build','--','--camera-diagnostics')
 }
 Invoke-FinalStep 'mantle-audit' 'dotnet' @('run','--project','tests/worldgen/tectonics/audit/Evolve.Mantle.BinaryAudit.csproj','-c','Release','--no-build','--','tests/worldgen/tectonics',"$target/mantle-audit")
+if ($MeasurePerformance) {
 Invoke-FinalStep 'native-ownership' 'tests/laboratory/performance/run-performance.ps1' @() @{ Destination=($target+'-ownership'); RetentionOnly=$true }
 New-Item -ItemType Directory -Force (Join-Path $target 'native-ownership-results') | Out-Null
 Copy-Item -LiteralPath (Join-Path ($target+'-ownership') 'native-results/retention.json') -Destination (Join-Path $target 'native-ownership-results/retention.json')
+}
 Invoke-FinalStep 'whitespace' 'git' @('diff','--check')
 Write-Output "Functional commands completed. Conditional deviations: $deviations. Review raw evidence, limitations and independent audit status: $target"

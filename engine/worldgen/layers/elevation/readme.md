@@ -1,9 +1,10 @@
 # Layer 03: Elevation
 
-**Branch:** `world-elevation`. **Delivery:** HOTFIX-04-FIX01 candidate, v0.0.100.
-**Base:** v0.0.99 / `f573e2b2f640d218b0f91ac49374ca9be1df90c7`.
-This optimization preserves revision 3 and the provisional HOTFIX-04 geography;
-it does not consolidate definitive numerical references or close WG-03.
+**Branch:** `world-elevation`. **Delivery:** final consolidation, v0.0.101.
+**Base:** v0.0.100 / `fa8a066932de0277cc727b449fa95ef2929a74f5`.
+The owner formally accepts HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01, including
+their three residual timing deviations. Revision-3 references are definitive;
+WG-03 itself remains open until separate owner authorization.
 The owner formally accepts F3 and WG-03-F, including the four documented
 conditional performance deviations. G is subsequently owner-accepted in HOTFIX-01
 authorization and MINOR-F3-01 is closed. All eight increments are accepted;
@@ -237,7 +238,7 @@ the E3-FIX01 blue-ocean correction; decimal diagnostics are not substituted.
 The same P algorithm serves all three WorldTypes. Himalaya, Andes and Tibet are
 conceptual design analogues, not fitted geography or proof of physical realism.
 B/T/M/D formulas, selected profiles, domains and all twelve historical references
-are unchanged. Current production returns one revision-2 Elevation candidate
+are unchanged. The historical HOTFIX-02 producer returned one revision-2 Elevation candidate
 through the existing CORE stage; there is no separate P stage or publisher.
 
 | MapSize | Requested exceptional summits | Height bands by rank |
@@ -428,9 +429,10 @@ Keep all twelve reference files under tests/worldgen/elevation unchanged:
 | e1-terrain-lock.csv, e2-terrain-lock.csv | IEEE754 little-endian detail fields, adaptation and historical outputs. |
 | f1-elevation-lock.csv, f1-elevation-payloads.br, f1-new-seeds.csv | Ninety complete byte payloads and pre-registered new seed set. |
 
-The full default suite retains 71 groups and B/C/D history. Historical E3/F1
-commands explicitly validate revision 1, while --exceptional-mountains validates
-revision 2 and produces provisional new references. Explicit historical
+The default suite contains 75 groups and preserves B/C/D history. Historical
+E3/F1 commands validate revision 1; --exceptional-mountains is a historical
+revision-2 comparison. --elevation-reference-identity verifies the 369 accepted
+revision-3 payloads, their six fields and the matching revision-2 publications.
 E checks cover 270 principal plus 108 factorial evaluations; D exports cover
 81 training plus 189 reserved variants; E3 compares 90 complete payloads.
 F1 covers 90 historical plus 270 new worlds: **17,400,000 cell occurrences**.
@@ -469,10 +471,10 @@ optional C3 counterfactual image exporter are retired; their source remains in
 The counterfactual's finite/range assertion remains in the permanent matrix.
 
 The strict [budget evaluator](../../../../tests/worldgen/elevation/evaluate-elevation-budgets.cjs)
-requires exactly 17 engine phases, their nine iterations, all 6,777 native rows,
+requires exactly 17 engine phases, their nine iterations, the complete 6,777/7,389/8,001-row historical/P/P+C native protocols,
 complete operation/view/size/type groups and exact CSV schemas. Empty/non-finite/
 negative numerics, invalid integer indices/counters, incorrect operation counts
-or storage lengths are errors. Fifty negative controls protect MINOR-F3-01.
+or storage lengths are errors. Fifty-five negative controls protect exact schemas and views, including P/C.
 The original quantiles, thresholds and nonblocking timing-deviation policy remain.
 Replay raw data using:
 
@@ -662,128 +664,105 @@ CORE envelope is approximately .04 ms. Independent audit and acceptance remain
 pending; physical GPU memory and two native historical weak targets retain
 the previously documented ownership limitations.
 
-## Adaptive Coastal Transition: HOTFIX-04 candidate
+## Adaptive Coastal Transition and accepted revision 3
 
-Revision 3 uses H=B+T+M+D+P+C. C is nonpositive, localized and shared by all
-three implemented WorldTypes; B/T/M/D/P, BALANCED and their streams are unchanged.
-No global normalization, coastline/mask edit, new geographic stage or Landforms
-classification is introduced. Historical fixtures and revision-2 candidate locks
-remain unchanged; new revision-3 payloads are provisional, not accepted references.
+HOTFIX-03, HOTFIX-04 and HOTFIX-04-FIX01 are formally owner-accepted in the
+v0.0.101 authorization. Earlier pending statements record delivery-time history;
+they do not override this acceptance. Overall WG-03 closure is still separate.
+The common production composition is H=B+T+M+D+P+C, with unchanged double
+precision, profiles, PRNG domains, single AwayFromZero quantizer and CORE authority.
 
-Exact candidate policy (S(x)=clamp(x,0,1)^2*(3-2*clamp(x,0,1))):
+Exact C policy (S(x)=clamp(x,0,1)^2*(3-2*clamp(x,0,1))):
 
-- Independent domain ELVCOST1, `0x3154534F43564C45`, draws exactly two words.
-  V=.65*N2+.35*N7 reuses frozen periodic noise at frequencies 2 and 7;
-  n=(1+V)/2. Horizontal coordinates use Grid's exact period.
-- Width=max(1.25, Rows*.045*(.4+.6*min(1,sqrt(componentCells)/Rows))*(.65+.7*n)).
-  Distance is the existing real land-to-ocean coastal distance, with coast=0.
-  Missing polar neighbors are never treated as water.
+- ELVCOST1 (`0x3154534F43564C45`) consumes two words. Periodic variation is
+  V=.65*N2+.35*N7 at frequencies 2/7; n=(1+V)/2. X uses Grid's exact period.
+- Width=max(1.25,Rows*.045*(.4+.6*min(1,sqrt(componentCells)/Rows))*(.65+.7*n)).
+  Coastal distance is the existing real land-to-ocean distance (coast=0),
+  excluding missing polar neighbors.
 - R=.25*clamp(H/50,0,1)+.45*clamp(roughness/14,0,1)+.30*compression/(1+compression).
-  Roughness is the unchanged Terrain Detail diagnostic: land-neighbor RMS of
-  B+T+M. Rocky=S((R-.20)/.5); cliff=S((R-.7)/.3)*S((V-.1)/.5).
+  Roughness is the unchanged land-neighbor RMS of B+T+M.
+  Rocky=S((R-.20)/.5); cliff=S((R-.7)/.3)*S((V-.1)/.5).
 - Shore=min(H,1.1+1.8*n+5*rocky+20*cliff).
   C=(shore-H)*(1-S(distance/Width))*S((59.5-H)/19.5)*(1-protection).
-  C=0 beyond support, on ocean, at H<=1 and at H>=59.5. Thus all previously
-  quantized >=60 cells remain exactly unchanged; C cannot create new high cells.
-- For selected summits with nonzero key saddles, preserve one deterministic
-  real-neighbor path to an elder in both raw and quantized terrain. Unchanged
-  paths maintain the original saddle lower bound; lowering cannot increase it.
-  Elders/peaks remain unchanged above the protected threshold. A local halo
-  with radius max(2,Rows/50) softens the protection, without cutting terrain.
-  Invalid witness metadata fails the private candidate rather than publishing it.
+  C=0 on ocean, beyond support, at H<=1 and H>=59.5; C never raises terrain.
+- Raw and quantized saddle witnesses preserve one deterministic real-neighbor
+  path to an elder summit, with halo radius max(2,Rows/50). Lowering cannot
+  raise a saddle; an unchanged witness preserves its lower bound. Metadata
+  without a valid witness fails the private candidate. High cells remain exact.
 
-The producer borrows its already sampled temporary B/T/M/D/P array and retains
-only sparse C/protection dictionaries during encoding. No full height array is
-retained in the diagnostic facade. TerrainDetailDiagnostics.CoastalTransition is
-lazy and read-only. The existing single quantizer and CORE publication path are
-unchanged; schema stays 1 and lengths stay 20,024/45,024/80,024 bytes.
+TerrainDetail.SampleAll reads immutable pre-detail heights once and calculates
+RMS in the original neighbor order. P/C share temporary height, roughness and
+compression workspaces. No full world array remains in a published result or
+facade. The inspector initializes C before reading P; text, values, layout,
+labels and buffers remain unchanged. Coastal Transition is option 24, requiring
+completed revision-3 data, with fixed -60..0 colors. Elevation alone shows labels.
 
-Laboratory appends option 24, COASTAL TRANSITION, without renumbering options
-0-23. It requires a completed revision-3 publication; legacy data never invents C.
-The negative color scale is fixed -60..0. Final Elevation retains its small-font
-inspector, adds previous B/T/M/D/P height and signed C, and reads its final byte
-from ElevationData. Numeric map labels remain exclusive to final Elevation.
+### Definitive reference archive
 
-The complete 369-world comparison preserves 17,835,000 exact previous/P pairs,
-606 complete summit/recovery records, raw and published saddle/prominence,
-all >=60 cells and the uninfluenced interior. Separate Node/Brotli decoding
-checks complete candidates against frozen Landmass and revision-2 buffers.
-Low coasts are predominant, rocky coasts remain present and cliffs are retained;
-these descriptions are measurements, not quotas or physical-geology validation.
-Archipelagos have a broad coastal footprint: <=10 land rises from 9.10% to
-43.19%; this remains a visual-review limitation, not hidden as a passing aesthetic
-criterion. Full results, original unfavorable samples and gallery are local at
-`output/elevation-hotfix-04/`. WG-03 and owner acceptance remain open.
+[references/](../../../../tests/worldgen/elevation/references/) contains four
+lossless Brotli bundles plus one manifest and its SHA-256 lock. Scoped
+`.gitattributes` rules preserve binary bytes and canonical LF manifest/checksum
+text under Windows and Unix checkouts. They preserve
+369 complete revision-3 payloads, the same 369 historical revision-2 payloads,
+all corresponding Landmass publications and exact 606-summit/recovery metadata.
+The manifest binds request identities, contiguous intervals, physical/logical
+lengths and hashes, all six individual/combined IEEE754 field hashes and the
+historical P/previous hashes. The twelve older files, including the 90 complete
+revision-1 payloads, are unchanged. No reference-verification command writes them.
 
-Permanent coastal reproduction from the repository root (use fresh output paths):
+Source is v0.0.100 / fa8a066932de0277cc727b449fa95ef2929a74f5, with exact identity
+against the HOTFIX-04/FIX01 freeze. Original local manifests, full field archives
+and inventories remain intact. The permanent replay computes all six fields,
+checks batch/scalar bits, real CORE publication, old revision-2 bytes and independent
+raw/published saddle witnesses. Full fields need not be duplicated in Git: hashes
+lock every value, while the original binary field archives remain audit evidence.
 
-```powershell
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-controls
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-matrix output/elevation-hotfix-02-fix02/baseline output/coastal-replay/matrix
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-morphology output/elevation-hotfix-02-fix02/baseline output/coastal-replay/matrix output/coastal-replay/morphology
-node tests/worldgen/elevation/verify-coastal-candidates.cjs output/elevation-hotfix-02-fix02/baseline output/coastal-replay/matrix output/coastal-replay/audit
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-performance output/coastal-replay/performance
-```
-
-The 369-world baseline is local provisional historical evidence. A clean clone
-can recreate it into a new directory with `--mountain-robustness`, which now
-explicitly uses the restricted revision-2 producer. Compare its original supplied
-manifest/hashes; do not overwrite original references. The eight-budget evaluator
-accepts complete historical/P/P+C native protocols, including the new 8,001-row
-protocol. Its 55 negative controls include omission of coastal view 24.
-
-## HOTFIX-04-FIX01: temporary workspace reuse
-
-The implementation keeps GenerationRevision 3, adaptive-coast-1, all formulas,
-profiles, PRNG domains and the single quantizer unchanged. TerrainDetail.SampleAll
-samples immutable B+T+M once, computes RMS in the original neighbor order, then
-evaluates D with the same scalar operations. P and C borrow already calculated
-roughness/compression during construction. Lazy C activation consumes P's sampled
-heights directly when both are first requested; otherwise it uses the same batch
-sampler. No full world workspace survives in a diagnostic or published result.
-The Laboratory inspector initializes C before reading P so the facade can share
-that temporary cohort. Its displayed values, formatting, cell labels and
-rendering buffers are unchanged.
-
-The isolated performance phases now include C before quantization and encode
-revision 3. Complete-byte checks and separate omitted-C/revision-only negative
-controls protect MINOR-H04-01. Synthetic saddle controls use independent
-widest-path oracles over alternative routes, quantized plateaus, the cylindrical
-seam and both open polar rows (MINOR-H04-02). Witness selection and protection
-policy themselves are unchanged; their measured cost did not justify replacing
-the deterministic search or adding a retained quantization cache.
-
-The pre-optimization freeze stores all 369 revision-3 payloads, six explicit
-IEEE754 little-endian contribution fields and complete 606 summit/recovery
-records. The original revision-2 manifest matches the copy inventoried in
-HOTFIX-04; SHA inventories and Node/Brotli verification bind payloads, Landmass,
-fields and metadata. These checks establish integrity and reproducibility of
-available artifacts, not independent authentication of their historical capture
-time (INFO-H04-02). All twelve historical fixtures remain authoritative and
-unchanged; current snapshots remain provisional.
-
-Run from the repository root, using fresh destinations:
+MINOR-H04F1-01 is technically resolved in the independent Node oracle:
+MidpointRounding.AwayFromZero follows clamping, including 2.5 ->3. Controls cover
+negative/positive midpoints, adjacent doubles, clamps, oceans, malformed data and
+a deliberate banker-rounding result. The product quantizer is unchanged.
 
 ```powershell
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-freeze output/elevation-hotfix-04/matrix output/coastal-freeze-review
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-identity output/coastal-freeze-review output/coastal-identity-review
-node tests/worldgen/elevation/verify-coastal-identity.cjs output/coastal-freeze-review output/elevation-hotfix-02-fix02/baseline output/coastal-identity-audit output/coastal-identity-review
-dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --coastal-profile Pangea Large output/coastal-profile-review
+dotnet run --project tests/worldgen/elevation/Evolve.WorldGeneration.Elevation.Checks.csproj -c Release -- --elevation-reference-identity output/elevation-reference-review
+node tests/worldgen/elevation/verify-coastal-identity.cjs --self-test
+node tests/worldgen/elevation/verify-coastal-identity.cjs --references tests/worldgen/elevation/references output/elevation-reference-audit
+# Optional original complete fields extend the independent audit; not needed for a clean clone.
+node tests/worldgen/elevation/verify-coastal-identity.cjs --references tests/worldgen/elevation/references output/elevation-field-audit output/elevation-hotfix-04-fix01/frozen
 ```
 
-Exact before/after comparison requires the base checkout and the saved provisional
-freeze. The reproduction scripts, raw observations (including unsuccessful runs),
-source/evidence inventories and results are local in
-`output/elevation-hotfix-04-fix01/`. The profile phase isolates immutable input
-readers from generator/CORE costs without bypassing prerequisite validation.
+Temporary capture, optimization-profile and map-comparison exporters were retired
+from the active tree. Independent saddle controls, current measurement modes,
+all oracles and the read-only archive replay remain. Original commands/evidence
+can be reproduced at fa8a066932de0277cc727b449fa95ef2929a74f5; retired CLI switches
+fail explicitly and point to the permanent replay. No accepted observations are
+silently reclassified as independently reproduced or physically validated.
 
-Completed FIX01 developer evidence: 369/369 exact comparisons and 33/33 identical
-native PNGs; Elevation 74/74 and Laboratory 50/50. Complete-generation medians
-improve in 7/9 cases, coupled P+C diagnostic medians by 16.0-36.5%; unfavorable
-cases remain. Primary original-budget rebuild/first-display/diagnostic results
-are 630.90/783.60/104.41 ms and still exceed 350/500/100 ms. Reverse-order native
-repetition observes 548.72 ms first display and 95.41 ms diagnostic response,
-without replacing the unfavorable primary samples. Full raw results, memory,
-GC counters, statistical/ownership limits and remaining MINOR-H02-05 review are
-in the local FIX01 report. These observations do not establish universal latency,
-independent acceptance or a unique explanation for end-to-end timing variation.
+### Current conditioned acceptance and residuals
+
+The owner accepts these v0.0.100 primary observations in this consolidation;
+all eight original targets remain unchanged. Acceptance does not make an
+observed deviation a passing measurement or a universal guarantee.
+
+| Indicator | Original target | Accepted primary observation | Disposition |
+| --- | ---: | ---: | --- |
+| Large CORE rebuild P95 | 350 ms | 630.90 ms | Conditionally accepted deviation |
+| First visualization | 500 ms | 783.60 ms | Conditionally accepted deviation |
+| Diagnostic response | 100 ms | 104.41 ms | Conditionally accepted deviation |
+| Upload/completion P95 | 15 ms | 7.60 ms | Within observed target |
+| Frame P95 | 33.3 ms | 15.82 ms | Within observed target |
+| Stable UI allocations | 128 KiB/frame | 16,560 bytes/frame | Within observed target |
+| Sampled Engine managed increment | 64 MiB | 33,495,608 bytes | Within observed target |
+| Sampled graphical managed memory | 256 MiB | 150,917,512 bytes | Within observed target |
+
+Primary and reverse-order runs remain in output/elevation-hotfix-04-fix01,
+including slower cases (7/9 generator medians improved, two worsened).
+The reverse-order 548.72/95.41 ms display/diagnostic observations never replace
+the unfavorable primary values. Native 33/33 PNG identity, numerical identity
+and owner acceptance are distinct from physical-input/DPI or GPU-ownership proof.
+INFO-H04-01 retains the substantial unchanged reader cost and unexplained timing
+variation; MINOR-H02-05's three deviations are now accepted conditionally, not
+removed or relaxed. INFO-H04-02 integrity/provenance bindings are available in
+the versioned manifest; hashes do not independently authenticate old capture time.
+ARCH-E1-03, MINOR-B3-01 and other previously accepted residuals remain recorded.
+Full native field archives, logs, raw timing/GC/memory data and favorable/adverse
+captures remain local original evidence; this task does not discard them.
